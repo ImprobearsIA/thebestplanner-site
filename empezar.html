@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <script src="icons.js"></script>
   <script src="notion-links.js"></script>
+  <script src="pixel.js?v=1"></script>
   <style>
     :root {
       --bg: #FFFFFF; --surface: #F7F9FC; --card: #FFFFFF;
@@ -703,9 +704,16 @@
       window.addEventListener("hashchange", syncHash);
       syncHash();
 
-      // Stripe session confirmation
+      // Stripe session confirmation & conversion pixel
       (async function checkStripeReturn() {
-        const sid = new URLSearchParams(window.location.search).get("stripe_session_id");
+        const sp = new URLSearchParams(window.location.search);
+        const sid = sp.get("stripe_session_id");
+        const paidFlag = sp.get("paid");
+        if (paidFlag && !sid) {
+          const tier = sp.get("tier") || "suite";
+          window.TBP_TRACK?.purchase(tier, sp.get("val"), paidFlag);
+          return;
+        }
         if (!sid) return;
         try {
           const r = await fetch("/api/v1/payments/verify-stripe-session?session_id=" + encodeURIComponent(sid));
@@ -713,6 +721,7 @@
           if (r.ok && d.ok && d.paid) {
             document.getElementById("stripeFolioBadge").textContent = d.order_folio;
             document.getElementById("stripeVerifiedBanner").classList.add("show");
+            window.TBP_TRACK?.purchase(d.tier || "suite", d.amount_usd || 29, d.order_folio || sid);
           }
         } catch (_) {}
       })();
