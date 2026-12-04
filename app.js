@@ -4,24 +4,48 @@
 
 const CHECKOUT_LINKS = {
   single: {
-    price: "$19 USD",
-    titleKey: "tier_single",
-    directUrl: "https://payhip.com/",
+    price: "$14 USD",
+    maxPick: 1,
+    defaultPick: ["ipad"],
+    titleEs: "Edición Individual 2027 (Elige 1 Producto)",
+    titleEn: "Single Edition 2027 (Pick 1 Product)",
+    stripePaymentLink: "",
+    etsyUrl: "https://www.etsy.com/",
+  },
+  pack3: {
+    price: "$24 USD",
+    maxPick: 3,
+    defaultPick: ["ipad", "notion", "m365"],
+    titleEs: "Pack de 3 a tu Medida (Ahorras 43%)",
+    titleEn: "Custom Pack of 3 (Save 43%)",
+    stripePaymentLink: "",
     etsyUrl: "https://www.etsy.com/",
   },
   suite: {
     price: "$29 USD",
-    titleKey: "tier_suite",
-    directUrl: "https://payhip.com/",
+    maxPick: 0,
+    titleEs: "Todo Incluido 2027 + REGALO 2028 Gratis",
+    titleEn: "All-In Suite 2027 + FREE 2028 Gift",
+    stripePaymentLink: "",
     etsyUrl: "https://www.etsy.com/",
   },
   teams: {
     price: "$99 USD",
-    titleKey: "tier_teams",
-    directUrl: "mailto:hola@improbears.com?subject=Licencia%20Equipos%20TheBestPlanner%202027",
+    maxPick: 0,
+    titleEs: "Licencia Corporativa Equipos (10 Personas)",
+    titleEn: "Corporate Teams License (10 Users)",
+    stripePaymentLink: "",
     etsyUrl: "https://www.etsy.com/",
   },
 };
+
+const PICKABLE_PRODUCTS = [
+  { id: "ipad", logo: "goodnotes", es: "iPad / GoodNotes / Notability (7 Estilos)", en: "iPad / GoodNotes / Notability (7 Styles)" },
+  { id: "notion", logo: "notion", es: "Notion OS Ultimate (7 Temas · Duplicar 1-Clic)", en: "Notion OS Ultimate (7 Themes · 1-Click Duplicate)" },
+  { id: "m365", logo: "excel", es: "Excel / Google Sheets / Planner / OneNote (7 Estilos)", en: "Excel / Google Sheets / Planner / OneNote (7 Styles)" },
+  { id: "remarkable", logo: "remarkable", es: "reMarkable Paper Pro Color + Zurdos Vertical", en: "reMarkable Paper Pro Color + Left-Handed" },
+  { id: "phone", logo: "apple", es: "Teléfono Pocket 9:16 + Imprimible A4 / Carta", en: "Phone Pocket 9:16 + Printable A4 / Letter" },
+];
 
 /* ---------- Interactive Page Inspector Data ---------- */
 const EDITIONS = {
@@ -339,22 +363,59 @@ function initCurtain() {
   });
 }
 
-/* ---------- Production Stripe Checkout + Etsy Modal (mirrors thebestbrand.app) ---------- */
+/* ---------- Production Stripe Checkout + Interactive 1 / 3 / All-In Picker Modal ---------- */
 function openCheckout(tierKey) {
   const cfg = CHECKOUT_LINKS[tierKey];
   if (!cfg) return;
   const dict = getDict();
+  const isEs = currentLang === "es";
   const stripeLogo = (window.TBP_LOGOS && window.TBP_LOGOS.stripe) || "Stripe";
   const etsyLogo = (window.TBP_LOGOS && window.TBP_LOGOS.etsy) || "Etsy";
   const shieldIco = (window.TBP_ICONS && window.TBP_ICONS.shield) || "";
 
   document.getElementById("modalKicker").textContent = dict.modal_kicker;
-  document.getElementById("modalTitle").textContent = dict[cfg.titleKey] || cfg.price;
-  document.getElementById("modalDesc").textContent = dict.modal_desc;
+  document.getElementById("modalTitle").textContent = isEs ? cfg.titleEs : cfg.titleEn;
+  document.getElementById("modalDesc").textContent =
+    cfg.maxPick === 1
+      ? (isEs ? "Selecciona tu producto favorito (todos los 7 estilos incluidos) y paga con acceso inmediato." : "Pick your 1 favorite product (all 7 styles included) for instant access.")
+      : cfg.maxPick === 3
+        ? (isEs ? "Arma tu combo eligiendo exactamente 3 productos completos." : "Build your bundle by picking any 3 complete products.")
+        : dict.modal_desc;
   document.getElementById("modalFoot").innerHTML = `${shieldIco} ${dict.modal_foot}`;
+
+  let selected = Array.isArray(cfg.defaultPick) ? [...cfg.defaultPick] : [];
+
+  const pickerHtml = cfg.maxPick > 0 ? `
+    <div class="picker-box">
+      <div class="picker-head">
+        <span>${cfg.maxPick === 1 ? (isEs ? "Elige 1 producto:" : "Pick 1 product:") : (isEs ? "Elige tus 3 productos:" : "Pick your 3 products:")}</span>
+        <strong id="pickerCounter">${selected.length} / ${cfg.maxPick}</strong>
+      </div>
+      <div class="picker-list" id="pickerList">
+        ${PICKABLE_PRODUCTS.map((p) => `
+          <button type="button" class="picker-opt ${selected.includes(p.id) ? "active" : ""}" data-pid="${p.id}">
+            <span class="picker-check">${selected.includes(p.id) ? "✓" : ""}</span>
+            <span data-logo="${p.logo}"></span>
+            <span class="picker-label">${isEs ? p.es : p.en}</span>
+          </button>
+        `).join("")}
+      </div>
+      ${tierKey === "pack3" ? `
+        <button type="button" class="upsell-strip" id="upsellToSuiteBtn">
+          <span><strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong></span>
+          <span class="upsell-cta">Cambiar a Todo Incluido ($29) →</span>
+        </button>
+      ` : ""}
+    </div>
+  ` : (tierKey === "suite" ? `
+    <div class="gift-banner">
+      <strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas en los 7 Estilos.
+    </div>
+  ` : "");
 
   const ch = document.getElementById("checkoutChannels");
   ch.innerHTML = `
+    ${pickerHtml}
     <div class="stripe-box">
       <div class="stripe-box-top">
         <span class="stripe-brand-pill">${stripeLogo}</span>
@@ -381,10 +442,44 @@ function openCheckout(tierKey) {
       <span style="font-family:var(--font-mono);color:var(--ink);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">ETSY →</span>
     </a>
   `;
+  window.hydrateTBPIcons?.();
+
+  // Wire interactive 1 / 3 product picker
+  if (cfg.maxPick > 0) {
+    const syncPickerUI = () => {
+      document.querySelectorAll("#pickerList .picker-opt").forEach((b) => {
+        const on = selected.includes(b.dataset.pid);
+        b.classList.toggle("active", on);
+        b.querySelector(".picker-check").textContent = on ? "✓" : "";
+      });
+      const cnt = document.getElementById("pickerCounter");
+      if (cnt) cnt.textContent = `${selected.length} / ${cfg.maxPick}`;
+    };
+    document.querySelectorAll("#pickerList .picker-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.pid;
+        if (cfg.maxPick === 1) {
+          selected = [pid];
+        } else if (selected.includes(pid)) {
+          if (selected.length > 1) selected = selected.filter((x) => x !== pid);
+        } else {
+          if (selected.length >= cfg.maxPick) selected.shift();
+          selected.push(pid);
+        }
+        syncPickerUI();
+      });
+    });
+    document.getElementById("upsellToSuiteBtn")?.addEventListener("click", () => openCheckout("suite"));
+  }
 
   const payBtn = document.getElementById("stripePayBtn");
   const statusEl = document.getElementById("stripeStatusMsg");
   payBtn.addEventListener("click", async () => {
+    if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
+      statusEl.style.display = "block";
+      statusEl.textContent = `Selecciona ${cfg.maxPick} producto(s) antes de continuar.`;
+      return;
+    }
     const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
     payBtn.disabled = true;
     statusEl.style.display = "block";
@@ -393,7 +488,7 @@ function openCheckout(tierKey) {
       const resp = await fetch("/api/v1/payments/create-stripe-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tier: tierKey, customer_email: email, lang: currentLang }),
+        body: JSON.stringify({ tier: tierKey, customer_email: email, lang: currentLang, selected_items: selected }),
       });
       const data = await resp.json();
       if (resp.ok && data.ok && data.checkout_url) {
