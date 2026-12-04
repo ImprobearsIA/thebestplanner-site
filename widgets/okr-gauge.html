@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velocímetro Visual de OKRs 2027 — TheBestPlanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg, #fff); color: var(--ink, #0d2540);
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .card {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+    .goal-in {
+      width: 100%; text-align: center; border: 0; background: transparent; color: var(--ink);
+      font-family: inherit; font-size: 14px; font-weight: 800; margin: 6px 0 8px; outline: none;
+    }
+    .gauge { width: 220px; margin: 0 auto; position: relative; }
+    .val { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 900; color: var(--ink); margin-top: -36px; }
+    .ctrls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+    .cbtn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .cbtn:hover { border-color: var(--accent); color: var(--accent); }
+    input[type=range] { width: 140px; accent-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar"></div>
+    <div class="kicker">OKR PRINCIPAL DEL TRIMESTRE</div>
+    <input class="goal-in" id="goalName" value="Meta Q1 · Crecimiento Digital 2027" aria-label="Nombre del OKR" />
+    <div class="gauge">
+      <svg viewBox="0 0 220 124" width="220" height="124">
+        <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+        <path id="fillArc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="90"/>
+      </svg>
+      <div class="val" id="valTxt">68%</div>
+    </div>
+    <div class="ctrls">
+      <button class="cbtn" id="minus">-5%</button>
+      <input type="range" id="slider" min="0" max="100" value="68" />
+      <button class="cbtn" id="plus">+5%</button>
+    </div>
+  </div>
+  <script src="themes.js"></script>
+  <script>
+    window.applyTBPTheme();
+    const ARC = Math.PI * 90;
+    const saved = JSON.parse(localStorage.getItem("tbp_okr_gauge") || "null") || { name: "Meta Q1 · Crecimiento Digital 2027", pct: 68 };
+    const nameIn = document.getElementById("goalName"), slider = document.getElementById("slider"),
+          valTxt = document.getElementById("valTxt"), fillArc = document.getElementById("fillArc");
+    nameIn.value = saved.name; slider.value = saved.pct;
+
+    function sync() {
+      const p = Math.max(0, Math.min(100, Number(slider.value)));
+      slider.value = p; valTxt.textContent = p + "%";
+      fillArc.style.strokeDashoffset = String(ARC * (1 - p / 100));
+      localStorage.setItem("tbp_okr_gauge", JSON.stringify({ name: nameIn.value, pct: p }));
+    }
+    nameIn.oninput = sync; slider.oninput = sync;
+    document.getElementById("minus").onclick = () => { slider.value = Number(slider.value) - 5; sync(); };
+    document.getElementById("plus").onclick = () => { slider.value = Number(slider.value) + 5; sync(); };
+    sync();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progreso Visual del Año 2027 — TheBestPlanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg, #fff); color: var(--ink, #0d2540);
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .card {
+      width: 100%; max-width: 520px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
+      position: relative; overflow: hidden;
+    }
+    .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+    .title { font-size: 15px; font-weight: 900; color: var(--ink); }
+    .row { margin-bottom: 11px; }
+    .row:last-child { margin-bottom: 0; }
+    .lbl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .lbl span:first-child { color: var(--ink); }
+    .pct { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+    .track { width: 100%; height: 9px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: var(--bar); transition: width 0.5s ease; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar"></div>
+    <div class="head">
+      <div class="title">Progreso en Tiempo Real</div>
+      <div class="kicker" id="yrBadge">AÑO 2027</div>
+    </div>
+    <div id="bars"></div>
+  </div>
+  <script src="themes.js"></script>
+  <script>
+    window.applyTBPTheme();
+    function update() {
+      const now = new Date();
+      const y = now.getFullYear();
+      document.getElementById("yrBadge").textContent = "AÑO " + y;
+      const startY = new Date(y, 0, 1), endY = new Date(y + 1, 0, 1);
+      const yPct = ((now - startY) / (endY - startY)) * 100;
+
+      const q = Math.floor(now.getMonth() / 3);
+      const startQ = new Date(y, q * 3, 1), endQ = new Date(y, q * 3 + 3, 1);
+      const qPct = ((now - startQ) / (endQ - startQ)) * 100;
+
+      const startM = new Date(y, now.getMonth(), 1), endM = new Date(y, now.getMonth() + 1, 1);
+      const mPct = ((now - startM) / (endM - startM)) * 100;
+
+      const dow = (now.getDay() + 6) % 7;
+      const wPct = ((dow * 24 + now.getHours() + now.getMinutes() / 60) / 168) * 100;
+      const dPct = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 100;
+
+      const rows = [
+        ["Año " + y, yPct],
+        ["Trimestre Q" + (q + 1), qPct],
+        ["Mes actual", mPct],
+        ["Semana en curso", wPct],
+        ["Jornada de hoy", dPct]
+      ];
+      document.getElementById("bars").innerHTML = rows.map(([label, val]) => {
+        const v = Math.max(0, Math.min(100, val));
+        return `<div class="row"><div class="lbl"><span>${label}</span><span class="pct">${v.toFixed(1)}%</span></div><div class="track"><div class="fill" style="width:${v.toFixed(1)}%"></div></div></div>`;
+      }).join("");
+    }
+    update();
+    setInterval(update, 30000);
+  </script>
+</body>
+</html>

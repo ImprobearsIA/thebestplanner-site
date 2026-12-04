@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temporizador Deep Work Pomodoro — TheBestPlanner 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg, #fff); color: var(--ink, #0d2540);
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .card {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
+    .modes { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .m-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .m-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ring-wrap { position: relative; width: 152px; height: 152px; margin: 0 auto 14px; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 152px; height: 152px; }
+    .time-txt {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .clock { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; color: var(--ink); }
+    .sub { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; margin-top: 2px; }
+    .ctrls { display: flex; justify-content: center; gap: 8px; }
+    .btn {
+      border: 0; border-radius: 999px; padding: 9px 20px; font-family: inherit; font-weight: 800;
+      font-size: 12px; cursor: pointer;
+    }
+    .btn-main { background: var(--accent); color: #fff; }
+    .btn-alt { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar"></div>
+    <div class="modes">
+      <button class="m-btn active" data-min="25">25m Foco</button>
+      <button class="m-btn" data-min="50">50m Deep</button>
+      <button class="m-btn" data-min="90">90m Élite</button>
+      <button class="m-btn" data-min="5">5m Pausa</button>
+    </div>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--track)" stroke-width="8"/>
+        <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+      </svg>
+      <div class="time-txt">
+        <div class="clock" id="disp">25:00</div>
+        <div class="sub" id="stateLbl">LISTO</div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <button class="btn btn-main" id="toggleBtn">▶ Iniciar</button>
+      <button class="btn btn-alt" id="resetBtn">↺ Reiniciar</button>
+    </div>
+  </div>
+  <script src="themes.js"></script>
+  <script>
+    window.applyTBPTheme();
+    const CIRC = 2 * Math.PI * 52;
+    let total = 25 * 60, left = total, timer = null;
+    const disp = document.getElementById("disp"), arc = document.getElementById("arc"),
+          lbl = document.getElementById("stateLbl"), tBtn = document.getElementById("toggleBtn");
+
+    function chime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = 528;
+        g.gain.setValueAtTime(0.2, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.1);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.1);
+      } catch (e) {}
+    }
+
+    function draw() {
+      const m = Math.floor(left / 60), s = left % 60;
+      disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      arc.style.strokeDashoffset = String(CIRC * (1 - left / total));
+    }
+
+    function stop() {
+      clearInterval(timer); timer = null;
+      tBtn.textContent = "▶ Iniciar";
+      lbl.textContent = left === 0 ? "COMPLETADO ✓" : "PAUSA";
+    }
+
+    tBtn.onclick = () => {
+      if (timer) { stop(); return; }
+      if (left <= 0) left = total;
+      tBtn.textContent = "❚❚ Pausar";
+      lbl.textContent = "ENFOCADO";
+      timer = setInterval(() => {
+        left--; draw();
+        if (left <= 0) { stop(); chime(); }
+      }, 1000);
+    };
+
+    document.getElementById("resetBtn").onclick = () => { stop(); left = total; lbl.textContent = "LISTO"; draw(); };
+    document.querySelectorAll(".m-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".m-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      stop(); total = Number(b.dataset.min) * 60; left = total; lbl.textContent = "LISTO"; draw();
+    });
+    draw();
+  </script>
+</body>
+</html>
