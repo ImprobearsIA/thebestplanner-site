@@ -9,7 +9,7 @@ const CHECKOUT_LINKS = {
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 (Elige 1 Producto)",
     titleEn: "Single Edition 2027 (Pick 1 Product)",
-    stripePaymentLink: "",
+    stripePaymentLink: "https://buy.stripe.com/3cI6oH17Ba9vfk3eDra7C00",
     etsyUrl: "https://www.etsy.com/",
   },
   pack3: {
@@ -18,7 +18,7 @@ const CHECKOUT_LINKS = {
     defaultPick: ["ipad", "notion", "m365"],
     titleEs: "Pack de 3 a tu Medida (Ahorras 43%)",
     titleEn: "Custom Pack of 3 (Save 43%)",
-    stripePaymentLink: "",
+    stripePaymentLink: "https://buy.stripe.com/4gMfZh9E75Tf6Nx66Va7C01",
     etsyUrl: "https://www.etsy.com/",
   },
   suite: {
@@ -26,7 +26,7 @@ const CHECKOUT_LINKS = {
     maxPick: 0,
     titleEs: "Todo Incluido 2027 + REGALO 2028 Gratis",
     titleEn: "All-In Suite 2027 + FREE 2028 Gift",
-    stripePaymentLink: "",
+    stripePaymentLink: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02",
     etsyUrl: "https://www.etsy.com/",
   },
   teams: {
@@ -34,7 +34,7 @@ const CHECKOUT_LINKS = {
     maxPick: 0,
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
-    stripePaymentLink: "",
+    stripePaymentLink: "https://buy.stripe.com/00w7sLaIbftP2xhdzna7C03",
     etsyUrl: "https://www.etsy.com/",
   },
 };
@@ -483,7 +483,18 @@ function openCheckout(tierKey) {
     const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
     payBtn.disabled = true;
     statusEl.style.display = "block";
-    statusEl.textContent = "Conectando con pasarela segura Stripe...";
+    statusEl.textContent = "Abriendo pasarela segura Stripe...";
+
+    if (cfg.stripePaymentLink) {
+      const url = new URL(cfg.stripePaymentLink);
+      if (email) url.searchParams.set("prefilled_email", email);
+      const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"])];
+      url.searchParams.set("client_reference_id", refParts.join("_").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 180));
+      url.searchParams.set("locale", currentLang === "es" ? "es" : currentLang);
+      window.location.href = url.toString();
+      return;
+    }
+
     try {
       const resp = await fetch("/api/v1/payments/create-stripe-session", {
         method: "POST",
@@ -497,12 +508,7 @@ function openCheckout(tierKey) {
       }
       throw new Error(data.error || "stripe_unavailable");
     } catch (_) {
-      if (cfg.stripePaymentLink) {
-        window.open(cfg.stripePaymentLink, "_blank", "noopener");
-        statusEl.textContent = "Abriendo checkout seguro de Stripe...";
-      } else {
-        statusEl.innerHTML = 'Pasarela Stripe lista para activar en <strong>thebestplanner.app</strong>. Mientras tanto puedes explorar tus descargas en el <a href="empezar.html" style="color:var(--orange);font-weight:700;">Portal de Instalación →</a>';
-      }
+      statusEl.innerHTML = 'Pasarela Stripe lista para activar en <strong>thebestplanner.app</strong>. Mientras tanto puedes explorar tus descargas en el <a href="empezar.html" style="color:var(--orange);font-weight:700;">Portal de Instalación →</a>';
       payBtn.disabled = false;
     }
   });
