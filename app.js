@@ -71,40 +71,45 @@ const EDITIONS = {
   blush_pastel: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_blush_daily.jpg", hotspots: [] },
       { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_blush_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_blush_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_blush_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_blush_hub.jpg", hotspots: [] },
     ],
   },
   aesthetic_beige: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_beige_daily.jpg", hotspots: [] },
       { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_beige_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_beige_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_beige_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_beige_hub.jpg", hotspots: [] },
     ],
   },
   rainbow_classic: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_rainbow_daily.jpg", hotspots: [] },
       { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_rainbow_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_rainbow_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_rainbow_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_rainbow_hub.jpg", hotspots: [] },
     ],
   },
   paper_ring: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_paper_daily.jpg", hotspots: [] },
       { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_paper_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_paper_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_paper_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_paper_hub.jpg", hotspots: [] },
     ],
   },
   moleskine: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_moleskine_daily.jpg", hotspots: [] },
       { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_moleskine_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_moleskine_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_moleskine_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_moleskine_hub.jpg", hotspots: [] },
     ],
   },

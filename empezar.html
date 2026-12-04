@@ -209,6 +209,13 @@
     .dl-card.featured .dl-tag { color: var(--orange); }
     .dl-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; color: var(--navy); margin: 3px 0 3px; }
     .dl-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .dl-card.has-banner { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; }
+    .dl-banner {
+      width: 100%; height: auto; display: block; border-radius: 10px;
+      border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(13, 37, 64, 0.08);
+    }
+    .dl-card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    @media (max-width: 520px) { .dl-card-row { flex-direction: column; align-items: flex-start; } }
 
     .btn-dl {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -439,63 +446,63 @@
         <div class="dl-grid">
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">PRINCIPAL · MODO CLARO</div>
+              <div class="dl-tag">PRINCIPAL · MODO CLARO ILUSTRADO</div>
               <div class="dl-name" data-t="dl_ip_light">Planner 2027 · Cobalt Claro (iPad)</div>
-              <p class="dl-desc" data-t="dl_ip_light_d">486 págs · 4.8 MB · Triple Calendario + Reinicio Hoy</p>
+              <p class="dl-desc" data-t="dl_ip_light_d">486 págs · 5.1 MB · Portada arte suizo, frases mensuales/diarias, gotas y estrellas</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1ZoRzK6_nmhMyIH-4bMkaKyrZg_ymAuky">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">PRINCIPAL · MODO OSCURO OLED</div>
+              <div class="dl-tag">PRINCIPAL · MODO OSCURO OLED ILUSTRADO</div>
               <div class="dl-name" data-t="dl_ip_dark">Planner 2027 · Midnight OLED (iPad)</div>
-              <p class="dl-desc" data-t="dl_ip_dark_d">486 págs · 4.8 MB · Descansa la vista de noche</p>
+              <p class="dl-desc" data-t="dl_ip_dark_d">486 págs · 5.1 MB · Arte obsidiana dorada, frases diarias + descanso visual</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1kDDZO6LlJCQkJFBa2VyFWBVNbOMvZY7g">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">NUEVO ESTILO · ROSA PASTEL AESTHETIC</div>
+              <div class="dl-tag">ESTILO AESTHETIC · ROSA PASTEL ILUSTRADO</div>
               <div class="dl-name">Blush &amp; Rose Pastel · 12 Meses Pastel</div>
-              <p class="dl-desc">486 págs · 4.85 MB · Pestañas pastel + Triple Calendario</p>
+              <p class="dl-desc">486 págs · 5.2 MB · Acuarela peonías, 12 banners con frases + pestañas pastel</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1f0SN7FThl4o29loUk5Ms9n8c2B6QeVr3">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">NUEVO ESTILO · AESTHETIC MINIMALISTA</div>
+              <div class="dl-tag">ESTILO AESTHETIC · MINIMALISTA EDITORIAL</div>
               <div class="dl-name">Aesthetic Beige &amp; Latte</div>
-              <p class="dl-desc">486 págs · 4.86 MB · Papel lino cálido + terracota</p>
+              <p class="dl-desc">486 págs · 5.3 MB · Arte travertino &amp; pampas, frases diarias y lino cálido</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1lKpBTR3FZgw4Yts8vG0hmemW02bolPCN">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">NUEVO ESTILO · MESES MULTICOLORES</div>
+              <div class="dl-tag">ESTILO CLÁSICO · 12 MESES ARCOÍRIS</div>
               <div class="dl-name">Clásico Multicolor · 12 Meses Arcoíris</div>
-              <p class="dl-desc">486 págs · 4.84 MB · Pestañas vibrantes por mes</p>
+              <p class="dl-desc">486 págs · 5.3 MB · Acuarela espectro vivo, pestañas y frases cada mes</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1SS77nfOaPvw0BFecWQ_eTM21fEumzxRn">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">NUEVO ESTILO · PAPEL REALISTA</div>
+              <div class="dl-tag">ESTILO PAPEL REALISTA · GRABADO BOTÁNICO</div>
               <div class="dl-name">Planner de Papel con Espiral Dorada</div>
-              <p class="dl-desc">486 págs · 5.76 MB · 14 aros metálicos + papel algodón</p>
+              <p class="dl-desc">486 págs · 6.3 MB · 14 aros metálicos, grabado olivo + papel algodón</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1RSjaU4pKNYbnHEkyGlBdwpit9QVQtYRC">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">NUEVO ESTILO · CUADERNO CLÁSICO</div>
+              <div class="dl-tag">ESTILO CUADERNO CLÁSICO · MARFIL &amp; CARMESÍ</div>
               <div class="dl-name">Estilo Moleskine Clásico · Marfil &amp; Cuero</div>
-              <p class="dl-desc">486 págs · 4.81 MB · Banda elástica + listón carmesí</p>
+              <p class="dl-desc">486 págs · 5.4 MB · Banda elástica, grabado clásico + listón carmesí</p>
             </div>
             <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1DfPEaGKKHazak3E3tKqGuViMo1rlTfBC">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
@@ -951,7 +958,7 @@
                 <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
                 <rect x="28" y="22" width="264" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                 <rect x="28" y="22" width="264" height="28" rx="10" fill="#0d2540"/>
-                <text x="160" y="40" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">EXCEL PMO · 8 PESTAÑAS AUTOMÁTICAS</text>
+                <text x="160" y="40" font-family="sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">EXCEL PMO · 9 PESTAÑAS · 7 ESTILOS</text>
                 <!-- KPI Cards -->
                 <rect x="40" y="60" width="72" height="36" rx="6" fill="#eff6ff" stroke="#426eae"/>
                 <text x="76" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">84%</text>
@@ -960,8 +967,8 @@
                 <text x="160" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#ff7a00" text-anchor="middle">GANTT</text>
                 <text x="160" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">12 Meses</text>
                 <rect x="208" y="60" width="72" height="36" rx="6" fill="#ecfdf5" stroke="#10b981"/>
-                <text x="244" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">CRM</text>
-                <text x="244" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">Pipeline</text>
+                <text x="244" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">3 CHRT</text>
+                <text x="244" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">Gráficas</text>
                 <!-- Gantt bars -->
                 <rect x="40" y="108" width="120" height="12" rx="4" fill="#426eae"/>
                 <rect x="108" y="128" width="136" height="12" rx="4" fill="#ff7a00"/>
@@ -971,8 +978,8 @@
             <div class="step-row">
               <span class="step-badge">1</span>
               <div>
-                <h3 data-t="m3_s1_t">Abre el Excel PMO con doble clic</h3>
-                <p data-t="m3_s1_d">Funciona directo en Microsoft Excel, Apple Numbers o subiéndolo a Google Drive / Google Sheets.</p>
+                <h3 data-t="m3_s1_t">Elige tu estilo y ábrelo con doble clic</h3>
+                <p data-t="m3_s1_d">7 combinaciones de color con banner ilustrado, 3 gráficas en vivo y frases motivacionales. Funciona en Excel, Numbers y Google Sheets.</p>
               </div>
             </div>
           </div>
@@ -1021,7 +1028,7 @@
               <span class="step-badge">3</span>
               <div>
                 <h3 data-t="m3_s3_t">Importa tus tableros a Microsoft Planner</h3>
-                <p data-t="m3_s3_d">Usa el CSV incluido o el flujo automático para sincronizar tareas con tu equipo en Microsoft Teams.</p>
+                <p data-t="m3_s3_d">Usa el CSV de 24 tareas en 6 buckets con etiquetas de color o el flujo automático para sincronizar con Teams.</p>
               </div>
             </div>
           </div>
@@ -1029,22 +1036,100 @@
       </div>
 
       <div class="section-card">
-        <div class="sec-head"><h2 class="sec-title" data-t="m3_dl_t">Descargas Directas · Microsoft 365</h2></div>
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="m3_dl_t">Descargas Directas · Microsoft 365 (7 Estilos Ilustrados)</h2>
+          <span class="time-badge">9 Pestañas · 3 Gráficas · Banner Arte + Frases</span>
+        </div>
         <div class="dl-grid">
-          <div class="dl-card featured">
-            <div class="dl-info">
-              <div class="dl-tag">EXCEL · GOOGLE SHEETS · NUMBERS</div>
-              <div class="dl-name">Tablero Ejecutivo PMO 2027 (.xlsx)</div>
-              <p class="dl-desc">8 pestañas con Gantt, Kanban, Eisenhower, OKRs, Cashflow, CRM y 2 gráficas</p>
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_cobalt.jpg" alt="Banner Excel PMO Cobalt Ejecutivo" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 01 · COBALT EJECUTIVO</div>
+                <div class="dl-name">Excel / Sheets PMO · Cobalt Ejecutivo (.xlsx)</div>
+                <p class="dl-desc">9 pestañas · 3 gráficas en vivo · Gantt 12M, Kanban, OKRs, Cashflow, CRM y Hábitos</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1Ed0yNPMU_xp62mfJxnIv1cLZuoxpvOnm">↓ <span data-t="btn_dl">Descargar</span></a>
             </div>
-            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1Ed0yNPMU_xp62mfJxnIv1cLZuoxpvOnm">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_midnight.jpg" alt="Banner Excel PMO Midnight OLED" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 02 · MIDNIGHT OLED OSCURO</div>
+                <div class="dl-name">Excel / Sheets PMO · Midnight OLED (.xlsx)</div>
+                <p class="dl-desc">Estética nocturna de alto contraste con banner obsidiana dorada + 3 gráficas</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1eUZhqDZBkgvrg0pKe7u7ZbadAN3s5SrF">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_blush.jpg" alt="Banner Excel PMO Rosa Pastel Aesthetic" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 03 · ROSA PASTEL AESTHETIC</div>
+                <div class="dl-name">Excel / Sheets PMO · Rosa Pastel (.xlsx)</div>
+                <p class="dl-desc">Banner peonías acuarela + 12 meses en tonos pastel + pestaña de hábitos y frases</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1A4p8ylq-zo6nrrYsKG1rZE5VSxFvdYl7">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_beige.jpg" alt="Banner Excel PMO Aesthetic Beige Latte" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 04 · AESTHETIC BEIGE &amp; LATTE</div>
+                <div class="dl-name">Excel / Sheets PMO · Beige &amp; Latte (.xlsx)</div>
+                <p class="dl-desc">Tonos arena, travertino y terracota editorial con 219 fórmulas y 3 gráficas</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=172Hlh4nrx-2BNTFAgTajvB_BusNk0lfl">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_rainbow.jpg" alt="Banner Excel PMO Clásico Multicolor" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 05 · CLÁSICO MULTICOLOR ARCOÍRIS</div>
+                <div class="dl-name">Excel / Sheets PMO · 12 Meses Multicolor (.xlsx)</div>
+                <p class="dl-desc">Acuarela espectro vivo + encabezados de 12 meses con colores distintos</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=16W6-d07O2oCEZRCBPIcmyVJUeZI1za22">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_paper.jpg" alt="Banner Excel PMO Papel Algodón Salvia" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 06 · PAPEL ALGODÓN &amp; SALVIA</div>
+                <div class="dl-name">Excel / Sheets PMO · Papel &amp; Salvia (.xlsx)</div>
+                <p class="dl-desc">Grabado botánico de colección, verde salvia y papel crema cálido</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1YvZ8D4PJqB51sq6KSGfMsDmKKo8MPxD1">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
+          </div>
+
+          <div class="dl-card featured has-banner">
+            <img class="dl-banner" src="assets/m365_banners/banner_moleskine.jpg" alt="Banner Excel PMO Moleskine Clásico" />
+            <div class="dl-card-row">
+              <div class="dl-info">
+                <div class="dl-tag">ESTILO 07 · MOLESKINE CLÁSICO</div>
+                <div class="dl-name">Excel / Sheets PMO · Moleskine Clásico (.xlsx)</div>
+                <p class="dl-desc">Cuero negro editorial, papel marfil y acentos carmesí con 3 gráficas</p>
+              </div>
+              <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1k12Sj8U-vL5o8Npk2W4afIFyxab3k-1z">↓ <span data-t="btn_dl">Descargar</span></a>
+            </div>
           </div>
 
           <div class="dl-card">
             <div class="dl-info">
-              <div class="dl-tag">MICROSOFT PLANNER / TEAMS</div>
-              <div class="dl-name">Tareas Microsoft Planner 2027 (.csv)</div>
-              <p class="dl-desc">Estructura de buckets y checklist lista para importar</p>
+              <div class="dl-tag">MICROSOFT PLANNER / TEAMS · 24 TAREAS</div>
+              <div class="dl-name">Tablero Microsoft Planner 2027 (.csv)</div>
+              <p class="dl-desc">24 tareas en 6 buckets con etiquetas de color, checklists y frases guía</p>
             </div>
             <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1xortyNRR_XcIPnOrntkZ5C1brCTOhPuF">↓ <span data-t="btn_dl">Descargar</span></a>
           </div>
@@ -1110,11 +1195,11 @@
         cal_s2_t: "Abre tu AI Focus Coach en el navegador", cal_s2_d: "Sin instalar apps ni pagar mensualidad. Escribe tu meta, dale clic a Generar y envíala a tu calendario.",
         cal_s3_t: "Foto de tu iPad → Tareas con IA", cal_s3_d: "En la pestaña 3 del AI Focus Coach copias el prompt listo para pasar notas escritas a mano a Notion/Calendar.",
         cal_dl_t: "Accesos y Descargas · Calendarios e IA",
-        m365_guide_t: "Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner", time_30b: "⏱ 30 segundos · Fórmulas y gráficas listas",
-        m3_s1_t: "Abre el Excel PMO con doble clic", m3_s1_d: "Funciona directo en Microsoft Excel, Apple Numbers o subiéndolo a Google Drive / Google Sheets.",
+        m365_guide_t: "Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner", time_30b: "⏱ 30 segundos · 7 estilos y 3 gráficas listas",
+        m3_s1_t: "Elige tu estilo y ábrelo con doble clic", m3_s1_d: "7 combinaciones de color con banner ilustrado, 3 gráficas en vivo y frases motivacionales. Funciona en Excel, Numbers y Google Sheets.",
         m3_s2_t: "OneNote listo en 6 secciones", m3_s2_d: "Crea tu Bloc Maestro con casillas sincronizables con Outlook Tasks y links a Google/Outlook Calendar.",
-        m3_s3_t: "Importa tus tableros a Microsoft Planner", m3_s3_d: "Usa el CSV incluido o el flujo automático para sincronizar tareas con tu equipo en Microsoft Teams.",
-        m3_dl_t: "Descargas Directas · Microsoft 365",
+        m3_s3_t: "Importa tus tableros a Microsoft Planner", m3_s3_d: "Usa el CSV de 24 tareas en 6 buckets con etiquetas de color o el flujo automático para sincronizar con Teams.",
+        m3_dl_t: "Descargas Directas · Microsoft 365 (7 Estilos Ilustrados)",
         footer: "TheBestPlanner 2027 · Suite The Best por ImproBears · Portal Oficial de Instalación y Descargas."
       },
       en: {
@@ -1150,11 +1235,11 @@
         cal_s2_t: "Launch AI Focus Coach in browser", cal_s2_d: "No app install or monthly fee. Enter a goal, click Generate, and push blocks to your calendar.",
         cal_s3_t: "Handwritten photo → AI tasks", cal_s3_d: "Copy the 1-click OCR prompt in Tab 3 to turn iPad handwritten notes into Notion & .ics events.",
         cal_dl_t: "Direct Access & Downloads · Calendars & AI",
-        m365_guide_t: "Microsoft 365 Suite: Excel PMO, Google Sheets, OneNote & Planner", time_30b: "⏱ 30 seconds · Live formulas & charts",
-        m3_s1_t: "Double-click the Excel PMO workbook", m3_s1_d: "Works instantly in Microsoft Excel, Apple Numbers, or uploaded directly into Google Sheets.",
+        m365_guide_t: "Microsoft 365 Suite: Excel PMO, Google Sheets, OneNote & Planner", time_30b: "⏱ 30 seconds · 7 themes & 3 live charts",
+        m3_s1_t: "Pick your color theme & double-click", m3_s1_d: "7 illustrated color themes with hero art banners, 3 live charts & motivational quotes. Works in Excel, Numbers & Google Sheets.",
         m3_s2_t: "OneNote organized in 6 sections", m3_s2_d: "Structured notebook with Outlook to-do checkboxes and calendar links.",
-        m3_s3_t: "Import boards to Microsoft Planner", m3_s3_d: "Use the included CSV or Power Automate flow to sync with your Microsoft Teams workspace.",
-        m3_dl_t: "Direct Downloads · Microsoft 365",
+        m3_s3_t: "Import boards to Microsoft Planner", m3_s3_d: "Use the included 24-task 6-bucket CSV or Power Automate flow to sync with your Microsoft Teams workspace.",
+        m3_dl_t: "Direct Downloads · Microsoft 365 (7 Illustrated Themes)",
         footer: "TheBestPlanner 2027 · The Best Suite by ImproBears · Official Visual Setup & Download Hub."
       },
       de: {
