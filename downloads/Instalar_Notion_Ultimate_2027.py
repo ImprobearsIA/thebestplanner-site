@@ -1228,46 +1228,76 @@ def main() -> None:
 
     token = args.token.strip()
     page_raw = args.page_url.strip()
-    theme_key = args.theme.strip()
+    theme_key = args.theme.strip() or "all"
 
-    if not token or not page_raw or not theme_key:
-        print("=" * 72)
-        print("  THEBESTPLANNER 2027 · CREADOR DE LOS 7 TEMAS MAESTROS EN NOTION")
-        print("=" * 72)
-        if not theme_key:
-            print("\nElige qué construir:")
-            print("  0. LOS 7 TEMAS COMPLETOS DE UNA SOLA VEZ (Recomendado · ~2.5 min)")
-            ordered = list(THEMES.items())
-            for idx, (k, meta) in enumerate(ordered, 1):
-                print(f"  {idx}. Solo {meta['name']} ({k})")
-            choice = input("\nElige un número [0 = los 7 temas]: ").strip() or "0"
-            if choice == "0" or choice.lower() == "all":
-                theme_key = "all"
-            else:
-                try:
-                    theme_key = ordered[max(0, min(len(ordered) - 1, int(choice) - 1))][0]
-                except ValueError:
-                    theme_key = choice if choice in THEMES else "all"
-        if not token:
-            token = input("\n1) Pega tu Token de Notion (empieza con ntn_...): ").strip()
-        if not page_raw:
-            page_raw = input("2) Pega el enlace de tu página vacía en Notion: ").strip()
+    print("=" * 72)
+    print("  THEBESTPLANNER 2027 · CREADOR AUTOMÁTICO DE LOS 7 TEMAS EN NOTION")
+    print("=" * 72)
 
-    page_id = extract_page_id(page_raw)
+    if not token:
+        token = input("\nPega tu Token de Notion (pestaña Configuración -> Mostrar -> Copiar): ").strip()
+
     client = NotionClient(token=token, dry_run=False)
-    # Pre-flight permission check so user sees clear instructions in <1 second
+
+    # 1. Verify token identity via /users/me
+    try:
+        me = client.request("GET", "/users/me")
+        bot_name = me.get("name") or "(sin nombre)"
+        ws_name = ((me.get("bot") or {}).get("workspace_name")) or "(espacio personal)"
+        print(f"\n  [OK] Conectado a la integración: '{bot_name}' | Espacio: '{ws_name}'")
+    except RuntimeError as exc:
+        print(f"\n  [ERROR DE TOKEN] {exc}")
+        sys.exit(1)
+
+    # 2. Auto-discover accessible pages via POST /search (eliminates copy-paste URL issues!)
+    page_id = ""
+    if page_raw:
+        page_id = extract_page_id(page_raw)
+    else:
+        print("  Buscando tus páginas conectadas (ej. 'Maestros 2027')...")
+        search_res = client.request("POST", "/search", {"filter": {"value": "page", "property": "object"}, "page_size": 25})
+        pages = search_res.get("results") or []
+
+        def _page_title(p: dict[str, Any]) -> str:
+            props = p.get("properties") or {}
+            for prop in props.values():
+                if prop.get("type") == "title":
+                    return "".join(t.get("plain_text", "") for t in (prop.get("title") or [])).strip() or "(Sin título)"
+            return "(Sin título)"
+
+        if not pages:
+            print("\n" + "!" * 72)
+            print(f"  La integración '{bot_name}' (Espacio: '{ws_name}') tiene 0 páginas conectadas.")
+            print("  Verifica estas 2 cosas en https://app.notion.com/developers :")
+            print(f"  1) Que estés editando exactamente la integración '{bot_name}' (mismo Token).")
+            print("  2) Pestaña 'Acceso al contenido' -> 'Editar acceso' -> marca 'Maestros 2027' -> Guardar.")
+            print("  3) Pestaña 'Configuración' -> asegúrate que Leer/Actualizar/Insertar contenido estén activos -> Guardar.")
+            print("!" * 72)
+            sys.exit(1)
+
+        # Prefer exact match "Maestros 2027" automatically!
+        maestros = [p for p in pages if "maestros" in _page_title(p).lower()]
+        if maestros:
+            chosen = maestros[0]
+            page_id = chosen["id"]
+            print(f"  [OK] Página encontrada automáticamente: '{_page_title(chosen)}' ({page_id})")
+        elif len(pages) == 1:
+            chosen = pages[0]
+            page_id = chosen["id"]
+            print(f"  [OK] Usando tu página conectada: '{_page_title(chosen)}' ({page_id})")
+        else:
+            print("\n  Páginas conectadas encontradas:")
+            for i, p in enumerate(pages, 1):
+                print(f"    {i}. {_page_title(p)}")
+            pick = input("\n  Elige el número de página [1]: ").strip() or "1"
+            chosen = pages[max(0, min(len(pages) - 1, int(pick) - 1))]
+            page_id = chosen["id"]
+
+    # Confirm write access to page_id
     try:
         client.request("GET", f"/pages/{page_id}")
     except RuntimeError as exc:
-        print("\n" + "!" * 72)
-        print("  LA INTEGRACIÓN AÚN NO TIENE PERMISO EN ESA PÁGINA.")
-        print("  Solución en 10 segundos:")
-        print("  1. Abre https://www.notion.so/profile/integrations")
-        print("  2. Clic en 'TheBestPlanner' -> pestaña 'Acceso' -> 'Editar acceso'")
-        print("  3. Marca la casilla de 'Maestros 2027' -> Guardar.")
-        print("  (Si no aparece 'Maestros 2027', crea la integración en el mismo")
-        print("   Espacio de trabajo donde creaste 'Maestros 2027').")
-        print("!" * 72)
+        print(f"\n  [ERROR ACCESO A PÁGINA {page_id}] {exc}")
         sys.exit(1)
 
     keys = list(THEMES.keys()) if theme_key == "all" else [theme_key]
