@@ -1202,22 +1202,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="TheBestPlanner Notion OS 2027 ULTIMATE — Instalador Oficial Multi-Columna (5 Hubs · 18 Bases · 7 Temas)."
     )
-    parser.add_argument("--theme", default="cobalt", choices=[*THEMES.keys(), "all"], help="Tema visual (o 'all' con --dry-run)")
+    parser.add_argument("--theme", default="", choices=["", *THEMES.keys(), "all"], help="Tema visual o 'all' para los 7 temas")
     parser.add_argument("--token", default="", help="Notion Integration Token (ntn_... o secret_...)")
     parser.add_argument("--page-url", default="", help="URL o ID de tu página vacía en Notion")
     parser.add_argument("--dry-run", action="store_true", help="Valida todos los esquemas JSON y Fórmulas 2.0 sin llamar a Notion")
     args = parser.parse_args()
 
     if args.dry_run:
-        keys = list(THEMES.keys()) if args.theme == "all" else [args.theme]
+        t_arg = args.theme or "cobalt"
+        keys = list(THEMES.keys()) if t_arg == "all" else [t_arg]
         total_dbs = 0
         for tk in keys:
             client = NotionClient(token="dry_run", dry_run=True)
             res = install_notion_ultimate(client, "00000000-0000-4000-8000-000000000000", tk)
-            # Zero-emoji strict check across entire serialized API payload
             dump = json.dumps(client.dry_payloads, ensure_ascii=False)
             emoji_hits = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", dump)
-            # Allow clean geometric progress bar glyphs (●○█░) and check zero pictographic emojis
             if emoji_hits:
                 raise RuntimeError(f"Emoji detected in {tk} payload: {emoji_hits[:10]}")
             db_posts = sum(1 for m, p, _ in client.dry_payloads if m == "POST" and p == "/databases")
@@ -1229,25 +1228,26 @@ def main() -> None:
 
     token = args.token.strip()
     page_raw = args.page_url.strip()
-    theme_key = args.theme
+    theme_key = args.theme.strip()
 
-    if not token or not page_raw:
+    if not token or not page_raw or not theme_key:
         print("=" * 72)
         print("  THEBESTPLANNER 2027 · CREADOR DE LOS 7 TEMAS MAESTROS EN NOTION")
         print("=" * 72)
-        print("\nElige qué construir:")
-        print("  0. LOS 7 TEMAS COMPLETOS DE UNA SOLA VEZ (Recomendado · ~2.5 min)")
-        ordered = list(THEMES.items())
-        for idx, (k, meta) in enumerate(ordered, 1):
-            print(f"  {idx}. Solo {meta['name']} ({k})")
-        choice = input("\nElige un número [0 = los 7 temas]: ").strip() or "0"
-        if choice == "0" or choice.lower() == "all":
-            theme_key = "all"
-        else:
-            try:
-                theme_key = ordered[max(0, min(len(ordered) - 1, int(choice) - 1))][0]
-            except ValueError:
-                theme_key = choice if choice in THEMES else "all"
+        if not theme_key:
+            print("\nElige qué construir:")
+            print("  0. LOS 7 TEMAS COMPLETOS DE UNA SOLA VEZ (Recomendado · ~2.5 min)")
+            ordered = list(THEMES.items())
+            for idx, (k, meta) in enumerate(ordered, 1):
+                print(f"  {idx}. Solo {meta['name']} ({k})")
+            choice = input("\nElige un número [0 = los 7 temas]: ").strip() or "0"
+            if choice == "0" or choice.lower() == "all":
+                theme_key = "all"
+            else:
+                try:
+                    theme_key = ordered[max(0, min(len(ordered) - 1, int(choice) - 1))][0]
+                except ValueError:
+                    theme_key = choice if choice in THEMES else "all"
         if not token:
             token = input("\n1) Pega tu Token de Notion (empieza con ntn_...): ").strip()
         if not page_raw:
@@ -1255,6 +1255,21 @@ def main() -> None:
 
     page_id = extract_page_id(page_raw)
     client = NotionClient(token=token, dry_run=False)
+    # Pre-flight permission check so user sees clear instructions in <1 second
+    try:
+        client.request("GET", f"/pages/{page_id}")
+    except RuntimeError as exc:
+        print("\n" + "!" * 72)
+        print("  LA INTEGRACIÓN AÚN NO TIENE PERMISO EN ESA PÁGINA.")
+        print("  Solución en 10 segundos:")
+        print("  1. Abre https://www.notion.so/profile/integrations")
+        print("  2. Clic en 'TheBestPlanner' -> pestaña 'Acceso' -> 'Editar acceso'")
+        print("  3. Marca la casilla de 'Maestros 2027' -> Guardar.")
+        print("  (Si no aparece 'Maestros 2027', crea la integración en el mismo")
+        print("   Espacio de trabajo donde creaste 'Maestros 2027').")
+        print("!" * 72)
+        sys.exit(1)
+
     keys = list(THEMES.keys()) if theme_key == "all" else [theme_key]
     created: list[tuple[str, str, str]] = []
 
