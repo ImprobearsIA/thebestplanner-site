@@ -1232,32 +1232,44 @@ def main() -> None:
     theme_key = args.theme
 
     if not token or not page_raw:
-        print("=" * 68)
-        print("  THEBESTPLANNER 2027 · NOTION OS ULTIMATE — INSTALADOR 1-CLIC")
-        print("=" * 68)
-        print("\nElige tu tema visual (1–7):")
+        print("=" * 72)
+        print("  THEBESTPLANNER 2027 · CREADOR DE LOS 7 TEMAS MAESTROS EN NOTION")
+        print("=" * 72)
+        print("\nElige qué construir:")
+        print("  0. LOS 7 TEMAS COMPLETOS DE UNA SOLA VEZ (Recomendado · ~2.5 min)")
         ordered = list(THEMES.items())
         for idx, (k, meta) in enumerate(ordered, 1):
-            print(f"  {idx}. {meta['name']} ({k}) — {meta['tagline']}")
-        choice = input("\nNúmero de tema [1]: ").strip() or "1"
-        try:
-            theme_key = ordered[max(0, min(len(ordered) - 1, int(choice) - 1))][0]
-        except ValueError:
-            theme_key = choice if choice in THEMES else "cobalt"
+            print(f"  {idx}. Solo {meta['name']} ({k})")
+        choice = input("\nElige un número [0 = los 7 temas]: ").strip() or "0"
+        if choice == "0" or choice.lower() == "all":
+            theme_key = "all"
+        else:
+            try:
+                theme_key = ordered[max(0, min(len(ordered) - 1, int(choice) - 1))][0]
+            except ValueError:
+                theme_key = choice if choice in THEMES else "all"
         if not token:
-            token = input("\n1) Pega tu Token de Integración de Notion (ntn_...): ").strip()
+            token = input("\n1) Pega tu Token de Notion (empieza con ntn_...): ").strip()
         if not page_raw:
-            page_raw = input("2) Pega el enlace de tu página vacía de Notion: ").strip()
+            page_raw = input("2) Pega el enlace de tu página vacía en Notion: ").strip()
 
     page_id = extract_page_id(page_raw)
     client = NotionClient(token=token, dry_run=False)
-    print(f"\nConstruyendo TheBestPlanner Notion OS 2027 ULTIMATE ({THEMES[theme_key]['name']})...\n")
-    res = install_notion_ultimate(client, page_id, theme_key, progress_cb=lambda m: print(f"  {m}"))
-    print("\n" + "=" * 68)
-    print(f"  LISTO. 5 Hubs + 18 Bases Relacionales + 5 Widgets creados.")
-    print(f"  Abre tu workspace aquí: {res['hub_url']}")
-    print("  Tip para vender en Etsy/Web: Compartir -> Publicar -> Permitir duplicar.")
-    print("=" * 68)
+    keys = list(THEMES.keys()) if theme_key == "all" else [theme_key]
+    created: list[tuple[str, str, str]] = []
+
+    for idx, tk in enumerate(keys, 1):
+        print(f"\n[{idx}/{len(keys)}] Construyendo {THEMES[tk]['name']} ({tk})...")
+        res = install_notion_ultimate(client, page_id, tk, progress_cb=lambda m: print(f"  {m}"))
+        created.append((tk, THEMES[tk]["name"], res["hub_url"]))
+
+    print("\n" + "=" * 72)
+    print(f"  LISTO. SE CREARON {len(created)} WORKSPACE(S) ULTIMATE EN TU NOTION.")
+    print("  En cada enlace abajo haz clic en: Compartir -> Publicar -> Permitir duplicar")
+    print("-" * 72)
+    for tk, name, url in created:
+        print(f"  {tk:10s} | {name:24s} | {url}")
+    print("=" * 72)
 
 
 if __name__ == "__main__":
