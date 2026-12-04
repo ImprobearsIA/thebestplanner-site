@@ -1475,12 +1475,24 @@
 
     $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
     $("#themeToggle").addEventListener("click", () => applyTheme(curTheme === "dark" ? "light" : "dark"));
-    $$(".dev-btn").forEach((b) => b.addEventListener("click", () => {
+    function activateTab(tabKey) {
+      const btn = $(`.dev-btn[data-tab="${tabKey}"]`);
+      const pnl = $(`#panel-${tabKey}`);
+      if (!btn || !pnl) return;
       $$(".dev-btn").forEach((x) => x.classList.remove("active"));
       $$(".panel").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      $(`#panel-${b.dataset.tab}`).classList.add("active");
+      btn.classList.add("active");
+      pnl.classList.add("active");
+    }
+    $$(".dev-btn").forEach((b) => b.addEventListener("click", () => {
+      activateTab(b.dataset.tab);
+      if (history.replaceState) history.replaceState(null, "", `#panel-${b.dataset.tab}`);
     }));
+    function syncTabFromHash() {
+      const m = (window.location.hash || "").match(/^#panel-([a-z0-9]+)$/i);
+      if (m) activateTab(m[1]);
+    }
+    window.addEventListener("hashchange", syncTabFromHash);
     $$("#checkPills input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
       doneSteps[c.dataset.step] = c.checked;
       localStorage.setItem("tbp_hub_done", JSON.stringify(doneSteps));
@@ -1489,6 +1501,7 @@
 
     applyLang(curLang);
     updateProgress();
+    syncTabFromHash();
   
     // Cryptographic Stripe session confirmation banner when returning from Stripe Checkout
     (async function checkStripeReturn() {

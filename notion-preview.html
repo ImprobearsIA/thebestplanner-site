@@ -41,32 +41,32 @@
     /* Top Control Bar */
     .top-bar {
       position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 18px; background: var(--card-bg); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 14px; background: var(--card-bg); border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .top-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; color: var(--ink); }
+    .top-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
     .top-brand .badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-      padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff;
       letter-spacing: .04em;
     }
-    .theme-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .theme-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .t-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); font-size: 11.5px; font-weight: 600;
-      cursor: pointer; transition: all .18s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: all .18s ease; white-space: nowrap;
     }
     .t-pill:hover { transform: translateY(-1px); border-color: var(--accent); }
     .t-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     html[data-dark="1"] .t-pill.active { background: var(--accent); color: #0B0E14; border-color: var(--accent); }
-    .t-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,.12); }
+    .t-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,.12); }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
     .btn {
-      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
-      padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      padding: 7px 12px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
       cursor: pointer; border: 1px solid var(--border); transition: all .18s ease;
     }
     .btn-ghost { background: var(--surface); color: var(--ink); }
@@ -75,11 +75,11 @@
     .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
 
     /* Workspace Shell */
-    .shell { display: grid; grid-template-columns: 256px 1fr; flex: 1; min-height: calc(100vh - 54px); }
+    .shell { display: grid; grid-template-columns: 252px 1fr; flex: 1; min-height: calc(100vh - 50px); }
     .sidebar {
       background: var(--sidebar-bg); border-right: 1px solid var(--border);
       padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;
-      position: sticky; top: 53px; height: calc(100vh - 53px); overflow-y: auto;
+      position: sticky; top: 49px; height: calc(100vh - 49px); overflow-y: auto;
     }
     .ws-head { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
     .ws-head img { width: 28px; height: 28px; border-radius: 7px; }
@@ -113,17 +113,17 @@
 
     /* Main Notion Canvas */
     .canvas { min-width: 0; padding-bottom: 64px; }
-    .cover-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; background: var(--primary); }
+    .cover-wrap { position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--primary); }
     .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .page-inner { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
-    .page-header { position: relative; margin-top: -38px; margin-bottom: 18px; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .page-header { position: relative; margin-top: -36px; margin-bottom: 18px; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
     .page-icon {
       width: 76px; height: 76px; border-radius: 18px; border: 4px solid var(--bg);
-      box-shadow: 0 10px 26px rgba(0,0,0,.16); background: var(--card-bg); object-fit: cover;
+      box-shadow: 0 10px 26px rgba(0,0,0,.16); background: var(--card-bg); object-fit: cover; flex-shrink: 0;
     }
-    .page-title-wrap { padding-bottom: 4px; flex: 1; min-width: 240px; }
+    .page-title-wrap { padding-top: 44px; padding-bottom: 2px; flex: 1; min-width: 240px; }
     .page-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .07em; text-transform: uppercase; }
-    .page-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; line-height: 1.15; margin-top: 3px; }
+    .page-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 27px; line-height: 1.15; margin-top: 3px; }
     .hub-tabs-mobile { display: none; gap: 6px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--sidebar-bg); }
 
     /* Notion Callout */
@@ -459,8 +459,8 @@
             <!-- COLUMN 2: CLOCK + YEAR PROGRESS + DAILY KEY 3 -->
             <div>
               <div class="col-head"><span>COLUMNA 2 · ENFOQUE DEL DÍA</span><span>LIVE EMBEDS</span></div>
-              <div class="widget-box"><iframe id="wClock" src="widgets/clock.html?theme=cobalt" height="196" title="Reloj Ejecutivo"></iframe></div>
-              <div class="widget-box"><iframe id="wYear" src="widgets/year-progress.html?theme=cobalt" height="196" title="Progreso del Año 2027"></iframe></div>
+              <div class="widget-box"><iframe id="wClock" src="widgets/clock.html?theme=cobalt" height="226" scrolling="no" title="Reloj Ejecutivo"></iframe></div>
+              <div class="widget-box"><iframe id="wYear" src="widgets/year-progress.html?theme=cobalt" height="220" scrolling="no" title="Progreso del Año 2027"></iframe></div>
               <div class="callout" style="display:block;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
                   <img class="callout-icon ico-dyn" data-icon-file="db_tasks" src="assets/notion_hd/icons/cobalt/db_tasks.png" alt="">
@@ -473,9 +473,9 @@
             <!-- COLUMN 3: DAILY TRACKER + POMODORO + OKR GAUGE -->
             <div>
               <div class="col-head"><span>COLUMNA 3 · WIDGETS &amp; MOMENTUM</span><span>INTERACTIVOS</span></div>
-              <div class="widget-box"><iframe id="wTrack" src="widgets/daily-tracker.html?theme=cobalt" height="275" title="Hidratación y Energía"></iframe></div>
-              <div class="widget-box"><iframe id="wPomo" src="widgets/pomodoro.html?theme=cobalt" height="248" title="Pomodoro Deep Work"></iframe></div>
-              <div class="widget-box"><iframe id="wOkr" src="widgets/okr-gauge.html?theme=cobalt" height="225" title="Velocímetro OKRs"></iframe></div>
+              <div class="widget-box"><iframe id="wTrack" src="widgets/daily-tracker.html?theme=cobalt" height="334" scrolling="no" title="Hidratación y Energía"></iframe></div>
+              <div class="widget-box"><iframe id="wPomo" src="widgets/pomodoro.html?theme=cobalt" height="270" scrolling="no" title="Pomodoro Deep Work"></iframe></div>
+              <div class="widget-box"><iframe id="wOkr" src="widgets/okr-gauge.html?theme=cobalt" height="248" scrolling="no" title="Velocímetro OKRs"></iframe></div>
             </div>
           </div>
 
