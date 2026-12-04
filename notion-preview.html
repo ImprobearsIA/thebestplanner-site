@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheBestPlanner Notion OS 2027 ULTIMATE — Simulador Interactivo (7 Temas · 5 Hubs · 18 Bases)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="icons.js"></script>
+  <script src="widgets/themes.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF; --surface: #F5F8FC; --border: #D7E2F0;
+      --primary: #0D2540; --secondary: #426EAE; --accent: #FF7A00;
+      --ink: #0D2540; --muted: #5A6B82; --track: #E2EBF5;
+      --sidebar-bg: #F7F8FA; --card-bg: #FFFFFF; --hover-bg: rgba(13,37,64,.05);
+      --pill-green-bg: #DCFCE7; --pill-green: #166534;
+      --pill-blue-bg: #DBEAFE; --pill-blue: #1D4ED8;
+      --pill-orange-bg: #FFEDD5; --pill-orange: #C2410C;
+      --pill-red-bg: #FEE2E2; --pill-red: #B91C1C;
+      --pill-purple-bg: #F3E8FF; --pill-purple: #6B21A8;
+    }
+    html[data-dark="1"] {
+      --sidebar-bg: #0F141F; --card-bg: #141A26; --hover-bg: rgba(255,255,255,.06);
+      --pill-green-bg: rgba(34,197,94,.18); --pill-green: #86EFAC;
+      --pill-blue-bg: rgba(96,165,250,.18); --pill-blue: #93C5FD;
+      --pill-orange-bg: rgba(251,146,60,.2); --pill-orange: #FDBA74;
+      --pill-red-bg: rgba(248,113,113,.2); --pill-red: #FCA5A5;
+      --pill-purple-bg: rgba(192,132,252,.2); --pill-purple: #D8B4FE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background .25s ease, color .25s ease;
+    }
+    .tbp-logo, .tbp-ico { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
+
+    /* Top Control Bar */
+    .top-bar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 18px; background: var(--card-bg); border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .top-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; color: var(--ink); }
+    .top-brand .badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff;
+      letter-spacing: .04em;
+    }
+    .theme-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .t-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 11.5px; font-weight: 600;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .t-pill:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .t-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    html[data-dark="1"] .t-pill.active { background: var(--accent); color: #0B0E14; border-color: var(--accent); }
+    .t-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,.12); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border); transition: all .18s ease;
+    }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    /* Workspace Shell */
+    .shell { display: grid; grid-template-columns: 256px 1fr; flex: 1; min-height: calc(100vh - 54px); }
+    .sidebar {
+      background: var(--sidebar-bg); border-right: 1px solid var(--border);
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;
+      position: sticky; top: 53px; height: calc(100vh - 53px); overflow-y: auto;
+    }
+    .ws-head { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+    .ws-head img { width: 28px; height: 28px; border-radius: 7px; }
+    .ws-head-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12.5px; line-height: 1.2; }
+    .ws-head-sub { font-size: 10.5px; color: var(--muted); }
+
+    .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .08em; padding: 4px 10px 2px; text-transform: uppercase; }
+    .nav-item {
+      display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+      padding: 8px 10px; border-radius: 8px; border: none; background: transparent;
+      color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: background .15s ease;
+    }
+    .nav-item:hover { background: var(--hover-bg); }
+    .nav-item.active { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+    .nav-item img { width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; }
+    .nav-count {
+      margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 2px 6px; border-radius: 6px; background: var(--track); color: var(--muted);
+    }
+
+    .sidebar-card {
+      margin-top: auto; padding: 12px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.45;
+    }
+    .sidebar-card strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .sidebar-card .mini-cta {
+      display: block; text-align: center; margin-top: 9px; padding: 7px 10px;
+      border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 11.5px;
+    }
+
+    /* Main Notion Canvas */
+    .canvas { min-width: 0; padding-bottom: 64px; }
+    .cover-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; background: var(--primary); }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-inner { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
+    .page-header { position: relative; margin-top: -38px; margin-bottom: 18px; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .page-icon {
+      width: 76px; height: 76px; border-radius: 18px; border: 4px solid var(--bg);
+      box-shadow: 0 10px 26px rgba(0,0,0,.16); background: var(--card-bg); object-fit: cover;
+    }
+    .page-title-wrap { padding-bottom: 4px; flex: 1; min-width: 240px; }
+    .page-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .07em; text-transform: uppercase; }
+    .page-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; line-height: 1.15; margin-top: 3px; }
+    .hub-tabs-mobile { display: none; gap: 6px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--sidebar-bg); }
+
+    /* Notion Callout */
+    .callout {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+      border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .callout-icon { width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; margin-top: 1px; }
+    .callout-title { font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+    .callout-quote { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-style: italic; line-height: 1.4; }
+    .callout-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* KPI 4-Card Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; position: relative; overflow: hidden;
+    }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--bar, var(--accent)); }
+    .kpi-k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+    .kpi-v { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; margin: 4px 0 2px; }
+    .kpi-d { font-size: 11.5px; color: var(--muted); }
+
+    /* 3-Column Magazine Dashboard */
+    .col-3 { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 26px; }
+    .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-bottom: 22px; }
+    .col-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Navigation Menu inside Column 1 */
+    .hub-link-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      padding: 9px 10px; border-radius: 9px; border: 1px solid transparent;
+      background: var(--card-bg); color: var(--ink); cursor: pointer;
+      margin-bottom: 7px; transition: all .15s ease;
+    }
+    .hub-link-btn:hover { border-color: var(--accent); transform: translateX(2px); }
+    .hub-link-btn img { width: 22px; height: 22px; border-radius: 6px; }
+    .hub-link-name { font-weight: 700; font-size: 12.5px; display: block; }
+    .hub-link-meta { font-size: 11px; color: var(--muted); display: block; }
+
+    /* ADHD Energy Pills & Dopamine Menu */
+    .energy-row { display: flex; gap: 6px; margin: 8px 0 10px; }
+    .e-btn {
+      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--ink); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .e-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .energy-tip { font-size: 12px; line-height: 1.5; color: var(--ink); }
+
+    /* Brain Dump & Key 3 Checklists */
+    .todo-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 7px 0;
+      border-bottom: 1px dashed var(--border); font-size: 12.5px; cursor: pointer;
+    }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-item input { margin-top: 2px; accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+    .todo-item.done span { text-decoration: line-through; color: var(--muted); }
+    .dump-form { display: flex; gap: 6px; margin-top: 8px; }
+    .dump-input {
+      flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--ink); font-size: 12px;
+    }
+    .dump-add {
+      padding: 7px 12px; border-radius: 8px; border: none; background: var(--accent);
+      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+
+    /* Live Embedded Widget Frames */
+    .widget-box {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--card-bg); margin-bottom: 14px;
+    }
+    .widget-box iframe { width: 100%; border: none; display: block; background: transparent; }
+
+    /* Vision Board 3-Card Gallery */
+    .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 14px 0 24px; }
+    .vision-card {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface); transition: transform .2s ease;
+    }
+    .vision-card:hover { transform: translateY(-3px); }
+    .vision-card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
+    .vision-cap { padding: 10px 13px; font-size: 12px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+    .vision-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); font-weight: 700; }
+
+    /* Section Ribbon & Notion Relational Database Tables */
+    .ribbon-img { width: 100%; border-radius: 12px; display: block; margin-bottom: 18px; border: 1px solid var(--border); }
+    .db-block {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 22px; overflow: hidden;
+    }
+    .db-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 13px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .db-title { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
+    .db-title img { width: 22px; height: 22px; border-radius: 6px; }
+    .db-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+    .db-table-wrap { overflow-x: auto; }
+    table.ndb { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.ndb th {
+      text-align: left; padding: 9px 13px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .04em; border-bottom: 1px solid var(--border); background: var(--surface); white-space: nowrap;
+    }
+    table.ndb td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.ndb tr:last-child td { border-bottom: none; }
+    table.ndb tr:hover td { background: var(--hover-bg); }
+    .pill {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px;
+      font-weight: 700; white-space: nowrap;
+    }
+    .p-green { background: var(--pill-green-bg); color: var(--pill-green); }
+    .p-blue { background: var(--pill-blue-bg); color: var(--pill-blue); }
+    .p-orange { background: var(--pill-orange-bg); color: var(--pill-orange); }
+    .p-red { background: var(--pill-red-bg); color: var(--pill-red); }
+    .p-purple { background: var(--pill-purple-bg); color: var(--pill-purple); }
+    .f-bar { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: .03em; white-space: nowrap; }
+    .rel-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600;
+      padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .f-chip {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .f-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .prompt-box {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.55;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; white-space: pre-wrap; color: var(--ink); margin-top: 8px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .col-3 { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .vision-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .hub-tabs-mobile { display: flex; }
+      .page-inner { padding: 0 16px; }
+      .col-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-brand">
+      <span data-logo="notion"></span>
+      <span>TheBestPlanner Notion OS 2027</span>
+      <span class="badge">ULTIMATE · 18 BASES</span>
+    </div>
+    <div class="theme-pills" id="themePills" aria-label="Selector de 7 temas visuales"></div>
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="empezar.html#panel-notion">Volver al Portal</a>
+      <a class="btn btn-primary" id="installCtaTop" href="notion-installer.html?theme=cobalt">
+        <span data-icon="download"></span> Instalar 1-Clic en mi Notion
+      </a>
+    </div>
+  </header>
+
+  <div class="hub-tabs-mobile" id="mobileHubTabs"></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="ws-head">
+        <img id="sbIcon" src="assets/notion_hd/cobalt/icon_512.png" alt="Icono Notion OS">
+        <div>
+          <div class="ws-head-title">Notion OS Ultimate</div>
+          <div class="ws-head-sub" id="sbThemeName">01 · Cobalt Ejecutivo</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Centro de Mando</div>
+      <button class="nav-item active" data-hub="home">
+        <img class="ico-dyn" data-icon-file="hub_command" src="assets/notion_hd/icons/cobalt/hub_command.png" alt="">
+        <span>Command Hub (Inicio)</span>
+        <span class="nav-count">3 Col</span>
+      </button>
+
+      <div class="nav-section">5 Hubs Despejados (18 Bases)</div>
+      <button class="nav-item" data-hub="myday">
+        <img class="ico-dyn" data-icon-file="hub_myday" src="assets/notion_hd/icons/cobalt/hub_myday.png" alt="">
+        <span>Hub 01 · Mi Día &amp; ADHD</span>
+        <span class="nav-count">2 DB</span>
+      </button>
+      <button class="nav-item" data-hub="vision">
+        <img class="ico-dyn" data-icon-file="hub_vision" src="assets/notion_hd/icons/cobalt/hub_vision.png" alt="">
+        <span>Hub 02 · Visión &amp; OKRs</span>
+        <span class="nav-count">4 DB</span>
+      </button>
+      <button class="nav-item" data-hub="brain">
+        <img class="ico-dyn" data-icon-file="hub_brain" src="assets/notion_hd/icons/cobalt/hub_brain.png" alt="">
+        <span>Hub 03 · 2o Cerebro &amp; IA</span>
+        <span class="nav-count">2 DB</span>
+      </button>
+      <button class="nav-item" data-hub="wellness">
+        <img class="ico-dyn" data-icon-file="hub_wellness" src="assets/notion_hd/icons/cobalt/hub_wellness.png" alt="">
+        <span>Hub 04 · Vida &amp; Hábitos XP</span>
+        <span class="nav-count">6 DB</span>
+      </button>
+      <button class="nav-item" data-hub="business">
+        <img class="ico-dyn" data-icon-file="hub_business" src="assets/notion_hd/icons/cobalt/hub_business.png" alt="">
+        <span>Hub 05 · Finanzas &amp; CEO</span>
+        <span class="nav-count">4 DB</span>
+      </button>
+
+      <div class="sidebar-card">
+        <strong>100% Compatible Notion Gratis</strong>
+        Construido vía API oficial de Notion: 3 columnas reales, Fórmulas 2.0, Rollups, 5 widgets propios sin marca de agua y cero emojis.
+        <a class="mini-cta" id="installCtaSb" href="notion-installer.html?theme=cobalt">Instalar este tema en Notion</a>
+      </div>
+    </aside>
+
+    <main class="canvas">
+      <div class="cover-wrap">
+        <img id="coverImg" src="assets/notion_hd/cobalt/cover_hub.jpg" alt="Portada Notion OS Ultimate">
+      </div>
+      <div class="page-inner">
+        <div class="page-header">
+          <img id="pageIcon" class="page-icon" src="assets/notion_hd/cobalt/icon_512.png" alt="Icono de pagina">
+          <div class="page-title-wrap">
+            <div class="page-kicker" id="pageKicker">THEBESTPLANNER 2027 · COMMAND HUB ULTIMATE</div>
+            <h1 class="page-title" id="pageTitle">TheBestPlanner 2027 · Notion OS Ultimate</h1>
+          </div>
+          <a class="btn btn-primary" id="installCtaPage" href="notion-installer.html?theme=cobalt">
+            <span data-logo="notion"></span> Instalar en mi Notion (25s)
+          </a>
+        </div>
+
+        <!-- ==================== VIEW 0: COMMAND HUB (3-COLUMN MAGAZINE) ==================== -->
+        <section id="view-home" class="hub-view">
+          <div class="callout">
+            <img class="callout-icon ico-dyn" data-icon-file="ui_spark" src="assets/notion_hd/icons/cobalt/ui_spark.png" alt="">
+            <div>
+              <div class="callout-quote" id="themeQuote">«La claridad estratégica convierte el caos diario en progreso compuesto.»</div>
+              <div class="callout-sub" id="themeSubtitle">01 Cobalt Ejecutivo · Arquitectura de 5 Hubs Despejados + 18 Bases Relacionales + 5 Widgets Interactivos sin marcas de agua.</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-k">ARQUITECTURA RELACIONAL</div>
+              <div class="kpi-v">18 Bases</div>
+              <div class="kpi-d">PARA · OKRs 2.0 · ADHD · CRM · P&amp;L</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-k">CERO SATURACIÓN VISUAL</div>
+              <div class="kpi-v">5 Hubs</div>
+              <div class="kpi-d">Navegación limpia en Mac, iPad y móvil</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-k">WIDGETS PROPIOS EN VIVO</div>
+              <div class="kpi-v">5 Apps</div>
+              <div class="kpi-d">Reloj · Año % · Hábitos · Pomodoro · OKRs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-k">MOMENTUM HOY (XP)</div>
+              <div class="kpi-v" id="homeXpVal">145 XP</div>
+              <div class="kpi-d" id="homeXpSub">Nivel 4 · Racha activa 6 días</div>
+            </div>
+          </div>
+
+          <div class="col-3">
+            <!-- COLUMN 1: 5-HUB NAVIGATION + ADHD ENERGY + BRAIN DUMP -->
+            <div>
+              <div class="col-head"><span>COLUMNA 1 · NAVEGACIÓN &amp; MODO ADHD</span><span>5 HUBS</span></div>
+              <div class="callout" style="display:block; padding:12px;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                  <img class="callout-icon ico-dyn" data-icon-file="hub_command" src="assets/notion_hd/icons/cobalt/hub_command.png" alt="">
+                  <div class="callout-title" style="margin:0;">Acceso Directo a tus 5 Hubs</div>
+                </div>
+                <button class="hub-link-btn" data-jump="myday">
+                  <img class="ico-dyn" data-icon-file="hub_myday" src="assets/notion_hd/icons/cobalt/hub_myday.png" alt="">
+                  <span><span class="hub-link-name">Hub 01 · Mi Día &amp; Modo ADHD</span><span class="hub-link-meta">Master Tasks Key 3 · Energía · Diario</span></span>
+                </button>
+                <button class="hub-link-btn" data-jump="vision">
+                  <img class="ico-dyn" data-icon-file="hub_vision" src="assets/notion_hd/icons/cobalt/hub_vision.png" alt="">
+                  <span><span class="hub-link-name">Hub 02 · Visión, Pilares &amp; OKRs</span><span class="hub-link-meta">PARA · Vision Board · 12-Week Year · Proyectos</span></span>
+                </button>
+                <button class="hub-link-btn" data-jump="brain">
+                  <img class="ico-dyn" data-icon-file="hub_brain" src="assets/notion_hd/icons/cobalt/hub_brain.png" alt="">
+                  <span><span class="hub-link-name">Hub 03 · Segundo Cerebro &amp; IA</span><span class="hub-link-meta">Notas PARA · AI Bridge iPad · Libros &amp; Cursos</span></span>
+                </button>
+                <button class="hub-link-btn" data-jump="wellness">
+                  <img class="ico-dyn" data-icon-file="hub_wellness" src="assets/notion_hd/icons/cobalt/hub_wellness.png" alt="">
+                  <span><span class="hub-link-name">Hub 04 · Bienestar &amp; Estilo de Vida</span><span class="hub-link-meta">Hábitos XP · Comidas · Fitness · Viajes · Home</span></span>
+                </button>
+                <button class="hub-link-btn" data-jump="business" style="margin-bottom:0;">
+                  <img class="ico-dyn" data-icon-file="hub_business" src="assets/notion_hd/icons/cobalt/hub_business.png" alt="">
+                  <span><span class="hub-link-name">Hub 05 · Riqueza, Finanzas &amp; CEO</span><span class="hub-link-meta">Cashflow P&amp;L · Suscripciones · CRM · Decisiones</span></span>
+                </button>
+              </div>
+
+              <div class="callout" style="display:block;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <img class="callout-icon ico-dyn" data-icon-file="ui_energy" src="assets/notion_hd/icons/cobalt/ui_energy.png" alt="">
+                  <div class="callout-title" style="margin:0;">Modo ADHD · Chequeo de Energía (30s)</div>
+                </div>
+                <div class="energy-row">
+                  <button class="e-btn active" data-energy="alta">Alta</button>
+                  <button class="e-btn" data-energy="media">Media</button>
+                  <button class="e-btn" data-energy="baja">Baja</button>
+                </div>
+                <div class="energy-tip" id="energyTip">
+                  <strong>Energía Alta (Deep Work):</strong> Bloquea 90 min sin notificaciones y ataca tu Prioridad #1 antes de abrir mensajes.
+                </div>
+              </div>
+
+              <div class="callout" style="display:block;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <img class="callout-icon ico-dyn" data-icon-file="ui_brain_dump" src="assets/notion_hd/icons/cobalt/ui_brain_dump.png" alt="">
+                  <div class="callout-title" style="margin:0;">Reinicio Hoy · Brain Dump Cero Culpa</div>
+                </div>
+                <div id="dumpList"></div>
+                <form class="dump-form" id="dumpForm">
+                  <input class="dump-input" id="dumpInput" type="text" placeholder="Suelta aquí un pendiente o idea...">
+                  <button class="dump-add" type="submit">Agregar</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- COLUMN 2: CLOCK + YEAR PROGRESS + DAILY KEY 3 -->
+            <div>
+              <div class="col-head"><span>COLUMNA 2 · ENFOQUE DEL DÍA</span><span>LIVE EMBEDS</span></div>
+              <div class="widget-box"><iframe id="wClock" src="widgets/clock.html?theme=cobalt" height="196" title="Reloj Ejecutivo"></iframe></div>
+              <div class="widget-box"><iframe id="wYear" src="widgets/year-progress.html?theme=cobalt" height="196" title="Progreso del Año 2027"></iframe></div>
+              <div class="callout" style="display:block;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                  <img class="callout-icon ico-dyn" data-icon-file="db_tasks" src="assets/notion_hd/icons/cobalt/db_tasks.png" alt="">
+                  <div class="callout-title" style="margin:0;">Daily Key 3 · Prioridades Innegociables Hoy</div>
+                </div>
+                <div id="key3HomeList"></div>
+              </div>
+            </div>
+
+            <!-- COLUMN 3: DAILY TRACKER + POMODORO + OKR GAUGE -->
+            <div>
+              <div class="col-head"><span>COLUMNA 3 · WIDGETS &amp; MOMENTUM</span><span>INTERACTIVOS</span></div>
+              <div class="widget-box"><iframe id="wTrack" src="widgets/daily-tracker.html?theme=cobalt" height="275" title="Hidratación y Energía"></iframe></div>
+              <div class="widget-box"><iframe id="wPomo" src="widgets/pomodoro.html?theme=cobalt" height="248" title="Pomodoro Deep Work"></iframe></div>
+              <div class="widget-box"><iframe id="wOkr" src="widgets/okr-gauge.html?theme=cobalt" height="225" title="Velocímetro OKRs"></iframe></div>
+            </div>
+          </div>
+
+          <div class="col-head"><span>VISION BOARD 2027 · GALERÍA DE INTENCIÓN</span><span>3 TARJETAS EDITORIALES</span></div>
+          <div class="vision-grid">
+            <div class="vision-card">
+              <img id="vis1" src="assets/notion_hd/cobalt/vision_01.jpg" alt="Libertad y Legado">
+              <div class="vision-cap"><span>Libertad de Tiempo &amp; Sistemas</span><span class="vision-tag">PILAR 01</span></div>
+            </div>
+            <div class="vision-card">
+              <img id="vis2" src="assets/notion_hd/cobalt/vision_02.jpg" alt="Vitalidad y Enfoque">
+              <div class="vision-cap"><span>Energía Sostenida &amp; Calma</span><span class="vision-tag">PILAR 02</span></div>
+            </div>
+            <div class="vision-card">
+              <img id="vis3" src="assets/notion_hd/cobalt/vision_03.jpg" alt="Exploración y Presencia">
+              <div class="vision-cap"><span>Viajes Memorables &amp; Familia</span><span class="vision-tag">PILAR 03</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 1: HUB 01 MI DÍA & ADHD ==================== -->
+        <section id="view-myday" class="hub-view hidden">
+          <img class="ribbon-img" id="rib-myday" src="assets/notion_hd/cobalt/sec_01_myday.png" alt="">
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_tasks" src="assets/notion_hd/icons/cobalt/db_tasks.png" alt="">
+                <span>05 · Master Tasks, Daily Key 3 y Modo ADHD</span>
+              </div>
+              <div class="filter-bar" id="taskEnergyFilter">
+                <button class="f-chip active" data-f="all">Todas</button>
+                <button class="f-chip" data-f="Alta">Energía Alta</button>
+                <button class="f-chip" data-f="Media">Energía Media</button>
+                <button class="f-chip" data-f="Baja">Energía Baja</button>
+              </div>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead>
+                  <tr><th>Hecho</th><th>Tarea</th><th>Key 3</th><th>Proyecto (Relación)</th><th>Nivel Energía</th><th>Eisenhower</th><th>XP</th><th>Semáforo (Fórmula 2.0)</th></tr>
+                </thead>
+                <tbody id="tasksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_journal" src="assets/notion_hd/icons/cobalt/db_journal.png" alt="">
+                <span>06 · Diario, Gratitud y Reinicio Hoy (Brain Dump)</span>
+              </div>
+              <span class="db-meta">FÓRMULA 2.0 · ÍNDICE DE BIENESTAR</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead>
+                  <tr><th>Entrada</th><th>Fecha</th><th>Energía</th><th>Claridad</th><th>Índice Hoy (Fórmula 2.0)</th><th>3 Gratitudes</th><th>Victoria del Día</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Arranque de Semana · Claridad Total</strong></td><td>2027-01-04</td><td>5/5</td><td>5/5</td><td><span class="pill p-green">5.0/5 · ÓPTIMO</span></td><td>Salud, familia presente, equipo alineado</td><td>Cerrar arquitectura del sistema 2027</td></tr>
+                  <tr><td><strong>Día de Enfoque Calmo</strong></td><td>2027-01-05</td><td>4/5</td><td>5/5</td><td><span class="pill p-green">4.5/5 · ÓPTIMO</span></td><td>Mañana silenciosa, descanso, avance</td><td>90 min Deep Work antes de mensajes</td></tr>
+                  <tr><td><strong>Reinicio Suave · Cero Culpa</strong></td><td>2027-01-06</td><td>3/5</td><td>4/5</td><td><span class="pill p-blue">3.5/5 · SÓLIDO</span></td><td>Pausa activa, claridad al priorizar</td><td>Elegir solo 1 victoria mínima viable</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: HUB 02 VISIÓN & OKRs ==================== -->
+        <section id="view-vision" class="hub-view hidden">
+          <img class="ribbon-img" id="rib-vision" src="assets/notion_hd/cobalt/sec_02_vision.png" alt="">
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_pillars" src="assets/notion_hd/icons/cobalt/db_pillars.png" alt="">
+                <span>01 · Pilares y Áreas PARA 2027</span>
+              </div>
+              <span class="db-meta">4 PILARES CONECTADOS A OKRs, PROYECTOS Y LIBROS</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Pilar</th><th>Estrella Polar 2027</th><th>Horizonte</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Negocio y Crecimiento</strong></td><td>Escalar ingresos digitales recurrentes con margen operativo &gt; 65%</td><td><span class="pill p-purple">2027 Anual</span></td><td><span class="pill p-green">Activo</span></td></tr>
+                  <tr><td><strong>Salud y Energía</strong></td><td>Energía sostenida, sueño reparador y 4 sesiones de entreno/semana</td><td><span class="pill p-orange">Diario</span></td><td><span class="pill p-green">Activo</span></td></tr>
+                  <tr><td><strong>Relaciones y Familia</strong></td><td>Presencia plena en casa y 52 fines de semana libres de fricción</td><td><span class="pill p-blue">Semanal</span></td><td><span class="pill p-green">Activo</span></td></tr>
+                  <tr><td><strong>Maestría y Legado</strong></td><td>Construir sistemas digitales propios que liberen tiempo mental</td><td><span class="pill p-green">2027–2029</span></td><td><span class="pill p-green">Activo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_okrs" src="assets/notion_hd/icons/cobalt/db_okrs.png" alt="">
+                <span>03 · OKRs Anuales y Sprints 12 Semanas</span>
+              </div>
+              <span class="db-meta">FÓRMULA 2.0 · BARRAS COLOREADAS EN TIEMPO REAL</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Objetivo / Resultado Clave</th><th>Pilar</th><th>Sprint 12S</th><th>Actual / Meta</th><th>Progreso (Fórmula 2.0)</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Alcanzar 500 ventas de TheBestPlanner 2027</strong></td><td><span class="rel-chip">Negocio</span></td><td><span class="pill p-orange">Q1</span></td><td>120 / 500</td><td class="f-bar" style="color:var(--pill-orange)">██░░░░░░░░ 24%</td><td><span class="pill p-blue">En Curso</span></td></tr>
+                  <tr><td><strong>Mantener margen operativo neto &gt; 65%</strong></td><td><span class="rel-chip">Negocio</span></td><td><span class="pill p-orange">Q1</span></td><td>68 / 65</td><td class="f-bar" style="color:var(--pill-green)">██████████ 100%</td><td><span class="pill p-green">Superado</span></td></tr>
+                  <tr><td><strong>Completar 4 entrenamientos por semana</strong></td><td><span class="rel-chip">Salud</span></td><td><span class="pill p-orange">Q1</span></td><td>32 / 52</td><td class="f-bar" style="color:var(--pill-blue)">██████░░░░ 62%</td><td><span class="pill p-blue">En Curso</span></td></tr>
+                  <tr><td><strong>Proteger 52 fines de semana en familia</strong></td><td><span class="rel-chip">Familia</span></td><td><span class="pill p-orange">Q1</span></td><td>44 / 52</td><td class="f-bar" style="color:var(--pill-green)">████████░░ 85%</td><td><span class="pill p-green">En Curso</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_projects" src="assets/notion_hd/icons/cobalt/db_projects.png" alt="">
+                <span>04 · Proyectos Maestros (con Rollup Automático desde Master Tasks)</span>
+              </div>
+              <span class="db-meta">RELACIÓN DUAL + ROLLUP % TAREAS COMPLETADAS</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Proyecto</th><th>OKR Vinculado</th><th>Prioridad</th><th>Avance Tareas (Rollup Vivo)</th><th>Entrega</th></tr></thead>
+                <tbody id="projectsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: HUB 03 SEGUNDO CEREBRO & IA ==================== -->
+        <section id="view-brain" class="hub-view hidden">
+          <img class="ribbon-img" id="rib-brain" src="assets/notion_hd/cobalt/sec_03_brain.png" alt="">
+          <div class="callout" style="display:block;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <img class="callout-icon ico-dyn" data-icon-file="ui_ai" src="assets/notion_hd/icons/cobalt/ui_ai.png" alt="">
+                <div class="callout-title" style="margin:0;">AI Bridge · De Foto de tu iPad (GoodNotes / reMarkable) a Notion en 15s</div>
+              </div>
+              <button class="btn btn-primary" id="copyBridgeBtn" type="button"><span data-icon="copy"></span> Copiar Prompt AI Bridge</button>
+            </div>
+            <div class="prompt-box" id="bridgePrompt">Actúa como mi asistente ejecutivo. Lee esta fotografía de mi página de TheBestPlanner 2027 y devuélveme:
+1) RESUMEN EJECUTIVO (3 líneas).
+2) TABLA LISTA PARA PEGAR EN NOTION (05 Master Tasks): Tarea | Key 3 | Nivel Energía | Eisenhower | Fecha Límite.
+3) EVENTOS DE CALENDARIO con fecha y hora para Google Calendar, Outlook o Apple Calendar.</div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_brain" src="assets/notion_hd/icons/cobalt/db_brain.png" alt="">
+                <span>07 · Segundo Cerebro, Notas y Prompts IA (PARA)</span>
+              </div>
+              <span class="db-meta">CONECTADO A PILARES &amp; PROYECTOS</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Título</th><th>Tipo</th><th>Pilar</th><th>Resumen Accionable</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Prompt AI Bridge — iPad a Notion</strong></td><td><span class="pill p-orange">Prompt IA</span></td><td><span class="rel-chip">Negocio</span></td><td>Extrae resumen, tabla Master Tasks y citas de calendario desde fotos manuscritas</td><td><span class="pill p-green">Evergreen</span></td></tr>
+                  <tr><td><strong>Ritual Ejecutivo de Domingo (15 min)</strong></td><td><span class="pill p-blue">SOP</span></td><td><span class="rel-chip">Maestría</span></td><td>Vaciar cabeza, celebrar 3 victorias, calibrar OKRs/CRM y elegir 3 Rocas</td><td><span class="pill p-green">Evergreen</span></td></tr>
+                  <tr><td><strong>Playbook de Lanzamiento Etsy + Web</strong></td><td><span class="pill p-blue">SOP</span></td><td><span class="rel-chip">Negocio</span></td><td>8 anuncios SEO + Stripe Checkout en thebestplanner.app + entrega instantánea</td><td><span class="pill p-blue">Activo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_books" src="assets/notion_hd/icons/cobalt/db_books.png" alt="">
+                <span>08 · Biblioteca de Libros y Cursos</span>
+              </div>
+              <span class="db-meta">FÓRMULA 2.0 · BARRA DE LECTURA</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Título</th><th>Autor</th><th>Formato</th><th>Avance</th><th>Progreso (Fórmula 2.0)</th><th>Calificación</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>The 12 Week Year</strong></td><td>Brian P. Moran</td><td><span class="pill p-blue">Libro</span></td><td>160 / 208 p.</td><td class="f-bar" style="color:var(--pill-blue)">██████░░ 77%</td><td><span class="pill p-green">5/5 Imprescindible</span></td></tr>
+                  <tr><td><strong>Essentialism</strong></td><td>Greg McKeown</td><td><span class="pill p-blue">Libro</span></td><td>272 / 272 p.</td><td class="f-bar" style="color:var(--pill-green)">████████ 100%</td><td><span class="pill p-green">5/5 Imprescindible</span></td></tr>
+                  <tr><td><strong>Deep Work</strong></td><td>Cal Newport</td><td><span class="pill p-purple">Audiolibro</span></td><td>210 / 304 p.</td><td class="f-bar" style="color:var(--pill-blue)">██████░░ 69%</td><td><span class="pill p-green">5/5 Imprescindible</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: HUB 04 BIENESTAR & ESTILO DE VIDA ==================== -->
+        <section id="view-wellness" class="hub-view hidden">
+          <img class="ribbon-img" id="rib-wellness" src="assets/notion_hd/cobalt/sec_04_wellness.png" alt="">
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title">
+                <img class="ico-dyn" data-icon-file="db_habits" src="assets/notion_hd/icons/cobalt/db_habits.png" alt="">
+                <span>09 · Tracker de Hábitos y Momentum XP (Interactivo — Haz clic en las casillas)</span>
+              </div>
+              <span class="db-meta">FÓRMULA 2.0 · SCORE ●●●●●○ + XP AUTOMÁTICO</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Día</th><th>Deep Work 90m</th><th>Movimiento 30m</th><th>Agua 2L</th><th>Lectura 20m</th><th>0 Pantallas</th><th>Plan Mañana</th><th>Momentum (2.0)</th><th>XP</th></tr></thead>
+                <tbody id="habitsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-2">
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_meals" src="assets/notion_hd/icons/cobalt/db_meals.png" alt=""><span>10 · Plan de Comidas &amp; Súper</span></div>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Día</th><th>Platillo</th><th>Lista de Súper</th><th>Alacena</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="pill p-blue">Lun</span></td><td><strong>Bowl Yogurt Griego &amp; Nueces</strong></td><td>Yogurt, moras, nueces, chía</td><td><span class="pill p-green">Listo</span></td></tr>
+                    <tr><td><span class="pill p-blue">Lun</span></td><td><strong>Salmón con Quinoa &amp; Espárragos</strong></td><td>Salmón, quinoa, espárragos</td><td><span class="pill p-orange">Comprar</span></td></tr>
+                    <tr><td><span class="pill p-green">Mar</span></td><td><strong>Tacos de Pollo al Limón</strong></td><td>Pollo, aguacate, tortillas</td><td><span class="pill p-orange">Comprar</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_fitness" src="assets/notion_hd/icons/cobalt/db_fitness.png" alt=""><span>11 · Entrenamiento &amp; Fitness Log</span></div>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Sesión</th><th>Disciplina</th><th>Min</th><th>Intensidad</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Fuerza Tren Superior + Core</strong></td><td><span class="pill p-orange">Fuerza</span></td><td>45</td><td><span class="pill p-red">Alta</span></td></tr>
+                    <tr><td><strong>Caminata Rápida Zona 2</strong></td><td><span class="pill p-blue">Cardio Z2</span></td><td>40</td><td><span class="pill p-orange">Media</span></td></tr>
+                    <tr><td><strong>Movilidad &amp; Estiramiento</strong></td><td><span class="pill p-green">Movilidad</span></td><td>25</td><td><span class="pill p-green">Recuperación</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-2">
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_travel" src="assets/notion_hd/icons/cobalt/db_travel.png" alt=""><span>12 · Planeador de Viajes 2027</span></div>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Destino</th><th>Presupuesto</th><th>Gastado</th><th>Balance (2.0)</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Escapada Playa &amp; Descanso Q2</strong></td><td>$2,400</td><td>$650</td><td><span class="pill p-green">Disponible $1,750</span></td></tr>
+                    <tr><td><strong>Retiro Naturaleza Q3</strong></td><td>$1,800</td><td>$0</td><td><span class="pill p-green">Disponible $1,800</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_home" src="assets/notion_hd/icons/cobalt/db_home.png" alt=""><span>13 · Home Reset (Por Habitación)</span></div>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Acción de Orden</th><th>Espacio</th><th>Frecuencia</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Despejar escritorio y cables</strong></td><td><span class="pill p-blue">Oficina</span></td><td>Diario (5m)</td></tr>
+                    <tr><td><strong>Reset de cocina antes de dormir</strong></td><td><span class="pill p-green">Cocina</span></td><td>Diario (5m)</td></tr>
+                    <tr><td><strong>Limpiar carpeta Descargas / Drive</strong></td><td><span class="pill p-purple">Digital</span></td><td>Semanal (15m)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title"><img class="ico-dyn" data-icon-file="db_quotes" src="assets/notion_hd/icons/cobalt/db_quotes.png" alt=""><span>14 · Frases Motivacionales y 12 Rituales Mensuales 2027</span></div>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Mes</th><th>Temática</th><th>Frase del Mes</th><th>Ritual Clave</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>01 · Enero</strong></td><td>Claridad &amp; Visión</td><td>«La simplicidad es la máxima sofisticación.»</td><td>Definir Estrella Polar, 4 Pilares y Top 3 OKRs Q1</td></tr>
+                  <tr><td><strong>02 · Febrero</strong></td><td>Enfoque Profundo</td><td>«Haz menos cosas, pero con excelencia impecable.»</td><td>Blindar 2 bloques diarios de Deep Work (90 min)</td></tr>
+                  <tr><td><strong>03 · Marzo</strong></td><td>Tracción Q1</td><td>«Lo que se mide con calma se mejora sin esfuerzo.»</td><td>Cierre de sprint 12 semanas y limpieza de pendientes</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: HUB 05 RIQUEZA, FINANZAS & CEO ==================== -->
+        <section id="view-business" class="hub-view hidden">
+          <img class="ribbon-img" id="rib-business" src="assets/notion_hd/cobalt/sec_05_business.png" alt="">
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title"><img class="ico-dyn" data-icon-file="db_finances" src="assets/notion_hd/icons/cobalt/db_finances.png" alt=""><span>15 · Finanzas Personales y Negocio (Cashflow P&amp;L)</span></div>
+              <span class="db-meta">FLUJO NETO Q1: +$15,930 USD · MARGEN 91%</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Mes</th><th>Concepto</th><th>Tipo</th><th>Ingresos</th><th>Gastos</th><th>Flujo Neto (Fórmula 2.0)</th></tr></thead>
+                <tbody>
+                  <tr><td>2027-01</td><td><strong>Ventas TheBestPlanner 2027 (Stripe + Etsy)</strong></td><td><span class="pill p-green">Ingreso</span></td><td>$12,500</td><td>$0</td><td><span class="pill p-green">+$12,500</span></td></tr>
+                  <tr><td>2027-01</td><td><strong>Dominio thebestplanner.app + Cloud</strong></td><td><span class="pill p-orange">Gasto Fijo</span></td><td>$0</td><td>$120</td><td><span class="pill p-red">-$120</span></td></tr>
+                  <tr><td>2027-01</td><td><strong>Campañas de Lanzamiento (Meta/Etsy)</strong></td><td><span class="pill p-blue">Marketing</span></td><td>$0</td><td>$1,400</td><td><span class="pill p-red">-$1,400</span></td></tr>
+                  <tr><td>2027-02</td><td><strong>Licencias Corporativas Teams (10 usuarios)</strong></td><td><span class="pill p-green">Ingreso</span></td><td>$4,950</td><td>$0</td><td><span class="pill p-green">+$4,950</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-2">
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_subs" src="assets/notion_hd/icons/cobalt/db_subs.png" alt=""><span>16 · Suscripciones Recurrentes</span></div>
+                <span class="db-meta">COSTO ANUALIZADO 2.0</span>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Servicio</th><th>Ciclo</th><th>Costo</th><th>Anualizado (2.0)</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>thebestplanner.app</strong></td><td>Anual</td><td>$30</td><td><span class="pill p-blue">$30/año</span></td></tr>
+                    <tr><td><strong>Cloud Run + Firebase</strong></td><td>Mensual</td><td>$12</td><td><span class="pill p-blue">$144/año</span></td></tr>
+                    <tr><td><strong>Suite IA / Creatividad</strong></td><td>Mensual</td><td>$20</td><td><span class="pill p-blue">$240/año</span></td></tr>
+                    <tr><td><strong>Notion Personal</strong></td><td>Anual</td><td>$0</td><td><span class="pill p-green">$0/año</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="db-block">
+              <div class="db-head">
+                <div class="db-title"><img class="ico-dyn" data-icon-file="db_crm" src="assets/notion_hd/icons/cobalt/db_crm.png" alt=""><span>17 · CRM &amp; Pipeline Comercial</span></div>
+                <span class="db-meta">PONDERADO 2.0</span>
+              </div>
+              <div class="db-table-wrap">
+                <table class="ndb">
+                  <thead><tr><th>Cliente / Alianza</th><th>Etapa</th><th>Valor</th><th>Ponderado (2.0)</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Grupo Directivo Alpha (10 Eq.)</strong></td><td><span class="pill p-orange">Propuesta</span></td><td>$990</td><td><span class="pill p-green">$644 (65%)</span></td></tr>
+                    <tr><td><strong>Consultora Beta (30 Lic.)</strong></td><td><span class="pill p-blue">Diagnóstico</span></td><td>$3,200</td><td><span class="pill p-blue">$1,440 (45%)</span></td></tr>
+                    <tr><td><strong>Afiliado Europa DE/FR</strong></td><td><span class="pill p-purple">Negociación</span></td><td>$2,400</td><td><span class="pill p-green">$1,800 (75%)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-block">
+            <div class="db-head">
+              <div class="db-title"><img class="ico-dyn" data-icon-file="db_decisions" src="assets/notion_hd/icons/cobalt/db_decisions.png" alt=""><span>18 · Juntas y Decision Journal 90 Días</span></div>
+              <span class="db-meta">FÓRMULA 2.0 · ALERTA AUTOMÁTICA DE CALIBRACIÓN A 90 DÍAS</span>
+            </div>
+            <div class="db-table-wrap">
+              <table class="ndb">
+                <thead><tr><th>Decisión / Junta</th><th>Tipo</th><th>Fecha</th><th>Resultado Esperado</th><th>Estado 90D (Fórmula 2.0)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Arquitectura 5 Hubs + 18 Bases en 7 Temas sin Emojis</strong></td><td><span class="pill p-orange">Decisión</span></td><td>2027-01-04</td><td>Posicionar TheBestPlanner como #1 mundial en Notion</td><td><span class="pill p-blue">En Seguimiento (86d)</span></td></tr>
+                  <tr><td><strong>Lanzar canal directo thebestplanner.app + 8 listados Etsy</strong></td><td><span class="pill p-orange">Decisión</span></td><td>2027-01-05</td><td>Capturar margen directo vía Stripe + tráfico orgánico Etsy</td><td><span class="pill p-blue">En Seguimiento (87d)</span></td></tr>
+                  <tr><td><strong>Junta Semanal de Arranque Q1 2027</strong></td><td><span class="pill p-blue">Junta</span></td><td>2027-01-06</td><td>Alinear conversión, calendario de contenidos y soporte</td><td><span class="pill p-green">Calibrada</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const META = {
+        cobalt: { num: "01", dot: "#426EAE", quote: "«La claridad estratégica convierte el caos diario en progreso compuesto.»", sub: "01 Cobalt Ejecutivo · Azul Profundo, Cobalto & Naranja Acción · 5 Hubs + 18 Bases + 5 Widgets." },
+        midnight: { num: "02", dot: "#1E293B", quote: "«El enfoque profundo es la ventaja silenciosa de quienes construyen lo extraordinario.»", sub: "02 Midnight OLED · Obsidiana Pura & Ámbar Dorado · Cero Fatiga Visual." },
+        blush: { num: "03", dot: "#D96B8C", quote: "«Avanza con calma, diseña tu vida con intención y celebra cada pequeño paso.»", sub: "03 Rosa Pastel Aesthetic · Acuarela Peonías & 12 Tonos Pastel · 5 Hubs + 18 Bases." },
+        beige: { num: "04", dot: "#C27A54", quote: "«Menos ruido, más presencia: el verdadero lujo es ser dueño de tu propio tiempo.»", sub: "04 Aesthetic Beige & Latte · Lino Cálido, Travertino & Terracota Editorial." },
+        rainbow: { num: "05", dot: "#F97316", quote: "«Cada mes es un lienzo nuevo para crear hábitos que transforman tu año.»", sub: "05 Clásico Multicolor · 12 Meses Arcoíris Vibrantes · 5 Hubs + 18 Bases." },
+        paper: { num: "06", dot: "#486659", quote: "«Lo que escribes con intención hoy se convierte en la realidad que vives mañana.»", sub: "06 Papel Algodón & Salvia · Grabado Botánico & Crema Algodón." },
+        moleskine: { num: "07", dot: "#B3261E", quote: "«Las grandes obras nacen en páginas sencillas llenas de constancia diaria.»", sub: "07 Moleskine Clásico · Cuero Negro, Papel Marfil & Listón Carmesí." }
+      };
+      const HUB_INFO = {
+        home: { cover: "cover_hub.jpg", icon: "icon_512.png", isMainIcon: true, kicker: "THEBESTPLANNER 2027 · COMMAND HUB ULTIMATE", title: "TheBestPlanner 2027 · Notion OS Ultimate" },
+        myday: { cover: "cover_myday.jpg", icon: "hub_myday.png", kicker: "HUB 01 · MI DÍA, ENFOQUE Y MODO ADHD (BASES 05–06)", title: "Hub 01 · Mi Día, Enfoque y Modo ADHD" },
+        vision: { cover: "cover_vision.jpg", icon: "hub_vision.png", kicker: "HUB 02 · VISIÓN, PILARES PARA Y 12-WEEK YEAR (BASES 01–04)", title: "Hub 02 · Visión, Pilares y Metas" },
+        brain: { cover: "cover_brain.jpg", icon: "hub_brain.png", kicker: "HUB 03 · SEGUNDO CEREBRO, AI BRIDGE Y BIBLIOTECA (BASES 07–08)", title: "Hub 03 · Segundo Cerebro y Aprendizaje" },
+        wellness: { cover: "cover_wellness.jpg", icon: "hub_wellness.png", kicker: "HUB 04 · BIENESTAR, HÁBITOS XP Y ESTILO DE VIDA (BASES 09–14)", title: "Hub 04 · Bienestar, Hábitos y Estilo de Vida" },
+        business: { cover: "cover_business.jpg", icon: "hub_business.png", kicker: "HUB 05 · RIQUEZA, FINANZAS P&L Y SUITE CEO (BASES 15–18)", title: "Hub 05 · Riqueza, Finanzas y Suite CEO" }
+      };
+
+      const ENERGY_TIPS = {
+        alta: "<strong>Energía Alta (Deep Work):</strong> Bloquea 90 min sin notificaciones y ataca tu Prioridad #1 antes de abrir mensajes.",
+        media: "<strong>Energía Media (Gestión & Ritmo):</strong> Ideal para juntas cortas, seguimiento CRM, revisión de proyectos y responder correos.",
+        baja: "<strong>Energía Baja · Menú de Dopamina Saludable:</strong> Caminata de 10 min sin celular, vaso de agua fría, despejar el escritorio (5 min) o música instrumental."
+      };
+
+      const tasksState = [
+        { id: 1, title: "Activar 'Permitir duplicar como plantilla' en mis 7 temas", done: false, key3: true, project: "Ecosistema Notion OS Ultimate", energy: "Alta", eisen: "Q1 · Hacer Ya", xp: 50 },
+        { id: 2, title: "Registrar dominio thebestplanner.app y activar Stripe Live", done: false, key3: true, project: "Lanzamiento thebestplanner.app + Etsy", energy: "Alta", eisen: "Q1 · Hacer Ya", xp: 50 },
+        { id: 3, title: "Publicar los 8 anuncios individuales en Etsy con screenshots HD", done: false, key3: true, project: "Lanzamiento thebestplanner.app + Etsy", energy: "Media", eisen: "Q2 · Programar", xp: 40 },
+        { id: 4, title: "Bloque de entrenamiento de fuerza 45 min", done: true, key3: false, project: "Plan de Salud & Energía Q1", energy: "Media", eisen: "Q2 · Programar", xp: 30 },
+        { id: 5, title: "Revisión ejecutiva semanal (15 min) y calibración de OKRs", done: true, key3: false, project: "Ecosistema Notion OS Ultimate", energy: "Media", eisen: "Q2 · Programar", xp: 25 },
+        { id: 6, title: "Ordenar escritorio y bandeja de entrada (tarea ligera)", done: false, key3: false, project: "Plan de Salud & Energía Q1", energy: "Baja", eisen: "Q2 · Programar", xp: 15 }
+      ];
+
+      const habitsState = [
+        { day: "Lunes · Sem 01", vals: [true, true, true, true, true, true] },
+        { day: "Martes · Sem 01", vals: [true, true, true, false, true, true] },
+        { day: "Miércoles · Sem 01", vals: [true, false, true, true, true, true] }
+      ];
+      const habitWeights = [25, 20, 10, 15, 15, 15];
+
+      let dumpItems = ["Agendar revisión médica anual sin prisa", "Organizar carpetas de Drive 2027", "Elegir destino escapada familiar Q2"];
+      let currentTheme = (new URLSearchParams(window.location.search).get("theme") || "cobalt").toLowerCase();
+      if (!window.TBP_THEMES[currentTheme]) currentTheme = "cobalt";
+      let currentHub = "home";
+      let taskFilter = "all";
+
+      // Build 7-Theme Pills
+      const pillsEl = document.getElementById("themePills");
+      Object.keys(window.TBP_THEMES).forEach((k) => {
+        const t = window.TBP_THEMES[k];
+        const b = document.createElement("button");
+        b.className = "t-pill" + (k === currentTheme ? " active" : "");
+        b.dataset.theme = k;
+        b.innerHTML = `<span class="t-dot" style="background:${META[k].dot}"></span>${META[k].num} ${t.name.split(" ")[0]}`;
+        b.addEventListener("click", () => setTheme(k));
+        pillsEl.appendChild(b);
+      });
+
+      // Build Mobile Hub Tabs
+      const mobTabs = document.getElementById("mobileHubTabs");
+      [
+        ["home", "Inicio"], ["myday", "01 Mi Día"], ["vision", "02 Visión"],
+        ["brain", "03 Cerebro"], ["wellness", "04 Vida"], ["business", "05 CEO"]
+      ].forEach(([k, lbl]) => {
+        const b = document.createElement("button");
+        b.className = "f-chip" + (k === "home" ? " active" : "");
+        b.dataset.hub = k;
+        b.textContent = lbl;
+        b.addEventListener("click", () => setHub(k));
+        mobTabs.appendChild(b);
+      });
+
+      function updateThemeAssets() {
+        const k = currentTheme;
+        const t = window.TBP_THEMES[k];
+        const m = META[k];
+        const h = HUB_INFO[currentHub];
+
+        window.applyTBPTheme(k);
+        document.querySelectorAll(".t-pill").forEach((el) => el.classList.toggle("active", el.dataset.theme === k));
+
+        document.getElementById("sbIcon").src = `assets/notion_hd/${k}/icon_512.png`;
+        document.getElementById("sbThemeName").textContent = `${m.num} · ${t.name}`;
+        document.getElementById("coverImg").src = `assets/notion_hd/${k}/${h.cover}`;
+        document.getElementById("pageIcon").src = h.isMainIcon ? `assets/notion_hd/${k}/icon_512.png` : `assets/notion_hd/icons/${k}/${h.icon}`;
+        document.getElementById("themeQuote").textContent = m.quote;
+        document.getElementById("themeSubtitle").textContent = m.sub;
+
+        document.querySelectorAll(".ico-dyn").forEach((img) => {
+          const fname = img.getAttribute("data-icon-file");
+          img.src = `assets/notion_hd/icons/${k}/${fname}.png`;
+        });
+        ["vis1", "vis2", "vis3"].forEach((id, i) => {
+          document.getElementById(id).src = `assets/notion_hd/${k}/vision_0${i + 1}.jpg`;
+        });
+        ["myday", "vision", "brain", "wellness", "business"].forEach((hk, i) => {
+          const el = document.getElementById("rib-" + hk);
+          if (el) el.src = `assets/notion_hd/${k}/sec_0${i + 1}_${hk}.png`;
+        });
+
+        // Update all 5 Live Embedded Widgets with the chosen theme!
+        document.getElementById("wClock").src = `widgets/clock.html?theme=${k}`;
+        document.getElementById("wYear").src = `widgets/year-progress.html?theme=${k}`;
+        document.getElementById("wTrack").src = `widgets/daily-tracker.html?theme=${k}`;
+        document.getElementById("wPomo").src = `widgets/pomodoro.html?theme=${k}`;
+        document.getElementById("wOkr").src = `widgets/okr-gauge.html?theme=${k}`;
+
+        // Update Installer CTA links with selected theme
+        const instHref = `notion-installer.html?theme=${k}`;
+        ["installCtaTop", "installCtaSb", "installCtaPage"].forEach((id) => {
+          document.getElementById(id).href = instHref;
+        });
+      }
+
+      function setTheme(k) {
+        currentTheme = k;
+        const url = new URL(window.location.href);
+        url.searchParams.set("theme", k);
+        window.history.replaceState({}, "", url.toString());
+        updateThemeAssets();
+      }
+
+      function setHub(hubKey) {
+        currentHub = hubKey;
+        const h = HUB_INFO[hubKey];
+        document.querySelectorAll(".hub-view").forEach((s) => s.classList.add("hidden"));
+        document.getElementById("view-" + hubKey).classList.remove("hidden");
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.hub === hubKey));
+        document.querySelectorAll("#mobileHubTabs .f-chip").forEach((b) => b.classList.toggle("active", b.dataset.hub === hubKey));
+        document.getElementById("pageKicker").textContent = h.kicker;
+        document.getElementById("pageTitle").textContent = h.title;
+        document.getElementById("coverImg").src = `assets/notion_hd/${currentTheme}/${h.cover}`;
+        document.getElementById("pageIcon").src = h.isMainIcon ? `assets/notion_hd/${currentTheme}/icon_512.png` : `assets/notion_hd/icons/${currentTheme}/${h.icon}`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function recalcXP() {
+        const taskXp = tasksState.filter((t) => t.done).reduce((a, b) => a + b.xp, 0);
+        const habXp = habitsState[0].vals.reduce((a, v, idx) => a + (v ? habitWeights[idx] : 0), 0);
+        const total = taskXp + habXp;
+        document.getElementById("homeXpVal").textContent = `${total} XP`;
+        document.getElementById("homeXpSub").textContent = `Nivel ${Math.max(1, Math.floor(total / 40))} · Tareas + Hábitos sincronizados`;
+      }
+
+      function renderKey3Home() {
+        const box = document.getElementById("key3HomeList");
+        box.innerHTML = "";
+        tasksState.filter((t) => t.key3).forEach((t) => {
+          const label = document.createElement("label");
+          label.className = "todo-item" + (t.done ? " done" : "");
+          label.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""}><span><strong>+${t.xp} XP ·</strong> ${t.title}</span>`;
+          label.querySelector("input").addEventListener("change", (e) => {
+            t.done = e.target.checked;
+            renderKey3Home();
+            renderTasksTable();
+            renderProjectsTable();
+            recalcXP();
+          });
+          box.appendChild(label);
+        });
+      }
+
+      function renderTasksTable() {
+        const tbody = document.getElementById("tasksTableBody");
+        tbody.innerHTML = "";
+        tasksState
+          .filter((t) => taskFilter === "all" || t.energy === taskFilter)
+          .forEach((t) => {
+            const tr = document.createElement("tr");
+            const eClass = t.energy === "Alta" ? "p-orange" : (t.energy === "Media" ? "p-blue" : "p-green");
+            const sem = t.done
+              ? `<span class="pill p-green">HECHO +${t.xp} XP</span>`
+              : (t.key3 ? `<span class="pill p-orange">KEY 3 HOY</span>` : `<span class="pill p-blue">EN TIEMPO</span>`);
+            tr.innerHTML = `
+              <td><input type="checkbox" ${t.done ? "checked" : ""} style="accent-color:var(--accent);width:15px;height:15px;cursor:pointer;"></td>
+              <td style="${t.done ? "text-decoration:line-through;color:var(--muted)" : "font-weight:600"}">${t.title}</td>
+              <td>${t.key3 ? '<span class="pill p-orange">Key 3</span>' : '<span style="color:var(--muted)">—</span>'}</td>
+              <td><span class="rel-chip">${t.project}</span></td>
+              <td><span class="pill ${eClass}">${t.energy}</span></td>
+              <td>${t.eisen}</td>
+              <td class="f-bar">+${t.xp}</td>
+              <td>${sem}</td>
+            `;
+            tr.querySelector("input").addEventListener("change", (e) => {
+              t.done = e.target.checked;
+              renderKey3Home();
+              renderTasksTable();
+              renderProjectsTable();
+              recalcXP();
+            });
+            tbody.appendChild(tr);
+          });
+      }
+
+      function renderProjectsTable() {
+        const defs = [
+          { name: "Ecosistema Notion OS Ultimate", okr: "500 ventas 2027", prio: "P1 Crítico", due: "2027-01-15" },
+          { name: "Lanzamiento thebestplanner.app + Etsy", okr: "500 ventas 2027", prio: "P1 Crítico", due: "2027-01-31" },
+          { name: "Plan de Salud & Energía Q1", okr: "4 entrenos/sem", prio: "P1 Crítico", due: "2027-03-31" }
+        ];
+        const tbody = document.getElementById("projectsTableBody");
+        tbody.innerHTML = "";
+        defs.forEach((p) => {
+          const linked = tasksState.filter((t) => t.project === p.name);
+          const done = linked.filter((t) => t.done).length;
+          const pct = linked.length ? Math.round((done / linked.length) * 100) : 0;
+          const filled = Math.round(pct / 10);
+          const bar = "█".repeat(filled) + "░".repeat(10 - filled);
+          const col = pct >= 80 ? "var(--pill-green)" : (pct >= 40 ? "var(--pill-blue)" : "var(--pill-orange)");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${p.name}</strong></td>
+            <td><span class="rel-chip">${p.okr}</span></td>
+            <td><span class="pill p-red">${p.prio}</span></td>
+            <td class="f-bar" style="color:${col}">${bar} ${pct}% (${done}/${linked.length})</td>
+            <td>${p.due}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderHabitsTable() {
+        const tbody = document.getElementById("habitsTableBody");
+        tbody.innerHTML = "";
+        habitsState.forEach((row, rIdx) => {
+          const score = row.vals.filter(Boolean).length;
+          const pct = Math.round((score / 6) * 100);
+          const xp = row.vals.reduce((a, v, idx) => a + (v ? habitWeights[idx] : 0), 0);
+          const col = score >= 5 ? "var(--pill-green)" : (score >= 3 ? "var(--pill-blue)" : "var(--pill-orange)");
+          const tr = document.createElement("tr");
+          let cells = `<td><strong>${row.day}</strong></td>`;
+          row.vals.forEach((v, cIdx) => {
+            cells += `<td style="text-align:center;"><input type="checkbox" data-r="${rIdx}" data-c="${cIdx}" ${v ? "checked" : ""} style="accent-color:var(--accent);width:15px;height:15px;cursor:pointer;"></td>`;
+          });
+          cells += `<td class="f-bar" style="color:${col}">${"●".repeat(score)}${"○".repeat(6 - score)} ${pct}%</td><td class="f-bar">+${xp} XP</td>`;
+          tr.innerHTML = cells;
+          tr.querySelectorAll("input").forEach((inp) => {
+            inp.addEventListener("change", (e) => {
+              const r = Number(e.target.dataset.r);
+              const c = Number(e.target.dataset.c);
+              habitsState[r].vals[c] = e.target.checked;
+              renderHabitsTable();
+              recalcXP();
+            });
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderDump() {
+        const box = document.getElementById("dumpList");
+        box.innerHTML = "";
+        dumpItems.forEach((txt, idx) => {
+          const label = document.createElement("label");
+          label.className = "todo-item";
+          label.innerHTML = `<input type="checkbox"><span>${txt}</span>`;
+          label.querySelector("input").addEventListener("change", (e) => {
+            label.classList.toggle("done", e.target.checked);
+          });
+          box.appendChild(label);
+        });
+      }
+
+      // Wire events
+      document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => setHub(b.dataset.hub)));
+      document.querySelectorAll(".hub-link-btn").forEach((b) => b.addEventListener("click", () => setHub(b.dataset.jump)));
+      document.querySelectorAll(".e-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".e-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById("energyTip").innerHTML = ENERGY_TIPS[b.dataset.energy];
+      }));
+      document.querySelectorAll("#taskEnergyFilter .f-chip").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("#taskEnergyFilter .f-chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        taskFilter = b.dataset.f;
+        renderTasksTable();
+      }));
+      document.getElementById("dumpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("dumpInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        dumpItems.unshift(val);
+        inp.value = "";
+        renderDump();
+      });
+      document.getElementById("copyBridgeBtn").addEventListener("click", () => {
+        const txt = document.getElementById("bridgePrompt").textContent;
+        navigator.clipboard?.writeText(txt);
+        const btn = document.getElementById("copyBridgeBtn");
+        btn.textContent = "Prompt copiado al portapapeles";
+        setTimeout(() => { btn.innerHTML = '<span data-icon="copy"></span> Copiar Prompt AI Bridge'; window.hydrateTBPIcons?.(); }, 1800);
+      });
+
+      // Boot
+      updateThemeAssets();
+      renderKey3Home();
+      renderTasksTable();
+      renderProjectsTable();
+      renderHabitsTable();
+      renderDump();
+      recalcXP();
+    })();
+  </script>
+</body>
+</html>
