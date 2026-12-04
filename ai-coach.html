@@ -291,6 +291,11 @@
       .card { padding: 16px; }
       .lang-btn { padding: 4px 6px; font-size: 10.5px; }
     }
+  
+    .tbp-logo { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; flex-shrink: 0; }
+    .tbp-ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+    .brand-bar-mini { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }
+
   </style>
 </head>
 <body>
@@ -310,7 +315,7 @@
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="it">IT</button>
         </div>
-        <button type="button" class="theme-btn" id="themeToggle">🌙 <span data-t="theme_dark">Modo OLED</span></button>
+        <button type="button" class="theme-btn" id="themeToggle"><span data-icon="moon"></span><span data-t="theme_dark">Modo OLED</span></button>
       </div>
     </div>
   </header>
@@ -327,9 +332,9 @@
     </section>
 
     <nav class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="breakdown" data-t="tab_1">✨ 1. Desglose IA y Calendario</button>
-      <button type="button" class="tab-btn" data-tab="focus" data-t="tab_2">🎯 2. Enfoque Diario + Temporizador + Reinicio</button>
-      <button type="button" class="tab-btn" data-tab="bridge" data-t="tab_3">🔗 3. Puente Calendarios, Foto-a-Tareas y M365</button>
+      <button type="button" class="tab-btn active" data-tab="breakdown" data-t="tab_1">1. Desglose IA y Calendario</button>
+      <button type="button" class="tab-btn" data-tab="focus" data-t="tab_2">2. Enfoque Diario + Temporizador + Reinicio</button>
+      <button type="button" class="tab-btn" data-tab="bridge" data-t="tab_3">3. Puente Calendarios, Foto-a-Tareas y M365</button>
     </nav>
 
     <!-- TAB 1: AI GOAL BREAKDOWN & TRIPLE CALENDAR EXPORT -->
@@ -366,12 +371,12 @@
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" id="generateBtn" data-t="btn_gen">✨ Generar Pasos con Colchón 2 Días</button>
-            <button type="button" class="btn btn-outline" id="copyPromptBtn" data-t="btn_prompt">📋 Copiar Prompt IA</button>
+            <button type="button" class="btn btn-primary" id="generateBtn" data-t="btn_gen">Generar Pasos con Colchón 2 Días</button>
+            <button type="button" class="btn btn-outline" id="copyPromptBtn" data-t="btn_prompt">Copiar Prompt IA</button>
           </div>
 
           <details class="byok">
-            <summary data-t="byok_sum">⚙️ Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)</summary>
+            <summary data-t="byok_sum">Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)</summary>
             <div style="display:grid;gap:8px;">
               <select id="apiProvider">
                 <option value="local" data-t="byok_local">Motor Inteligente Local (Instantáneo · $0 · Sin clave)</option>
@@ -392,8 +397,8 @@
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
 
           <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
-            <button type="button" class="btn btn-navy btn-sm" id="exportIcsBtn" data-t="btn_ics">📅 Descargar .ics (Apple · Outlook · Google)</button>
-            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn" data-t="btn_csv">📊 Exportar CSV (Notion · Excel · Planner)</button>
+            <button type="button" class="btn btn-navy btn-sm" id="exportIcsBtn"><span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span><span data-t="btn_ics">Descargar .ics (Apple · Outlook · Google)</span></button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn"><span data-logo="notion"></span><span data-logo="excel"></span><span data-logo="planner"></span><span data-t="btn_csv">Exportar CSV (Notion · Excel · Planner)</span></button>
           </div>
 
           <div class="steps-list" id="stepsList"></div>
@@ -427,9 +432,9 @@
             </div>
 
             <div class="btn-row" style="justify-content:center;">
-              <button type="button" class="btn btn-primary" id="timerStartBtn" data-t="t_start">▶ Iniciar</button>
-              <button type="button" class="btn btn-outline" id="timerPauseBtn" data-t="t_pause">⏸ Pausa</button>
-              <button type="button" class="btn btn-outline" id="timerResetBtn" data-t="t_reset">↺ Reiniciar</button>
+              <button type="button" class="btn btn-primary" id="timerStartBtn" data-t="t_start">Iniciar</button>
+              <button type="button" class="btn btn-outline" id="timerPauseBtn" data-t="t_pause">Pausa</button>
+              <button type="button" class="btn btn-outline" id="timerResetBtn" data-t="t_reset">Reiniciar</button>
             </div>
           </div>
         </div>
@@ -456,7 +461,7 @@
 
           <div class="reset-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-              <strong style="color:var(--navy);font-family:'Montserrat',sans-serif;font-size:13.5px;" data-t="reset_title">🧡 Reinicio Hoy · Cero Culpa (Brain Dump)</strong>
+              <strong style="color:var(--navy);font-family:'Montserrat',sans-serif;font-size:13.5px;" data-t="reset_title">Reinicio Hoy · Cero Culpa (Brain Dump)</strong>
               <button type="button" class="btn btn-primary btn-sm" id="restartTodayBtn" data-t="btn_restart">Reiniciar día con calma</button>
             </div>
             <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);" data-t="reset_sub">
@@ -493,7 +498,7 @@
             <p data-t="b2_d">Toma foto o captura de cualquier hoja escrita a mano con Apple Pencil y pega este prompt en ChatGPT, Claude, Gemini o Copilot.</p>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" id="copyOcrPromptBtn" data-t="b2_btn">📋 Copiar Prompt Foto → Tareas</button>
+            <button type="button" class="btn btn-primary btn-sm" id="copyOcrPromptBtn" data-t="b2_btn">Copiar Prompt Foto → Tareas</button>
           </div>
         </div>
 
@@ -513,6 +518,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="icons.js?v=6"></script>
   <script>
     const DICT = {
       es: {
@@ -520,24 +526,24 @@
         kicker: "COMPAÑERO INTELIGENTE · SIN SUSCRIPCIÓN · TRIPLE CALENDARIO",
         title: "De la idea al calendario.<br /><em>En pasos de 25 minutos.</em>",
         sub: "Escribe cualquier proyecto grande, minuta o pendiente. Lo dividimos en pasos concretos terminando 2 días antes de tu fecha límite y lo enviamos en 1 clic a Google Calendar, Microsoft Outlook, Apple Calendar, Notion o Excel.",
-        tab_1: "✨ 1. Desglose IA y Calendario",
-        tab_2: "🎯 2. Enfoque Diario + Temporizador + Reinicio",
-        tab_3: "🔗 3. Puente Calendarios, Foto-a-Tareas y M365",
+        tab_1: "1. Desglose IA y Calendario",
+        tab_2: "2. Enfoque Diario + Temporizador + Reinicio",
+        tab_3: "3. Puente Calendarios, Foto-a-Tareas y M365",
         in_title: "Tu Meta, Proyecto o Notas",
         in_lbl: "¿Qué quieres terminar sin estrés?",
         lbl_deadline: "Fecha Límite", lbl_energy: "Energía Hoy", lbl_block: "Bloques",
         en_high: "Alta (Foco profundo)", en_med: "Media (Ritmo constante)", en_low: "Baja (Pasos ligeros)",
-        btn_gen: "✨ Generar Pasos con Colchón 2 Días",
-        btn_prompt: "📋 Copiar Prompt IA",
-        byok_sum: "⚙️ Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)",
+        btn_gen: "Generar Pasos con Colchón 2 Días",
+        btn_prompt: "Copiar Prompt IA",
+        byok_sum: "Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)",
         byok_local: "Motor Inteligente Local (Instantáneo · $0 · Sin clave)",
         out_title: "Plan Listo para tu Calendario",
-        btn_ics: "📅 Descargar .ics (Apple · Outlook · Google)",
-        btn_csv: "📊 Exportar CSV (Notion · Excel · Planner)",
+        btn_ics: "Descargar .ics (Apple · Outlook · Google)",
+        btn_csv: "Exportar CSV (Notion · Excel · Planner)",
         timer_title: "Temporizador Deep Work",
-        t_start: "▶ Iniciar", t_pause: "⏸ Pausa", t_reset: "↺ Reiniciar",
+        t_start: "Iniciar", t_pause: "Pausa", t_reset: "Reiniciar",
         k3_title: "Daily Key 3 · Tus 3 Prioridades de Hoy",
-        reset_title: "🧡 Reinicio Hoy · Cero Culpa (Brain Dump)",
+        reset_title: "Reinicio Hoy · Cero Culpa (Brain Dump)",
         btn_restart: "Reiniciar día con calma",
         reset_sub: "¿Te atrasaste o tienes demasiadas ideas abiertas? Vacía tu mente aquí abajo (una línea por pendiente) y conviértelo en un plan limpio en 1 clic.",
         btn_dump_plan: "→ Convertir en Plan y Calendario",
@@ -545,7 +551,7 @@
         b1_d: "Crea eventos directos en tus tres calendarios o descarga el paquete anual .ics con rituales ejecutivos 2027.",
         b2_t: "De tu iPad a Notion y Calendar",
         b2_d: "Toma foto o captura de cualquier hoja escrita a mano con Apple Pencil y pega este prompt en ChatGPT, Claude, Gemini o Copilot.",
-        b2_btn: "📋 Copiar Prompt Foto → Tareas",
+        b2_btn: "Copiar Prompt Foto → Tareas",
         b3_t: "Excel PMO, OneNote y Notion",
         b3_d: "Usa el botón Exportar CSV en la pestaña 1 para cargar tu plan directo en Notion OS, Excel Gantt/Kanban o Microsoft Planner.",
         b3_btn: "← Ver Suite Completa 2027",
@@ -573,24 +579,24 @@
         kicker: "SMART COMPANION · ZERO SUBSCRIPTION · TRIPLE CALENDAR",
         title: "From big goal to calendar.<br /><em>In calm 25-minute steps.</em>",
         sub: "Drop any overwhelming goal, brief, or messy meeting notes. We break it into timed micro-steps finishing 2 days early — with 1-click export to Google Calendar, Microsoft Outlook, Apple Calendar, Notion & Excel.",
-        tab_1: "✨ 1. AI Breakdown & Calendar",
-        tab_2: "🎯 2. Daily Key 3 + Focus Timer + Reset",
-        tab_3: "🔗 3. Calendar Bridge, Photo-to-Tasks & M365",
+        tab_1: "1. AI Breakdown & Calendar",
+        tab_2: "2. Daily Key 3 + Focus Timer + Reset",
+        tab_3: "3. Calendar Bridge, Photo-to-Tasks & M365",
         in_title: "Your Goal, Brief or Notes",
         in_lbl: "What do you want to finish without overwhelm?",
         lbl_deadline: "Target Deadline", lbl_energy: "Today's Energy", lbl_block: "Step Length",
         en_high: "High (Deep Focus)", en_med: "Medium (Steady Pace)", en_low: "Low (Gentle Steps)",
-        btn_gen: "✨ Break Into Steps (2-Day Buffer)",
-        btn_prompt: "📋 Copy AI Prompt",
-        byok_sum: "⚙️ Optional: Connect your own OpenAI or Gemini API key (100% local in browser)",
+        btn_gen: "Break Into Steps (2-Day Buffer)",
+        btn_prompt: "Copy AI Prompt",
+        byok_sum: "Optional: Connect your own OpenAI or Gemini API key (100% local in browser)",
         byok_local: "Local Smart Engine (Instant · $0 · No API key)",
         out_title: "Calendar-Ready Action Plan",
-        btn_ics: "📅 Download .ics (Apple · Outlook · Google)",
-        btn_csv: "📊 Export CSV (Notion · Excel · Planner)",
+        btn_ics: "Download .ics (Apple · Outlook · Google)",
+        btn_csv: "Export CSV (Notion · Excel · Planner)",
         timer_title: "Deep Work Focus Timer",
-        t_start: "▶ Start", t_pause: "⏸ Pause", t_reset: "↺ Reset",
+        t_start: "Start", t_pause: "Pause", t_reset: "Reset",
         k3_title: "Daily Key 3 · Non-Negotiable Priorities",
-        reset_title: "🧡 Restart Today · Zero Guilt (Brain Dump)",
+        reset_title: "Restart Today · Zero Guilt (Brain Dump)",
         btn_restart: "Calm Reset Today",
         reset_sub: "Fell behind or overloaded? Empty your head below (one line per item) and turn it into a clean calendar plan in 1 click.",
         btn_dump_plan: "→ Turn Into Calendar Plan",
@@ -598,7 +604,7 @@
         b1_d: "Jump straight into all three calendars or download your full 2027 .ics ritual packs.",
         b2_t: "iPad Handwriting to Notion & Calendar",
         b2_d: "Snap a photo of any handwritten planner page and paste this prompt into ChatGPT, Claude, Gemini or Copilot.",
-        b2_btn: "📋 Copy Photo → Tasks Prompt",
+        b2_btn: "Copy Photo → Tasks Prompt",
         b3_t: "Excel PMO, OneNote & Notion",
         b3_d: "Use Export CSV in Tab 1 to import your steps straight into Notion OS, Excel Gantt/Kanban or Microsoft Planner.",
         b3_btn: "← View Full 2027 Suite",
@@ -626,20 +632,20 @@
         kicker: "SMARTER BEGLEITER · KEIN ABO · DREIFACH-KALENDER",
         title: "Vom Ziel in den Kalender.<br /><em>In ruhigen 25-Min-Schritten.</em>",
         sub: "Gib jedes große Ziel oder Notizen ein. Wir zerlegen es in klare Blöcke mit 2 Tagen Puffer und exportieren per 1-Klick zu Google, Outlook, Apple, Notion & Excel.",
-        tab_1: "✨ 1. KI-Planung & Kalender", tab_2: "🎯 2. Fokus-Timer + Key 3 + Neustart", tab_3: "🔗 3. Kalender & Foto-zu-Aufgaben",
+        tab_1: "1. KI-Planung & Kalender", tab_2: "2. Fokus-Timer + Key 3 + Neustart", tab_3: "3. Kalender & Foto-zu-Aufgaben",
         in_title: "Dein Ziel oder Notizen", in_lbl: "Was möchtest du stressfrei abschließen?",
         lbl_deadline: "Zieldatum", lbl_energy: "Energie heute", lbl_block: "Blocklänge",
         en_high: "Hoch (Deep Work)", en_med: "Mittel (Konstant)", en_low: "Niedrig (Leicht)",
-        btn_gen: "✨ Schritte mit 2-Tage-Puffer erstellen", btn_prompt: "📋 KI-Prompt kopieren",
-        byok_sum: "⚙️ Optional: Eigenen OpenAI/Gemini Key nutzen (lokal im Browser)", byok_local: "Lokale Engine (Sofort · 0€)",
-        out_title: "Kalenderfertiger Aktionsplan", btn_ics: "📅 .ics laden (Apple · Outlook · Google)", btn_csv: "📊 CSV Export (Notion · Excel)",
-        timer_title: "Deep-Work-Timer", t_start: "▶ Start", t_pause: "⏸ Pause", t_reset: "↺ Reset",
-        k3_title: "Daily Key 3 · Deine 3 Top-Prioritäten", reset_title: "🧡 Heute neu starten · Ohne Schuldgefühl",
+        btn_gen: "Schritte mit 2-Tage-Puffer erstellen", btn_prompt: "KI-Prompt kopieren",
+        byok_sum: "Optional: Eigenen OpenAI/Gemini Key nutzen (lokal im Browser)", byok_local: "Lokale Engine (Sofort · 0€)",
+        out_title: "Kalenderfertiger Aktionsplan", btn_ics: ".ics laden (Apple · Outlook · Google)", btn_csv: "CSV Export (Notion · Excel)",
+        timer_title: "Deep-Work-Timer", t_start: "Start", t_pause: "Pause", t_reset: "Reset",
+        k3_title: "Daily Key 3 · Deine 3 Top-Prioritäten", reset_title: "Heute neu starten · Ohne Schuldgefühl",
         btn_restart: "Ruhiger Neustart", reset_sub: "Kopf freimachen — eine Zeile pro Gedanke, dann per 1-Klick in deinen Plan umwandeln.",
         btn_dump_plan: "→ In Kalenderplan umwandeln",
         b1_t: "Google, Outlook & Apple", b1_d: "Direkte Termine in allen drei Kalendern oder 2027 .ics Pakete.",
         b2_t: "Handschrift zu Aufgaben", b2_d: "Fotografiere deine iPad-Seite und füge diesen Prompt in ChatGPT, Claude oder Copilot ein.",
-        b2_btn: "📋 Foto → Aufgaben Prompt", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importiere deinen CSV-Plan direkt in Notion, Excel Gantt oder Microsoft Planner.", b3_btn: "← Zur 2027 Suite",
+        b2_btn: "Foto → Aufgaben Prompt", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importiere deinen CSV-Plan direkt in Notion, Excel Gantt oder Microsoft Planner.", b3_btn: "← Zur 2027 Suite",
         buffer_lbl: "✓ 2 Tage Puffer vor der Deadline",
         presets: ["Q2-Kampagne & Kundenangebot fertigstellen", "Quartalsbericht & Budget 2027 vorbereiten", "Woche in 90 Minuten neu strukturieren"],
         steps_tpl: [
@@ -656,20 +662,20 @@
         kicker: "ASSISTENTE INTELIGENTE · SEM ASSINATURA · TRIPLO CALENDÁRIO",
         title: "Da meta ao calendário.<br /><em>Em blocos de 25 minutos.</em>",
         sub: "Escreva qualquer projeto ou ata. Dividimos em passos objetivos com 2 dias de folga e exportamos em 1 clique para Google, Outlook, Apple, Notion e Excel.",
-        tab_1: "✨ 1. Plano IA e Calendário", tab_2: "🎯 2. Key 3 + Timer + Recomeço", tab_3: "🔗 3. Calendários e Foto-para-Tarefas",
+        tab_1: "1. Plano IA e Calendário", tab_2: "2. Key 3 + Timer + Recomeço", tab_3: "3. Calendários e Foto-para-Tarefas",
         in_title: "Sua Meta ou Notas", in_lbl: "O que você quer concluir sem estresse?",
         lbl_deadline: "Prazo Final", lbl_energy: "Energia Hoje", lbl_block: "Blocos",
         en_high: "Alta (Foco profundo)", en_med: "Média (Ritmo constante)", en_low: "Baixa (Passos leves)",
-        btn_gen: "✨ Gerar Passos (2 Dias de Folga)", btn_prompt: "📋 Copiar Prompt IA",
-        byok_sum: "⚙️ Opcional: Conectar chave OpenAI/Gemini (100% local)", byok_local: "Motor Local (Instantâneo · Grátis)",
-        out_title: "Plano Pronto para Calendário", btn_ics: "📅 Baixar .ics (Apple · Outlook · Google)", btn_csv: "📊 Exportar CSV (Notion · Excel)",
-        timer_title: "Temporizador Deep Work", t_start: "▶ Iniciar", t_pause: "⏸ Pausar", t_reset: "↺ Zerar",
-        k3_title: "Daily Key 3 · 3 Prioridades de Hoje", reset_title: "🧡 Recomeçar Hoje · Zero Culpa",
+        btn_gen: "Gerar Passos (2 Dias de Folga)", btn_prompt: "Copiar Prompt IA",
+        byok_sum: "Opcional: Conectar chave OpenAI/Gemini (100% local)", byok_local: "Motor Local (Instantâneo · Grátis)",
+        out_title: "Plano Pronto para Calendário", btn_ics: "Baixar .ics (Apple · Outlook · Google)", btn_csv: "Exportar CSV (Notion · Excel)",
+        timer_title: "Temporizador Deep Work", t_start: "Iniciar", t_pause: "Pausar", t_reset: "Zerar",
+        k3_title: "Daily Key 3 · 3 Prioridades de Hoje", reset_title: "Recomeçar Hoje · Zero Culpa",
         btn_restart: "Recomeço Calmo", reset_sub: "Esvazie a mente abaixo (uma linha por item) e transforme em plano limpo em 1 clique.",
         btn_dump_plan: "→ Transformar em Plano",
         b1_t: "Google, Outlook e Apple", b1_d: "Crie eventos diretos nos três calendários ou baixe os pacotes .ics 2027.",
         b2_t: "Foto do iPad para Tarefas", b2_d: "Fotografe sua página manuscrita e cole este prompt no ChatGPT, Claude ou Copilot.",
-        b2_btn: "📋 Copiar Prompt Foto → Tarefas", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importe o CSV no Notion OS, Excel Gantt/Kanban ou Microsoft Planner.", b3_btn: "← Ver Suíte 2027",
+        b2_btn: "Copiar Prompt Foto → Tarefas", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importe o CSV no Notion OS, Excel Gantt/Kanban ou Microsoft Planner.", b3_btn: "← Ver Suíte 2027",
         buffer_lbl: "✓ Conclui 2 dias antes do prazo",
         presets: ["Lançar campanha comercial Q2 e proposta VIP", "Preparar apresentação de diretoria e orçamento 2027", "Organizar pendências e semana em 90 min"],
         steps_tpl: [
@@ -686,20 +692,20 @@
         kicker: "COMPAGNON INTELLIGENT · SANS ABONNEMENT · TRIPLE CALENDRIER",
         title: "De l'idée au calendrier.<br /><em>En blocs de 25 minutes.</em>",
         sub: "Saisissez un projet ou des notes. Nous le découpons en étapes claires avec 2 jours d'avance et exportons en 1 clic vers Google, Outlook, Apple, Notion et Excel.",
-        tab_1: "✨ 1. Plan IA & Calendrier", tab_2: "🎯 2. Key 3 + Minuteur + Reset", tab_3: "🔗 3. Calendriers & Photo-vers-Tâches",
+        tab_1: "1. Plan IA & Calendrier", tab_2: "2. Key 3 + Minuteur + Reset", tab_3: "3. Calendriers & Photo-vers-Tâches",
         in_title: "Votre Objectif ou Notes", in_lbl: "Que souhaitez-vous terminer sereinement ?",
         lbl_deadline: "Échéance", lbl_energy: "Énergie", lbl_block: "Durée",
         en_high: "Haute (Deep Work)", en_med: "Moyenne (Régulier)", en_low: "Basse (Pas doux)",
-        btn_gen: "✨ Générer le Plan (2 Jours d'Avance)", btn_prompt: "📋 Copier Prompt IA",
-        byok_sum: "⚙️ Optionnel : Votre clé OpenAI/Gemini (100% locale)", byok_local: "Moteur Local (Instantané · Gratuit)",
-        out_title: "Plan Prêt pour Calendrier", btn_ics: "📅 Télécharger .ics (Apple · Outlook · Google)", btn_csv: "📊 Exporter CSV (Notion · Excel)",
-        timer_title: "Minuteur Deep Work", t_start: "▶ Démarrer", t_pause: "⏸ Pause", t_reset: "↺ Réinitialiser",
-        k3_title: "Daily Key 3 · 3 Priorités du Jour", reset_title: "🧡 Repartir Aujourd'hui · Zéro Culpabilité",
+        btn_gen: "Générer le Plan (2 Jours d'Avance)", btn_prompt: "Copier Prompt IA",
+        byok_sum: "Optionnel : Votre clé OpenAI/Gemini (100% locale)", byok_local: "Moteur Local (Instantané · Gratuit)",
+        out_title: "Plan Prêt pour Calendrier", btn_ics: "Télécharger .ics (Apple · Outlook · Google)", btn_csv: "Exporter CSV (Notion · Excel)",
+        timer_title: "Minuteur Deep Work", t_start: "Démarrer", t_pause: "Pause", t_reset: "Réinitialiser",
+        k3_title: "Daily Key 3 · 3 Priorités du Jour", reset_title: "Repartir Aujourd'hui · Zéro Culpabilité",
         btn_restart: "Reset Serein", reset_sub: "Videz votre esprit ci-dessous (une ligne par tâche) puis convertissez-le en plan en 1 clic.",
         btn_dump_plan: "→ Convertir en Plan",
         b1_t: "Google, Outlook & Apple", b1_d: "Créez vos blocs dans les trois calendriers ou importez les fichiers .ics 2027.",
         b2_t: "Photo iPad vers Tâches", b2_d: "Photographiez votre page manuscrite et collez ce prompt dans ChatGPT, Claude ou Copilot.",
-        b2_btn: "📋 Copier Prompt Photo → Tâches", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importez le CSV dans Notion OS, Excel Gantt ou Microsoft Planner.", b3_btn: "← Voir la Suite 2027",
+        b2_btn: "Copier Prompt Photo → Tâches", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importez le CSV dans Notion OS, Excel Gantt ou Microsoft Planner.", b3_btn: "← Voir la Suite 2027",
         buffer_lbl: "✓ Marge de 2 jours avant l'échéance",
         presets: ["Lancer la campagne Q2 et la proposition client", "Préparer le comité de direction et le budget 2027", "Réorganiser ma semaine en 90 minutes"],
         steps_tpl: [
@@ -716,20 +722,20 @@
         kicker: "ASSISTENTE INTELLIGENTE · ZERO ABBONAMENTI · TRIPLO CALENDARIO",
         title: "Dall'idea al calendario.<br /><em>In blocchi da 25 minuti.</em>",
         sub: "Scrivi un progetto o appunti. Lo dividiamo in micro-passi finendo 2 giorni prima della scadenza con export 1-clic su Google, Outlook, Apple, Notion ed Excel.",
-        tab_1: "✨ 1. Piano IA e Calendario", tab_2: "🎯 2. Key 3 + Timer + Reset", tab_3: "🔗 3. Calendari e Foto-in-Task",
+        tab_1: "1. Piano IA e Calendario", tab_2: "2. Key 3 + Timer + Reset", tab_3: "3. Calendari e Foto-in-Task",
         in_title: "Il Tuo Obiettivo o Note", in_lbl: "Cosa vuoi completare senza stress?",
         lbl_deadline: "Scadenza", lbl_energy: "Energia", lbl_block: "Blocchi",
         en_high: "Alta (Deep Work)", en_med: "Media (Costante)", en_low: "Bassa (Passi leggeri)",
-        btn_gen: "✨ Genera Passi (2 Giorni di Margine)", btn_prompt: "📋 Copia Prompt IA",
-        byok_sum: "⚙️ Opzionale: Collega chiave OpenAI/Gemini (locale)", byok_local: "Motore Locale (Istantaneo · Gratis)",
-        out_title: "Piano Pronto per Calendario", btn_ics: "📅 Scarica .ics (Apple · Outlook · Google)", btn_csv: "📊 Esporta CSV (Notion · Excel)",
-        timer_title: "Timer Deep Work", t_start: "▶ Avvia", t_pause: "⏸ Pausa", t_reset: "↺ Reset",
-        k3_title: "Daily Key 3 · 3 Priorità di Oggi", reset_title: "🧡 Riparti Oggi · Zero Sensi di Colpa",
+        btn_gen: "Genera Passi (2 Giorni di Margine)", btn_prompt: "Copia Prompt IA",
+        byok_sum: "Opzionale: Collega chiave OpenAI/Gemini (locale)", byok_local: "Motore Locale (Istantaneo · Gratis)",
+        out_title: "Piano Pronto per Calendario", btn_ics: "Scarica .ics (Apple · Outlook · Google)", btn_csv: "Esporta CSV (Notion · Excel)",
+        timer_title: "Timer Deep Work", t_start: "Avvia", t_pause: "Pausa", t_reset: "Reset",
+        k3_title: "Daily Key 3 · 3 Priorità di Oggi", reset_title: "Riparti Oggi · Zero Sensi di Colpa",
         btn_restart: "Reset Sereno", reset_sub: "Svuota la mente qui sotto (una riga per idea) e trasformala in un piano in 1 clic.",
         btn_dump_plan: "→ Converti in Piano",
         b1_t: "Google, Outlook e Apple", b1_d: "Crea blocchi diretti nei tre calendari o scarica i pacchetti .ics 2027.",
         b2_t: "Foto iPad in Task", b2_d: "Scatta una foto alla tua pagina scritta a mano e incolla questo prompt in ChatGPT, Claude o Copilot.",
-        b2_btn: "📋 Copia Prompt Foto → Task", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importa il CSV in Notion OS, Excel Gantt o Microsoft Planner.", b3_btn: "← Vedi Suite 2027",
+        b2_btn: "Copia Prompt Foto → Task", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importa il CSV in Notion OS, Excel Gantt o Microsoft Planner.", b3_btn: "← Vedi Suite 2027",
         buffer_lbl: "✓ Finisce 2 giorni prima della scadenza",
         presets: ["Lanciare campagna Q2 e proposta clienti", "Preparare presentazione board e budget 2027", "Riordinare la settimana in 90 minuti"],
         steps_tpl: [
@@ -779,7 +785,7 @@
       document.documentElement.setAttribute("data-theme", t);
       localStorage.setItem("tbp_coach_theme", t);
       const d = DICT[state.lang] || DICT.es;
-      $("#themeToggle").innerHTML = t === "dark" ? `☀️ <span>${d.theme_light}</span>` : `🌙 <span>${d.theme_dark}</span>`;
+      $("#themeToggle").innerHTML = (t === "dark" ? (window.TBP_ICONS?.sun || "") : (window.TBP_ICONS?.moon || "")) + ` <span>${t === "dark" ? d.theme_light : d.theme_dark}</span>`;
     }
 
     function applyLang(lang) {

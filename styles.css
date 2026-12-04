@@ -1582,3 +1582,90 @@ a {
 @media (max-width: 640px) {
   .styles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- BESPOKE PLATFORM BRAND LOGOS & ARCHITECTURAL SVG ICONS ---------- */
+.brand-logos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 37, 64, 0.11);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(13, 37, 64, 0.04);
+}
+.tbp-logo { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+.tbp-logo-wide { width: 54px; height: 22px; display: block; }
+.tbp-ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+
+/* ---------- STRIPE CHECKOUT MODAL ENHANCEMENTS ---------- */
+.stripe-box {
+  background: #f8fafc;
+  border: 1.5px solid rgba(99, 91, 255, 0.25);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stripe-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stripe-sec-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+}
+.stripe-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ink);
+  outline: none;
+}
+.stripe-input:focus { border-color: #635bff; }
+.stripe-pay-btn { width: 100%; text-align: left; }
+.stripe-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.45;
+}
+.brand-badge-sq {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-badge-sq .tbp-logo { width: 24px; height: 24px; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--orange); }
+

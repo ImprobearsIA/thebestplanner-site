@@ -251,6 +251,22 @@
       .btn-dl { width: 100%; }
       .lang-btn { padding: 4px 6px; font-size: 10.5px; }
     }
+  
+    .tbp-logo { width: 18px; height: 18px; display: block; flex-shrink: 0; }
+    .tbp-ico { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+    .dev-logos { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .dev-logos .tbp-logo { width: 20px; height: 20px; }
+    .dev-btn.active .dev-logos { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); }
+    .card-brand-row { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .card-brand-row .tbp-logo { width: 15px; height: 15px; }
+    .stripe-verified-banner {
+      display: none; margin-bottom: 18px; padding: 14px 18px; border-radius: 16px;
+      background: var(--ok-soft); border: 1.5px solid var(--ok); color: var(--navy);
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 13.5px; font-weight: 700;
+    }
+    .stripe-verified-banner.show { display: flex; }
+
   </style>
 </head>
 <body>
@@ -270,12 +286,13 @@
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="it">IT</button>
         </div>
-        <button type="button" class="theme-btn" id="themeToggle">🌙 <span data-t="theme_dark">Modo OLED</span></button>
+        <button type="button" class="theme-btn" id="themeToggle"><span data-icon="moon"></span><span data-t="theme_dark">Modo OLED</span></button>
       </div>
     </div>
   </header>
 
   <main class="wrap" id="top">
+    <div id="stripeVerifiedBanner" class="stripe-verified-banner"><span id="stripeVerifiedText"></span><span class="time-badge" id="stripeFolioBadge"></span></div>
     <!-- WELCOME + CHECKLIST PROGRESS -->
     <section class="welcome-card">
       <div>
@@ -304,27 +321,27 @@
     <!-- DEVICE SELECTOR -->
     <nav class="device-nav" role="tablist" aria-label="Elegir dispositivo">
       <button type="button" class="dev-btn active" data-tab="ipad">
-        <span class="dev-icon">📱</span>
+        <span class="dev-logos"><span data-logo="apple"></span><span data-logo="goodnotes"></span><span data-logo="remarkable"></span></span>
         <span class="dev-title" data-t="nav_ipad">iPad y Tablet</span>
         <span class="dev-sub" data-t="nav_ipad_s">GoodNotes · Notability · Paper Pro</span>
       </button>
       <button type="button" class="dev-btn" data-tab="phone">
-        <span class="dev-icon">📲</span>
+        <span class="dev-logos"><span data-icon="phone"></span><span data-icon="layers"></span></span>
         <span class="dev-title" data-t="nav_phone">Teléfono y Papel</span>
         <span class="dev-sub" data-t="nav_phone_s">iPhone · Android · A4 / Carta</span>
       </button>
       <button type="button" class="dev-btn" data-tab="notion">
-        <span class="dev-icon">🧱</span>
+        <span class="dev-logos"><span data-logo="notion"></span></span>
         <span class="dev-title" data-t="nav_notion">Notion OS</span>
         <span class="dev-sub" data-t="nav_notion_s">Sin alertas · 15 segundos</span>
       </button>
       <button type="button" class="dev-btn" data-tab="cal">
-        <span class="dev-icon">📅</span>
+        <span class="dev-logos"><span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span></span>
         <span class="dev-title" data-t="nav_cal">Calendarios + IA</span>
         <span class="dev-sub" data-t="nav_cal_s">Google · Outlook · Apple · Coach</span>
       </button>
       <button type="button" class="dev-btn" data-tab="m365">
-        <span class="dev-icon">💼</span>
+        <span class="dev-logos"><span data-logo="excel"></span><span data-logo="onenote"></span><span data-logo="planner"></span><span data-logo="sheets"></span></span>
         <span class="dev-title" data-t="nav_m365">Microsoft 365</span>
         <span class="dev-sub" data-t="nav_m365_s">Excel Gantt · OneNote · Planner</span>
       </button>
@@ -335,7 +352,7 @@
       <div class="section-card">
         <div class="sec-head">
           <h2 class="sec-title" data-t="ipad_guide_t">Cómo abrir tu Planner y 84 Bloques en iPad</h2>
-          <span class="time-badge" data-t="time_45">⏱ 45 segundos · Sin descomprimir nada</span>
+          <span class="time-badge" data-t="time_45">45 segundos · Sin descomprimir nada</span>
         </div>
 
         <div class="steps-3">
@@ -434,7 +451,7 @@
         </div>
 
         <div class="tip-banner">
-          <span>💡</span>
+          <span data-icon="spark" style="color:var(--orange);margin-top:2px;"></span>
           <div data-t-html="ip_tip"><strong>84 Bloques Ejecutivos en 1 toque:</strong> Descarga el archivo <code>.collection</code> abajo, ábrelo en GoodNotes y los 84 bloques (Key 3, Eisenhower, Kanban, mini-calendarios) aparecerán solos en tu barra de Elementos.</div>
         </div>
       </div>
@@ -569,7 +586,7 @@
       <div class="section-card">
         <div class="sec-head">
           <h2 class="sec-title" data-t="ph_guide_t">Llévalo en tu iPhone/Android o imprímelo ahorrando tinta</h2>
-          <span class="time-badge" data-t="time_30">⏱ 30 segundos · Formato nativo 9:16 y Carta/A4</span>
+          <span class="time-badge" data-t="time_30">30 segundos · Formato nativo 9:16 y Carta/A4</span>
         </div>
 
         <div class="steps-3">
@@ -710,7 +727,7 @@
       <div class="section-card">
         <div class="sec-head">
           <h2 class="sec-title" data-t="nt_guide_t">Instala Notion OS 2027 sin alertas de Apple ni contraseñas</h2>
-          <span class="time-badge" data-t="time_15">⏱ 15 segundos · Funciona en Notion Gratis</span>
+          <span class="time-badge" data-t="time_15">15 segundos · Funciona en Notion Gratis</span>
         </div>
 
         <div class="steps-3">
@@ -720,7 +737,7 @@
                 <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
                 <rect x="62" y="34" width="196" height="132" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
                 <rect x="86" y="64" width="148" height="44" rx="10" fill="#fff7ed" stroke="#ff7a00" stroke-width="2"/>
-                <text x="160" y="90" font-family="sans-serif" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">📦 Notion_OS_Import.zip</text>
+                <text x="160" y="90" font-family="sans-serif" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">Notion_OS_2027.zip</text>
                 <text x="160" y="132" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#10b981" text-anchor="middle">✓ NO lo descomprimas en Finder</text>
                 <text x="160" y="148" font-family="sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Solo déjalo guardado en tu carpeta Descargas</text>
               </svg>
@@ -802,7 +819,7 @@
             <img class="dl-banner" src="assets/notion_banners/notion_cobalt.jpg" alt="Notion OS 2027 Cobalt Ejecutivo" />
             <div class="dl-card-row">
               <div class="dl-info">
-                <div class="dl-tag">ESTILO 01 · COBALT EJECUTIVO</div>
+                <div class="dl-tag card-brand-row"><span data-logo="notion"></span>ESTILO 01 · COBALT EJECUTIVO</div>
                 <div class="dl-name">Notion OS 2027 · Cobalt Ejecutivo (.zip)</div>
                 <p class="dl-desc">544 KB · Portada suiza, 4 banners, panel KPI, portada 1500×400, ícono y 10 bases</p>
               </div>
@@ -884,11 +901,11 @@
 
           <div class="dl-card featured">
             <div class="dl-info">
-              <div class="dl-tag">ESTUDIO EN VIVO · LISTO PARA /EMBED EN NOTION</div>
+              <div class="dl-tag card-brand-row"><span data-logo="notion"></span>ESTUDIO EN VIVO · LISTO PARA /EMBED EN NOTION</div>
               <div class="dl-name">5 Widgets Interactivos en los 7 Colores</div>
               <p class="dl-desc">Reloj + Frase, Progreso Año %, Hidratación (8 gotas) + Estrellas + Key 3, Pomodoro y OKRs. Copia y pega con /embed en 1 clic.</p>
             </div>
-            <a class="btn-dl" href="widgets/index.html" id="notionWidgetsLink">✨ <span data-t="btn_open">Abrir ahora</span></a>
+            <a class="btn-dl" href="widgets/index.html" id="notionWidgetsLink"><span data-icon="spark"></span><span data-t="btn_open">Abrir ahora</span></a>
           </div>
 
           <div class="dl-card">
@@ -908,7 +925,7 @@
       <div class="section-card">
         <div class="sec-head">
           <h2 class="sec-title" data-t="cal_guide_t">Conecta Apple, Google y Outlook Calendar + AI Focus Coach</h2>
-          <span class="time-badge" data-t="time_20">⏱ 20 segundos · Doble clic y listo</span>
+          <span class="time-badge" data-t="time_20">20 segundos · Doble clic y listo</span>
         </div>
 
         <div class="steps-3">
@@ -918,7 +935,7 @@
                 <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
                 <rect x="64" y="28" width="192" height="144" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                 <rect x="64" y="28" width="192" height="36" rx="14" fill="#0d2540"/>
-                <text x="160" y="50" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">📅 Rituales_2027.ics</text>
+                <text x="160" y="50" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">Rituales_2027.ics</text>
                 <text x="160" y="92" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#0d2540" text-anchor="middle">¿Agregar eventos a tu calendario?</text>
                 <rect x="92" y="114" width="62" height="26" rx="13" fill="#e2e8f0"/>
                 <text x="123" y="130" font-family="sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">Cancelar</text>
@@ -968,7 +985,7 @@
               <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
                 <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
                 <rect x="40" y="34" width="96" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="88" y="96" font-family="sans-serif" font-size="22" text-anchor="middle">📸</text>
+                <rect x="68" y="64" width="40" height="28" rx="6" fill="none" stroke="#0d2540" stroke-width="2.2"/><circle cx="88" cy="78" r="6" fill="none" stroke="#ff7a00" stroke-width="2.2"/>
                 <text x="88" y="118" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0d2540" text-anchor="middle">Foto hoja iPad</text>
                 <path d="M144 100 h32 M170 94 l6 6 l-6 6" stroke="#ff7a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                 <rect x="184" y="34" width="96" height="132" rx="10" fill="#0d2540"/>
@@ -997,7 +1014,7 @@
               <div class="dl-name">Abrir AI Focus Coach 2027 ahora</div>
               <p class="dl-desc">Divide metas en pasos de 25 min, temporizador Deep Work y exporta a Google/Outlook/.ics</p>
             </div>
-            <a class="btn-dl" href="ai-coach.html" id="coachDirectLink">✨ <span data-t="btn_open">Abrir ahora</span></a>
+            <a class="btn-dl" href="ai-coach.html" id="coachDirectLink"><span data-icon="spark"></span><span data-t="btn_open">Abrir ahora</span></a>
           </div>
 
           <div class="dl-card">
@@ -1011,7 +1028,7 @@
 
           <div class="dl-card">
             <div class="dl-info">
-              <div class="dl-tag">APPLE · GOOGLE · OUTLOOK</div>
+              <div class="dl-tag card-brand-row"><span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span>APPLE · GOOGLE · OUTLOOK</div>
               <div class="dl-name">Rituales Ejecutivos 2027 (.ics)</div>
               <p class="dl-desc">Bloques semanales y revisión mensual recurrentes todo 2027</p>
             </div>
@@ -1020,7 +1037,7 @@
 
           <div class="dl-card">
             <div class="dl-info">
-              <div class="dl-tag">APPLE · GOOGLE · OUTLOOK</div>
+              <div class="dl-tag card-brand-row"><span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span>APPLE · GOOGLE · OUTLOOK</div>
               <div class="dl-name">Hitos Trimestrales Q1–Q4 (.ics)</div>
               <p class="dl-desc">Planeaciones y cierres trimestrales automáticos de 2027</p>
             </div>
@@ -1035,7 +1052,7 @@
       <div class="section-card">
         <div class="sec-head">
           <h2 class="sec-title" data-t="m365_guide_t">Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner</h2>
-          <span class="time-badge" data-t="time_30b">⏱ 30 segundos · Fórmulas y gráficas listas</span>
+          <span class="time-badge" data-t="time_30b">30 segundos · Fórmulas y gráficas listas</span>
         </div>
 
         <div class="steps-3">
@@ -1080,10 +1097,10 @@
                 <text x="71" y="106" font-family="sans-serif" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle">N</text>
                 <rect x="112" y="46" width="144" height="18" rx="5" fill="#f3e8ff"/>
                 <text x="184" y="58" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#6b21a8" text-anchor="middle">6 SECCIONES · 16 PÁGINAS</text>
-                <text x="116" y="88" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Command Hub y Estrategia</text>
-                <text x="116" y="108" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Plan Trimestral Q1–Q4</text>
-                <text x="116" y="128" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Agenda + Juntas + Finanzas</text>
-                <text x="116" y="148" font-family="sans-serif" font-size="9" font-weight="700" fill="#ff7a00">☑ Brain Dump (Reinicio Hoy)</text>
+                <text x="116" y="88" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">• Command Hub y Estrategia</text>
+                <text x="116" y="108" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">• Plan Trimestral Q1–Q4</text>
+                <text x="116" y="128" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">• Agenda + Juntas + Finanzas</text>
+                <text x="116" y="148" font-family="sans-serif" font-size="9" font-weight="700" fill="#ff7a00">• Brain Dump (Reinicio Hoy)</text>
               </svg>
             </div>
             <div class="step-row">
@@ -1132,7 +1149,7 @@
             <img class="dl-banner" src="assets/m365_banners/banner_cobalt.jpg" alt="Banner Excel PMO Cobalt Ejecutivo" />
             <div class="dl-card-row">
               <div class="dl-info">
-                <div class="dl-tag">ESTILO 01 · COBALT EJECUTIVO</div>
+                <div class="dl-tag card-brand-row"><span data-logo="excel"></span><span data-logo="sheets"></span>ESTILO 01 · COBALT EJECUTIVO</div>
                 <div class="dl-name">Excel / Sheets PMO · Cobalt Ejecutivo (.xlsx)</div>
                 <p class="dl-desc">9 pestañas · 3 gráficas en vivo · Gantt 12M, Kanban, OKRs, Cashflow, CRM y Hábitos</p>
               </div>
@@ -1214,7 +1231,7 @@
 
           <div class="dl-card">
             <div class="dl-info">
-              <div class="dl-tag">MICROSOFT PLANNER / TEAMS · 24 TAREAS</div>
+              <div class="dl-tag card-brand-row"><span data-logo="planner"></span>MICROSOFT PLANNER / TEAMS · 24 TAREAS</div>
               <div class="dl-name">Tablero Microsoft Planner 2027 (.csv)</div>
               <p class="dl-desc">24 tareas en 6 buckets con etiquetas de color, checklists y frases guía</p>
             </div>
@@ -1223,7 +1240,7 @@
 
           <div class="dl-card">
             <div class="dl-info">
-              <div class="dl-tag">MICROSOFT ONENOTE</div>
+              <div class="dl-tag card-brand-row"><span data-logo="onenote"></span>MICROSOFT ONENOTE</div>
               <div class="dl-name">Kit Instalador OneNote (Mac / Windows)</div>
               <p class="dl-desc">Crea 6 secciones y 16 páginas listas con casillas Outlook</p>
             </div>
@@ -1247,6 +1264,7 @@
     </footer>
   </main>
 
+  <script src="icons.js?v=6"></script>
   <script>
     const DICT = {
       es: {
@@ -1261,28 +1279,28 @@
         nav_notion: "Notion OS", nav_notion_s: "Sin alertas · 15 segundos",
         nav_cal: "Calendarios + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "Cómo abrir tu Planner y 84 Bloques en iPad", time_45: "⏱ 45 segundos · Sin descomprimir nada",
+        ipad_guide_t: "Cómo abrir tu Planner y 84 Bloques en iPad", time_45: "45 segundos · Sin descomprimir nada",
         ip_s1_t: "Toca el botón de descarga", ip_s1_d: "Si estás en tu iPad, baja directo a Safari → Descargas. Si estás en tu Mac, mándalo por AirDrop a tu iPad.",
         ip_s2_t: "Toca Compartir → GoodNotes / Notability", ip_s2_d: "Elige 'Abrir en GoodNotes' (o tu app favorita) y selecciona 'Importar como nuevo documento'.",
         ip_s3_t: "Toca el ícono del lápiz para navegar", ip_s3_d: "En GoodNotes, desactiva el lápiz (Modo Lectura) para saltar en 1 toque a cualquier día, mes o calendario.",
         ip_tip: "<strong>84 Bloques Ejecutivos en 1 toque:</strong> Descarga el archivo <code>.collection</code> abajo, ábrelo en GoodNotes y los 84 bloques (Key 3, Eisenhower, Kanban, mini-calendarios) aparecerán solos en tu barra de Elementos.",
         ipad_dl_t: "Descargas Directas · iPad y Tablet", btn_dl: "Descargar", btn_open: "Abrir ahora",
-        ph_guide_t: "Llévalo en tu iPhone/Android o imprímelo ahorrando tinta", time_30: "⏱ 30 segundos · Formato nativo 9:16 y Carta/A4",
+        ph_guide_t: "Llévalo en tu iPhone/Android o imprímelo ahorrando tinta", time_30: "30 segundos · Formato nativo 9:16 y Carta/A4",
         ph_s1_t: "Edición Pocket en tu teléfono", ph_s1_d: "Diseñada a pantalla completa 9:16 para leer tu día con una sola mano sin hacer zoom.",
         ph_s2_t: "Imprime solo esta semana", ph_s2_d: "La página 3 te dice el rango exacto de cada sección para no desperdiciar papel ni tinta.",
         ph_s3_t: "Muestra Gratis para regalar", ph_s3_d: "Incluye una muestra interactiva de 77 páginas por si quieres compartirla con socios o clientes.",
         ph_dl_t: "Descargas Directas · Teléfono e Imprimible",
-        nt_guide_t: "Instala Notion OS 2027 sin alertas de Apple ni contraseñas", time_15: "⏱ 15 segundos · 7 estilos + Widgets en Vivo",
+        nt_guide_t: "Instala Notion OS 2027 sin alertas de Apple ni contraseñas", time_15: "15 segundos · 7 estilos + Widgets en Vivo",
         nt_s1_t: "Elige tu estilo y baja el ZIP (sin abrirlo)", nt_s1_d: "Haz clic en el botón naranja de tu color favorito. No necesitas descomprimirlo ni abrir Terminal.",
         nt_s2_t: "En Notion: Importar → Markdown & CSV", nt_s2_d: "Abre Notion, ve a Configuración → Importar → Markdown & CSV y elige el archivo .zip sin descomprimir.",
         nt_s3_t: "Sube tu Portada y pega Widgets con /embed", nt_s3_d: "Notion importa tus banners, 10 bases y frases automáticamente. Abre el Estudio de Widgets abajo para pegar reloj, progreso y hábitos en tu color.",
         nt_dl_t: "Descargas Directas · Notion OS 2027 (7 Estilos Ilustrados)",
-        cal_guide_t: "Conecta Apple, Google y Outlook Calendar + AI Focus Coach", time_20: "⏱ 20 segundos · Doble clic y listo",
+        cal_guide_t: "Conecta Apple, Google y Outlook Calendar + AI Focus Coach", time_20: "20 segundos · Doble clic y listo",
         cal_s1_t: "Doble clic al archivo .ics", cal_s1_d: "Se abre solo en Apple Calendar, Outlook o Google Calendar y te pregunta si deseas agregar tus rituales 2027.",
         cal_s2_t: "Abre tu AI Focus Coach en el navegador", cal_s2_d: "Sin instalar apps ni pagar mensualidad. Escribe tu meta, dale clic a Generar y envíala a tu calendario.",
         cal_s3_t: "Foto de tu iPad → Tareas con IA", cal_s3_d: "En la pestaña 3 del AI Focus Coach copias el prompt listo para pasar notas escritas a mano a Notion/Calendar.",
         cal_dl_t: "Accesos y Descargas · Calendarios e IA",
-        m365_guide_t: "Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner", time_30b: "⏱ 30 segundos · 7 estilos y 3 gráficas listas",
+        m365_guide_t: "Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner", time_30b: "30 segundos · 7 estilos y 3 gráficas listas",
         m3_s1_t: "Elige tu estilo y ábrelo con doble clic", m3_s1_d: "7 combinaciones de color con banner ilustrado, 3 gráficas en vivo y frases motivacionales. Funciona en Excel, Numbers y Google Sheets.",
         m3_s2_t: "OneNote listo en 6 secciones", m3_s2_d: "Crea tu Bloc Maestro con casillas sincronizables con Outlook Tasks y links a Google/Outlook Calendar.",
         m3_s3_t: "Importa tus tableros a Microsoft Planner", m3_s3_d: "Usa el CSV de 24 tareas en 6 buckets con etiquetas de color o el flujo automático para sincronizar con Teams.",
@@ -1301,28 +1319,28 @@
         nav_notion: "Notion OS", nav_notion_s: "Zero Mac alerts · 15 seconds",
         nav_cal: "Calendars + AI", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "How to open your Planner & 84 Smart Tiles on iPad", time_45: "⏱ 45 seconds · No unzipping needed",
+        ipad_guide_t: "How to open your Planner & 84 Smart Tiles on iPad", time_45: "45 seconds · No unzipping needed",
         ip_s1_t: "Tap the download button", ip_s1_d: "On iPad it saves straight to Safari Downloads. On Mac, AirDrop the file directly to your iPad.",
         ip_s2_t: "Tap Share → GoodNotes / Notability", ip_s2_d: "Choose 'Open in GoodNotes' (or your favorite app) and tap 'Import as New Document'.",
         ip_s3_t: "Toggle pen off to tap hyperlinks", ip_s3_d: "Switch to Read-Only mode to jump instantly to any day, month, or 1-tap calendar button.",
         ip_tip: "<strong>84 Smart Tiles in 1 tap:</strong> Download the <code>.collection</code> file below, open it in GoodNotes, and all 84 executive blocks appear in your Elements bar automatically.",
         ipad_dl_t: "Direct Downloads · iPad & Tablet", btn_dl: "Download", btn_open: "Open now",
-        ph_guide_t: "Use on iPhone/Android or print with 85% less ink", time_30: "⏱ 30 seconds · Native 9:16 & Letter/A4",
+        ph_guide_t: "Use on iPhone/Android or print with 85% less ink", time_30: "30 seconds · Native 9:16 & Letter/A4",
         ph_s1_t: "Pocket Edition on your phone", ph_s1_d: "Built in full 9:16 vertical ratio to scan your day one-handed with zero zooming.",
         ph_s2_t: "Print only this week", ph_s2_d: "Page 3 shows exact page ranges for every section so you never waste ink or paper.",
         ph_s3_t: "Free Interactive Sampler", ph_s3_d: "Includes a 77-page interactive sampler ready to test or share.",
         ph_dl_t: "Direct Downloads · Phone & Printable",
-        nt_guide_t: "Install Notion OS 2027 with zero Mac security alerts", time_15: "⏱ 15 seconds · 7 themes + Live Widgets",
+        nt_guide_t: "Install Notion OS 2027 with zero Mac security alerts", time_15: "15 seconds · 7 themes + Live Widgets",
         nt_s1_t: "Pick your style & download ZIP (do not unzip)", nt_s1_d: "Click your favorite theme below. Keep it zipped in Downloads — no Terminal needed.",
         nt_s2_t: "In Notion: Import → Markdown & CSV", nt_s2_d: "Open Notion, go to Settings → Import → Markdown & CSV, and select the downloaded .zip.",
         nt_s3_t: "Upload Cover & paste Live Widgets via /embed", nt_s3_d: "Notion imports your banners, 10 databases & quotes automatically. Open the Live Widget Studio below to embed clock, progress & habits in your color.",
         nt_dl_t: "Direct Downloads · Notion OS 2027 (7 Illustrated Themes)",
-        cal_guide_t: "Connect Apple, Google & Outlook Calendar + AI Focus Coach", time_20: "⏱ 20 seconds · Double-click & done",
+        cal_guide_t: "Connect Apple, Google & Outlook Calendar + AI Focus Coach", time_20: "20 seconds · Double-click & done",
         cal_s1_t: "Double-click the .ics file", cal_s1_d: "Opens straight into Apple Calendar, Outlook, or Google Calendar to add your 2027 rituals.",
         cal_s2_t: "Launch AI Focus Coach in browser", cal_s2_d: "No app install or monthly fee. Enter a goal, click Generate, and push blocks to your calendar.",
         cal_s3_t: "Handwritten photo → AI tasks", cal_s3_d: "Copy the 1-click OCR prompt in Tab 3 to turn iPad handwritten notes into Notion & .ics events.",
         cal_dl_t: "Direct Access & Downloads · Calendars & AI",
-        m365_guide_t: "Microsoft 365 Suite: Excel PMO, Google Sheets, OneNote & Planner", time_30b: "⏱ 30 seconds · 7 themes & 3 live charts",
+        m365_guide_t: "Microsoft 365 Suite: Excel PMO, Google Sheets, OneNote & Planner", time_30b: "30 seconds · 7 themes & 3 live charts",
         m3_s1_t: "Pick your color theme & double-click", m3_s1_d: "7 illustrated color themes with hero art banners, 3 live charts & motivational quotes. Works in Excel, Numbers & Google Sheets.",
         m3_s2_t: "OneNote organized in 6 sections", m3_s2_d: "Structured notebook with Outlook to-do checkboxes and calendar links.",
         m3_s3_t: "Import boards to Microsoft Planner", m3_s3_d: "Use the included 24-task 6-bucket CSV or Power Automate flow to sync with your Microsoft Teams workspace.",
@@ -1341,7 +1359,7 @@
         nav_notion: "Notion OS", nav_notion_s: "Ohne Mac-Warnung · 15 Sek.",
         nav_cal: "Kalender + KI", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "Planner & 84 Blöcke auf dem iPad öffnen", time_45: "⏱ 45 Sekunden · Kein Entpacken",
+        ipad_guide_t: "Planner & 84 Blöcke auf dem iPad öffnen", time_45: "45 Sekunden · Kein Entpacken",
         btn_dl: "Laden", btn_open: "Jetzt öffnen",
         footer: "TheBestPlanner 2027 · Offizielles Setup- & Download-Portal."
       },
@@ -1357,7 +1375,7 @@
         nav_notion: "Notion OS", nav_notion_s: "Sem alertas · 15 segundos",
         nav_cal: "Calendários + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "Como abrir seu Planner e 84 Blocos no iPad", time_45: "⏱ 45 segundos · Sem descompactar",
+        ipad_guide_t: "Como abrir seu Planner e 84 Blocos no iPad", time_45: "45 segundos · Sem descompactar",
         btn_dl: "Baixar", btn_open: "Abrir agora",
         footer: "TheBestPlanner 2027 · Central Oficial de Instalação e Downloads."
       },
@@ -1373,7 +1391,7 @@
         nav_notion: "Notion OS", nav_notion_s: "Sans alerte Mac · 15 secondes",
         nav_cal: "Calendriers + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "Ouvrir votre Planner et vos 84 Blocs sur iPad", time_45: "⏱ 45 secondes · Sans dézipper",
+        ipad_guide_t: "Ouvrir votre Planner et vos 84 Blocs sur iPad", time_45: "45 secondes · Sans dézipper",
         btn_dl: "Télécharger", btn_open: "Ouvrir",
         footer: "TheBestPlanner 2027 · Portail Officiel d'Installation et Téléchargements."
       },
@@ -1389,7 +1407,7 @@
         nav_notion: "Notion OS", nav_notion_s: "Zero avvisi Mac · 15 secondi",
         nav_cal: "Calendari + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
         nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
-        ipad_guide_t: "Come aprire Planner e 84 Blocchi su iPad", time_45: "⏱ 45 secondi · Senza decomprimere",
+        ipad_guide_t: "Come aprire Planner e 84 Blocchi su iPad", time_45: "45 secondi · Senza decomprimere",
         btn_dl: "Scarica", btn_open: "Apri ora",
         footer: "TheBestPlanner 2027 · Portale Ufficiale di Installazione e Download."
       }
@@ -1407,7 +1425,7 @@
       document.documentElement.setAttribute("data-theme", t);
       localStorage.setItem("tbp_hub_theme", t);
       const d = DICT[curLang] || DICT.es;
-      $("#themeToggle").innerHTML = t === "dark" ? `☀️ <span>${d.theme_light}</span>` : `🌙 <span>${d.theme_dark}</span>`;
+      $("#themeToggle").innerHTML = t === "dark" ? `<span>${d.theme_light}</span>` : `<span>${d.theme_dark}</span>`;
     }
 
     function applyLang(lang) {
@@ -1450,6 +1468,26 @@
 
     applyLang(curLang);
     updateProgress();
+  
+    // Cryptographic Stripe session confirmation banner when returning from Stripe Checkout
+    (async function checkStripeReturn() {
+      const sid = new URLSearchParams(window.location.search).get("stripe_session_id");
+      if (!sid) return;
+      const box = document.getElementById("stripeVerifiedBanner");
+      const txt = document.getElementById("stripeVerifiedText");
+      const folio = document.getElementById("stripeFolioBadge");
+      if (!box) return;
+      try {
+        const r = await fetch("/api/v1/payments/verify-stripe-session?session_id=" + encodeURIComponent(sid));
+        const d = await r.json();
+        if (r.ok && d.ok && d.paid) {
+          txt.textContent = "Pago confirmado con Stripe · Acceso completo a tu Suite 2027 activado.";
+          folio.textContent = d.order_folio;
+          box.classList.add("show");
+        }
+      } catch (_) {}
+    })();
+
   </script>
 </body>
 </html>

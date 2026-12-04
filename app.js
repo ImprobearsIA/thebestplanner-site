@@ -339,34 +339,78 @@ function initCurtain() {
   });
 }
 
-/* ---------- Clean Consumer Checkout Modal ---------- */
+/* ---------- Production Stripe Checkout + Etsy Modal (mirrors thebestbrand.app) ---------- */
 function openCheckout(tierKey) {
   const cfg = CHECKOUT_LINKS[tierKey];
   if (!cfg) return;
   const dict = getDict();
+  const stripeLogo = (window.TBP_LOGOS && window.TBP_LOGOS.stripe) || "Stripe";
+  const etsyLogo = (window.TBP_LOGOS && window.TBP_LOGOS.etsy) || "Etsy";
+  const shieldIco = (window.TBP_ICONS && window.TBP_ICONS.shield) || "";
 
   document.getElementById("modalKicker").textContent = dict.modal_kicker;
   document.getElementById("modalTitle").textContent = dict[cfg.titleKey] || cfg.price;
   document.getElementById("modalDesc").textContent = dict.modal_desc;
-  document.getElementById("modalFoot").textContent = dict.modal_foot;
+  document.getElementById("modalFoot").innerHTML = `${shieldIco} ${dict.modal_foot}`;
 
   const ch = document.getElementById("checkoutChannels");
   ch.innerHTML = `
-    <a class="channel-btn primary" href="${cfg.directUrl}" target="_blank" rel="noopener">
-      <div>
-        <strong>${dict.ch_direct_t}</strong>
-        <small>${dict.ch_direct_s}</small>
+    <div class="stripe-box">
+      <div class="stripe-box-top">
+        <span class="stripe-brand-pill">${stripeLogo}</span>
+        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay</span>
       </div>
-      <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
-    </a>
-    <a class="channel-btn" href="${cfg.etsyUrl}" target="_blank" rel="noopener">
-      <div>
-        <strong>${dict.ch_etsy_t}</strong>
-        <small>${dict.ch_etsy_s}</small>
+      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="tu-correo@ejemplo.com (para tu recibo y acceso)" autocomplete="email" />
+      <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
+        <div>
+          <strong>Pagar seguro con Stripe</strong>
+          <small>${dict.ch_direct_s}</small>
+        </div>
+        <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
+      </button>
+      <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
+    </div>
+    <a class="channel-btn etsy-channel-btn" href="${cfg.etsyUrl}" target="_blank" rel="noopener">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-badge-sq">${etsyLogo}</span>
+        <div>
+          <strong>${dict.ch_etsy_t}</strong>
+          <small>${dict.ch_etsy_s}</small>
+        </div>
       </div>
       <span style="font-family:var(--font-mono);color:var(--ink);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">ETSY →</span>
     </a>
   `;
+
+  const payBtn = document.getElementById("stripePayBtn");
+  const statusEl = document.getElementById("stripeStatusMsg");
+  payBtn.addEventListener("click", async () => {
+    const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
+    payBtn.disabled = true;
+    statusEl.style.display = "block";
+    statusEl.textContent = "Conectando con pasarela segura Stripe...";
+    try {
+      const resp = await fetch("/api/v1/payments/create-stripe-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tier: tierKey, customer_email: email, lang: currentLang }),
+      });
+      const data = await resp.json();
+      if (resp.ok && data.ok && data.checkout_url) {
+        window.location.href = data.checkout_url;
+        return;
+      }
+      throw new Error(data.error || "stripe_unavailable");
+    } catch (_) {
+      if (cfg.stripePaymentLink) {
+        window.open(cfg.stripePaymentLink, "_blank", "noopener");
+        statusEl.textContent = "Abriendo checkout seguro de Stripe...";
+      } else {
+        statusEl.innerHTML = 'Pasarela Stripe lista para activar en <strong>thebestplanner.app</strong>. Mientras tanto puedes explorar tus descargas en el <a href="empezar.html" style="color:var(--orange);font-weight:700;">Portal de Instalación →</a>';
+      }
+      payBtn.disabled = false;
+    }
+  });
 
   document.getElementById("checkoutModal").classList.add("open");
 }

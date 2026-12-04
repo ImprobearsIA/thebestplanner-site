@@ -69,7 +69,11 @@
 <body>
   <header class="top">
     <div class="top-in">
-      <a class="brand" href="../empezar.html"><span class="bar"></span>THEBESTPLANNER 2027 · WIDGETS PARA NOTION</a>
+      <a class="brand" href="../empezar.html">
+        <span class="bar"></span>
+        <span data-logo="notion" style="width:18px;height:18px;display:inline-flex;"></span>
+        <span>THEBESTPLANNER 2027 · WIDGETS PARA NOTION</span>
+      </a>
       <a class="back-link" href="../empezar.html">← Volver al Portal de Instalación</a>
     </div>
   </header>
@@ -87,9 +91,11 @@
     </div>
   </main>
 
+  <script src="../icons.js?v=6"></script>
   <script src="themes.js"></script>
   <script>
     const BASE = "https://improbearsia.github.io/thebestplanner-site/widgets";
+    const COPY_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
     const WIDGETS = [
       { id: "clock", file: "clock.html", title: "01 · Reloj Ejecutivo + Frase Motivacional Diaria", h: 225 },
       { id: "year", file: "year-progress.html", title: "02 · Barras de Progreso Real (Año · Q · Mes · Semana)", h: 255 },
@@ -122,7 +128,7 @@
           <div class="w-card">
             <div class="w-head">
               <div class="w-title">${w.title}</div>
-              <button type="button" class="copy-btn" data-url="${liveUrl}">📋 Copiar link /embed</button>
+              <button type="button" class="copy-btn" data-url="${liveUrl}">${COPY_SVG}Copiar link /embed</button>
             </div>
             <iframe src="${localSrc}" height="${w.h}" title="${w.title}"></iframe>
             <div class="url-box">${liveUrl}</div>
@@ -132,9 +138,9 @@
 
       grid.querySelectorAll(".copy-btn").forEach(btn => btn.onclick = async () => {
         try { await navigator.clipboard.writeText(btn.dataset.url); } catch (e) {}
-        btn.textContent = "✓ ¡Enlace copiado!";
+        btn.textContent = "Enlace copiado";
         btn.classList.add("ok");
-        setTimeout(() => { btn.textContent = "📋 Copiar link /embed"; btn.classList.remove("ok"); }, 1800);
+        setTimeout(() => { btn.innerHTML = COPY_SVG + "Copiar link /embed"; btn.classList.remove("ok"); }, 1800);
       });
     }
     renderAll();

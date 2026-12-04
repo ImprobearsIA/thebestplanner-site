@@ -63,8 +63,8 @@
       </div>
     </div>
     <div class="ctrls">
-      <button class="btn btn-main" id="toggleBtn">▶ Iniciar</button>
-      <button class="btn btn-alt" id="resetBtn">↺ Reiniciar</button>
+      <button class="btn btn-main" id="toggleBtn">Iniciar</button>
+      <button class="btn btn-alt" id="resetBtn">Reiniciar</button>
     </div>
   </div>
   <script src="themes.js"></script>
@@ -94,14 +94,14 @@
 
     function stop() {
       clearInterval(timer); timer = null;
-      tBtn.textContent = "▶ Iniciar";
-      lbl.textContent = left === 0 ? "COMPLETADO ✓" : "PAUSA";
+      tBtn.textContent = "Iniciar";
+      lbl.textContent = left === 0 ? "COMPLETADO" : "PAUSA";
     }
 
     tBtn.onclick = () => {
       if (timer) { stop(); return; }
       if (left <= 0) left = total;
-      tBtn.textContent = "❚❚ Pausar";
+      tBtn.textContent = "Pausar";
       lbl.textContent = "ENFOCADO";
       timer = setInterval(() => {
         left--; draw();
