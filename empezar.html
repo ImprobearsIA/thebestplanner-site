@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheBestPlanner 2027 — Centro Gráfico de Instalación y Descargas</title>
+  <meta name="description" content="Instructivo visual paso a paso y centro de descargas 1-clic de TheBestPlanner 2027 para iPad, iPhone, Notion, Calendarios, Excel, OneNote y AI Focus Coach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #f2f5f9;
+      --navy: #0d2540;
+      --cobalt: #426eae;
+      --sky: #4c9de6;
+      --orange: #ff7a00;
+      --orange-soft: rgba(255, 122, 0, 0.11);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --shadow: 0 16px 42px rgba(13, 37, 64, 0.07);
+      --radius: 20px;
+    }
+    [data-theme="dark"] {
+      --bg: #080c14;
+      --surface: #0f1624;
+      --surface-alt: #162033;
+      --navy: #f8fafc;
+      --cobalt: #6aa2ec;
+      --sky: #4c9de6;
+      --orange: #ff8c1a;
+      --orange-soft: rgba(255, 140, 26, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.15);
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #22304a;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* HEADER */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+    .brand-bar { width: 4px; height: 20px; border-radius: 3px; background: var(--orange); display: inline-block; }
+    .brand-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--orange); background: var(--orange-soft); padding: 3px 9px; border-radius: 999px;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-group {
+      display: inline-flex; background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 5px 8px; border-radius: 999px; transition: all 0.16s ease;
+    }
+    .lang-btn.active { background: var(--navy); color: var(--surface); }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--navy);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .theme-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+
+    /* WELCOME HERO + PROGRESS */
+    .welcome-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px;
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: 24px; align-items: center;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(24px, 3.6vw, 38px); line-height: 1.08; color: var(--navy); letter-spacing: -0.02em;
+    }
+    h1 em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; color: var(--cobalt); }
+    .hero-sub { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); max-width: 640px; }
+
+    .progress-box {
+      background: var(--surface-alt); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+    }
+    .progress-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .progress-pct { font-family: 'JetBrains Mono', monospace; color: var(--orange); font-size: 14px; }
+    .pbar { height: 9px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .pbar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cobalt), var(--orange)); transition: width 0.3s ease; }
+    .check-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .check-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px;
+      cursor: pointer; user-select: none; color: var(--ink); transition: all 0.16s ease;
+    }
+    .check-pill.done { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+    .check-pill input { accent-color: var(--ok); margin: 0; }
+
+    /* DEVICE PICKER TABS */
+    .device-nav {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
+    }
+    .dev-btn {
+      border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      border-radius: 16px; padding: 14px 12px; cursor: pointer; text-align: left;
+      transition: all 0.18s ease; display: flex; flex-direction: column; gap: 4px;
+    }
+    .dev-btn:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+    .dev-btn.active {
+      background: var(--navy); color: var(--surface); border-color: var(--navy);
+      box-shadow: 0 12px 26px rgba(13, 37, 64, 0.2);
+    }
+    .dev-icon { font-size: 22px; line-height: 1; }
+    .dev-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; margin-top: 4px; }
+    .dev-sub { font-size: 11.5px; opacity: 0.76; }
+
+    .panel { display: none; animation: fadeIn 0.24s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* VISUAL 3-STEP GRAPHIC GUIDE */
+    .section-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17px; color: var(--navy);
+      margin: 0; display: flex; align-items: center; gap: 9px;
+    }
+    .sec-title::before { content: ""; width: 4px; height: 18px; border-radius: 3px; background: var(--orange); }
+    .time-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+      color: var(--ok); background: var(--ok-soft); padding: 4px 10px; border-radius: 999px;
+    }
+
+    .steps-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step-visual {
+      background: var(--surface-alt); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .svg-frame {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .svg-frame svg { width: 100%; height: 100%; display: block; }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+      border-radius: 8px; background: var(--orange); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; flex-shrink: 0;
+    }
+    .step-row { display: flex; align-items: flex-start; gap: 10px; }
+    .step-row h3 { margin: 0 0 3px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .step-row p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    /* DOWNLOAD CARDS GRID */
+    .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .dl-card {
+      background: var(--surface-alt); border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .dl-card:hover { border-color: var(--orange); transform: translateY(-1px); }
+    .dl-card.featured { border-color: var(--orange); background: color-mix(in srgb, var(--orange-soft) 55%, var(--surface)); }
+    .dl-info { min-width: 0; }
+    .dl-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .dl-card.featured .dl-tag { color: var(--orange); }
+    .dl-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; color: var(--navy); margin: 3px 0 3px; }
+    .dl-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+    .btn-dl {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--orange); color: #ffffff; text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12.5px;
+      padding: 10px 15px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.24); transition: filter 0.16s ease, transform 0.14s ease;
+    }
+    .btn-dl:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-dl.secondary { background: var(--navy); color: var(--surface); box-shadow: none; }
+
+    .tip-banner {
+      margin-top: 16px; background: var(--orange-soft); border: 1px solid color-mix(in srgb, var(--orange) 38%, transparent);
+      border-radius: 14px; padding: 13px 16px; font-size: 13px; color: var(--ink);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .tip-banner strong { color: var(--navy); }
+
+    footer {
+      text-align: center; padding-top: 16px; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 960px) {
+      .welcome-card { grid-template-columns: 1fr; }
+      .device-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-3, .dl-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 18px 14px 50px; }
+      .welcome-card, .section-card { padding: 18px; }
+      .dl-card { flex-direction: column; align-items: flex-start; }
+      .btn-dl { width: 100%; }
+      .lang-btn { padding: 4px 6px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-bar" aria-hidden="true"></span>
+        <span>THEBESTPLANNER</span>
+        <span class="brand-pill" data-t="pill">CENTRO DE INSTALACIÓN</span>
+      </a>
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle">🌙 <span data-t="theme_dark">Modo OLED</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- WELCOME + CHECKLIST PROGRESS -->
+    <section class="welcome-card">
+      <div>
+        <p class="kicker" data-t="kicker">BIENVENIDO A TU SUITE 2027 + 2028 · CERO FRICCIÓN</p>
+        <h1 data-t-html="hero_title">Instala tu planner.<br /><em>En menos de 60 segundos.</em></h1>
+        <p class="hero-sub" data-t="hero_sub">
+          Elige abajo el dispositivo o app que quieres configurar primero. Cada paso viene ilustrado gráficamente y con su botón de descarga directa — sin buscar archivos en carpetas ni avisos complicados.
+        </p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span data-t="prog_lbl">TU PROGRESO DE ARRANQUE</span>
+          <span class="progress-pct" id="progPct">0%</span>
+        </div>
+        <div class="pbar"><div class="pbar-fill" id="progFill"></div></div>
+        <div class="check-pills" id="checkPills">
+          <label class="check-pill"><input type="checkbox" data-step="ipad" /> <span data-t="ck_ipad">iPad / Tablet</span></label>
+          <label class="check-pill"><input type="checkbox" data-step="phone" /> <span data-t="ck_phone">Teléfono / Papel</span></label>
+          <label class="check-pill"><input type="checkbox" data-step="notion" /> <span data-t="ck_notion">Notion</span></label>
+          <label class="check-pill"><input type="checkbox" data-step="cal" /> <span data-t="ck_cal">Calendario + IA</span></label>
+          <label class="check-pill"><input type="checkbox" data-step="m365" /> <span data-t="ck_m365">Excel / OneNote</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICE SELECTOR -->
+    <nav class="device-nav" role="tablist" aria-label="Elegir dispositivo">
+      <button type="button" class="dev-btn active" data-tab="ipad">
+        <span class="dev-icon">📱</span>
+        <span class="dev-title" data-t="nav_ipad">iPad y Tablet</span>
+        <span class="dev-sub" data-t="nav_ipad_s">GoodNotes · Notability · Paper Pro</span>
+      </button>
+      <button type="button" class="dev-btn" data-tab="phone">
+        <span class="dev-icon">📲</span>
+        <span class="dev-title" data-t="nav_phone">Teléfono y Papel</span>
+        <span class="dev-sub" data-t="nav_phone_s">iPhone · Android · A4 / Carta</span>
+      </button>
+      <button type="button" class="dev-btn" data-tab="notion">
+        <span class="dev-icon">🧱</span>
+        <span class="dev-title" data-t="nav_notion">Notion OS</span>
+        <span class="dev-sub" data-t="nav_notion_s">Sin alertas · 15 segundos</span>
+      </button>
+      <button type="button" class="dev-btn" data-tab="cal">
+        <span class="dev-icon">📅</span>
+        <span class="dev-title" data-t="nav_cal">Calendarios + IA</span>
+        <span class="dev-sub" data-t="nav_cal_s">Google · Outlook · Apple · Coach</span>
+      </button>
+      <button type="button" class="dev-btn" data-tab="m365">
+        <span class="dev-icon">💼</span>
+        <span class="dev-title" data-t="nav_m365">Microsoft 365</span>
+        <span class="dev-sub" data-t="nav_m365_s">Excel Gantt · OneNote · Planner</span>
+      </button>
+    </nav>
+
+    <!-- ==================== PANEL 1: IPAD & TABLET ==================== -->
+    <section class="panel active" id="panel-ipad">
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="ipad_guide_t">Cómo abrir tu Planner y 84 Bloques en iPad</h2>
+          <span class="time-badge" data-t="time_45">⏱ 45 segundos · Sin descomprimir nada</span>
+        </div>
+
+        <div class="steps-3">
+          <!-- Step 1 SVG -->
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="34" y="22" width="252" height="156" rx="14" fill="#0d2540"/>
+                <rect x="44" y="32" width="232" height="136" rx="8" fill="#ffffff"/>
+                <rect x="56" y="44" width="120" height="10" rx="4" fill="#0d2540"/>
+                <rect x="56" y="60" width="90" height="6" rx="3" fill="#94a3b8"/>
+                <rect x="56" y="82" width="208" height="36" rx="10" fill="#fff7ed" stroke="#ff7a00" stroke-width="2"/>
+                <circle cx="76" cy="100" r="11" fill="#ff7a00"/>
+                <path d="M76 94 v10 M72 100 l4 4 l4 -4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <rect x="96" y="93" width="110" height="7" rx="3" fill="#0d2540"/>
+                <rect x="96" y="104" width="76" height="5" rx="2.5" fill="#64748b"/>
+                <rect x="218" y="90" width="38" height="20" rx="10" fill="#ff7a00"/>
+                <text x="237" y="103" font-family="sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 data-t="ip_s1_t">Toca el botón de descarga</h3>
+                <p data-t="ip_s1_d">Si estás en tu iPad, baja directo a Safari → Descargas. Si estás en tu Mac, mándalo por AirDrop a tu iPad.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 SVG -->
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="24" y="20" width="272" height="160" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <!-- Share icon highlighted -->
+                <rect x="236" y="30" width="46" height="28" rx="8" fill="#fff7ed" stroke="#ff7a00" stroke-width="2"/>
+                <path d="M259 38 v10 M255 42 l4 -4 l4 4 M252 47 v4 h14 v-4" stroke="#ff7a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Share Sheet -->
+                <rect x="64" y="68" width="192" height="98" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="82" y="84" width="44" height="44" rx="11" fill="#0d2540"/>
+                <text x="104" y="111" font-family="sans-serif" font-size="11" font-weight="800" fill="#ff7a00" text-anchor="middle">GN</text>
+                <text x="104" y="143" font-family="sans-serif" font-size="9" font-weight="700" fill="#0d2540" text-anchor="middle">GoodNotes</text>
+                <rect x="138" y="84" width="44" height="44" rx="11" fill="#426eae"/>
+                <text x="160" y="111" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">NT</text>
+                <text x="160" y="143" font-family="sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">Notability</text>
+                <rect x="194" y="84" width="44" height="44" rx="11" fill="#334155"/>
+                <text x="216" y="111" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">rM</text>
+                <text x="216" y="143" font-family="sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">reMarkable</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 data-t="ip_s2_t">Toca Compartir → GoodNotes / Notability</h3>
+                <p data-t="ip_s2_d">Elige "Abrir en GoodNotes" (o tu app favorita) y selecciona "Importar como nuevo documento".</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 SVG -->
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="26" y="20" width="268" height="160" rx="14" fill="#0d2540"/>
+                <rect x="36" y="30" width="224" height="140" rx="8" fill="#ffffff"/>
+                <!-- Tabs on right -->
+                <rect x="264" y="36" width="20" height="22" rx="4" fill="#ff7a00"/>
+                <rect x="264" y="62" width="20" height="22" rx="4" fill="#334155"/>
+                <rect x="264" y="88" width="20" height="22" rx="4" fill="#334155"/>
+                <rect x="264" y="114" width="20" height="22" rx="4" fill="#334155"/>
+                <!-- Pen off icon -->
+                <rect x="52" y="42" width="128" height="22" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+                <text x="116" y="57" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#047857" text-anchor="middle">✓ MODO LECTURA = LINKS</text>
+                <!-- Calendar pills -->
+                <rect x="52" y="78" width="54" height="20" rx="10" fill="#ff7a00"/>
+                <text x="79" y="91" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">+ G-CAL</text>
+                <rect x="112" y="78" width="66" height="20" rx="10" fill="#0d2540"/>
+                <text x="145" y="91" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">+ OUTLOOK</text>
+                <rect x="184" y="78" width="44" height="20" rx="10" fill="#e2e8f0"/>
+                <text x="206" y="91" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#0d2540" text-anchor="middle">+ iOS</text>
+                <rect x="52" y="112" width="190" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="147" y="138" font-family="sans-serif" font-size="10" font-weight="700" fill="#426eae" text-anchor="middle">Toca cualquier pestaña o fecha</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 data-t="ip_s3_t">Toca el ícono del lápiz para navegar</h3>
+                <p data-t="ip_s3_d">En GoodNotes, desactiva el lápiz (Modo Lectura) para saltar en 1 toque a cualquier día, mes o calendario.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-banner">
+          <span>💡</span>
+          <div data-t-html="ip_tip"><strong>84 Bloques Ejecutivos en 1 toque:</strong> Descarga el archivo <code>.collection</code> abajo, ábrelo en GoodNotes y los 84 bloques (Key 3, Eisenhower, Kanban, mini-calendarios) aparecerán solos en tu barra de Elementos.</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="ipad_dl_t">Descargas Directas · iPad y Tablet</h2>
+        </div>
+        <div class="dl-grid">
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">PRINCIPAL · MODO CLARO</div>
+              <div class="dl-name" data-t="dl_ip_light">Planner 2027 · Cobalt Claro (iPad)</div>
+              <p class="dl-desc" data-t="dl_ip_light_d">486 págs · 4.8 MB · Triple Calendario + Reinicio Hoy</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1ZoRzK6_nmhMyIH-4bMkaKyrZg_ymAuky">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">PRINCIPAL · MODO OSCURO OLED</div>
+              <div class="dl-name" data-t="dl_ip_dark">Planner 2027 · Midnight OLED (iPad)</div>
+              <p class="dl-desc" data-t="dl_ip_dark_d">486 págs · 4.8 MB · Descansa la vista de noche</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1kDDZO6LlJCQkJFBa2VyFWBVNbOMvZY7g">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">NUEVO ESTILO · ROSA PASTEL AESTHETIC</div>
+              <div class="dl-name">Blush &amp; Rose Pastel · 12 Meses Pastel</div>
+              <p class="dl-desc">486 págs · 4.85 MB · Pestañas pastel + Triple Calendario</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1f0SN7FThl4o29loUk5Ms9n8c2B6QeVr3">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">NUEVO ESTILO · AESTHETIC MINIMALISTA</div>
+              <div class="dl-name">Aesthetic Beige &amp; Latte</div>
+              <p class="dl-desc">486 págs · 4.86 MB · Papel lino cálido + terracota</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1lKpBTR3FZgw4Yts8vG0hmemW02bolPCN">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">NUEVO ESTILO · MESES MULTICOLORES</div>
+              <div class="dl-name">Clásico Multicolor · 12 Meses Arcoíris</div>
+              <p class="dl-desc">486 págs · 4.84 MB · Pestañas vibrantes por mes</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1SS77nfOaPvw0BFecWQ_eTM21fEumzxRn">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">NUEVO ESTILO · PAPEL REALISTA</div>
+              <div class="dl-name">Planner de Papel con Espiral Dorada</div>
+              <p class="dl-desc">486 págs · 5.76 MB · 14 aros metálicos + papel algodón</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1RSjaU4pKNYbnHEkyGlBdwpit9QVQtYRC">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">NUEVO ESTILO · CUADERNO CLÁSICO</div>
+              <div class="dl-name">Estilo Moleskine Clásico · Marfil &amp; Cuero</div>
+              <p class="dl-desc">486 págs · 4.81 MB · Banda elástica + listón carmesí</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1DfPEaGKKHazak3E3tKqGuViMo1rlTfBC">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">GOODNOTES 1-TOQUE</div>
+              <div class="dl-name" data-t="dl_tiles_l">84 Bloques Ejecutivos (Claro)</div>
+              <p class="dl-desc">Archivo .collection listo para GoodNotes</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=13S2ssszrPwEshQO1CSi1bt6jZxSeIxy6">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">GOODNOTES 1-TOQUE</div>
+              <div class="dl-name" data-t="dl_tiles_d">84 Bloques Ejecutivos (Oscuro OLED)</div>
+              <p class="dl-desc">Archivo .collection calibrado para Modo Oscuro</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1g8qKozLnDkCEYcRxkIG869-0Z8KcN8Fu">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">PERSONALIZACIÓN</div>
+              <div class="dl-name" data-t="dl_covers">16 Portadas de Lujo Intercambiables</div>
+              <p class="dl-desc">4 estilos × 4 paletas listas para copiar y pegar</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1XsPWZgMVXpBkPDi1VyYbmgHgKNoZ5qPz">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">BONUS INCLUIDO</div>
+              <div class="dl-name" data-t="dl_2028">Bonus 2028 Completo (iPad Claro)</div>
+              <p class="dl-desc">487 págs · Planea tu siguiente año sin costo extra</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1pd8EkZVuiYkDeDSgV3et9heyyaesw6Hy">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">ERGONOMÍA · ZURDOS</div>
+              <div class="dl-name" data-t="dl_left">Edición Vertical Zurdos (iPad)</div>
+              <p class="dl-desc">Pestañas en el borde izquierdo para cero roces</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1Yv5ETpDPD6N-QCVDk75lG6AJNYt6xJLZ">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">TINTA ELECTRÓNICA + ATEMPORAL</div>
+              <div class="dl-name" data-t="dl_rm">reMarkable Paper Pro Color</div>
+              <p class="dl-desc">Margen despejado para barra lateral de reMarkable</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1EyzZnBOeQRXXwHWFTRVRmBaZcnLf0X4B">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: PHONE & PRINT ==================== -->
+    <section class="panel" id="panel-phone">
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="ph_guide_t">Llévalo en tu iPhone/Android o imprímelo ahorrando tinta</h2>
+          <span class="time-badge" data-t="time_30">⏱ 30 segundos · Formato nativo 9:16 y Carta/A4</span>
+        </div>
+
+        <div class="steps-3">
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="112" y="14" width="96" height="172" rx="18" fill="#0d2540"/>
+                <rect x="120" y="24" width="80" height="152" rx="11" fill="#ffffff"/>
+                <rect x="145" y="29" width="30" height="4" rx="2" fill="#cbd5e1"/>
+                <rect x="126" y="40" width="68" height="28" rx="6" fill="#fff7ed" stroke="#ff7a00" stroke-width="1.4"/>
+                <text x="160" y="57" font-family="sans-serif" font-size="8" font-weight="800" fill="#0d2540" text-anchor="middle">DAILY KEY 3</text>
+                <rect x="126" y="75" width="31" height="62" rx="5" fill="#f1f5f9"/>
+                <rect x="163" y="75" width="31" height="62" rx="5" fill="#f1f5f9"/>
+                <rect x="126" y="143" width="68" height="25" rx="5" fill="#e2e8f0"/>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 data-t="ph_s1_t">Edición Pocket en tu teléfono</h3>
+                <p data-t="ph_s1_d">Diseñada a pantalla completa 9:16 para leer tu día con una sola mano sin hacer zoom.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="82" y="20" width="156" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="96" y="34" width="128" height="16" rx="4" fill="#f8fafc" stroke="#0d2540" stroke-width="1"/>
+                <text x="160" y="45" font-family="sans-serif" font-size="8" font-weight="800" fill="#0d2540" text-anchor="middle">QUÉ PÁGINAS IMPRIMIR</text>
+                <line x1="96" y1="68" x2="224" y2="68" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="102" y="84" font-family="sans-serif" font-size="8.5" fill="#334155">Estrategia</text>
+                <text x="218" y="84" font-family="monospace" font-size="8.5" font-weight="700" fill="#ff7a00" text-anchor="end">Págs. 1–8</text>
+                <line x1="96" y1="96" x2="224" y2="96" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="102" y="112" font-family="sans-serif" font-size="8.5" fill="#334155">Semanas</text>
+                <text x="218" y="112" font-family="monospace" font-size="8.5" font-weight="700" fill="#ff7a00" text-anchor="end">Págs. 41–93</text>
+                <line x1="96" y1="124" x2="224" y2="124" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="102" y="140" font-family="sans-serif" font-size="8.5" fill="#334155">Días 2027</text>
+                <text x="218" y="140" font-family="monospace" font-size="8.5" font-weight="700" fill="#ff7a00" text-anchor="end">Págs. 94–458</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 data-t="ph_s2_t">Imprime solo esta semana</h3>
+                <p data-t="ph_s2_d">La página 3 te dice el rango exacto de cada sección para no desperdiciar papel ni tinta.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="64" y="34" width="192" height="132" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+                <circle cx="160" cy="80" r="24" fill="#ecfdf5"/>
+                <text x="160" y="86" font-family="sans-serif" font-size="16" font-weight="900" fill="#10b981" text-anchor="middle">-85%</text>
+                <text x="160" y="124" font-family="sans-serif" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">AHORRO DE TINTA</text>
+                <text x="160" y="142" font-family="sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Fondos blancos limpios · Carta y A4</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 data-t="ph_s3_t">Muestra Gratis para regalar</h3>
+                <p data-t="ph_s3_d">Incluye una muestra interactiva de 77 páginas por si quieres compartirla con socios o clientes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-head"><h2 class="sec-title" data-t="ph_dl_t">Descargas Directas · Teléfono e Imprimible</h2></div>
+        <div class="dl-grid">
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">IPHONE / ANDROID · CLARO</div>
+              <div class="dl-name">Pocket 2027 · Modo Claro (9:16)</div>
+              <p class="dl-desc">Ábrelo en GoodNotes, Archivos o Libros</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1RRReos9ePWWOBPDFv95ktLam5K34UACI">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">IPHONE / ANDROID · OLED</div>
+              <div class="dl-name">Pocket 2027 · Modo Oscuro OLED</div>
+              <p class="dl-desc">Ideal para revisar tu agenda de noche en el teléfono</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1RP0pU_ARMZAAWjsWfEhQpUsfAM8WstDX">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">IMPRIMIBLE · CARTA (US LETTER)</div>
+              <div class="dl-name">Imprimible Ahorro de Tinta (ES)</div>
+              <p class="dl-desc">Incluye tabla "Qué Páginas Imprimir" en pág. 3</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1c3RE1FQY86bcn76UU69ZLvvwZKiJ92do">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">PRINTABLE · A4 (EUROPA / LATAM)</div>
+              <div class="dl-name">Printable Light-Ink A4 (EN)</div>
+              <p class="dl-desc">Calibrado para impresoras domésticas y oficina</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1DmaWnfQbPuZAV-tAr0xsWDaOJH9uqQhF">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">ATEMPORAL · SIN FECHAS</div>
+              <div class="dl-name">Planner Atemporal (Úsalo cualquier año)</div>
+              <p class="dl-desc">901 KB · Arranca cualquier día sin desperdiciar hojas</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1_UXBXrnSEAqMKZi7u9A8neD8FDME2CJs">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">MUESTRA INTERACTIVA GRATIS</div>
+              <div class="dl-name">Muestra Gratis 77 Páginas (ES)</div>
+              <p class="dl-desc">647 KB · Comparte o prueba en cualquier dispositivo</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1RuoX182B3bmEgGhDMeRiJ1joleQEJIUr">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: NOTION OS ==================== -->
+    <section class="panel" id="panel-notion">
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="nt_guide_t">Instala Notion OS 2027 sin alertas de Apple ni contraseñas</h2>
+          <span class="time-badge" data-t="time_15">⏱ 15 segundos · Funciona en Notion Gratis</span>
+        </div>
+
+        <div class="steps-3">
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="62" y="34" width="196" height="132" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="86" y="64" width="148" height="44" rx="10" fill="#fff7ed" stroke="#ff7a00" stroke-width="2"/>
+                <text x="160" y="90" font-family="sans-serif" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">📦 Notion_OS_Import.zip</text>
+                <text x="160" y="132" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#10b981" text-anchor="middle">✓ NO lo descomprimas en Finder</text>
+                <text x="160" y="148" font-family="sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Solo déjalo guardado en tu carpeta Descargas</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 data-t="nt_s1_t">Baja el archivo ZIP (sin abrirlo)</h3>
+                <p data-t="nt_s1_d">Haz clic en el botón naranja de abajo. No necesitas descomprimirlo ni abrir Terminal.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="24" y="20" width="272" height="160" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Notion sidebar -->
+                <rect x="24" y="20" width="96" height="160" rx="10" fill="#f8fafc"/>
+                <rect x="36" y="36" width="66" height="8" rx="3" fill="#0d2540"/>
+                <rect x="36" y="54" width="54" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="36" y="68" width="60" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="32" y="128" width="80" height="24" rx="6" fill="#fff7ed" stroke="#ff7a00" stroke-width="2"/>
+                <text x="72" y="143" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#ff7a00" text-anchor="middle">↓ Importar</text>
+                <!-- Right modal -->
+                <rect x="136" y="48" width="144" height="104" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="150" y="68" font-family="sans-serif" font-size="9" font-weight="800" fill="#0d2540">Elegir formato:</text>
+                <rect x="148" y="80" width="120" height="26" rx="6" fill="#0d2540"/>
+                <text x="208" y="96" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">HTML / ZIP  ✓</text>
+                <rect x="148" y="114" width="120" height="22" rx="6" fill="#f1f5f9"/>
+                <text x="208" y="128" font-family="sans-serif" font-size="8.5" fill="#64748b" text-anchor="middle">Markdown &amp; CSV</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 data-t="nt_s2_t">En Notion: Importar → HTML / ZIP</h3>
+                <p data-t="nt_s2_d">Abre tu app de Notion, haz clic en <strong>Importar</strong> (o Configuración → Importar) y elige <strong>HTML / ZIP</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="34" y="22" width="252" height="156" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+                <rect x="48" y="38" width="224" height="26" rx="6" fill="#0d2540"/>
+                <text x="160" y="55" font-family="sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">THEBESTPLANNER · NOTION OS 2027</text>
+                <rect x="48" y="74" width="68" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="82" y="98" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0d2540" text-anchor="middle">OKRs</text>
+                <rect x="126" y="74" width="68" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="160" y="98" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0d2540" text-anchor="middle">Proyectos</text>
+                <rect x="204" y="74" width="68" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="238" y="98" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0d2540" text-anchor="middle">Finanzas</text>
+                <rect x="48" y="124" width="224" height="38" rx="8" fill="#ecfdf5"/>
+                <text x="160" y="147" font-family="sans-serif" font-size="10" font-weight="800" fill="#047857" text-anchor="middle">✓ Listo en Mac, iPad y iPhone</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 data-t="nt_s3_t">¡Listo! Todo aparece en segundos</h3>
+                <p data-t="nt_s3_d">Elige el archivo ZIP bajado y Notion crea tu Command Hub, OKRs, Proyectos, Finanzas, CRM y Juntas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-head"><h2 class="sec-title" data-t="nt_dl_t">Descargas Directas · Notion 2027</h2></div>
+        <div class="dl-grid">
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">RECOMENDADA · CERO ALERTAS DE APPLE</div>
+              <div class="dl-name">Notion OS 2027 · Importación Directa</div>
+              <p class="dl-desc">13 KB · Sube este ZIP desde Notion → Importar → HTML/ZIP</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1Uf0fxe7YUwHIBF-nScGD0QNPA6PjszaR">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">EXTRAS VISUALES PARA NOTION</div>
+              <div class="dl-name">4 Widgets Interactivos (Reloj, Año %, Key 3, Pomodoro)</div>
+              <p class="dl-desc">Archivo HTML listo para abrir o incrustar en Notion</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1V_PoRe9U0yruAUSZ-PSjMSiKHhs4Mq_L">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: CALENDARS & AI COACH ==================== -->
+    <section class="panel" id="panel-cal">
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="cal_guide_t">Conecta Apple, Google y Outlook Calendar + AI Focus Coach</h2>
+          <span class="time-badge" data-t="time_20">⏱ 20 segundos · Doble clic y listo</span>
+        </div>
+
+        <div class="steps-3">
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="64" y="28" width="192" height="144" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="64" y="28" width="192" height="36" rx="14" fill="#0d2540"/>
+                <text x="160" y="50" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">📅 Rituales_2027.ics</text>
+                <text x="160" y="92" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#0d2540" text-anchor="middle">¿Agregar eventos a tu calendario?</text>
+                <rect x="92" y="114" width="62" height="26" rx="13" fill="#e2e8f0"/>
+                <text x="123" y="130" font-family="sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">Cancelar</text>
+                <rect x="164" y="114" width="66" height="26" rx="13" fill="#ff7a00"/>
+                <text x="197" y="130" font-family="sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">Agregar ✓</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 data-t="cal_s1_t">Doble clic al archivo `.ics`</h3>
+                <p data-t="cal_s1_d">Se abre solo en Apple Calendar, Outlook o Google Calendar y te pregunta si deseas agregar tus rituales 2027.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="34" y="26" width="252" height="148" rx="14" fill="#080c14"/>
+                <rect x="52" y="42" width="110" height="8" rx="4" fill="#ff8c1a"/>
+                <rect x="52" y="58" width="180" height="12" rx="4" fill="#ffffff"/>
+                <rect x="52" y="84" width="216" height="32" rx="8" fill="#162033" stroke="#22304a"/>
+                <rect x="64" y="94" width="110" height="12" rx="4" fill="#94a3b8"/>
+                <rect x="190" y="91" width="66" height="18" rx="9" fill="#ff7a00"/>
+                <text x="223" y="103" font-family="sans-serif" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">Generar →</text>
+                <rect x="52" y="128" width="68" height="22" rx="11" fill="#1a73e8"/>
+                <text x="86" y="142" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">+ Google</text>
+                <rect x="128" y="128" width="74" height="22" rx="11" fill="#0078d4"/>
+                <text x="165" y="142" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">+ Outlook</text>
+                <rect x="210" y="128" width="58" height="22" rx="11" fill="#10b981"/>
+                <text x="239" y="142" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">↓ .ics</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 data-t="cal_s2_t">Abre tu AI Focus Coach en el navegador</h3>
+                <p data-t="cal_s2_d">Sin instalar apps ni pagar mensualidad. Escribe tu meta, dale clic a Generar y envíala a tu calendario.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="40" y="34" width="96" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="88" y="96" font-family="sans-serif" font-size="22" text-anchor="middle">📸</text>
+                <text x="88" y="118" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0d2540" text-anchor="middle">Foto hoja iPad</text>
+                <path d="M144 100 h32 M170 94 l6 6 l-6 6" stroke="#ff7a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <rect x="184" y="34" width="96" height="132" rx="10" fill="#0d2540"/>
+                <text x="232" y="88" font-family="sans-serif" font-size="10" font-weight="800" fill="#ff7a00" text-anchor="middle">ChatGPT / Claude</text>
+                <text x="232" y="112" font-family="sans-serif" font-size="8.5" fill="#e2e8f0" text-anchor="middle">✓ Tareas Notion</text>
+                <text x="232" y="128" font-family="sans-serif" font-size="8.5" fill="#e2e8f0" text-anchor="middle">✓ Eventos .ics</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 data-t="cal_s3_t">Foto de tu iPad → Tareas con IA</h3>
+                <p data-t="cal_s3_d">En la pestaña 3 del AI Focus Coach copias el prompt listo para pasar notas escritas a mano a Notion/Calendar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-head"><h2 class="sec-title" data-t="cal_dl_t">Accesos y Descargas · Calendarios e IA</h2></div>
+        <div class="dl-grid">
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">APP INTERACTIVA · SIN INSTALACIÓN</div>
+              <div class="dl-name">Abrir AI Focus Coach 2027 ahora</div>
+              <p class="dl-desc">Divide metas en pasos de 25 min, temporizador Deep Work y exporta a Google/Outlook/.ics</p>
+            </div>
+            <a class="btn-dl" href="ai-coach.html" id="coachDirectLink">✨ <span data-t="btn_open">Abrir ahora</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">COPIA OFFLINE EN TU COMPUTADORA</div>
+              <div class="dl-name">Descargar AI Focus Coach (.html)</div>
+              <p class="dl-desc">63 KB · Guárdalo en tu escritorio y ábrelo incluso sin internet</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1Z3h8sIiOP0V6P2cGOEv2q_aUWC86R2D_">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">APPLE · GOOGLE · OUTLOOK</div>
+              <div class="dl-name">Rituales Ejecutivos 2027 (.ics)</div>
+              <p class="dl-desc">Bloques semanales y revisión mensual recurrentes todo 2027</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1zp8vWLKS9OW23A0J4KL13CFtNhP74QqH">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">APPLE · GOOGLE · OUTLOOK</div>
+              <div class="dl-name">Hitos Trimestrales Q1–Q4 (.ics)</div>
+              <p class="dl-desc">Planeaciones y cierres trimestrales automáticos de 2027</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1wDOtU4XVyNEBdggn82kDlbGCidtDMybg">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 5: MICROSOFT 365 ==================== -->
+    <section class="panel" id="panel-m365">
+      <div class="section-card">
+        <div class="sec-head">
+          <h2 class="sec-title" data-t="m365_guide_t">Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner</h2>
+          <span class="time-badge" data-t="time_30b">⏱ 30 segundos · Fórmulas y gráficas listas</span>
+        </div>
+
+        <div class="steps-3">
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="28" y="22" width="264" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="28" y="22" width="264" height="28" rx="10" fill="#0d2540"/>
+                <text x="160" y="40" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">EXCEL PMO · 8 PESTAÑAS AUTOMÁTICAS</text>
+                <!-- KPI Cards -->
+                <rect x="40" y="60" width="72" height="36" rx="6" fill="#eff6ff" stroke="#426eae"/>
+                <text x="76" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#0d2540" text-anchor="middle">84%</text>
+                <text x="76" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">Margen</text>
+                <rect x="124" y="60" width="72" height="36" rx="6" fill="#fff7ed" stroke="#ff7a00"/>
+                <text x="160" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#ff7a00" text-anchor="middle">GANTT</text>
+                <text x="160" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">12 Meses</text>
+                <rect x="208" y="60" width="72" height="36" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+                <text x="244" y="77" font-family="monospace" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">CRM</text>
+                <text x="244" y="89" font-family="sans-serif" font-size="7" fill="#64748b" text-anchor="middle">Pipeline</text>
+                <!-- Gantt bars -->
+                <rect x="40" y="108" width="120" height="12" rx="4" fill="#426eae"/>
+                <rect x="108" y="128" width="136" height="12" rx="4" fill="#ff7a00"/>
+                <rect x="164" y="148" width="108" height="12" rx="4" fill="#10b981"/>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 data-t="m3_s1_t">Abre el Excel PMO con doble clic</h3>
+                <p data-t="m3_s1_d">Funciona directo en Microsoft Excel, Apple Numbers o subiéndolo a Google Drive / Google Sheets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="44" y="28" width="232" height="144" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="44" y="28" width="54" height="144" rx="10" fill="#7719aa"/>
+                <text x="71" y="106" font-family="sans-serif" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle">N</text>
+                <rect x="112" y="46" width="144" height="18" rx="5" fill="#f3e8ff"/>
+                <text x="184" y="58" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#6b21a8" text-anchor="middle">6 SECCIONES · 16 PÁGINAS</text>
+                <text x="116" y="88" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Command Hub y Estrategia</text>
+                <text x="116" y="108" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Plan Trimestral Q1–Q4</text>
+                <text x="116" y="128" font-family="sans-serif" font-size="9" font-weight="700" fill="#1e293b">☑ Agenda + Juntas + Finanzas</text>
+                <text x="116" y="148" font-family="sans-serif" font-size="9" font-weight="700" fill="#ff7a00">☑ Brain Dump (Reinicio Hoy)</text>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 data-t="m3_s2_t">OneNote listo en 6 secciones</h3>
+                <p data-t="m3_s2_d">Crea tu Bloc Maestro con casillas sincronizables con Outlook Tasks y links a Google/Outlook Calendar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="svg-frame" aria-hidden="true">
+              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="200" rx="12" fill="#f1f5f9"/>
+                <rect x="36" y="30" width="76" height="140" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="46" y="42" width="56" height="12" rx="4" fill="#426eae"/>
+                <rect x="46" y="64" width="56" height="24" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+                <rect x="46" y="96" width="56" height="24" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+                <rect x="122" y="30" width="76" height="140" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="132" y="42" width="56" height="12" rx="4" fill="#ff7a00"/>
+                <rect x="132" y="64" width="56" height="24" rx="5" fill="#fff7ed" stroke="#ff7a00"/>
+                <rect x="208" y="30" width="76" height="140" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="218" y="42" width="56" height="12" rx="4" fill="#10b981"/>
+                <rect x="218" y="64" width="56" height="24" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+              </svg>
+            </div>
+            <div class="step-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 data-t="m3_s3_t">Importa tus tableros a Microsoft Planner</h3>
+                <p data-t="m3_s3_d">Usa el CSV incluido o el flujo automático para sincronizar tareas con tu equipo en Microsoft Teams.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-head"><h2 class="sec-title" data-t="m3_dl_t">Descargas Directas · Microsoft 365</h2></div>
+        <div class="dl-grid">
+          <div class="dl-card featured">
+            <div class="dl-info">
+              <div class="dl-tag">EXCEL · GOOGLE SHEETS · NUMBERS</div>
+              <div class="dl-name">Tablero Ejecutivo PMO 2027 (.xlsx)</div>
+              <p class="dl-desc">8 pestañas con Gantt, Kanban, Eisenhower, OKRs, Cashflow, CRM y 2 gráficas</p>
+            </div>
+            <a class="btn-dl" href="https://drive.google.com/uc?export=download&id=1Ed0yNPMU_xp62mfJxnIv1cLZuoxpvOnm">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">MICROSOFT PLANNER / TEAMS</div>
+              <div class="dl-name">Tareas Microsoft Planner 2027 (.csv)</div>
+              <p class="dl-desc">Estructura de buckets y checklist lista para importar</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1xortyNRR_XcIPnOrntkZ5C1brCTOhPuF">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">MICROSOFT ONENOTE</div>
+              <div class="dl-name">Kit Instalador OneNote (Mac / Windows)</div>
+              <p class="dl-desc">Crea 6 secciones y 16 páginas listas con casillas Outlook</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=1ENEnM9-lVL4FXs-Gr4xeT0srwFGfzSko">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-info">
+              <div class="dl-tag">POWER AUTOMATE</div>
+              <div class="dl-name">Flujo Excel → Microsoft Planner (.json)</div>
+              <p class="dl-desc">Automatización lista para conectar tu tablero con Teams</p>
+            </div>
+            <a class="btn-dl secondary" href="https://drive.google.com/uc?export=download&id=14KFrS5N3HDYlZf53M_UNyMKblbxBZJgE">↓ <span data-t="btn_dl">Descargar</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer data-t="footer">
+      TheBestPlanner 2027 · Suite The Best por ImproBears · Portal Oficial de Instalación y Descargas.
+    </footer>
+  </main>
+
+  <script>
+    const DICT = {
+      es: {
+        pill: "CENTRO DE INSTALACIÓN", theme_dark: "Modo OLED", theme_light: "Modo Claro",
+        kicker: "BIENVENIDO A TU SUITE 2027 + 2028 · CERO FRICCIÓN",
+        hero_title: "Instala tu planner.<br /><em>En menos de 60 segundos.</em>",
+        hero_sub: "Elige abajo el dispositivo o app que quieres configurar primero. Cada paso viene ilustrado gráficamente y con su botón de descarga directa — sin buscar archivos en carpetas ni avisos complicados.",
+        prog_lbl: "TU PROGRESO DE ARRANQUE",
+        ck_ipad: "iPad / Tablet", ck_phone: "Teléfono / Papel", ck_notion: "Notion", ck_cal: "Calendario + IA", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad y Tablet", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Teléfono y Papel", nav_phone_s: "iPhone · Android · A4 / Carta",
+        nav_notion: "Notion OS", nav_notion_s: "Sin alertas · 15 segundos",
+        nav_cal: "Calendarios + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "Cómo abrir tu Planner y 84 Bloques en iPad", time_45: "⏱ 45 segundos · Sin descomprimir nada",
+        ip_s1_t: "Toca el botón de descarga", ip_s1_d: "Si estás en tu iPad, baja directo a Safari → Descargas. Si estás en tu Mac, mándalo por AirDrop a tu iPad.",
+        ip_s2_t: "Toca Compartir → GoodNotes / Notability", ip_s2_d: "Elige 'Abrir en GoodNotes' (o tu app favorita) y selecciona 'Importar como nuevo documento'.",
+        ip_s3_t: "Toca el ícono del lápiz para navegar", ip_s3_d: "En GoodNotes, desactiva el lápiz (Modo Lectura) para saltar en 1 toque a cualquier día, mes o calendario.",
+        ip_tip: "<strong>84 Bloques Ejecutivos en 1 toque:</strong> Descarga el archivo <code>.collection</code> abajo, ábrelo en GoodNotes y los 84 bloques (Key 3, Eisenhower, Kanban, mini-calendarios) aparecerán solos en tu barra de Elementos.",
+        ipad_dl_t: "Descargas Directas · iPad y Tablet", btn_dl: "Descargar", btn_open: "Abrir ahora",
+        ph_guide_t: "Llévalo en tu iPhone/Android o imprímelo ahorrando tinta", time_30: "⏱ 30 segundos · Formato nativo 9:16 y Carta/A4",
+        ph_s1_t: "Edición Pocket en tu teléfono", ph_s1_d: "Diseñada a pantalla completa 9:16 para leer tu día con una sola mano sin hacer zoom.",
+        ph_s2_t: "Imprime solo esta semana", ph_s2_d: "La página 3 te dice el rango exacto de cada sección para no desperdiciar papel ni tinta.",
+        ph_s3_t: "Muestra Gratis para regalar", ph_s3_d: "Incluye una muestra interactiva de 77 páginas por si quieres compartirla con socios o clientes.",
+        ph_dl_t: "Descargas Directas · Teléfono e Imprimible",
+        nt_guide_t: "Instala Notion OS 2027 sin alertas de Apple ni contraseñas", time_15: "⏱ 15 segundos · Funciona en Notion Gratis",
+        nt_s1_t: "Baja el archivo ZIP (sin abrirlo)", nt_s1_d: "Haz clic en el botón naranja de abajo. No necesitas descomprimirlo ni abrir Terminal.",
+        nt_s2_t: "En Notion: Importar → HTML / ZIP", nt_s2_d: "Abre tu app de Notion, haz clic en Importar (menú izquierdo) y elige HTML / ZIP.",
+        nt_s3_t: "¡Listo! Todo aparece en segundos", nt_s3_d: "Elige el archivo ZIP bajado y Notion crea tu Command Hub, OKRs, Proyectos, Finanzas, CRM y Juntas.",
+        nt_dl_t: "Descargas Directas · Notion 2027",
+        cal_guide_t: "Conecta Apple, Google y Outlook Calendar + AI Focus Coach", time_20: "⏱ 20 segundos · Doble clic y listo",
+        cal_s1_t: "Doble clic al archivo .ics", cal_s1_d: "Se abre solo en Apple Calendar, Outlook o Google Calendar y te pregunta si deseas agregar tus rituales 2027.",
+        cal_s2_t: "Abre tu AI Focus Coach en el navegador", cal_s2_d: "Sin instalar apps ni pagar mensualidad. Escribe tu meta, dale clic a Generar y envíala a tu calendario.",
+        cal_s3_t: "Foto de tu iPad → Tareas con IA", cal_s3_d: "En la pestaña 3 del AI Focus Coach copias el prompt listo para pasar notas escritas a mano a Notion/Calendar.",
+        cal_dl_t: "Accesos y Descargas · Calendarios e IA",
+        m365_guide_t: "Tu Suite Microsoft 365: Excel PMO, Google Sheets, OneNote y Planner", time_30b: "⏱ 30 segundos · Fórmulas y gráficas listas",
+        m3_s1_t: "Abre el Excel PMO con doble clic", m3_s1_d: "Funciona directo en Microsoft Excel, Apple Numbers o subiéndolo a Google Drive / Google Sheets.",
+        m3_s2_t: "OneNote listo en 6 secciones", m3_s2_d: "Crea tu Bloc Maestro con casillas sincronizables con Outlook Tasks y links a Google/Outlook Calendar.",
+        m3_s3_t: "Importa tus tableros a Microsoft Planner", m3_s3_d: "Usa el CSV incluido o el flujo automático para sincronizar tareas con tu equipo en Microsoft Teams.",
+        m3_dl_t: "Descargas Directas · Microsoft 365",
+        footer: "TheBestPlanner 2027 · Suite The Best por ImproBears · Portal Oficial de Instalación y Descargas."
+      },
+      en: {
+        pill: "SETUP & DOWNLOAD HUB", theme_dark: "OLED Dark", theme_light: "Light Mode",
+        kicker: "WELCOME TO YOUR 2027 + 2028 SUITE · ZERO FRICTION",
+        hero_title: "Set up your planner.<br /><em>In under 60 seconds.</em>",
+        hero_sub: "Pick the device or app you want to set up first. Every step is visually illustrated with a 1-click download button — no folder hunting, no technical headaches.",
+        prog_lbl: "YOUR SETUP PROGRESS",
+        ck_ipad: "iPad / Tablet", ck_phone: "Phone / Print", ck_notion: "Notion", ck_cal: "Calendar + AI", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad & Tablet", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Phone & Print", nav_phone_s: "iPhone · Android · A4 / Letter",
+        nav_notion: "Notion OS", nav_notion_s: "Zero Mac alerts · 15 seconds",
+        nav_cal: "Calendars + AI", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "How to open your Planner & 84 Smart Tiles on iPad", time_45: "⏱ 45 seconds · No unzipping needed",
+        ip_s1_t: "Tap the download button", ip_s1_d: "On iPad it saves straight to Safari Downloads. On Mac, AirDrop the file directly to your iPad.",
+        ip_s2_t: "Tap Share → GoodNotes / Notability", ip_s2_d: "Choose 'Open in GoodNotes' (or your favorite app) and tap 'Import as New Document'.",
+        ip_s3_t: "Toggle pen off to tap hyperlinks", ip_s3_d: "Switch to Read-Only mode to jump instantly to any day, month, or 1-tap calendar button.",
+        ip_tip: "<strong>84 Smart Tiles in 1 tap:</strong> Download the <code>.collection</code> file below, open it in GoodNotes, and all 84 executive blocks appear in your Elements bar automatically.",
+        ipad_dl_t: "Direct Downloads · iPad & Tablet", btn_dl: "Download", btn_open: "Open now",
+        ph_guide_t: "Use on iPhone/Android or print with 85% less ink", time_30: "⏱ 30 seconds · Native 9:16 & Letter/A4",
+        ph_s1_t: "Pocket Edition on your phone", ph_s1_d: "Built in full 9:16 vertical ratio to scan your day one-handed with zero zooming.",
+        ph_s2_t: "Print only this week", ph_s2_d: "Page 3 shows exact page ranges for every section so you never waste ink or paper.",
+        ph_s3_t: "Free Interactive Sampler", ph_s3_d: "Includes a 77-page interactive sampler ready to test or share.",
+        ph_dl_t: "Direct Downloads · Phone & Printable",
+        nt_guide_t: "Install Notion OS 2027 with zero Mac security alerts", time_15: "⏱ 15 seconds · Works on Free Notion",
+        nt_s1_t: "Download the ZIP (do not unzip)", nt_s1_d: "Click the orange button below. Keep it zipped in Downloads — no Terminal needed.",
+        nt_s2_t: "In Notion: Import → HTML / ZIP", nt_s2_d: "Open Notion, click Import in the left sidebar, and select HTML / ZIP.",
+        nt_s3_t: "Done! Everything loads in seconds", nt_s3_d: "Pick the downloaded ZIP and Notion creates your Command Hub, OKRs, Projects, Finance & CRM.",
+        nt_dl_t: "Direct Downloads · Notion 2027",
+        cal_guide_t: "Connect Apple, Google & Outlook Calendar + AI Focus Coach", time_20: "⏱ 20 seconds · Double-click & done",
+        cal_s1_t: "Double-click the .ics file", cal_s1_d: "Opens straight into Apple Calendar, Outlook, or Google Calendar to add your 2027 rituals.",
+        cal_s2_t: "Launch AI Focus Coach in browser", cal_s2_d: "No app install or monthly fee. Enter a goal, click Generate, and push blocks to your calendar.",
+        cal_s3_t: "Handwritten photo → AI tasks", cal_s3_d: "Copy the 1-click OCR prompt in Tab 3 to turn iPad handwritten notes into Notion & .ics events.",
+        cal_dl_t: "Direct Access & Downloads · Calendars & AI",
+        m365_guide_t: "Microsoft 365 Suite: Excel PMO, Google Sheets, OneNote & Planner", time_30b: "⏱ 30 seconds · Live formulas & charts",
+        m3_s1_t: "Double-click the Excel PMO workbook", m3_s1_d: "Works instantly in Microsoft Excel, Apple Numbers, or uploaded directly into Google Sheets.",
+        m3_s2_t: "OneNote organized in 6 sections", m3_s2_d: "Structured notebook with Outlook to-do checkboxes and calendar links.",
+        m3_s3_t: "Import boards to Microsoft Planner", m3_s3_d: "Use the included CSV or Power Automate flow to sync with your Microsoft Teams workspace.",
+        m3_dl_t: "Direct Downloads · Microsoft 365",
+        footer: "TheBestPlanner 2027 · The Best Suite by ImproBears · Official Visual Setup & Download Hub."
+      },
+      de: {
+        pill: "SETUP- & DOWNLOAD-PORTAL", theme_dark: "OLED Dunkel", theme_light: "Hellmodus",
+        kicker: "WILLKOMMEN BEI DEINER SUITE 2027 + 2028 · OHNE HÜRDEN",
+        hero_title: "Planner einrichten.<br /><em>In unter 60 Sekunden.</em>",
+        hero_sub: "Wähle unten dein Gerät oder deine App. Jeder Schritt ist visuell erklärt und direkt mit dem 1-Klick-Download verbunden.",
+        prog_lbl: "DEIN START-FORTSCHRITT",
+        ck_ipad: "iPad / Tablet", ck_phone: "Handy / Druck", ck_notion: "Notion", ck_cal: "Kalender + KI", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad & Tablet", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Handy & Druck", nav_phone_s: "iPhone · Android · A4 / Letter",
+        nav_notion: "Notion OS", nav_notion_s: "Ohne Mac-Warnung · 15 Sek.",
+        nav_cal: "Kalender + KI", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "Planner & 84 Blöcke auf dem iPad öffnen", time_45: "⏱ 45 Sekunden · Kein Entpacken",
+        btn_dl: "Laden", btn_open: "Jetzt öffnen",
+        footer: "TheBestPlanner 2027 · Offizielles Setup- & Download-Portal."
+      },
+      pt: {
+        pill: "CENTRAL DE INSTALAÇÃO", theme_dark: "Modo OLED", theme_light: "Modo Claro",
+        kicker: "BEM-VINDO À SUA SUÍTE 2027 + 2028 · ZERO ATRITO",
+        hero_title: "Instale seu planner.<br /><em>Em menos de 60 segundos.</em>",
+        hero_sub: "Escolha abaixo seu dispositivo ou app. Cada passo é ilustrado com botão de download direto — sem complicação.",
+        prog_lbl: "SEU PROGRESSO",
+        ck_ipad: "iPad / Tablet", ck_phone: "Celular / Papel", ck_notion: "Notion", ck_cal: "Calendário + IA", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad e Tablet", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Celular e Papel", nav_phone_s: "iPhone · Android · A4 / Carta",
+        nav_notion: "Notion OS", nav_notion_s: "Sem alertas · 15 segundos",
+        nav_cal: "Calendários + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "Como abrir seu Planner e 84 Blocos no iPad", time_45: "⏱ 45 segundos · Sem descompactar",
+        btn_dl: "Baixar", btn_open: "Abrir agora",
+        footer: "TheBestPlanner 2027 · Central Oficial de Instalação e Downloads."
+      },
+      fr: {
+        pill: "CENTRE D'INSTALLATION", theme_dark: "Mode OLED", theme_light: "Mode Clair",
+        kicker: "BIENVENUE DANS VOTRE SUITE 2027 + 2028 · ZÉRO FRICTION",
+        hero_title: "Installez votre planner.<br /><em>En moins de 60 secondes.</em>",
+        hero_sub: "Choisissez votre appareil ou application ci-dessous. Chaque étape est illustrée avec son bouton de téléchargement direct.",
+        prog_lbl: "VOTRE PROGRESSION",
+        ck_ipad: "iPad / Tablette", ck_phone: "Mobile / Papier", ck_notion: "Notion", ck_cal: "Calendrier + IA", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad & Tablette", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Mobile & Papier", nav_phone_s: "iPhone · Android · A4 / Letter",
+        nav_notion: "Notion OS", nav_notion_s: "Sans alerte Mac · 15 secondes",
+        nav_cal: "Calendriers + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "Ouvrir votre Planner et vos 84 Blocs sur iPad", time_45: "⏱ 45 secondes · Sans dézipper",
+        btn_dl: "Télécharger", btn_open: "Ouvrir",
+        footer: "TheBestPlanner 2027 · Portail Officiel d'Installation et Téléchargements."
+      },
+      it: {
+        pill: "CENTRO DI INSTALLAZIONE", theme_dark: "Modalità OLED", theme_light: "Modalità Chiara",
+        kicker: "BENVENUTO NELLA SUITE 2027 + 2028 · ZERO ATTRITO",
+        hero_title: "Installa il tuo planner.<br /><em>In meno di 60 secondi.</em>",
+        hero_sub: "Scegli qui sotto il dispositivo o l'app da configurare. Ogni passaggio è illustrato con pulsante di download diretto.",
+        prog_lbl: "IL TUO PROGRESSO",
+        ck_ipad: "iPad / Tablet", ck_phone: "Telefono / Carta", ck_notion: "Notion", ck_cal: "Calendario + IA", ck_m365: "Excel / OneNote",
+        nav_ipad: "iPad e Tablet", nav_ipad_s: "GoodNotes · Notability · Paper Pro",
+        nav_phone: "Telefono e Carta", nav_phone_s: "iPhone · Android · A4 / Letter",
+        nav_notion: "Notion OS", nav_notion_s: "Zero avvisi Mac · 15 secondi",
+        nav_cal: "Calendari + IA", nav_cal_s: "Google · Outlook · Apple · Coach",
+        nav_m365: "Microsoft 365", nav_m365_s: "Excel Gantt · OneNote · Planner",
+        ipad_guide_t: "Come aprire Planner e 84 Blocchi su iPad", time_45: "⏱ 45 secondi · Senza decomprimere",
+        btn_dl: "Scarica", btn_open: "Apri ora",
+        footer: "TheBestPlanner 2027 · Portale Ufficiale di Installazione e Download."
+      }
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    let curLang = localStorage.getItem("tbp_hub_lang") || "es";
+    let curTheme = localStorage.getItem("tbp_hub_theme") || "light";
+    let doneSteps = JSON.parse(localStorage.getItem("tbp_hub_done") || "{}");
+
+    function applyTheme(t) {
+      curTheme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("tbp_hub_theme", t);
+      const d = DICT[curLang] || DICT.es;
+      $("#themeToggle").innerHTML = t === "dark" ? `☀️ <span>${d.theme_light}</span>` : `🌙 <span>${d.theme_dark}</span>`;
+    }
+
+    function applyLang(lang) {
+      curLang = DICT[lang] ? lang : "es";
+      localStorage.setItem("tbp_hub_lang", curLang);
+      document.documentElement.lang = curLang;
+      const base = curLang === "es" ? DICT.es : { ...DICT.en, ...DICT[curLang] };
+      $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === curLang));
+      $$("[data-t]").forEach((el) => { if (base[el.dataset.t]) el.textContent = base[el.dataset.t]; });
+      $$("[data-t-html]").forEach((el) => { if (base[el.dataset.tHtml]) el.innerHTML = base[el.dataset.tHtml]; });
+      applyTheme(curTheme);
+    }
+
+    function updateProgress() {
+      const checks = $$("#checkPills input[type=checkbox]");
+      let count = 0;
+      checks.forEach((c) => {
+        c.checked = !!doneSteps[c.dataset.step];
+        c.closest(".check-pill").classList.toggle("done", c.checked);
+        if (c.checked) count++;
+      });
+      const pct = Math.round((count / checks.length) * 100);
+      $("#progPct").textContent = `${pct}%`;
+      $("#progFill").style.width = `${pct}%`;
+    }
+
+    $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    $("#themeToggle").addEventListener("click", () => applyTheme(curTheme === "dark" ? "light" : "dark"));
+    $$(".dev-btn").forEach((b) => b.addEventListener("click", () => {
+      $$(".dev-btn").forEach((x) => x.classList.remove("active"));
+      $$(".panel").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      $(`#panel-${b.dataset.tab}`).classList.add("active");
+    }));
+    $$("#checkPills input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
+      doneSteps[c.dataset.step] = c.checked;
+      localStorage.setItem("tbp_hub_done", JSON.stringify(doneSteps));
+      updateProgress();
+    }));
+
+    applyLang(curLang);
+    updateProgress();
+  </script>
+</body>
+</html>

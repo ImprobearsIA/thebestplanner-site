@@ -1,0 +1,500 @@
+/* ==========================================================================
+   THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
+   ========================================================================== */
+
+const CHECKOUT_LINKS = {
+  single: {
+    price: "$19 USD",
+    titleKey: "tier_single",
+    directUrl: "https://payhip.com/",
+    etsyUrl: "https://www.etsy.com/",
+  },
+  suite: {
+    price: "$29 USD",
+    titleKey: "tier_suite",
+    directUrl: "https://payhip.com/",
+    etsyUrl: "https://www.etsy.com/",
+  },
+  teams: {
+    price: "$99 USD",
+    titleKey: "tier_teams",
+    directUrl: "mailto:hola@improbears.com?subject=Licencia%20Equipos%20TheBestPlanner%202027",
+    etsyUrl: "https://www.etsy.com/",
+  },
+};
+
+/* ---------- Interactive Page Inspector Data ---------- */
+const EDITIONS = {
+  cobalt_es: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.092", titleKey: "daily", src: "assets/screens/cobalt_daily.jpg",
+        hotspots: [
+          { x: 89.2, y: 8.6, tKey: "gcal_t", dKey: "gcal_d" },
+          { x: 47.0, y: 20.0, tKey: "key3_t", dKey: "key3_d" },
+          { x: 78.0, y: 45.0, tKey: "grid_t", dKey: "grid_d" },
+        ]
+      },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/cobalt_hub.jpg",
+        hotspots: [
+          { x: 64.0, y: 29.0, tKey: "q14_t", dKey: "q14_d" },
+          { x: 22.0, y: 66.0, tKey: "biz_t", dKey: "biz_d" },
+        ]
+      },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/cobalt_cover.jpg", hotspots: [] },
+      { id: "year", num: "P.003", titleKey: "year", src: "assets/screens/cobalt_year.jpg", hotspots: [] },
+      { id: "okrs", num: "P.005", titleKey: "okrs", src: "assets/screens/cobalt_okrs.jpg", hotspots: [] },
+      { id: "jan", num: "P.015", titleKey: "jan", src: "assets/screens/cobalt_jan.jpg", hotspots: [] },
+      { id: "habits", num: "P.016", titleKey: "habits", src: "assets/screens/cobalt_habits.jpg", hotspots: [] },
+      { id: "week", num: "P.039", titleKey: "week", src: "assets/screens/cobalt_week.jpg", hotspots: [] },
+      { id: "project", num: "P.460", titleKey: "project", src: "assets/screens/cobalt_project.jpg", hotspots: [] },
+      { id: "meeting", num: "P.467", titleKey: "meeting", src: "assets/screens/cobalt_meeting.jpg", hotspots: [] },
+      { id: "reset", num: "P.004", titleKey: "reset", src: "assets/screens/v3_brain_dump.jpg", hotspots: [] },
+    ],
+  },
+  midnight_es: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.092", titleKey: "mid_daily", src: "assets/screens/midnight_daily.jpg",
+        hotspots: [
+          { x: 97.5, y: 17.5, tKey: "oled_tab_t", dKey: "oled_tab_d" },
+          { x: 89.2, y: 8.6, tKey: "oled_cal_t", dKey: "oled_cal_d" },
+        ]
+      },
+      { id: "hub", num: "P.002", titleKey: "mid_hub", src: "assets/screens/midnight_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "mid_cover", src: "assets/screens/midnight_cover.jpg", hotspots: [] },
+      { id: "jan", num: "P.015", titleKey: "mid_jan", src: "assets/screens/midnight_jan.jpg", hotspots: [] },
+      { id: "week", num: "P.039", titleKey: "mid_week", src: "assets/screens/midnight_week.jpg", hotspots: [] },
+      { id: "meeting", num: "P.467", titleKey: "mid_meeting", src: "assets/screens/midnight_meeting.jpg", hotspots: [] },
+    ],
+  },
+  blush_pastel: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_blush_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_blush_cover.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_blush_hub.jpg", hotspots: [] },
+    ],
+  },
+  aesthetic_beige: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_beige_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_beige_cover.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_beige_hub.jpg", hotspots: [] },
+    ],
+  },
+  rainbow_classic: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_rainbow_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_rainbow_cover.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_rainbow_hub.jpg", hotspots: [] },
+    ],
+  },
+  paper_ring: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_paper_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_paper_cover.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_paper_hub.jpg", hotspots: [] },
+    ],
+  },
+  moleskine: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_moleskine_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_moleskine_cover.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_moleskine_hub.jpg", hotspots: [] },
+    ],
+  },
+  obsidian_en: {
+    bezelClass: "",
+    pages: [
+      { id: "daily", num: "P.092", titleKey: "en_daily", src: "assets/screens/en_obsidian_daily.jpg",
+        hotspots: [
+          { x: 9.0, y: 27.0, tKey: "en12_t", dKey: "en12_d" },
+          { x: 89.2, y: 8.6, tKey: "en_cal_t", dKey: "en_cal_d" },
+        ]
+      },
+      { id: "hub", num: "P.002", titleKey: "en_hub", src: "assets/screens/en_obsidian_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "en_cover", src: "assets/screens/en_obsidian_cover.jpg", hotspots: [] },
+      { id: "dark_en", num: "P.092", titleKey: "en_dark", src: "assets/screens/en_midnight_daily.jpg", hotspots: [] },
+    ],
+  },
+  intl6: {
+    bezelClass: "",
+    pages: [
+      { id: "de", num: "DE", titleKey: "de_daily", src: "assets/screens/de_daily.jpg",
+        hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_de_t", dKey: "intl_de_d" }]
+      },
+      { id: "pt", num: "PT", titleKey: "pt_hub", src: "assets/screens/pt_hub_oled.jpg",
+        hotspots: [{ x: 24.0, y: 26.0, tKey: "intl_pt_t", dKey: "intl_pt_d" }]
+      },
+      { id: "fr", num: "FR", titleKey: "fr_daily", src: "assets/screens/fr_daily.jpg",
+        hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_fr_t", dKey: "intl_fr_d" }]
+      },
+      { id: "it", num: "IT", titleKey: "it_daily", src: "assets/screens/it_daily_oled.jpg",
+        hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_it_t", dKey: "intl_it_d" }]
+      },
+    ],
+  },
+  zurdos: {
+    bezelClass: "is-portrait",
+    pages: [
+      { id: "daily", num: "P.092", titleKey: "z_daily", src: "assets/screens/zurdos_daily.jpg",
+        hotspots: [{ x: 3.2, y: 18.0, tKey: "left_t", dKey: "left_d" }]
+      },
+      { id: "hub", num: "P.002", titleKey: "z_hub", src: "assets/screens/zurdos_hub.jpg", hotspots: [] },
+    ],
+  },
+  paperpro: {
+    bezelClass: "is-portrait is-remarkable",
+    pages: [
+      { id: "daily", num: "P.092", titleKey: "pp_daily", src: "assets/screens/paperpro_daily.jpg",
+        hotspots: [{ x: 4.5, y: 42.0, tKey: "pp_t", dKey: "pp_d" }]
+      },
+      { id: "cover", num: "P.001", titleKey: "pp_cover", src: "assets/screens/paperpro_cover.jpg", hotspots: [] },
+      { id: "en_daily", num: "P.092", titleKey: "pp_en", src: "assets/screens/en_paperpro_daily.jpg", hotspots: [] },
+    ],
+  },
+  undated: {
+    bezelClass: "",
+    pages: [
+      { id: "cover", num: "P.001", titleKey: "u_cover", src: "assets/screens/undated_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.051", titleKey: "u_daily", src: "assets/screens/undated_daily.jpg",
+        hotspots: [{ x: 20.0, y: 9.0, tKey: "und_t", dKey: "und_d" }]
+      },
+    ],
+  },
+};
+
+const COMPARATOR_PAIRS = {
+  daily: { light: "assets/screens/cobalt_daily.jpg", dark: "assets/screens/midnight_daily.jpg" },
+  hub: { light: "assets/screens/cobalt_hub.jpg", dark: "assets/screens/midnight_hub.jpg" },
+  week: { light: "assets/screens/cobalt_week.jpg", dark: "assets/screens/midnight_week.jpg" },
+  meeting: { light: "assets/screens/cobalt_meeting.jpg", dark: "assets/screens/midnight_meeting.jpg" },
+};
+
+/* ---------- Application State ---------- */
+let currentLang = "es";
+let currentEdition = "cobalt_es";
+let currentPageIdx = 0;
+
+function getDict() {
+  return (window.TBP_I18N && window.TBP_I18N[currentLang]) || window.TBP_I18N.es;
+}
+
+function setActiveEdition(edKey, pageIdx = 0) {
+  currentEdition = edKey;
+  currentPageIdx = pageIdx;
+  document.querySelectorAll(".edition-pill").forEach((p) => {
+    p.classList.toggle("active", p.dataset.edition === edKey);
+  });
+}
+
+function applyLang(lang, syncInspector = true) {
+  if (!window.TBP_I18N || !window.TBP_I18N[lang]) return;
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = getDict();
+  if (dict.page_title) document.title = dict.page_title;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+
+  // Update play/pause label
+  const heroVid = document.getElementById("heroVideo");
+  const playBtn = document.getElementById("heroPlayToggle");
+  if (heroVid && playBtn) {
+    playBtn.textContent = heroVid.paused ? dict.play_btn : dict.pause_btn;
+  }
+
+  // Auto-showcase that language's real spread in the Interactive Inspector
+  if (syncInspector) {
+    if (lang === "es") setActiveEdition("cobalt_es", 0);
+    else if (lang === "en") setActiveEdition("obsidian_en", 0);
+    else if (lang === "de") setActiveEdition("intl6", 0);
+    else if (lang === "pt") setActiveEdition("intl6", 1);
+    else if (lang === "fr") setActiveEdition("intl6", 2);
+    else if (lang === "it") setActiveEdition("intl6", 3);
+  }
+
+  renderInspector();
+}
+
+/* ---------- Render Interactive Inspector ---------- */
+function renderInspector() {
+  const dict = getDict();
+  const ed = EDITIONS[currentEdition];
+  if (currentPageIdx >= ed.pages.length) currentPageIdx = 0;
+  const page = ed.pages[currentPageIdx];
+
+  const bezel = document.getElementById("inspectorBezel");
+  bezel.className = "tablet-bezel " + ed.bezelClass;
+
+  document.querySelectorAll("#inspectorSlideDeck .insp-slide").forEach((slide) => {
+    slide.classList.toggle("active", slide.dataset.src === page.src);
+  });
+
+  // Build rail tabs
+  const rail = document.getElementById("pageRailButtons");
+  rail.innerHTML = "";
+  ed.pages.forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "page-tab-btn" + (idx === currentPageIdx ? " active" : "");
+    const titleTxt = (dict.pages && dict.pages[p.titleKey]) || p.titleKey;
+    btn.innerHTML = `<span class="page-tab-title">${titleTxt}</span><span class="page-tab-num">${p.num}</span>`;
+    btn.addEventListener("click", () => {
+      currentPageIdx = idx;
+      renderInspector();
+    });
+    rail.appendChild(btn);
+  });
+
+  // Render interactive hotspots
+  const layer = document.getElementById("hotspotLayer");
+  const tip = document.getElementById("hotspotTooltip");
+  const tipTitle = document.getElementById("hotspotTitle");
+  const tipDesc = document.getElementById("hotspotDesc");
+  layer.innerHTML = "";
+
+  if (page.hotspots && page.hotspots.length > 0) {
+    tip.style.display = "flex";
+    const showHotspot = (h, btnEl) => {
+      layer.querySelectorAll(".hotspot").forEach((el) => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      tipTitle.textContent = (dict.hs && dict.hs[h.tKey]) || "";
+      tipDesc.textContent = (dict.hs && dict.hs[h.dKey]) || "";
+    };
+    page.hotspots.forEach((h, hi) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hotspot" + (hi === 0 ? " active" : "");
+      dot.style.left = h.x + "%";
+      dot.style.top = h.y + "%";
+      dot.setAttribute("aria-label", (dict.hs && dict.hs[h.tKey]) || "");
+      dot.addEventListener("click", () => showHotspot(h, dot));
+      layer.appendChild(dot);
+      if (hi === 0) showHotspot(h, dot);
+    });
+  } else {
+    tip.style.display = "none";
+  }
+}
+
+/* ---------- Light / Midnight OLED Curtain Comparator ---------- */
+function initCurtain() {
+  const stage = document.getElementById("curtainStage");
+  const lightLayer = document.getElementById("curtainLightLayer");
+  const handle = document.getElementById("curtainHandle");
+  let dragging = false;
+
+  function setPct(pct) {
+    const clamped = Math.max(4, Math.min(96, pct));
+    lightLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+    handle.style.left = clamped + "%";
+  }
+
+  function updateFromEvent(clientX) {
+    const rect = stage.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPct(pct);
+  }
+
+  stage.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    stage.setPointerCapture(e.pointerId);
+    updateFromEvent(e.clientX);
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (dragging) updateFromEvent(e.clientX);
+  });
+  stage.addEventListener("pointerup", () => { dragging = false; });
+  stage.addEventListener("pointercancel", () => { dragging = false; });
+
+  document.querySelectorAll(".comp-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".comp-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const pair = COMPARATOR_PAIRS[tab.dataset.comp];
+      document.getElementById("curtainLightImg").src = pair.light;
+      document.getElementById("curtainDarkImg").src = pair.dark;
+    });
+  });
+}
+
+/* ---------- Clean Consumer Checkout Modal ---------- */
+function openCheckout(tierKey) {
+  const cfg = CHECKOUT_LINKS[tierKey];
+  if (!cfg) return;
+  const dict = getDict();
+
+  document.getElementById("modalKicker").textContent = dict.modal_kicker;
+  document.getElementById("modalTitle").textContent = dict[cfg.titleKey] || cfg.price;
+  document.getElementById("modalDesc").textContent = dict.modal_desc;
+  document.getElementById("modalFoot").textContent = dict.modal_foot;
+
+  const ch = document.getElementById("checkoutChannels");
+  ch.innerHTML = `
+    <a class="channel-btn primary" href="${cfg.directUrl}" target="_blank" rel="noopener">
+      <div>
+        <strong>${dict.ch_direct_t}</strong>
+        <small>${dict.ch_direct_s}</small>
+      </div>
+      <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
+    </a>
+    <a class="channel-btn" href="${cfg.etsyUrl}" target="_blank" rel="noopener">
+      <div>
+        <strong>${dict.ch_etsy_t}</strong>
+        <small>${dict.ch_etsy_s}</small>
+      </div>
+      <span style="font-family:var(--font-mono);color:var(--ink);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">ETSY →</span>
+    </a>
+  `;
+
+  document.getElementById("checkoutModal").classList.add("open");
+}
+
+/* ---------- Init Everything on DOM Ready ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  // 6-Language Switcher
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+  });
+
+  // Hero video controls + live ticking clock
+  const heroVid = document.getElementById("heroVideo");
+  const playBtn = document.getElementById("heroPlayToggle");
+  const restartBtn = document.getElementById("heroRestart");
+  heroVid.addEventListener("timeupdate", () => {
+    const s = Math.floor(heroVid.currentTime || 0);
+    restartBtn.textContent = `↺ 00:${String(s).padStart(2, "0")}`;
+  });
+  playBtn.addEventListener("click", () => {
+    const dict = getDict();
+    if (heroVid.paused) {
+      heroVid.play();
+      playBtn.textContent = dict.pause_btn;
+    } else {
+      heroVid.pause();
+      playBtn.textContent = dict.play_btn;
+    }
+  });
+  restartBtn.addEventListener("click", () => {
+    heroVid.currentTime = 0;
+    heroVid.play();
+  });
+
+  // Ensure Studio video autoplays cleanly when visible
+  const studioVid = document.getElementById("studioVideo");
+  if (studioVid) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) studioVid.play().catch(() => {});
+      });
+    }, { threshold: 0.2 });
+    vio.observe(studioVid);
+  }
+
+  // Edition switcher
+  document.querySelectorAll(".edition-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      setActiveEdition(pill.dataset.edition, 0);
+      renderInspector();
+    });
+  });
+
+  // Cover swapper (instant 0ms crossfade across preloaded lossless PNG covers)
+  document.querySelectorAll(".cover-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.cover;
+      document.querySelectorAll(".cover-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".cover-slide").forEach((img) => {
+        img.classList.toggle("active", img.dataset.coverId === targetId);
+      });
+    });
+  });
+
+  // Executive Blocks Lightbox
+  const lb = document.getElementById("lightboxModal");
+  const lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lbImg.src = btn.getAttribute("data-lightbox");
+      lb.classList.add("open");
+    });
+  });
+  document.getElementById("lightboxClose").addEventListener("click", () => lb.classList.remove("open"));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+
+  // Checkout Modal triggers
+  const cModal = document.getElementById("checkoutModal");
+  document.querySelectorAll("[data-checkout]").forEach((btn) => {
+    btn.addEventListener("click", () => openCheckout(btn.getAttribute("data-checkout")));
+  });
+  document.getElementById("modalClose").addEventListener("click", () => cModal.classList.remove("open"));
+  cModal.addEventListener("click", (e) => { if (e.target === cModal) cModal.classList.remove("open"); });
+
+  // FAQ Accordion
+  document.querySelectorAll(".faq-q").forEach((q) => {
+    q.addEventListener("click", () => {
+      q.parentElement.classList.toggle("open");
+    });
+  });
+
+  // Scroll Progress + Adaptive Dark/Light Nav
+  const bar = document.getElementById("scrollProgress");
+  const nav = document.getElementById("mainNav");
+  const darkSections = Array.from(document.querySelectorAll("[data-dark-nav='true']"));
+
+  window.addEventListener("scroll", () => {
+    const sc = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + "%";
+
+    const probeY = 44;
+    const inDark = darkSections.some((sec) => {
+      const r = sec.getBoundingClientRect();
+      return r.top <= probeY && r.bottom >= probeY;
+    });
+    nav.classList.toggle("is-dark-section", inDark);
+  }, { passive: true });
+
+  // Choreographed Scroll Reveal Observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in-view");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Interactive Signature Style Gallery cards jump into the Live Inspector
+  document.querySelectorAll("[data-jump-edition]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ed = btn.getAttribute("data-jump-edition");
+      if (EDITIONS[ed]) {
+        setActiveEdition(ed, 0);
+        renderInspector();
+        document.getElementById("inspector")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  initCurtain();
+  applyLang("es", false);
+});

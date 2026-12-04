@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheBestPlanner 2027 — AI Focus Coach & Triple Calendar Sync</title>
+  <meta name="description" content="Compañero inteligente de enfoque y calendario de TheBestPlanner 2027. Divide cualquier meta en pasos de 20–45 minutos con colchón de 2 días y sincroniza en 1 clic con Google Calendar, Microsoft Outlook, Apple Calendar, Notion y Excel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0d2540;
+      --cobalt: #426eae;
+      --sky: #4c9de6;
+      --orange: #ff7a00;
+      --orange-soft: rgba(255, 122, 0, 0.11);
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --ok: #10b981;
+      --shadow: 0 18px 46px rgba(13, 37, 64, 0.08);
+      --radius: 18px;
+    }
+    [data-theme="dark"] {
+      --bg: #080c14;
+      --surface: #0f1624;
+      --surface-alt: #162033;
+      --navy: #f8fafc;
+      --cobalt: #6aa2ec;
+      --sky: #4c9de6;
+      --orange: #ff8c1a;
+      --orange-soft: rgba(255, 140, 26, 0.16);
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #22304a;
+      --ok: #34d399;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; letter-spacing: 0.05em;
+      color: var(--navy);
+    }
+    .brand-bar { width: 4px; height: 20px; border-radius: 3px; background: var(--orange); display: inline-block; }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--orange); background: var(--orange-soft); padding: 3px 8px; border-radius: 999px;
+    }
+    .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-group {
+      display: inline-flex; background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 5px 8px; border-radius: 999px; transition: all 0.18s ease;
+    }
+    .lang-btn.active { background: var(--navy); color: var(--surface); }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--navy);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .theme-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* HERO HEADER */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero-banner {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--orange); margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(26px, 4vw, 40px); line-height: 1.08; color: var(--navy); letter-spacing: -0.02em;
+    }
+    h1 em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; color: var(--cobalt); }
+    .hero-sub { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 660px; }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+      border-bottom: 1px solid var(--line); padding-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .tab-btn:hover { border-color: var(--cobalt); }
+    .tab-btn.active {
+      background: var(--navy); color: var(--surface); border-color: var(--navy);
+      box-shadow: 0 8px 20px rgba(13, 37, 64, 0.18);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.24s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* CARDS & GRIDS */
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy);
+      display: flex; align-items: center; gap: 8px; margin: 0 0 14px;
+    }
+    .card-title::before {
+      content: ""; width: 4px; height: 14px; border-radius: 3px; background: var(--orange); display: inline-block;
+    }
+
+    /* FORMS */
+    label.field-lbl {
+      display: block; font-size: 12px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    textarea, input[type="text"], input[type="date"], input[type="password"], select {
+      width: 100%; border: 1.5px solid var(--line); background: var(--surface-alt); color: var(--ink);
+      border-radius: 12px; padding: 11px 13px; font-family: inherit; font-size: 14px;
+      outline: none; transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--orange); background: var(--surface); }
+    textarea { min-height: 112px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .presets-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .preset-chip {
+      border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink);
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-chip:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-soft); }
+
+    /* BUTTONS */
+    .btn {
+      border: 0; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 13.5px; padding: 11px 18px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      text-decoration: none; transition: transform 0.14s ease, opacity 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange); color: #ffffff; box-shadow: 0 10px 24px rgba(255, 122, 0, 0.25); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-navy { background: var(--navy); color: var(--surface); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .btn-sm { font-size: 11.5px; padding: 6px 11px; }
+    .btn-gcal { background: #1a73e8; color: #fff; }
+    .btn-outlook { background: #0078d4; color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* PLAN STEPS */
+    .progress-bar-wrap {
+      background: var(--surface-alt); height: 8px; border-radius: 999px; overflow: hidden; margin: 10px 0 16px;
+    }
+    .progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--orange)); width: 0%;
+      transition: width 0.3s ease;
+    }
+    .plan-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted);
+    }
+    .buffer-badge {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.14);
+      color: var(--ok); padding: 4px 10px; border-radius: 999px; font-weight: 700;
+    }
+    .steps-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .step-card {
+      border: 1px solid var(--line); background: var(--surface-alt); border-radius: 14px;
+      padding: 13px 14px; display: flex; align-items: flex-start; gap: 12px; transition: border-color 0.18s ease;
+    }
+    .step-card.done { opacity: 0.62; }
+    .step-card.done .step-title { text-decoration: line-through; }
+    .step-check {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: var(--orange); cursor: pointer; flex-shrink: 0;
+    }
+    .step-body { flex: 1; min-width: 0; }
+    .step-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      color: #fff; background: var(--orange); padding: 2px 7px; border-radius: 6px;
+    }
+    .step-date { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--cobalt); font-weight: 700; }
+    .step-dur {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px;
+    }
+    .step-title { font-weight: 700; font-size: 14px; color: var(--navy); margin: 0 0 4px; }
+    .step-tip { font-size: 12.5px; color: var(--muted); margin: 0 0 9px; }
+    .step-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* BYOK ACCORDION */
+    details.byok {
+      margin-top: 14px; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 13px;
+      background: var(--surface-alt);
+    }
+    details.byok summary {
+      cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--muted); list-style: none;
+    }
+    details.byok[open] summary { color: var(--navy); margin-bottom: 10px; }
+
+    /* TIMER & KEY 3 */
+    .timer-box { text-align: center; padding: 12px 0 6px; }
+    .timer-ring-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 14px; }
+    .timer-ring-wrap svg { transform: rotate(-90deg); width: 200px; height: 200px; }
+    .timer-digits {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .timer-time {
+      font-family: 'JetBrains Mono', monospace; font-size: 38px; font-weight: 700; color: var(--navy); line-height: 1;
+    }
+    .timer-mode-lbl {
+      font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px;
+    }
+    .key3-item {
+      display: flex; align-items: center; gap: 10px; background: var(--surface-alt);
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px;
+    }
+    .key3-item.checked { border-color: var(--ok); }
+    .key3-badge {
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px;
+      background: var(--orange); color: #fff; padding: 3px 8px; border-radius: 7px; flex-shrink: 0;
+    }
+    .key3-input {
+      border: 0 !important; background: transparent !important; padding: 4px !important; font-weight: 600;
+    }
+    .reset-box {
+      border: 1.5px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 16px; margin-top: 14px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background: var(--navy); color: var(--surface); font-weight: 700; font-size: 13px;
+      padding: 11px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .bridge-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .bridge-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--orange);
+    }
+    .bridge-card h3 { margin: 4px 0 6px; font-family: 'Montserrat', sans-serif; font-size: 16px; color: var(--navy); }
+    .bridge-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 10px 14px; }
+      .wrap { padding: 20px 14px 50px; }
+      .card { padding: 16px; }
+      .lang-btn { padding: 4px 6px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-bar" aria-hidden="true"></span>
+        <span>THEBESTPLANNER</span>
+        <span class="brand-tag">AI FOCUS COACH</span>
+      </a>
+      <div class="top-controls">
+        <div class="lang-group" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle">🌙 <span data-t="theme_dark">Modo OLED</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-banner">
+      <div>
+        <p class="kicker" data-t="kicker">COMPAÑERO INTELIGENTE · SIN SUSCRIPCIÓN · TRIPLE CALENDARIO</p>
+        <h1 data-t-html="title">De la idea al calendario.<br /><em>En pasos de 25 minutos.</em></h1>
+        <p class="hero-sub" data-t="sub">
+          Escribe cualquier proyecto grande, minuta o pendiente. Lo dividimos en pasos concretos terminando 2 días antes de tu fecha límite y lo enviamos en 1 clic a Google Calendar, Microsoft Outlook, Apple Calendar, Notion o Excel.
+        </p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="breakdown" data-t="tab_1">✨ 1. Desglose IA y Calendario</button>
+      <button type="button" class="tab-btn" data-tab="focus" data-t="tab_2">🎯 2. Enfoque Diario + Temporizador + Reinicio</button>
+      <button type="button" class="tab-btn" data-tab="bridge" data-t="tab_3">🔗 3. Puente Calendarios, Foto-a-Tareas y M365</button>
+    </nav>
+
+    <!-- TAB 1: AI GOAL BREAKDOWN & TRIPLE CALENDAR EXPORT -->
+    <section class="tab-panel active" id="panel-breakdown">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" data-t="in_title">Tu Meta, Proyecto o Notas</h2>
+          <label class="field-lbl" for="goalInput" data-t="in_lbl">¿Qué quieres terminar sin estrés?</label>
+          <textarea id="goalInput" placeholder="Ej. Lanzar nueva campaña comercial Q2, preparar presentación para socios y organizar cotizaciones pendientes..."></textarea>
+
+          <div class="presets-row" id="presetsRow"></div>
+
+          <div class="field-row">
+            <div>
+              <label class="field-lbl" for="deadlineInput" data-t="lbl_deadline">Fecha Límite</label>
+              <input type="date" id="deadlineInput" />
+            </div>
+            <div>
+              <label class="field-lbl" for="energySelect" data-t="lbl_energy">Energía Hoy</label>
+              <select id="energySelect">
+                <option value="high" data-t="en_high">Alta (Foco profundo)</option>
+                <option value="medium" selected data-t="en_med">Media (Ritmo constante)</option>
+                <option value="low" data-t="en_low">Baja (Pasos ligeros)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="blockSelect" data-t="lbl_block">Bloques</label>
+              <select id="blockSelect">
+                <option value="20">20 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="generateBtn" data-t="btn_gen">✨ Generar Pasos con Colchón 2 Días</button>
+            <button type="button" class="btn btn-outline" id="copyPromptBtn" data-t="btn_prompt">📋 Copiar Prompt IA</button>
+          </div>
+
+          <details class="byok">
+            <summary data-t="byok_sum">⚙️ Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)</summary>
+            <div style="display:grid;gap:8px;">
+              <select id="apiProvider">
+                <option value="local" data-t="byok_local">Motor Inteligente Local (Instantáneo · $0 · Sin clave)</option>
+                <option value="openai">OpenAI (GPT-4o-mini)</option>
+                <option value="gemini">Google Gemini (2.5 Flash)</option>
+              </select>
+              <input type="password" id="apiKeyInput" placeholder="sk-... / AIza..." autocomplete="off" />
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" data-t="out_title">Plan Listo para tu Calendario</h2>
+          <div class="plan-meta">
+            <span id="progressText">0 / 0</span>
+            <span class="buffer-badge" id="bufferBadge">✓ Colchón de 2 días activo</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+          <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+            <button type="button" class="btn btn-navy btn-sm" id="exportIcsBtn" data-t="btn_ics">📅 Descargar .ics (Apple · Outlook · Google)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn" data-t="btn_csv">📊 Exportar CSV (Notion · Excel · Planner)</button>
+          </div>
+
+          <div class="steps-list" id="stepsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY KEY 3 + DEEP WORK TIMER + RESTART TODAY -->
+    <section class="tab-panel" id="panel-focus">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" data-t="timer_title">Temporizador Deep Work</h2>
+          <div class="timer-box">
+            <div class="timer-ring-wrap">
+              <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="10"></circle>
+                <circle id="timerArc" cx="100" cy="100" r="88" fill="none" stroke="var(--orange)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-digits">
+                <div class="timer-time" id="timerDisplay">25:00</div>
+                <div class="timer-mode-lbl" id="timerModeLbl">POMODORO</div>
+              </div>
+            </div>
+
+            <div class="presets-row" style="justify-content:center;">
+              <button type="button" class="preset-chip timer-preset" data-min="10" data-lbl="ARRANQUE 10M">10 min</button>
+              <button type="button" class="preset-chip timer-preset" data-min="25" data-lbl="POMODORO 25M">25 min</button>
+              <button type="button" class="preset-chip timer-preset" data-min="50" data-lbl="DEEP WORK 50M">50 min</button>
+              <button type="button" class="preset-chip timer-preset" data-min="90" data-lbl="FLUJO 90M">90 min</button>
+            </div>
+
+            <div class="btn-row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" id="timerStartBtn" data-t="t_start">▶ Iniciar</button>
+              <button type="button" class="btn btn-outline" id="timerPauseBtn" data-t="t_pause">⏸ Pausa</button>
+              <button type="button" class="btn btn-outline" id="timerResetBtn" data-t="t_reset">↺ Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" data-t="k3_title">Daily Key 3 · Tus 3 Prioridades de Hoy</h2>
+          <div id="key3Container">
+            <div class="key3-item">
+              <input type="checkbox" class="step-check k3-check" data-k="0" />
+              <span class="key3-badge">01</span>
+              <input type="text" class="key3-input" data-k="0" placeholder="Prioridad innegociable #1 del día..." />
+            </div>
+            <div class="key3-item">
+              <input type="checkbox" class="step-check k3-check" data-k="1" />
+              <span class="key3-badge">02</span>
+              <input type="text" class="key3-input" data-k="1" placeholder="Prioridad innegociable #2 del día..." />
+            </div>
+            <div class="key3-item">
+              <input type="checkbox" class="step-check k3-check" data-k="2" />
+              <span class="key3-badge">03</span>
+              <input type="text" class="key3-input" data-k="2" placeholder="Prioridad innegociable #3 del día..." />
+            </div>
+          </div>
+
+          <div class="reset-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="color:var(--navy);font-family:'Montserrat',sans-serif;font-size:13.5px;" data-t="reset_title">🧡 Reinicio Hoy · Cero Culpa (Brain Dump)</strong>
+              <button type="button" class="btn btn-primary btn-sm" id="restartTodayBtn" data-t="btn_restart">Reiniciar día con calma</button>
+            </div>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);" data-t="reset_sub">
+              ¿Te atrasaste o tienes demasiadas ideas abiertas? Vacía tu mente aquí abajo (una línea por pendiente) y conviértelo en un plan limpio en 1 clic.
+            </p>
+            <textarea id="brainDumpInput" style="min-height:84px;" placeholder="Escribe todo lo que traes en la cabeza..."></textarea>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-navy btn-sm" id="dumpToPlanBtn" data-t="btn_dump_plan">→ Convertir en Plan y Calendario</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRIPLE CALENDAR & PHOTO-TO-TASKS BRIDGE -->
+    <section class="tab-panel" id="panel-bridge">
+      <div class="grid-3">
+        <div class="bridge-card">
+          <div>
+            <span class="bridge-kicker">01 · TRIPLE CALENDARIO</span>
+            <h3 data-t="b1_t">Google, Outlook y Apple</h3>
+            <p data-t="b1_d">Crea eventos directos en tus tres calendarios o descarga el paquete anual .ics con rituales ejecutivos 2027.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gcal btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bloque+Deep+Work+TheBestPlanner+2027&details=Creado+desde+TheBestPlanner+AI+Focus+Coach">＋ Google</a>
+            <a class="btn btn-outlook btn-sm" target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&path=%2Fcalendar%2Faction%2Fcompose&subject=Bloque+Deep+Work+TheBestPlanner+2027&body=Creado+desde+TheBestPlanner+AI+Focus+Coach">＋ Outlook</a>
+          </div>
+        </div>
+
+        <div class="bridge-card">
+          <div>
+            <span class="bridge-kicker">02 · FOTO A TAREAS (OCR IA)</span>
+            <h3 data-t="b2_t">De tu iPad a Notion y Calendar</h3>
+            <p data-t="b2_d">Toma foto o captura de cualquier hoja escrita a mano con Apple Pencil y pega este prompt en ChatGPT, Claude, Gemini o Copilot.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="copyOcrPromptBtn" data-t="b2_btn">📋 Copiar Prompt Foto → Tareas</button>
+          </div>
+        </div>
+
+        <div class="bridge-card">
+          <div>
+            <span class="bridge-kicker">03 · SUITE MICROSOFT 365 + NOTION</span>
+            <h3 data-t="b3_t">Excel PMO, OneNote y Notion</h3>
+            <p data-t="b3_d">Usa el botón "Exportar CSV" en la pestaña 1 para cargar tu plan directo en Notion OS, Excel Gantt/Kanban o Microsoft Planner.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-outline btn-sm" href="index.html" data-t="b3_btn">← Ver Suite Completa 2027</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DICT = {
+      es: {
+        theme_dark: "Modo OLED", theme_light: "Modo Claro",
+        kicker: "COMPAÑERO INTELIGENTE · SIN SUSCRIPCIÓN · TRIPLE CALENDARIO",
+        title: "De la idea al calendario.<br /><em>En pasos de 25 minutos.</em>",
+        sub: "Escribe cualquier proyecto grande, minuta o pendiente. Lo dividimos en pasos concretos terminando 2 días antes de tu fecha límite y lo enviamos en 1 clic a Google Calendar, Microsoft Outlook, Apple Calendar, Notion o Excel.",
+        tab_1: "✨ 1. Desglose IA y Calendario",
+        tab_2: "🎯 2. Enfoque Diario + Temporizador + Reinicio",
+        tab_3: "🔗 3. Puente Calendarios, Foto-a-Tareas y M365",
+        in_title: "Tu Meta, Proyecto o Notas",
+        in_lbl: "¿Qué quieres terminar sin estrés?",
+        lbl_deadline: "Fecha Límite", lbl_energy: "Energía Hoy", lbl_block: "Bloques",
+        en_high: "Alta (Foco profundo)", en_med: "Media (Ritmo constante)", en_low: "Baja (Pasos ligeros)",
+        btn_gen: "✨ Generar Pasos con Colchón 2 Días",
+        btn_prompt: "📋 Copiar Prompt IA",
+        byok_sum: "⚙️ Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)",
+        byok_local: "Motor Inteligente Local (Instantáneo · $0 · Sin clave)",
+        out_title: "Plan Listo para tu Calendario",
+        btn_ics: "📅 Descargar .ics (Apple · Outlook · Google)",
+        btn_csv: "📊 Exportar CSV (Notion · Excel · Planner)",
+        timer_title: "Temporizador Deep Work",
+        t_start: "▶ Iniciar", t_pause: "⏸ Pausa", t_reset: "↺ Reiniciar",
+        k3_title: "Daily Key 3 · Tus 3 Prioridades de Hoy",
+        reset_title: "🧡 Reinicio Hoy · Cero Culpa (Brain Dump)",
+        btn_restart: "Reiniciar día con calma",
+        reset_sub: "¿Te atrasaste o tienes demasiadas ideas abiertas? Vacía tu mente aquí abajo (una línea por pendiente) y conviértelo en un plan limpio en 1 clic.",
+        btn_dump_plan: "→ Convertir en Plan y Calendario",
+        b1_t: "Google, Outlook y Apple",
+        b1_d: "Crea eventos directos en tus tres calendarios o descarga el paquete anual .ics con rituales ejecutivos 2027.",
+        b2_t: "De tu iPad a Notion y Calendar",
+        b2_d: "Toma foto o captura de cualquier hoja escrita a mano con Apple Pencil y pega este prompt en ChatGPT, Claude, Gemini o Copilot.",
+        b2_btn: "📋 Copiar Prompt Foto → Tareas",
+        b3_t: "Excel PMO, OneNote y Notion",
+        b3_d: "Usa el botón Exportar CSV en la pestaña 1 para cargar tu plan directo en Notion OS, Excel Gantt/Kanban o Microsoft Planner.",
+        b3_btn: "← Ver Suite Completa 2027",
+        buffer_lbl: "✓ Colchón de 2 días antes de tu fecha límite",
+        presets: [
+          "Lanzar campaña comercial Q2 y propuesta para clientes clave",
+          "Preparar presentación ejecutiva de resultados y presupuesto 2027",
+          "Reorganizar proyectos pendientes y limpiar mi semana en 90 min"
+        ],
+        steps_tpl: [
+          ["Definir resultado exacto y criterios de éxito", "Clarifica en 5 líneas cómo se ve el entregable terminado antes de producir."],
+          ["Reunir datos, archivos clave y bloqueos principales", "Junta enlaces, cifras y referencias en un solo lugar para trabajar sin interrupciones."],
+          ["Crear el primer borrador rápido (versión 70% sin perfeccionismo)", "Avanza el núcleo del proyecto en un bloque protegido sin revisar correos."],
+          ["Refinar detalles críticos y validar cifras o entregables", "Revisa calidad, precios, fechas y responsables clave."],
+          ["Revisión final y envío anticipado (colchón 2 días)", "Deja listo y compartido con tiempo de sobra para ajustes sin estrés."]
+        ],
+        toast_gen: "Plan generado con colchón de 2 días.",
+        toast_ics: "Archivo .ics descargado (ábrelo en Apple, Outlook o Google Calendar).",
+        toast_csv: "Archivo CSV listo para Notion, Excel y Microsoft Planner.",
+        toast_copy: "Prompt copiado al portapapeles.",
+        toast_reset: "Reinicio aplicado con calma. Enfócate solo en el paso #1 de 10 minutos."
+      },
+      en: {
+        theme_dark: "OLED Dark", theme_light: "Light Mode",
+        kicker: "SMART COMPANION · ZERO SUBSCRIPTION · TRIPLE CALENDAR",
+        title: "From big goal to calendar.<br /><em>In calm 25-minute steps.</em>",
+        sub: "Drop any overwhelming goal, brief, or messy meeting notes. We break it into timed micro-steps finishing 2 days early — with 1-click export to Google Calendar, Microsoft Outlook, Apple Calendar, Notion & Excel.",
+        tab_1: "✨ 1. AI Breakdown & Calendar",
+        tab_2: "🎯 2. Daily Key 3 + Focus Timer + Reset",
+        tab_3: "🔗 3. Calendar Bridge, Photo-to-Tasks & M365",
+        in_title: "Your Goal, Brief or Notes",
+        in_lbl: "What do you want to finish without overwhelm?",
+        lbl_deadline: "Target Deadline", lbl_energy: "Today's Energy", lbl_block: "Step Length",
+        en_high: "High (Deep Focus)", en_med: "Medium (Steady Pace)", en_low: "Low (Gentle Steps)",
+        btn_gen: "✨ Break Into Steps (2-Day Buffer)",
+        btn_prompt: "📋 Copy AI Prompt",
+        byok_sum: "⚙️ Optional: Connect your own OpenAI or Gemini API key (100% local in browser)",
+        byok_local: "Local Smart Engine (Instant · $0 · No API key)",
+        out_title: "Calendar-Ready Action Plan",
+        btn_ics: "📅 Download .ics (Apple · Outlook · Google)",
+        btn_csv: "📊 Export CSV (Notion · Excel · Planner)",
+        timer_title: "Deep Work Focus Timer",
+        t_start: "▶ Start", t_pause: "⏸ Pause", t_reset: "↺ Reset",
+        k3_title: "Daily Key 3 · Non-Negotiable Priorities",
+        reset_title: "🧡 Restart Today · Zero Guilt (Brain Dump)",
+        btn_restart: "Calm Reset Today",
+        reset_sub: "Fell behind or overloaded? Empty your head below (one line per item) and turn it into a clean calendar plan in 1 click.",
+        btn_dump_plan: "→ Turn Into Calendar Plan",
+        b1_t: "Google, Outlook & Apple",
+        b1_d: "Jump straight into all three calendars or download your full 2027 .ics ritual packs.",
+        b2_t: "iPad Handwriting to Notion & Calendar",
+        b2_d: "Snap a photo of any handwritten planner page and paste this prompt into ChatGPT, Claude, Gemini or Copilot.",
+        b2_btn: "📋 Copy Photo → Tasks Prompt",
+        b3_t: "Excel PMO, OneNote & Notion",
+        b3_d: "Use Export CSV in Tab 1 to import your steps straight into Notion OS, Excel Gantt/Kanban or Microsoft Planner.",
+        b3_btn: "← View Full 2027 Suite",
+        buffer_lbl: "✓ Finishes 2 days before your deadline",
+        presets: [
+          "Launch Q2 executive campaign and client proposal deck",
+          "Prepare quarterly board review and 2027 budget summary",
+          "Clear project backlog and reset my week in 90 minutes"
+        ],
+        steps_tpl: [
+          ["Define exact finish line & success criteria", "Write 3 bullet points describing what 'done' looks like before starting."],
+          ["Gather key files, numbers & dependencies", "Collect all links and references in one place to stay in flow."],
+          ["Build the fast 70% first draft (zero perfectionism)", "Complete the core deliverable in one distraction-free block."],
+          ["Polish key details & validate metrics/owners", "Review quality, dates, pricing, and stakeholder expectations."],
+          ["Final review & early delivery (2-day safety buffer)", "Ship calmly ahead of schedule with breathing room for tweaks."]
+        ],
+        toast_gen: "Action plan generated with a 2-day early buffer.",
+        toast_ics: ".ics calendar file downloaded (Apple, Outlook & Google ready).",
+        toast_csv: "CSV exported for Notion, Excel & Microsoft Planner.",
+        toast_copy: "Prompt copied to clipboard.",
+        toast_reset: "Zero-guilt reset active. Start with just one calm 10-minute step."
+      },
+      de: {
+        theme_dark: "OLED Dunkel", theme_light: "Hellmodus",
+        kicker: "SMARTER BEGLEITER · KEIN ABO · DREIFACH-KALENDER",
+        title: "Vom Ziel in den Kalender.<br /><em>In ruhigen 25-Min-Schritten.</em>",
+        sub: "Gib jedes große Ziel oder Notizen ein. Wir zerlegen es in klare Blöcke mit 2 Tagen Puffer und exportieren per 1-Klick zu Google, Outlook, Apple, Notion & Excel.",
+        tab_1: "✨ 1. KI-Planung & Kalender", tab_2: "🎯 2. Fokus-Timer + Key 3 + Neustart", tab_3: "🔗 3. Kalender & Foto-zu-Aufgaben",
+        in_title: "Dein Ziel oder Notizen", in_lbl: "Was möchtest du stressfrei abschließen?",
+        lbl_deadline: "Zieldatum", lbl_energy: "Energie heute", lbl_block: "Blocklänge",
+        en_high: "Hoch (Deep Work)", en_med: "Mittel (Konstant)", en_low: "Niedrig (Leicht)",
+        btn_gen: "✨ Schritte mit 2-Tage-Puffer erstellen", btn_prompt: "📋 KI-Prompt kopieren",
+        byok_sum: "⚙️ Optional: Eigenen OpenAI/Gemini Key nutzen (lokal im Browser)", byok_local: "Lokale Engine (Sofort · 0€)",
+        out_title: "Kalenderfertiger Aktionsplan", btn_ics: "📅 .ics laden (Apple · Outlook · Google)", btn_csv: "📊 CSV Export (Notion · Excel)",
+        timer_title: "Deep-Work-Timer", t_start: "▶ Start", t_pause: "⏸ Pause", t_reset: "↺ Reset",
+        k3_title: "Daily Key 3 · Deine 3 Top-Prioritäten", reset_title: "🧡 Heute neu starten · Ohne Schuldgefühl",
+        btn_restart: "Ruhiger Neustart", reset_sub: "Kopf freimachen — eine Zeile pro Gedanke, dann per 1-Klick in deinen Plan umwandeln.",
+        btn_dump_plan: "→ In Kalenderplan umwandeln",
+        b1_t: "Google, Outlook & Apple", b1_d: "Direkte Termine in allen drei Kalendern oder 2027 .ics Pakete.",
+        b2_t: "Handschrift zu Aufgaben", b2_d: "Fotografiere deine iPad-Seite und füge diesen Prompt in ChatGPT, Claude oder Copilot ein.",
+        b2_btn: "📋 Foto → Aufgaben Prompt", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importiere deinen CSV-Plan direkt in Notion, Excel Gantt oder Microsoft Planner.", b3_btn: "← Zur 2027 Suite",
+        buffer_lbl: "✓ 2 Tage Puffer vor der Deadline",
+        presets: ["Q2-Kampagne & Kundenangebot fertigstellen", "Quartalsbericht & Budget 2027 vorbereiten", "Woche in 90 Minuten neu strukturieren"],
+        steps_tpl: [
+          ["Zielbild & Erfolgskriterien klären", "Kurz festhalten, wie das fertige Ergebnis aussieht."],
+          ["Daten, Dateien & Fakten bündeln", "Alle Referenzen an einem Ort sammeln."],
+          ["Ersten 70%-Entwurf ohne Perfektionismus erstellen", "Im Fokusblock ohne Ablenkung vorankommen."],
+          ["Details prüfen & Zahlen validieren", "Qualität, Fristen und Verantwortliche abgleichen."],
+          ["Abschlussprüfung & Versand mit 2 Tagen Puffer", "Entspannt vor der Frist fertigstellen."]
+        ],
+        toast_gen: "Plan mit 2 Tagen Puffer erstellt.", toast_ics: ".ics Kalenderdatei geladen.", toast_csv: "CSV exportiert.", toast_copy: "Prompt kopiert.", toast_reset: "Neustart aktiviert."
+      },
+      pt: {
+        theme_dark: "Modo OLED", theme_light: "Modo Claro",
+        kicker: "ASSISTENTE INTELIGENTE · SEM ASSINATURA · TRIPLO CALENDÁRIO",
+        title: "Da meta ao calendário.<br /><em>Em blocos de 25 minutos.</em>",
+        sub: "Escreva qualquer projeto ou ata. Dividimos em passos objetivos com 2 dias de folga e exportamos em 1 clique para Google, Outlook, Apple, Notion e Excel.",
+        tab_1: "✨ 1. Plano IA e Calendário", tab_2: "🎯 2. Key 3 + Timer + Recomeço", tab_3: "🔗 3. Calendários e Foto-para-Tarefas",
+        in_title: "Sua Meta ou Notas", in_lbl: "O que você quer concluir sem estresse?",
+        lbl_deadline: "Prazo Final", lbl_energy: "Energia Hoje", lbl_block: "Blocos",
+        en_high: "Alta (Foco profundo)", en_med: "Média (Ritmo constante)", en_low: "Baixa (Passos leves)",
+        btn_gen: "✨ Gerar Passos (2 Dias de Folga)", btn_prompt: "📋 Copiar Prompt IA",
+        byok_sum: "⚙️ Opcional: Conectar chave OpenAI/Gemini (100% local)", byok_local: "Motor Local (Instantâneo · Grátis)",
+        out_title: "Plano Pronto para Calendário", btn_ics: "📅 Baixar .ics (Apple · Outlook · Google)", btn_csv: "📊 Exportar CSV (Notion · Excel)",
+        timer_title: "Temporizador Deep Work", t_start: "▶ Iniciar", t_pause: "⏸ Pausar", t_reset: "↺ Zerar",
+        k3_title: "Daily Key 3 · 3 Prioridades de Hoje", reset_title: "🧡 Recomeçar Hoje · Zero Culpa",
+        btn_restart: "Recomeço Calmo", reset_sub: "Esvazie a mente abaixo (uma linha por item) e transforme em plano limpo em 1 clique.",
+        btn_dump_plan: "→ Transformar em Plano",
+        b1_t: "Google, Outlook e Apple", b1_d: "Crie eventos diretos nos três calendários ou baixe os pacotes .ics 2027.",
+        b2_t: "Foto do iPad para Tarefas", b2_d: "Fotografe sua página manuscrita e cole este prompt no ChatGPT, Claude ou Copilot.",
+        b2_btn: "📋 Copiar Prompt Foto → Tarefas", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importe o CSV no Notion OS, Excel Gantt/Kanban ou Microsoft Planner.", b3_btn: "← Ver Suíte 2027",
+        buffer_lbl: "✓ Conclui 2 dias antes do prazo",
+        presets: ["Lançar campanha comercial Q2 e proposta VIP", "Preparar apresentação de diretoria e orçamento 2027", "Organizar pendências e semana em 90 min"],
+        steps_tpl: [
+          ["Definir resultado exato e critérios de sucesso", "Deixe claro como fica a entrega final."],
+          ["Reunir arquivos, dados e referências", "Centralize tudo antes de começar."],
+          ["Criar rascunho rápido de 70% sem perfeccionismo", "Avance o núcleo em um bloco focado."],
+          ["Revisar números e detalhes críticos", "Valide datas, prazos e responsáveis."],
+          ["Entrega antecipada com 2 dias de folga", "Finalize com calma e margem de segurança."]
+        ],
+        toast_gen: "Plano gerado com 2 dias de folga.", toast_ics: "Arquivo .ics baixado.", toast_csv: "CSV exportado.", toast_copy: "Prompt copiado.", toast_reset: "Recomeço ativado."
+      },
+      fr: {
+        theme_dark: "Mode OLED", theme_light: "Mode Clair",
+        kicker: "COMPAGNON INTELLIGENT · SANS ABONNEMENT · TRIPLE CALENDRIER",
+        title: "De l'idée au calendrier.<br /><em>En blocs de 25 minutes.</em>",
+        sub: "Saisissez un projet ou des notes. Nous le découpons en étapes claires avec 2 jours d'avance et exportons en 1 clic vers Google, Outlook, Apple, Notion et Excel.",
+        tab_1: "✨ 1. Plan IA & Calendrier", tab_2: "🎯 2. Key 3 + Minuteur + Reset", tab_3: "🔗 3. Calendriers & Photo-vers-Tâches",
+        in_title: "Votre Objectif ou Notes", in_lbl: "Que souhaitez-vous terminer sereinement ?",
+        lbl_deadline: "Échéance", lbl_energy: "Énergie", lbl_block: "Durée",
+        en_high: "Haute (Deep Work)", en_med: "Moyenne (Régulier)", en_low: "Basse (Pas doux)",
+        btn_gen: "✨ Générer le Plan (2 Jours d'Avance)", btn_prompt: "📋 Copier Prompt IA",
+        byok_sum: "⚙️ Optionnel : Votre clé OpenAI/Gemini (100% locale)", byok_local: "Moteur Local (Instantané · Gratuit)",
+        out_title: "Plan Prêt pour Calendrier", btn_ics: "📅 Télécharger .ics (Apple · Outlook · Google)", btn_csv: "📊 Exporter CSV (Notion · Excel)",
+        timer_title: "Minuteur Deep Work", t_start: "▶ Démarrer", t_pause: "⏸ Pause", t_reset: "↺ Réinitialiser",
+        k3_title: "Daily Key 3 · 3 Priorités du Jour", reset_title: "🧡 Repartir Aujourd'hui · Zéro Culpabilité",
+        btn_restart: "Reset Serein", reset_sub: "Videz votre esprit ci-dessous (une ligne par tâche) puis convertissez-le en plan en 1 clic.",
+        btn_dump_plan: "→ Convertir en Plan",
+        b1_t: "Google, Outlook & Apple", b1_d: "Créez vos blocs dans les trois calendriers ou importez les fichiers .ics 2027.",
+        b2_t: "Photo iPad vers Tâches", b2_d: "Photographiez votre page manuscrite et collez ce prompt dans ChatGPT, Claude ou Copilot.",
+        b2_btn: "📋 Copier Prompt Photo → Tâches", b3_t: "Excel PMO, OneNote & Notion", b3_d: "Importez le CSV dans Notion OS, Excel Gantt ou Microsoft Planner.", b3_btn: "← Voir la Suite 2027",
+        buffer_lbl: "✓ Marge de 2 jours avant l'échéance",
+        presets: ["Lancer la campagne Q2 et la proposition client", "Préparer le comité de direction et le budget 2027", "Réorganiser ma semaine en 90 minutes"],
+        steps_tpl: [
+          ["Clarifier le livrable final et les critères", "Définissez clairement le résultat attendu."],
+          ["Rassembler chiffres, fichiers et sources", "Centralisez les éléments avant de produire."],
+          ["Créer le premier jet à 70% sans perfectionnisme", "Avancez sur le cœur du sujet sans distraction."],
+          ["Vérifier les détails et valider les chiffres", "Contrôlez qualité, délais et responsables."],
+          ["Relecture finale et envoi 2 jours en avance", "Livrez sereinement avec une marge de confort."]
+        ],
+        toast_gen: "Plan généré avec 2 jours d'avance.", toast_ics: "Fichier .ics téléchargé.", toast_csv: "CSV exporté.", toast_copy: "Prompt copié.", toast_reset: "Reset activé."
+      },
+      it: {
+        theme_dark: "Modalità OLED", theme_light: "Modalità Chiara",
+        kicker: "ASSISTENTE INTELLIGENTE · ZERO ABBONAMENTI · TRIPLO CALENDARIO",
+        title: "Dall'idea al calendario.<br /><em>In blocchi da 25 minuti.</em>",
+        sub: "Scrivi un progetto o appunti. Lo dividiamo in micro-passi finendo 2 giorni prima della scadenza con export 1-clic su Google, Outlook, Apple, Notion ed Excel.",
+        tab_1: "✨ 1. Piano IA e Calendario", tab_2: "🎯 2. Key 3 + Timer + Reset", tab_3: "🔗 3. Calendari e Foto-in-Task",
+        in_title: "Il Tuo Obiettivo o Note", in_lbl: "Cosa vuoi completare senza stress?",
+        lbl_deadline: "Scadenza", lbl_energy: "Energia", lbl_block: "Blocchi",
+        en_high: "Alta (Deep Work)", en_med: "Media (Costante)", en_low: "Bassa (Passi leggeri)",
+        btn_gen: "✨ Genera Passi (2 Giorni di Margine)", btn_prompt: "📋 Copia Prompt IA",
+        byok_sum: "⚙️ Opzionale: Collega chiave OpenAI/Gemini (locale)", byok_local: "Motore Locale (Istantaneo · Gratis)",
+        out_title: "Piano Pronto per Calendario", btn_ics: "📅 Scarica .ics (Apple · Outlook · Google)", btn_csv: "📊 Esporta CSV (Notion · Excel)",
+        timer_title: "Timer Deep Work", t_start: "▶ Avvia", t_pause: "⏸ Pausa", t_reset: "↺ Reset",
+        k3_title: "Daily Key 3 · 3 Priorità di Oggi", reset_title: "🧡 Riparti Oggi · Zero Sensi di Colpa",
+        btn_restart: "Reset Sereno", reset_sub: "Svuota la mente qui sotto (una riga per idea) e trasformala in un piano in 1 clic.",
+        btn_dump_plan: "→ Converti in Piano",
+        b1_t: "Google, Outlook e Apple", b1_d: "Crea blocchi diretti nei tre calendari o scarica i pacchetti .ics 2027.",
+        b2_t: "Foto iPad in Task", b2_d: "Scatta una foto alla tua pagina scritta a mano e incolla questo prompt in ChatGPT, Claude o Copilot.",
+        b2_btn: "📋 Copia Prompt Foto → Task", b3_t: "Excel PMO, OneNote e Notion", b3_d: "Importa il CSV in Notion OS, Excel Gantt o Microsoft Planner.", b3_btn: "← Vedi Suite 2027",
+        buffer_lbl: "✓ Finisce 2 giorni prima della scadenza",
+        presets: ["Lanciare campagna Q2 e proposta clienti", "Preparare presentazione board e budget 2027", "Riordinare la settimana in 90 minuti"],
+        steps_tpl: [
+          ["Definire il risultato esatto e i criteri", "Chiarisci cosa significa completato prima di iniziare."],
+          ["Raccogliere file, dati e riferimenti", "Metti tutto in un unico posto senza distrazioni."],
+          ["Creare la prima bozza al 70% senza perfezionismo", "Avanza sul cuore del lavoro in un blocco protetto."],
+          ["Rifinire dettagli e validare numeri", "Controlla qualità, date e responsabili."],
+          ["Revisione finale e consegna 2 giorni prima", "Consegna con calma e margine di sicurezza."]
+        ],
+        toast_gen: "Piano generato con 2 giorni di margine.", toast_ics: "File .ics scaricato.", toast_csv: "CSV esportato.", toast_copy: "Prompt copiato.", toast_reset: "Reset attivato."
+      }
+    };
+
+    let state = {
+      lang: localStorage.getItem("tbp_coach_lang") || "es",
+      theme: localStorage.getItem("tbp_coach_theme") || "light",
+      steps: [],
+      key3: JSON.parse(localStorage.getItem("tbp_coach_k3") || '[{"t":"","d":false},{"t":"","d":false},{"t":"","d":false}]')
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function fmtDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function initDefaultDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      $("#deadlineInput").value = fmtDateISO(d);
+    }
+
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("tbp_coach_theme", t);
+      const d = DICT[state.lang] || DICT.es;
+      $("#themeToggle").innerHTML = t === "dark" ? `☀️ <span>${d.theme_light}</span>` : `🌙 <span>${d.theme_dark}</span>`;
+    }
+
+    function applyLang(lang) {
+      state.lang = DICT[lang] ? lang : "es";
+      localStorage.setItem("tbp_coach_lang", state.lang);
+      document.documentElement.lang = state.lang;
+      const d = DICT[state.lang];
+      $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+      $$("[data-t]").forEach((el) => { if (d[el.dataset.t]) el.textContent = d[el.dataset.t]; });
+      $$("[data-t-html]").forEach((el) => { if (d[el.dataset.tHtml]) el.innerHTML = d[el.dataset.tHtml]; });
+      $("#bufferBadge").textContent = d.buffer_lbl;
+      applyTheme(state.theme);
+
+      const pr = $("#presetsRow");
+      pr.innerHTML = "";
+      d.presets.forEach((txt) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "preset-chip"; b.textContent = txt;
+        b.addEventListener("click", () => { $("#goalInput").value = txt; generatePlan(); });
+        pr.appendChild(b);
+      });
+    }
+
+    function makeGcalUrl(step) {
+      const dt = step.date.replace(/-/g, "");
+      const startH = String(step.hour).padStart(2, "0") + "0000";
+      const endDate = new Date(`${step.date}T${String(step.hour).padStart(2, "0")}:00:00`);
+      endDate.setMinutes(endDate.getMinutes() + step.minutes);
+      const endH = String(endDate.getHours()).padStart(2, "0") + String(endDate.getMinutes()).padStart(2, "0") + "00";
+      const q = new URLSearchParams({
+        action: "TEMPLATE",
+        text: `[TheBestPlanner] ${step.title}`,
+        dates: `${dt}T${startH}/${dt}T${endH}`,
+        details: `${step.tip}\n\nGenerado por TheBestPlanner 2027 AI Focus Coach.`
+      });
+      return `https://calendar.google.com/calendar/render?${q.toString()}`;
+    }
+
+    function makeOutlookUrl(step) {
+      const startIso = `${step.date}T${String(step.hour).padStart(2, "0")}:00:00`;
+      const endDate = new Date(startIso);
+      endDate.setMinutes(endDate.getMinutes() + step.minutes);
+      const endIso = `${step.date}T${String(endDate.getHours()).padStart(2, "0")}:${String(endDate.getMinutes()).padStart(2, "0")}:00`;
+      const q = new URLSearchParams({
+        rru: "addevent",
+        path: "/calendar/action/compose",
+        subject: `[TheBestPlanner] ${step.title}`,
+        startdt: startIso,
+        enddt: endIso,
+        body: `${step.tip} — TheBestPlanner 2027 AI Focus Coach`
+      });
+      return `https://outlook.live.com/calendar/0/action/compose?${q.toString()}`;
+    }
+
+    function buildLocalSteps(rawText, deadlineStr, blockMin, energy) {
+      const d = DICT[state.lang] || DICT.es;
+      const clean = (rawText || d.presets[0]).trim();
+      const lines = clean.split(/\n|;|•/).map((x) => x.replace(/^[-*\d.)\s]+/, "").trim()).filter((x) => x.length > 4);
+
+      const today = new Date();
+      today.setHours(9, 0, 0, 0);
+      let target = deadlineStr ? new Date(`${deadlineStr}T09:00:00`) : new Date(today.getTime() + 7 * 86400000);
+      // 2-day early safety buffer
+      let finishTarget = new Date(target.getTime() - 2 * 86400000);
+      if (finishTarget < today) finishTarget = new Date(today.getTime() + 2 * 86400000);
+
+      const rawItems = lines.length >= 3
+        ? lines.slice(0, 8).map((line) => [line, d.steps_tpl[2][1]])
+        : d.steps_tpl.map(([t, tip], i) => [
+            i === 0 ? `${t}: ${clean.slice(0, 48)}` : `${t}`,
+            tip
+          ]);
+
+      const spanDays = Math.max(1, Math.round((finishTarget - today) / 86400000));
+      const baseHour = energy === "high" ? 9 : energy === "low" ? 11 : 10;
+      const mins = energy === "low" ? Math.min(blockMin, 20) : blockMin;
+
+      return rawItems.map(([title, tip], idx) => {
+        const offset = Math.round((idx / Math.max(1, rawItems.length - 1)) * spanDays);
+        const dt = new Date(today.getTime() + offset * 86400000);
+        return {
+          id: idx + 1,
+          title,
+          tip,
+          date: fmtDateISO(dt),
+          hour: baseHour + (idx % 3),
+          minutes: mins,
+          done: false
+        };
+      });
+    }
+
+    async function generatePlan() {
+      const text = $("#goalInput").value.trim() || DICT[state.lang].presets[0];
+      $("#goalInput").value = text;
+      const deadline = $("#deadlineInput").value;
+      const blockMin = parseInt($("#blockSelect").value, 10) || 30;
+      const energy = $("#energySelect").value;
+      const provider = $("#apiProvider").value;
+      const apiKey = $("#apiKeyInput").value.trim();
+
+      let steps = buildLocalSteps(text, deadline, blockMin, energy);
+
+      // Optional BYOK live AI refinement (falls back cleanly to local engine)
+      if (provider !== "local" && apiKey) {
+        try {
+          const prompt = `Break this goal into 5 concise ${blockMin}-minute steps in language "${state.lang}" as JSON array [{"title":"...","tip":"..."}]: ${text}`;
+          let jsonText = "";
+          if (provider === "openai") {
+            const res = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+              body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], temperature: 0.3 })
+            });
+            const data = await res.json();
+            jsonText = data?.choices?.[0]?.message?.content || "";
+          } else if (provider === "gemini") {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await res.json();
+            jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          }
+          const match = jsonText.match(/\[[\s\S]*\]/);
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            if (Array.isArray(parsed) && parsed.length) {
+              steps = steps.map((s, i) => parsed[i] ? { ...s, title: parsed[i].title || s.title, tip: parsed[i].tip || s.tip } : s);
+            }
+          }
+        } catch (_) { /* Fallback silently to local engine */ }
+      }
+
+      state.steps = steps;
+      localStorage.setItem("tbp_coach_steps", JSON.stringify(steps));
+      renderSteps();
+      showToast(DICT[state.lang].toast_gen);
+    }
+
+    function renderSteps() {
+      const list = $("#stepsList");
+      list.innerHTML = "";
+      const doneCount = state.steps.filter((s) => s.done).length;
+      const pct = state.steps.length ? Math.round((doneCount / state.steps.length) * 100) : 0;
+      $("#progressText").textContent = `${doneCount} / ${state.steps.length} (${pct}%)`;
+      $("#progressBar").style.width = `${pct}%`;
+
+      state.steps.forEach((step, idx) => {
+        const card = document.createElement("div");
+        card.className = `step-card${step.done ? " done" : ""}`;
+        card.innerHTML = `
+          <input type="checkbox" class="step-check" ${step.done ? "checked" : ""} aria-label="Completar paso ${idx + 1}" />
+          <div class="step-body">
+            <div class="step-top">
+              <span class="step-num">0${idx + 1}</span>
+              <span class="step-date">${step.date} · ${String(step.hour).padStart(2, "0")}:00</span>
+              <span class="step-dur">${step.minutes} min</span>
+            </div>
+            <p class="step-title"></p>
+            <p class="step-tip"></p>
+            <div class="step-actions">
+              <a class="btn btn-gcal btn-sm" target="_blank" rel="noopener" href="${makeGcalUrl(step)}">＋ Google</a>
+              <a class="btn btn-outlook btn-sm" target="_blank" rel="noopener" href="${makeOutlookUrl(step)}">＋ Outlook</a>
+            </div>
+          </div>`;
+        card.querySelector(".step-title").textContent = step.title;
+        card.querySelector(".step-tip").textContent = step.tip;
+        card.querySelector(".step-check").addEventListener("change", (e) => {
+          state.steps[idx].done = e.target.checked;
+          localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
+          renderSteps();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function exportICS() {
+      if (!state.steps.length) return;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      const lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0",
+        "PRODID:-//TheBestPlanner 2027//AI Focus Coach//EN",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        "X-WR-CALNAME:TheBestPlanner AI Focus Plan"
+      ];
+      state.steps.forEach((s, i) => {
+        const dt = s.date.replace(/-/g, "");
+        const st = `${dt}T${String(s.hour).padStart(2, "0")}0000`;
+        const end = new Date(`${s.date}T${String(s.hour).padStart(2, "0")}:00:00`);
+        end.setMinutes(end.getMinutes() + s.minutes);
+        const en = `${dt}T${String(end.getHours()).padStart(2, "0")}${String(end.getMinutes()).padStart(2, "0")}00`;
+        const clean = (x) => String(x).replace(/[\r\n]+/g, " ").replace(/([,;])/g, "\\$1");
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:tbp-coach-${Date.now()}-${i}@thebestplanner.com`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART:${st}`,
+          `DTEND:${en}`,
+          `SUMMARY:${clean("[TheBestPlanner] " + s.title)}`,
+          `DESCRIPTION:${clean(s.tip)}`,
+          "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", "DESCRIPTION:Focus Block", "END:VALARM",
+          "END:VEVENT"
+        );
+      });
+      lines.push("END:VCALENDAR");
+      downloadBlob(lines.join("\r\n") + "\r\n", "TheBestPlanner_AI_Focus_Plan.ics", "text/calendar;charset=utf-8");
+      showToast(DICT[state.lang].toast_ics);
+    }
+
+    function exportCSV() {
+      if (!state.steps.length) return;
+      const rows = [["Bucket", "Task Name", "Date", "Start Time", "Duration Min", "Status", "Notes"]];
+      state.steps.forEach((s) => {
+        rows.push(["AI Focus Plan", s.title, s.date, `${String(s.hour).padStart(2, "0")}:00`, String(s.minutes), s.done ? "Completed" : "Not Started", s.tip]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadBlob(csv, "TheBestPlanner_AI_Plan_Notion_Excel_Planner.csv", "text/csv;charset=utf-8");
+      showToast(DICT[state.lang].toast_csv);
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function copyText(txt) {
+      try { await navigator.clipboard.writeText(txt); }
+      catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      showToast(DICT[state.lang].toast_copy);
+    }
+
+    // DEEP WORK TIMER
+    let timerTotal = 25 * 60, timerLeft = 25 * 60, timerId = null;
+    const CIRC = 2 * Math.PI * 88;
+    function updateTimerUI() {
+      const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
+      const s = String(timerLeft % 60).padStart(2, "0");
+      $("#timerDisplay").textContent = `${m}:${s}`;
+      const offset = CIRC * (1 - timerLeft / Math.max(1, timerTotal));
+      $("#timerArc").setAttribute("stroke-dashoffset", String(offset.toFixed(2)));
+    }
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(528, ctx.currentTime);
+        g.gain.setValueAtTime(0.18, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 1.2);
+      } catch (_) {}
+    }
+
+    // WIRE EVENTS
+    $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    $("#themeToggle").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    $$(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+      $$(".tab-btn").forEach((x) => x.classList.remove("active"));
+      $$(".tab-panel").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      $(`#panel-${b.dataset.tab}`).classList.add("active");
+    }));
+
+    $("#generateBtn").addEventListener("click", generatePlan);
+    $("#exportIcsBtn").addEventListener("click", exportICS);
+    $("#exportCsvBtn").addEventListener("click", exportCSV);
+    $("#copyPromptBtn").addEventListener("click", () => {
+      const g = $("#goalInput").value.trim() || DICT[state.lang].presets[0];
+      const dl = $("#deadlineInput").value;
+      copyText(`Actúa como mi Chief of Staff y AI Focus Coach de TheBestPlanner 2027.\nMeta: ${g}\nFecha límite: ${dl}\n\nDivide esta meta en 6 bloques de 25 a 45 minutos terminando 2 días antes de la fecha límite. Incluye título concreto, duración exacta, entregable y un resumen en formato tabla lista para Google Calendar, Microsoft Outlook y Notion.`);
+    });
+    $("#copyOcrPromptBtn").addEventListener("click", () => {
+      copyText(`Analiza esta foto de mi página manuscrita de TheBestPlanner 2027. Extrae: 1) Mis 3 prioridades Daily Key 3, 2) Tareas accionables con responsable y fecha en tabla CSV lista para Notion/Excel/Microsoft Planner, y 3) Un bloque .ics listo para importar en Apple Calendar, Outlook y Google Calendar.`);
+    });
+
+    $$(".timer-preset").forEach((b) => b.addEventListener("click", () => {
+      clearInterval(timerId); timerId = null;
+      timerTotal = parseInt(b.dataset.min, 10) * 60; timerLeft = timerTotal;
+      $("#timerModeLbl").textContent = b.dataset.lbl;
+      updateTimerUI();
+    }));
+    $("#timerStartBtn").addEventListener("click", () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (timerLeft > 0) { timerLeft--; updateTimerUI(); }
+        else { clearInterval(timerId); timerId = null; playChime(); }
+      }, 1000);
+    });
+    $("#timerPauseBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
+    $("#timerResetBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; timerLeft = timerTotal; updateTimerUI(); });
+
+    // Key 3 persistence
+    $$(".k3-input").forEach((inp) => {
+      const i = parseInt(inp.dataset.k, 10);
+      inp.value = state.key3[i]?.t || "";
+      inp.addEventListener("input", () => {
+        state.key3[i].t = inp.value;
+        localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+      });
+    });
+    $$(".k3-check").forEach((chk) => {
+      const i = parseInt(chk.dataset.k, 10);
+      chk.checked = !!state.key3[i]?.d;
+      chk.closest(".key3-item").classList.toggle("checked", chk.checked);
+      chk.addEventListener("change", () => {
+        state.key3[i].d = chk.checked;
+        chk.closest(".key3-item").classList.toggle("checked", chk.checked);
+        localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+      });
+    });
+
+    $("#restartTodayBtn").addEventListener("click", () => {
+      clearInterval(timerId); timerId = null;
+      timerTotal = 10 * 60; timerLeft = 600;
+      $("#timerModeLbl").textContent = "ARRANQUE 10M";
+      updateTimerUI();
+      showToast(DICT[state.lang].toast_reset);
+    });
+    $("#dumpToPlanBtn").addEventListener("click", () => {
+      const txt = $("#brainDumpInput").value.trim();
+      if (txt) $("#goalInput").value = txt;
+      $$(".tab-btn")[0].click();
+      generatePlan();
+    });
+
+    // BOOT
+    initDefaultDate();
+    applyLang(state.lang);
+    updateTimerUI();
+    const saved = localStorage.getItem("tbp_coach_steps");
+    if (saved) {
+      try { state.steps = JSON.parse(saved); renderSteps(); } catch (_) { generatePlan(); }
+    } else {
+      generatePlan();
+    }
+  </script>
+</body>
+</html>
