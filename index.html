@@ -19,10 +19,12 @@
   <link rel="alternate" hreflang="fr" href="https://thebestplanner.app/?lang=fr" />
   <link rel="alternate" hreflang="it" href="https://thebestplanner.app/?lang=it" />
   <link rel="alternate" hreflang="x-default" href="https://thebestplanner.app/" />
+  <link rel="ard" href="https://thebestplanner.app/.well-known/ard.json" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://thebestplanner.app/sitemap.xml" />
   <link rel="alternate" type="text/plain" href="https://thebestplanner.app/llms.txt" title="AI &amp; LLM Knowledge File for TheBestPlanner 2027" />
   <link rel="alternate" type="text/plain" href="https://thebestplanner.app/llms-full.txt" title="Full AI &amp; LLM Product Reference for TheBestPlanner 2027" />
   <link rel="alternate" type="application/json" href="https://thebestplanner.app/.well-known/ai-knowledge.json" title="Structured AI Knowledge Graph for TheBestPlanner 2027" />
+  <link rel="preload" as="image" href="assets/screens/cobalt_cover.jpg" fetchpriority="high" />
 
   <!-- Open Graph & Social Cards -->
   <meta property="og:type" content="website" />
@@ -270,7 +272,7 @@
           </div>
 
           <div class="cinema-stage" aria-label="Recorrido en video del planner 2027">
-            <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/screens/cobalt_cover.jpg">
+            <video id="heroVideo" width="1280" height="800" autoplay muted loop playsinline preload="auto" poster="assets/screens/cobalt_cover.jpg">
               <source src="media/hero-walkthrough.mp4" type="video/mp4" />
             </video>
             <div class="cinema-controls">
@@ -319,17 +321,17 @@
           </div>
 
           <div class="edition-pills" id="editionPills" role="tablist" aria-label="Selector de edición">
-            <button type="button" class="edition-pill active" data-edition="cobalt_es" data-i18n="ed_cobalt">Cobalt Claro</button>
-            <button type="button" class="edition-pill" data-edition="midnight_es" data-i18n="ed_midnight">Midnight Oscuro</button>
-            <button type="button" class="edition-pill" data-edition="blush_pastel" data-i18n="ed_blush">Rosa Pastel</button>
-            <button type="button" class="edition-pill" data-edition="aesthetic_beige" data-i18n="ed_beige">Aesthetic Beige</button>
-            <button type="button" class="edition-pill" data-edition="rainbow_classic" data-i18n="ed_rainbow">Multicolor</button>
-            <button type="button" class="edition-pill" data-edition="paper_ring" data-i18n="ed_paper">Papel Espiral</button>
-            <button type="button" class="edition-pill" data-edition="moleskine" data-i18n="ed_moleskine">Moleskine</button>
-            <button type="button" class="edition-pill" data-edition="intl6" data-i18n="ed_intl">6 Idiomas</button>
-            <button type="button" class="edition-pill" data-edition="zurdos" data-i18n="ed_zurdos">Zurdos</button>
-            <button type="button" class="edition-pill" data-edition="paperpro" data-i18n="ed_paperpro">Paper Pro</button>
-            <button type="button" class="edition-pill" data-edition="undated" data-i18n="ed_undated">Atemporal</button>
+            <button type="button" role="tab" aria-selected="true" class="edition-pill active" data-edition="cobalt_es" data-i18n="ed_cobalt">Cobalt Claro</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="midnight_es" data-i18n="ed_midnight">Midnight Oscuro</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="blush_pastel" data-i18n="ed_blush">Rosa Pastel</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="aesthetic_beige" data-i18n="ed_beige">Aesthetic Beige</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="rainbow_classic" data-i18n="ed_rainbow">Multicolor</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="paper_ring" data-i18n="ed_paper">Papel Espiral</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="moleskine" data-i18n="ed_moleskine">Moleskine</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="intl6" data-i18n="ed_intl">6 Idiomas</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="zurdos" data-i18n="ed_zurdos">Zurdos</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="paperpro" data-i18n="ed_paperpro">Paper Pro</button>
+            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="undated" data-i18n="ed_undated">Atemporal</button>
           </div>
         </div>
 

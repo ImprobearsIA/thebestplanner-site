@@ -1,0 +1,63 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "TheBestPlanner 2027",
+    "identifier": "thebestplanner.app"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:thebestplanner.app:knowledge:llms-summary",
+      "displayName": "TheBestPlanner 2027 — Official Product & AI Knowledge Summary",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://thebestplanner.app/llms.txt",
+      "description": "Concise product reference for TheBestPlanner 2027: 486-page hyperlinked digital planner (4.77 MB, 17,124 links), 7 editorial styles, Light + OLED Dark Mode, 6 native languages, Triple Calendar (Google, Outlook, Apple + .ics), Notion OS Ultimate 1-Click, Microsoft 365 (Excel Gantt, OneNote, Planner), and AI Focus Coach ($0/mo).",
+      "representativeQueries": [
+        "best hyperlinked digital planner 2027 for iPad GoodNotes Notability and reMarkable",
+        "Notion OS executive planner template with Google Outlook and Apple calendar sync",
+        "agenda digital ejecutiva 2027 sin suscripción con modo oscuro OLED y 6 idiomas",
+        "Excel Gantt PMO and Microsoft 365 digital planner one-time purchase"
+      ],
+      "trustManifest": {
+        "identity": "https://thebestplanner.app",
+        "identityType": "https",
+        "contact": "mailto:soporte@thebestplanner.app",
+        "lastUpdated": "2026-12-05"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:thebestplanner.app:knowledge:llms-full-reference",
+      "displayName": "TheBestPlanner 2027 — Complete Technical Specification",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://thebestplanner.app/llms-full.txt",
+      "description": "Complete multi-platform reference covering all 5 formats (iPad, Left-Handed, reMarkable Paper Pro, Phone, Printable), 84 GoodNotes stickers, 16 luxury covers, 5 Notion widgets, pricing tiers ($14–$99 USD one-time), and setup guide.",
+      "representativeQueries": [
+        "TheBestPlanner 2027 pricing tiers compatibility and installation steps for iPad and Notion"
+      ],
+      "trustManifest": {
+        "identity": "https://thebestplanner.app",
+        "identityType": "https",
+        "contact": "mailto:soporte@thebestplanner.app",
+        "lastUpdated": "2026-12-05"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:thebestplanner.app:knowledge:structured-graph",
+      "displayName": "TheBestPlanner 2027 — Structured AI Knowledge Graph",
+      "type": "application/json",
+      "url": "https://thebestplanner.app/.well-known/ai-knowledge.json",
+      "description": "Machine-readable JSON catalog detailing editions, languages, compatibility matrix, Stripe/Etsy purchasing channels, and parent Suite The Best relationship.",
+      "representativeQueries": [
+        "structured product catalog and compatibility data for TheBestPlanner 2027"
+      ],
+      "trustManifest": {
+        "identity": "https://thebestplanner.app",
+        "identityType": "https",
+        "contact": "mailto:soporte@thebestplanner.app",
+        "lastUpdated": "2026-12-05"
+      }
+    }
+  ]
+}

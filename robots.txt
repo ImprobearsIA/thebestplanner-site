@@ -1,20 +1,56 @@
+# TheBestPlanner 2027 (https://thebestplanner.app)
+# Official 2026 SEO, AEO, GEO & Agentic Discovery Directives
+
 User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /.well-known/ard.json
 Allow: /.well-known/ai-knowledge.json
+Allow: /sitemap.xml
 Disallow: /etsy-callback.html
 
-# AI Search & Generative Assistants (OpenAI, Anthropic, Perplexity, Google, Apple, Microsoft, Meta, DuckDuckGo, Amazon)
-User-agent: GPTBot
+# Google Search & AI Overviews / Gemini
+User-agent: Googlebot
 Allow: /
 Disallow: /etsy-callback.html
 
+User-agent: Google-Extended
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /etsy-callback.html
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+Disallow: /etsy-callback.html
+
+# OpenAI (ChatGPT Search, Live User Fetch & Models)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /etsy-callback.html
 
 User-agent: ChatGPT-User
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: OAI-AdsBot
+Allow: /
+Disallow: /etsy-callback.html
+
+# Anthropic (Claude Search, Live User Fetch & ClaudeBot)
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Claude-User
 Allow: /
 Disallow: /etsy-callback.html
 
@@ -30,6 +66,7 @@ User-agent: anthropic-ai
 Allow: /
 Disallow: /etsy-callback.html
 
+# Perplexity AI
 User-agent: PerplexityBot
 Allow: /
 Disallow: /etsy-callback.html
@@ -38,14 +75,7 @@ User-agent: Perplexity-User
 Allow: /
 Disallow: /etsy-callback.html
 
-User-agent: Google-Extended
-Allow: /
-Disallow: /etsy-callback.html
-
-User-agent: GoogleOther
-Allow: /
-Disallow: /etsy-callback.html
-
+# Apple Intelligence & Siri
 User-agent: Applebot
 Allow: /
 Disallow: /etsy-callback.html
@@ -54,10 +84,7 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /etsy-callback.html
 
-User-agent: Bingbot
-Allow: /
-Disallow: /etsy-callback.html
-
+# Amazon, DuckDuckGo AI, Meta AI, Mistral & You.com
 User-agent: Amazonbot
 Allow: /
 Disallow: /etsy-callback.html
@@ -67,6 +94,14 @@ Allow: /
 Disallow: /etsy-callback.html
 
 User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: MistralAI-User
 Allow: /
 Disallow: /etsy-callback.html
 

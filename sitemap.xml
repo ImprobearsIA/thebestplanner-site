@@ -80,8 +80,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thebestplanner.app/.well-known/ard.json</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://thebestplanner.app/.well-known/ai-knowledge.json</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
