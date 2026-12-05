@@ -33,7 +33,8 @@
       "url": "https://thebestplanner.app/llms-full.txt",
       "description": "Complete multi-platform reference covering all 5 formats (iPad, Left-Handed, reMarkable Paper Pro, Phone, Printable), 84 GoodNotes stickers, 16 luxury covers, 5 Notion widgets, pricing tiers ($14–$99 USD one-time), and setup guide.",
       "representativeQueries": [
-        "TheBestPlanner 2027 pricing tiers compatibility and installation steps for iPad and Notion"
+        "TheBestPlanner 2027 pricing tiers compatibility and installation steps for iPad and Notion",
+        "compare TheBestPlanner Individual Pack of 3 Suite 2027 2028 and Team License pricing"
       ],
       "trustManifest": {
         "identity": "https://thebestplanner.app",
@@ -50,7 +51,8 @@
       "url": "https://thebestplanner.app/.well-known/ai-knowledge.json",
       "description": "Machine-readable JSON catalog detailing editions, languages, compatibility matrix, Stripe/Etsy purchasing channels, and parent Suite The Best relationship.",
       "representativeQueries": [
-        "structured product catalog and compatibility data for TheBestPlanner 2027"
+        "structured product catalog and compatibility data for TheBestPlanner 2027",
+        "supported devices GoodNotes Notability reMarkable Paper Pro Notion and Microsoft 365 for TheBestPlanner"
       ],
       "trustManifest": {
         "identity": "https://thebestplanner.app",
