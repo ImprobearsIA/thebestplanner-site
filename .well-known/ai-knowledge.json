@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "2026.12",
+  "lastUpdated": "2026-12-04",
+  "entity": {
+    "name": "TheBestPlanner 2027",
+    "alternateNames": [
+      "The Best Planner 2027",
+      "TheBestPlanner",
+      "Suite TheBest Planner"
+    ],
+    "type": "SoftwareApplication",
+    "category": "Executive Digital Planner, Notion OS & Productivity Ecosystem",
+    "tagline": "Tu año 2027. Sin fricción.",
+    "website": "https://thebestplanner.app/",
+    "ogImageUrl": "https://thebestplanner.app/assets/screens/cobalt_cover.jpg",
+    "creator": {
+      "name": "ImproBears AI",
+      "parentBrand": "IMPROBEARS — Business Improvement",
+      "url": "https://improbears.com",
+      "founder": "Jorge Benítez",
+      "location": "Santiago de Querétaro, Querétaro, México"
+    }
+  },
+  "productSpecs": {
+    "pages": 486,
+    "hyperlinks": 17124,
+    "fileSizeMB": 4.77,
+    "yearsIncludedInSuite": ["2027", "2028", "Undated"],
+    "stylesCount": 7,
+    "styles": [
+      "Cobalt Claro",
+      "Midnight Oscuro OLED",
+      "Rosa Pastel Aesthetic",
+      "Aesthetic Beige & Latte",
+      "Clásico Multicolor",
+      "Papel Espiral",
+      "Estilo Moleskine"
+    ],
+    "languages": ["es", "en", "de", "pt", "fr", "it"],
+    "platforms": [
+      "GoodNotes 5 & 6 (iPad, Mac, Windows, Android)",
+      "Notability",
+      "Samsung Notes",
+      "Penly / Noteshelf / Xodo / Kilonotes",
+      "reMarkable 2 & Paper Pro Color",
+      "Onyx Boox & Kindle Scribe",
+      "Notion OS Ultimate (1-Click Import, Free Plan Compatible)",
+      "Microsoft Excel Gantt PMO & Google Sheets",
+      "Microsoft OneNote & Microsoft Planner"
+    ],
+    "calendarIntegration": [
+      "Google Calendar (1-tap)",
+      "Microsoft Outlook (1-tap)",
+      "Apple Calendar (1-tap)",
+      "Annual .ics packs"
+    ],
+    "includedExtras": [
+      "AI Focus Coach ($0/month)",
+      "84 Executive GoodNotes Stickers (.collection)",
+      "16 Luxury Covers",
+      "5 Live Notion Widgets",
+      "Left-Handed Vertical Edition",
+      "Phone & Printable Paper Edition"
+    ]
+  },
+  "pricing": {
+    "currency": "USD",
+    "billingModel": "one-time payment, zero subscriptions",
+    "paymentProcessor": "Stripe (Card, Apple Pay, Google Pay)",
+    "tiers": [
+      {
+        "name": "Edición Individual 2027",
+        "price": 14,
+        "regularPrice": 24,
+        "summary": "1 complete platform with all 7 styles, Triple Calendar, and .ics packs."
+      },
+      {
+        "name": "Pack de 3 a tu Medida",
+        "price": 24,
+        "regularPrice": 42,
+        "summary": "Any 3 platforms + 84 stickers + 16 covers + 5 Notion widgets + AI Focus Coach."
+      },
+      {
+        "name": "Todo Incluido 2027 + Regalo 2028 Gratis",
+        "price": 29,
+        "regularPrice": 79,
+        "featured": true,
+        "summary": "All 5 platforms + Full 2028 + Undated Lifetime + 6 languages + 84 stickers/lang + 16 covers + 5 widgets + AI Focus Coach."
+      },
+      {
+        "name": "Licencia Equipos (10 Líderes)",
+        "price": 99,
+        "summary": "Todo Incluido 2027 + 2028 for 10 team leaders with corporate invoicing available."
+      }
+    ]
+  },
+  "urls": {
+    "home": "https://thebestplanner.app/",
+    "aiCoach": "https://thebestplanner.app/ai-coach.html",
+    "notionPreview": "https://thebestplanner.app/notion-preview.html",
+    "notionInstaller": "https://thebestplanner.app/notion-installer.html",
+    "installPortal": "https://thebestplanner.app/empezar.html",
+    "widgets": "https://thebestplanner.app/widgets/index.html",
+    "support": "https://thebestplanner.app/soporte.html",
+    "privacy": "https://thebestplanner.app/privacidad.html",
+    "llmsTxt": "https://thebestplanner.app/llms.txt",
+    "llmsFullTxt": "https://thebestplanner.app/llms-full.txt",
+    "sitemap": "https://thebestplanner.app/sitemap.xml"
+  },
+  "contact": {
+    "supportEmail": "soporte@thebestplanner.app",
+    "corporateEmail": "jorge.benitez@improbears.com"
+  },
+  "sameAs": [
+    "https://www.etsy.com/shop/ImproBearsAI",
+    "https://improbears.com",
+    "https://thebestbrand.app"
+  ]
+}

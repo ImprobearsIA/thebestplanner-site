@@ -1,0 +1,77 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/ai-knowledge.json
+Disallow: /etsy-callback.html
+
+# AI Search & Generative Assistants (OpenAI, Anthropic, Perplexity, Google, Apple, Microsoft, Meta, DuckDuckGo, Amazon)
+User-agent: GPTBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /etsy-callback.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /etsy-callback.html
+
+Sitemap: https://thebestplanner.app/sitemap.xml

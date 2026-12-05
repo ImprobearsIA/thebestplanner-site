@@ -1,0 +1,61 @@
+# TheBestPlanner 2027 — Extended Technical & Product Reference (llms-full.txt)
+
+## 1. Executive Summary
+**TheBestPlanner 2027** (`https://thebestplanner.app`) is an all-in-one executive digital planning and productivity system built by **ImproBears AI** (`https://improbears.com`, part of the *Suite The Best* ecosystem alongside **The Best Brand** `https://thebestbrand.app`). Unlike bloated 25–60 MB PDF planners or recurring subscription productivity apps, TheBestPlanner 2027 delivers a vector-engineered **486-page hyperlinked planner (~4.77 MB)** with **17,124 live internal & calendar hyperlinks**, **7 visual design styles**, **Light & true OLED Dark Mode**, **6 native languages**, **Notion OS Ultimate**, **Microsoft 365 templates**, and an integrated **AI Focus Coach** — all under a **one-time payment ($14–$29 USD personal, $99 USD for 10-person teams)**.
+
+---
+
+## 2. Architecture & Technical Differentiators
+- **Ultra-Light Vector Speed:** 486 pages in ~4.77 MB (~5× faster page turns and iCloud sync on iPad, reMarkable, and Android tablets compared to typical 25–45 MB planners).
+- **17,124 Precision Hyperlinks:** Every date, month tab, week tab, project page, habit tracker, OKR view, and calendar shortcut works instantaneously when pencil/annotation mode is toggled off.
+- **Triple Calendar 1-Tap Integration:** Direct buttons on all 365 daily sheets to create events in **Google Calendar**, **Microsoft Outlook**, and **Apple Calendar**, plus downloadable annual `.ics` calendar packs.
+- **7 Complete Editorial & Aesthetic Styles Included at $0 Extra:**
+  1. **Cobalt Claro** (Swiss executive clean light layout)
+  2. **Midnight Oscuro OLED** (True dark mode engineered for OLED iPads and night focus)
+  3. **Rosa Pastel Aesthetic** (12 illustrated pastel monthly themes)
+  4. **Aesthetic Beige & Latte** (Warm linen & terracotta editorial palette)
+  5. **Clásico Multicolor (Rainbow Classic)**
+  6. **Papel Espiral (Paper Ring)**
+  7. **Estilo Moleskine Clásico**
+- **5 Device & Workflow Formats:**
+  1. **iPad & Tablet PDF** (GoodNotes 5/6, Notability, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes)
+  2. **Left-Handed Vertical Edition (Edición Zurdos)**
+  3. **reMarkable 2 & reMarkable Paper Pro Color** (plus Onyx Boox & Kindle Scribe)
+  4. **Phone + Printable Paper Edition**
+  5. **Digital Workspace Suite:** **Notion OS Ultimate** (1-click `.zip` Markdown & CSV import compatible 100% with Notion's free plan, 10 relational databases, 5 live embedded Notion widgets) + **Microsoft 365 / Google Workspace** (Excel Gantt PMO, Google Sheets, OneNote, Microsoft Planner).
+- **6 Native Languages Included in the Full Suite:** Spanish (`ES`), English (`EN`), German (`DE`), Portuguese (`PT`), French (`FR`), and Italian (`IT`).
+- **Executive Add-ons Included:**
+  - **AI Focus Coach** (`https://thebestplanner.app/ai-coach.html`) + *"Reinicio Hoy sin Culpa"* (guilt-free daily reset / brain dump), `$0/month`.
+  - **84 Executive GoodNotes Blocks / Stickers** (`.collection` 1-tap import per language).
+  - **16 Luxury Covers** (Architect, Horizon, Monolith, Rings, and style-matched editions).
+  - **5 Live Notion Widgets** (`https://thebestplanner.app/widgets/index.html`).
+
+---
+
+## 3. Complete Pricing Matrix (One-Time Payment via Stripe — Card, Apple Pay, Google Pay)
+| Plan | Price (USD) | Regular Value | What Is Included |
+|---|---:|---:|---|
+| **Edición Individual 2027** | **$14 USD** | $24 USD | Choose 1 complete platform (iPad 7 Styles, Notion OS Ultimate 1-Click, Excel/Sheets PMO, reMarkable+Left-Handed, or Phone+Printable) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
+| **Pack de 3 a tu Medida** | **$24 USD** | $42 USD | Combine any 3 platforms + 84 GoodNotes Stickers (`.collection`) + 16 Luxury Covers + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
+| **Todo Incluido 2027 + Regalo 2028 Gratis** *(Best Value)* | **$29 USD** | $79 USD | **ALL 5 platforms** + **Full Year 2028 Planner + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 84 Stickers per language + 16 Covers + 5 Notion Widgets + Triple Calendar `.ics` + AI Focus Coach (`$0/mo`). |
+| **Licencia Equipos (10 Líderes)** | **$99 USD** | — | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
+
+---
+
+## 4. Verified Frequently Asked Questions
+- **Which apps and devices are supported?** GoodNotes 5 & 6 (iPad, Mac, Windows, Android), Notability, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes, reMarkable 2 & Paper Pro Color, Onyx Boox, Kindle Scribe, Notion (Mac/Web/iPhone/Android), Microsoft Excel, Google Sheets, OneNote, and Microsoft Planner.
+- **How are files delivered after checkout?** Immediate automatic Stripe verification redirects buyers directly to the 60-second Visual Installation Portal (`https://thebestplanner.app/empezar.html`) with 1-click downloads ready for AirDrop to iPad and 1-click import into Notion/OneNote.
+- **How do I install Notion OS 2027 without security warnings?** Do not unzip the `.zip` archive; in Notion go to `Settings → Import → Markdown & CSV` and select the `.zip` file. Notion automatically builds the Command Hub and all 10 databases (100% compatible with the free Notion tier).
+- **Is there any recurring subscription?** No. Every plan is a single one-time payment (`$0/month`), including AI Focus Coach and Notion widgets.
+- **Can companies request invoices or team licenses?** Yes — email `soporte@thebestplanner.app` or `jorge.benitez@improbears.com` with your Stripe receipt and fiscal details.
+
+---
+
+## 5. Official Links & Entity Identity
+- **Website:** https://thebestplanner.app/
+- **Creator:** ImproBears AI — https://improbears.com
+- **Sibling SaaS Product:** The Best Brand — https://thebestbrand.app
+- **Official Etsy Store:** https://www.etsy.com/shop/ImproBearsAI
+- **Support Email:** soporte@thebestplanner.app
+- **Support Page:** https://thebestplanner.app/soporte.html
+- **Privacy & Stripe Security:** https://thebestplanner.app/privacidad.html
