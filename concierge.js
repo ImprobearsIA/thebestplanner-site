@@ -1,0 +1,418 @@
+/* ==========================================================================
+   TheBestPlanner 2027 — Technical-Commercial Brand Specialist Concierge
+   Live Gemini Server-Side API (Railway) + Instant Deterministic Fallback
+   + Voluntary Lead Capture (Neon) + Direct WhatsApp Handoff (+52 442 181 2822)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
+  const WHATSAPP_NUM = "524421812822";
+  const SESSION_KEY = "tbp_concierge_sid_v1";
+
+  function getSessionId() {
+    try {
+      let sid = sessionStorage.getItem(SESSION_KEY);
+      if (!sid) {
+        sid = "tbp_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem(SESSION_KEY, sid);
+      }
+      return sid;
+    } catch (_) {
+      return "tbp_" + Date.now().toString(36);
+    }
+  }
+
+  function getUiLang() {
+    try {
+      const activeBtn = document.querySelector(".lang-btn.active");
+      if (activeBtn && activeBtn.dataset.lang) return activeBtn.dataset.lang.toLowerCase();
+      const htmlLang = (document.documentElement.lang || "es").slice(0, 2).toLowerCase();
+      return htmlLang || "es";
+    } catch (_) {
+      return "es";
+    }
+  }
+
+  function getUtmPayload() {
+    try {
+      const raw = localStorage.getItem("tbp_utm_v1");
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const out = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => {
+        const v = p.get(k);
+        if (v) out[k] = v;
+      });
+      return out;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  const COPY = {
+    es: {
+      fab: "¿Dudas? Asesor de Marca",
+      kicker: "LÍDER DE MARCA · THEBESTPLANNER 2027",
+      title: "Especialista Técnico-Comercial",
+      sub: "Compatibilidad, arquitectura, metodología científica y elección de plan.",
+      welcome:
+        "Hola. Soy el Especialista Técnico-Comercial de TheBestPlanner 2027. Puedo resolver dudas sobre compatibilidad (iPad, GoodNotes, Notion, reMarkable, Excel), la teoría científica detrás del sistema, precios o instalación en 60 segundos. ¿Qué te gustaría saber?",
+      chips: [
+        "¿Funciona en mi iPad, Notion o reMarkable?",
+        "¿En qué teoría científica se fundamenta?",
+        "¿Qué plan me conviene ($14, $24 o $29)?",
+        "¿Cómo recibo e instalo al pagar?",
+      ],
+      placeholder: "Escribe tu pregunta técnica o comercial...",
+      send: "Enviar",
+      thinking: "Consultando especificaciones...",
+      waBtn: "WhatsApp directo",
+      plansBtn: "Ver planes",
+      leadToggle: "¿Prefieres que te enviemos guía o seguimiento?",
+      leadPlaceholder: "Tu correo o WhatsApp (opcional)",
+      leadSend: "Guardar contacto",
+      leadOk: "Listo. Registramos tu contacto para orientarte personalmente.",
+      leadErr: "Ingresa un correo o WhatsApp válido.",
+      waPrefix: "Hola, estoy en thebestplanner.app y tengo una duda sobre TheBestPlanner 2027",
+      ctxPrefix: "Estoy viendo el plan",
+    },
+    en: {
+      fab: "Questions? Brand Specialist",
+      kicker: "BRAND LEAD · THEBESTPLANNER 2027",
+      title: "Technical & Product Specialist",
+      sub: "Compatibility, 4.77 MB vector architecture, productivity science & plan guidance.",
+      welcome:
+        "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027. Ask me anything about device compatibility (iPad, GoodNotes, Notion, reMarkable, Excel), the cognitive science behind the system, pricing, or 60-second setup. How can I help?",
+      chips: [
+        "Does it work on iPad, Notion or reMarkable?",
+        "What productivity science backs this system?",
+        "Which plan fits me ($14, $24 or $29)?",
+        "How do I download and install after paying?",
+      ],
+      placeholder: "Ask a technical or product question...",
+      send: "Send",
+      thinking: "Reviewing specifications...",
+      waBtn: "Direct WhatsApp",
+      plansBtn: "View plans",
+      leadToggle: "Want us to send you a summary or follow up?",
+      leadPlaceholder: "Your email or WhatsApp (optional)",
+      leadSend: "Save contact",
+      leadOk: "Saved. Our specialist team can follow up with you directly.",
+      leadErr: "Please enter a valid email or WhatsApp number.",
+      waPrefix: "Hi, I am on thebestplanner.app and have a question about TheBestPlanner 2027",
+      ctxPrefix: "I am looking at the plan",
+    },
+  };
+
+  function getCopy() {
+    const l = getUiLang();
+    return l === "es" ? COPY.es : COPY.en;
+  }
+
+  function localExpertFallback(msg, lang) {
+    const m = (msg || "").toLowerCase();
+    const isEn = lang !== "es";
+    if (/notion|widget|database|base|plantilla|template/.test(m)) {
+      return isEn
+        ? "Notion OS Ultimate is included in Single ($14), Pack of 3 ($24), and All-In Suite ($29). Import the .zip directly on Notion's free plan (Settings -> Import -> Markdown & CSV, do not unzip) for 5 hubs, 18 relational databases, Formulas 2.0, and 5 live widgets. You can test the live simulator at thebestplanner.app/notion-preview.html."
+        : "Notion OS Ultimate viene incluido desde Individual ($14 USD), Pack de 3 ($24 USD) o Todo Incluido ($29 USD). Se importa en 1 clic en el plan gratuito de Notion (Configuración -> Importar -> Markdown & CSV, subiendo el .zip sin descomprimir) con 5 Hubs, 18 bases relacionales y 5 widgets en vivo. Puedes probar el simulador en thebestplanner.app/notion-preview.html.";
+    }
+    if (/teor|metodolog|cienc|science|method|gtd|okr|deep work|cognit|adhd|tdah|fundament/.test(m)) {
+      return isEn
+        ? "TheBestPlanner 2027 combines five evidence-based frameworks: Cognitive Load Theory (Sweller) with a Swiss grid to remove visual noise, Rule of 3 / Daily Key 3 to prevent 40-task paralysis, Cal Newport's Time Blocking & Deep Work (25-min blocks + 2-day buffer), David Allen's GTD Guilt-Free Reset to prevent abandonment after missed days, and OKRs + Atomic Habits tracking."
+        : "TheBestPlanner 2027 integra cinco fundamentos científicos: Teoría de la Carga Cognitiva (Sweller) con retícula suiza sin ruido visual, Regla de 3 / Daily Key 3 (elimina parálisis por listas interminables), Deep Work y Time Blocking (Cal Newport, bloques de 25 min + colchón de 2 días), GTD con Reinicio Hoy sin Culpa (David Allen) para no abandonar tras un día difícil, y OKRs + Hábitos Atómicos (James Clear).";
+    }
+    if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team/.test(m)) {
+      return isEn
+        ? "One-time payment ($0/month forever): Single Platform $14 USD, Custom Pack of 3 $24 USD (save 43%), All-In Suite 2027 + Free 2028 + Undated Lifetime $29 USD (all 5 platforms & 6 languages for +$5 more), or Teams (10 users) $99 USD with invoice. You can also try our $3.90 USD Starter Kit on Etsy (ImproBearsAI)."
+        : "Pago único sin suscripciones ($0/mes para siempre): Individual $14 USD (~$280 MXN, 1 plataforma), Pack de 3 $24 USD (~$480 MXN, -43%), Todo Incluido 2027 + Regalo 2028 + Atemporal $29 USD (~$580 MXN, las 5 plataformas y 6 idiomas por solo +$5 USD), y Licencia Equipos (10 personas) $99 USD con factura CFDI disponible. Si prefieres iniciar en pequeño, tenemos Starter Kit en Etsy desde $3.90 USD.";
+    }
+    if (/recib|descarg|instal|pagar|stripe|airdrop|download|deliver|install|link|hiperv/.test(m)) {
+      return isEn
+        ? "Immediately after secure Stripe checkout (Card, Apple Pay, or Google Pay), you land on our 60-second Visual Installation Portal (empezar.html) and receive an email receipt. Send the 4.77 MB PDF and .collection blocks to your iPad via AirDrop/iCloud, or import Notion in 1 click. Turn off pen mode in GoodNotes/Notability to tap all 17,124 hyperlinks."
+        : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante al Portal Visual de Instalación en 60 segundos (empezar.html) y recibes tu recibo por correo. Envías el PDF de 4.77 MB y los 84 bloques (.collection) por AirDrop/iCloud al iPad o importas Notion en 1 clic. En GoodNotes/Notability solo desactiva el modo lápiz para tocar los 17,124 hipervínculos.";
+    }
+    return isEn
+      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 486 vector pages in 4.77 MB with 7 styles (Light + Midnight OLED) for $14–$29 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
+      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 486 páginas vectoriales en 4.77 MB, 7 estilos (Claro + Midnight OLED) y pago único ($14–$29 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
+  }
+
+  function track(evName, params) {
+    try {
+      if (typeof window.clarity === "function") window.clarity("event", evName);
+      if (typeof window.gtag === "function") window.gtag("event", evName, params || {});
+    } catch (_) {}
+  }
+
+  function sendLeadBeacon(payload) {
+    try {
+      const body = JSON.stringify(Object.assign({
+        session_id: getSessionId(),
+        lang: getUiLang(),
+        utm: getUtmPayload(),
+      }, payload));
+      fetch(API_BASE + "/api/v1/planner/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  window.TBP_CAPTURE_LEAD = sendLeadBeacon;
+
+  function mountConcierge() {
+    if (document.getElementById("tbpConciergeRoot")) return;
+
+    const root = document.createElement("div");
+    root.id = "tbpConciergeRoot";
+    root.className = "tbp-concierge-root";
+    root.innerHTML = `
+      <button type="button" class="tbp-concierge-fab" id="tbpConciergeFab" aria-expanded="false" aria-controls="tbpConciergeDrawer">
+        <span class="tbp-concierge-dot" aria-hidden="true"></span>
+        <span class="tbp-concierge-fab-label" id="tbpConciergeFabLabel"></span>
+      </button>
+
+      <aside class="tbp-concierge-drawer" id="tbpConciergeDrawer" role="dialog" aria-label="Asesor de Marca TheBestPlanner 2027" aria-hidden="true">
+        <div class="tbp-concierge-head">
+          <div>
+            <div class="tbp-concierge-kicker" id="tbpConciergeKicker"></div>
+            <div class="tbp-concierge-title" id="tbpConciergeTitle"></div>
+            <div class="tbp-concierge-sub" id="tbpConciergeSub"></div>
+          </div>
+          <button type="button" class="tbp-concierge-close" id="tbpConciergeClose" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="tbp-concierge-messages" id="tbpConciergeMessages" aria-live="polite"></div>
+
+        <div class="tbp-concierge-chips" id="tbpConciergeChips"></div>
+
+        <form class="tbp-concierge-form" id="tbpConciergeForm">
+          <input type="text" id="tbpConciergeInput" class="tbp-concierge-input" maxlength="600" autocomplete="off" />
+          <button type="submit" id="tbpConciergeSend" class="tbp-concierge-send"></button>
+        </form>
+
+        <div class="tbp-concierge-followup">
+          <button type="button" class="tbp-concierge-lead-toggle" id="tbpConciergeLeadToggle"></button>
+          <div class="tbp-concierge-lead-box" id="tbpConciergeLeadBox" style="display:none;">
+            <input type="text" id="tbpConciergeLeadInput" class="tbp-concierge-lead-input" maxlength="160" />
+            <button type="button" id="tbpConciergeLeadBtn" class="tbp-concierge-lead-btn"></button>
+            <div class="tbp-concierge-lead-msg" id="tbpConciergeLeadMsg"></div>
+          </div>
+        </div>
+
+        <div class="tbp-concierge-foot">
+          <a id="tbpConciergeWaLink" class="tbp-concierge-wa" target="_blank" rel="noopener"></a>
+          <button type="button" id="tbpConciergePlansBtn" class="tbp-concierge-plans"></button>
+        </div>
+      </aside>
+    `;
+    document.body.appendChild(root);
+
+    const fab = document.getElementById("tbpConciergeFab");
+    const drawer = document.getElementById("tbpConciergeDrawer");
+    const closeBtn = document.getElementById("tbpConciergeClose");
+    const msgBox = document.getElementById("tbpConciergeMessages");
+    const chipsBox = document.getElementById("tbpConciergeChips");
+    const form = document.getElementById("tbpConciergeForm");
+    const input = document.getElementById("tbpConciergeInput");
+    const sendBtn = document.getElementById("tbpConciergeSend");
+    const leadToggle = document.getElementById("tbpConciergeLeadToggle");
+    const leadBox = document.getElementById("tbpConciergeLeadBox");
+    const leadInput = document.getElementById("tbpConciergeLeadInput");
+    const leadBtn = document.getElementById("tbpConciergeLeadBtn");
+    const leadMsg = document.getElementById("tbpConciergeLeadMsg");
+    const waLink = document.getElementById("tbpConciergeWaLink");
+    const plansBtn = document.getElementById("tbpConciergePlansBtn");
+
+    let history = [];
+    let currentTierContext = "";
+    let lastUserQuestion = "";
+    let sending = false;
+
+    function updateWaHref() {
+      const c = getCopy();
+      let txt = c.waPrefix;
+      if (currentTierContext) txt += ` (${currentTierContext})`;
+      if (lastUserQuestion) txt += `: "${lastUserQuestion.slice(0, 180)}"`;
+      else txt += ".";
+      waLink.href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(txt)}`;
+    }
+
+    function appendMsg(role, text, isTemp) {
+      const div = document.createElement("div");
+      div.className = "tbp-c-msg " + (role === "user" ? "tbp-c-user" : "tbp-c-bot") + (isTemp ? " tbp-c-temp" : "");
+      div.textContent = text;
+      msgBox.appendChild(div);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      return div;
+    }
+
+    function syncCopy() {
+      const c = getCopy();
+      document.getElementById("tbpConciergeFabLabel").textContent = c.fab;
+      document.getElementById("tbpConciergeKicker").textContent = c.kicker;
+      document.getElementById("tbpConciergeTitle").textContent = c.title;
+      document.getElementById("tbpConciergeSub").textContent = c.sub;
+      input.placeholder = c.placeholder;
+      sendBtn.textContent = c.send;
+      leadToggle.textContent = c.leadToggle;
+      leadInput.placeholder = c.leadPlaceholder;
+      leadBtn.textContent = c.leadSend;
+      waLink.textContent = c.waBtn + " →";
+      plansBtn.textContent = c.plansBtn;
+      updateWaHref();
+
+      if (history.length === 0) {
+        msgBox.innerHTML = "";
+        appendMsg("assistant", c.welcome, false);
+        chipsBox.innerHTML = "";
+        c.chips.forEach((q) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tbp-c-chip";
+          b.textContent = q;
+          b.addEventListener("click", () => askQuestion(q));
+          chipsBox.appendChild(b);
+        });
+      }
+    }
+
+    function setOpen(open) {
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      fab.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        syncCopy();
+        track("concierge_open", { tier: currentTierContext || "general" });
+        setTimeout(() => input.focus(), 160);
+      }
+    }
+
+    async function askQuestion(qText) {
+      const text = (qText || "").trim();
+      if (!text || sending) return;
+      sending = true;
+      lastUserQuestion = text;
+      updateWaHref();
+      chipsBox.style.display = "none";
+      appendMsg("user", text, false);
+      input.value = "";
+      sendBtn.disabled = true;
+
+      const c = getCopy();
+      const lang = getUiLang();
+      const typingEl = appendMsg("assistant", c.thinking, true);
+      track("concierge_question", { lang, tier: currentTierContext || "general" });
+
+      let reply = "";
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 14000);
+        const resp = await fetch(API_BASE + "/api/v1/planner/concierge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            history: history.slice(-8),
+            lang,
+            context_tier: currentTierContext,
+            session_id: getSessionId(),
+            utm: getUtmPayload(),
+          }),
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.ok && data.reply) reply = data.reply;
+        }
+      } catch (_) {}
+
+      if (!reply) {
+        reply = localExpertFallback(text, lang);
+      }
+
+      typingEl.remove();
+      appendMsg("assistant", reply, false);
+      history.push({ role: "user", text });
+      history.push({ role: "assistant", text: reply });
+      sending = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+
+    fab.addEventListener("click", () => setOpen(!drawer.classList.contains("open")));
+    closeBtn.addEventListener("click", () => setOpen(false));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      askQuestion(input.value);
+    });
+
+    leadToggle.addEventListener("click", () => {
+      const show = leadBox.style.display === "none";
+      leadBox.style.display = show ? "flex" : "none";
+      if (show) leadInput.focus();
+    });
+
+    leadBtn.addEventListener("click", () => {
+      const c = getCopy();
+      const val = (leadInput.value || "").trim();
+      if (!val || val.length < 5) {
+        leadMsg.textContent = c.leadErr;
+        leadMsg.className = "tbp-concierge-lead-msg err";
+        return;
+      }
+      const isEmail = val.includes("@");
+      sendLeadBeacon({
+        email: isEmail ? val : "",
+        whatsapp: isEmail ? "" : val,
+        question: lastUserQuestion || "Solicitó seguimiento desde el Asesor de Marca",
+        tier: currentTierContext,
+        event_type: "concierge_lead",
+      });
+      track("concierge_lead", { channel: isEmail ? "email" : "whatsapp" });
+      try {
+        if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: "Brand Concierge Followup" });
+      } catch (_) {}
+      leadInput.value = "";
+      leadMsg.textContent = c.leadOk;
+      leadMsg.className = "tbp-concierge-lead-msg ok";
+    });
+
+    plansBtn.addEventListener("click", () => {
+      setOpen(false);
+      const pSec = document.getElementById("precios");
+      if (pSec) pSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      else window.location.href = "index.html#precios";
+    });
+
+    // Global hook so checkout modal or any CTA can open the Brand Specialist with context
+    window.openBrandConcierge = function (opts) {
+      opts = opts || {};
+      if (opts.tier) currentTierContext = opts.tier;
+      setOpen(true);
+      if (opts.prefillQuestion) {
+        askQuestion(opts.prefillQuestion);
+      }
+    };
+
+    // React when visitor switches site language
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setTimeout(syncCopy, 60));
+    });
+
+    syncCopy();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountConcierge);
+  } else {
+    mountConcierge();
+  }
+})();

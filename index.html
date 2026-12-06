@@ -198,7 +198,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script src="pixel.js?v=2"></script>
 </head>
 <body>
@@ -257,18 +257,19 @@
               </a>
             </div>
 
-            <div class="brand-logos-bar" aria-label="Plataformas compatibles">
-              <span class="brand-chip"><span data-logo="goodnotes"></span>GoodNotes</span>
-              <span class="brand-chip"><span data-logo="notability"></span>Notability</span>
-              <span class="brand-chip"><span data-logo="remarkable"></span>reMarkable</span>
-              <span class="brand-chip"><span data-logo="notion"></span>Notion</span>
-              <span class="brand-chip"><span data-logo="onenote"></span>OneNote</span>
-              <span class="brand-chip"><span data-logo="excel"></span>Excel</span>
-              <span class="brand-chip"><span data-logo="sheets"></span>Sheets</span>
-              <span class="brand-chip"><span data-logo="planner"></span>Planner</span>
-              <span class="brand-chip"><span data-logo="gcal"></span>Google Cal</span>
-              <span class="brand-chip"><span data-logo="outlook"></span>Outlook</span>
-              <span class="brand-chip"><span data-logo="apple"></span>iPad &amp; Mac</span>
+            <p class="brand-logos-hint" id="brandLogosHint">Toca cualquier plataforma para verla por dentro:</p>
+            <div class="brand-logos-bar" aria-label="Plataformas compatibles — toca para explorar">
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="cobalt_es"><span data-logo="goodnotes"></span>GoodNotes</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="cobalt_es"><span data-logo="notability"></span>Notability</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="paperpro"><span data-logo="remarkable"></span>reMarkable</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#notion-os"><span data-logo="notion"></span>Notion</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="onenote"></span>OneNote</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="excel"></span>Excel</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="sheets"></span>Sheets</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="planner"></span>Planner</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#triple-calendar"><span data-logo="gcal"></span>Google Cal</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#triple-calendar"><span data-logo="outlook"></span>Outlook</button>
+              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="midnight_es"><span data-logo="apple"></span>iPad &amp; Mac</button>
             </div>
           </div>
 
@@ -612,7 +613,7 @@
             <p class="ergo-desc" data-i18n="e2_d">Las 16 pestañas de navegación espejadas limpiamente al borde izquierdo en formato vertical para escribir con total comodidad sin toques accidentales.</p>
           </article>
 
-          <article class="ergo-item">
+          <article class="ergo-item" id="m365-showcase">
             <div class="ergo-frame">
               <img src="assets/screens/m365_themes_showcase.jpg" alt="7 Estilos Ilustrados de Excel PMO, Google Sheets, Microsoft Planner y OneNote" />
             </div>
@@ -639,7 +640,7 @@
             <p class="ergo-desc" data-i18n-html="e5_d">Divide metas grandes en bloques de 25 min con colchón de 2 días, temporizador Deep Work y hoja de Reinicio Hoy en cada edición. <a href="ai-coach.html" style="color:#C25300;font-weight:700;text-decoration:underline;">Abrir AI Focus Coach →</a></p>
           </article>
 
-          <article class="ergo-item">
+          <article class="ergo-item" id="triple-calendar">
             <div class="ergo-frame">
               <img src="assets/screens/v3_print_guide.jpg" alt="Triple Calendario Google, Outlook y Apple + Muestra Gratis" />
             </div>
@@ -650,7 +651,7 @@
         </div>
 
         <!-- NOTION OS 2027 ULTIMATE HIGHLIGHT -->
-        <div class="reveal" style="margin-top:34px;background:linear-gradient(135deg,#0D2540 0%,#1B3F6B 100%);border-radius:22px;padding:28px 30px;color:#FFFFFF;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;">
+        <div id="notion-os" class="reveal" style="margin-top:34px;background:linear-gradient(135deg,#0D2540 0%,#1B3F6B 100%);border-radius:22px;padding:28px 30px;color:#FFFFFF;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;">
           <div>
             <p style="font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;color:#FF9A3D;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
               <span data-logo="notion"></span> NUEVO · NOTION OS 2027 ULTIMATE (7 TEMAS · 0 EMOJIS)
@@ -823,6 +824,18 @@
           </div>
           <button type="button" class="btn btn-ghost" data-checkout="teams" data-i18n="teams_btn">Solicitar Licencia Equipos →</button>
         </div>
+
+        <!-- DIRECT BRAND SPECIALIST & WHATSAPP CONSULTATION BAR -->
+        <div class="reveal" style="margin-top:16px;padding:18px 24px;border-radius:16px;background:linear-gradient(135deg,#0D2540 0%,#163558 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#FF9A3D;letter-spacing:.08em;">ASESORÍA TÉCNICO-COMERCIAL EN VIVO</span>
+            <div id="specialistBannerTitle" style="font-family:var(--font-display);font-weight:800;font-size:1.02rem;color:#FFFFFF;margin-top:3px;">¿Dudas sobre compatibilidad, metodología o qué plan te conviene antes de pagar?</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="specialistBannerBtn" class="btn btn-primary" onclick="window.openBrandConcierge && window.openBrandConcierge()">Preguntar al Especialista →</button>
+            <a id="specialistBannerWa" href="https://wa.me/524421812822?text=Hola%2C%20estoy%20en%20thebestplanner.app%20y%20tengo%20una%20duda%20antes%20de%20comprar%20TheBestPlanner%202027." target="_blank" rel="noopener" class="btn" style="background:#FFFFFF;color:#0D2540;">WhatsApp Directo</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -908,6 +921,7 @@
 
   <script src="icons.js?v=6"></script>
   <script src="i18n.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
+  <script src="concierge.js?v=1" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
 const CHECKOUT_LINKS = {
   single: {
     price: "$14 USD",
+    priceMxn: "~$280 MXN",
     maxPick: 1,
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 (Elige 1 Producto)",
@@ -14,6 +15,7 @@ const CHECKOUT_LINKS = {
   },
   pack3: {
     price: "$24 USD",
+    priceMxn: "~$480 MXN",
     maxPick: 3,
     defaultPick: ["ipad", "notion", "m365"],
     titleEs: "Pack de 3 a tu Medida (Ahorras 43%)",
@@ -23,6 +25,7 @@ const CHECKOUT_LINKS = {
   },
   suite: {
     price: "$29 USD",
+    priceMxn: "~$580 MXN",
     maxPick: 0,
     titleEs: "Todo Incluido 2027 + REGALO 2028 Gratis",
     titleEn: "All-In Suite 2027 + FREE 2028 Gift",
@@ -31,6 +34,7 @@ const CHECKOUT_LINKS = {
   },
   teams: {
     price: "$99 USD",
+    priceMxn: "~$1,980 MXN",
     maxPick: 0,
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
@@ -233,6 +237,17 @@ function applyLang(lang, syncInspector = true) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
+  const isEs = lang === "es";
+  const hintEl = document.getElementById("brandLogosHint");
+  if (hintEl) hintEl.textContent = isEs ? "Toca cualquier plataforma para verla por dentro:" : "Tap any platform to preview inside:";
+  const specTitle = document.getElementById("specialistBannerTitle");
+  if (specTitle) specTitle.textContent = isEs
+    ? "¿Dudas sobre compatibilidad, metodología o qué plan te conviene antes de pagar?"
+    : "Questions on device compatibility, methodology, or which plan fits you best?";
+  const specBtn = document.getElementById("specialistBannerBtn");
+  if (specBtn) specBtn.textContent = isEs ? "Preguntar al Especialista →" : "Ask Brand Specialist →";
+  const specWa = document.getElementById("specialistBannerWa");
+  if (specWa) specWa.textContent = isEs ? "WhatsApp Directo" : "Direct WhatsApp";
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
@@ -402,16 +417,21 @@ function openCheckout(tierKey) {
       </div>
       ${tierKey === "pack3" ? `
         <button type="button" class="upsell-strip" id="upsellToSuiteBtn">
-          <span><strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong></span>
-          <span class="upsell-cta">Cambiar a Todo Incluido ($29) →</span>
+          <span>${isEs ? "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong>" : "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> get all 5 platforms + <strong>FREE 2028 Gift</strong>"}</span>
+          <span class="upsell-cta">${isEs ? "Cambiar a Todo Incluido ($29) →" : "Switch to All-In Suite ($29) →"}</span>
         </button>
       ` : ""}
     </div>
   ` : (tierKey === "suite" ? `
     <div class="gift-banner">
-      <strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas en los 7 Estilos.
+      ${isEs ? "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas en los 7 Estilos." : "<strong>INCLUDED GIFT:</strong> Full 2028 Planner + Undated Lifetime + 6 Languages + All 5 Platforms in 7 Styles."}
     </div>
   ` : "");
+
+  const modalTitleText = isEs ? cfg.titleEs : cfg.titleEn;
+  const waMsg = isEs
+    ? `Hola, estoy viendo "${cfg.titleEs}" (${cfg.price}) en thebestplanner.app y tengo una duda antes de pagar.`
+    : `Hi, I am viewing "${cfg.titleEn}" (${cfg.price}) on thebestplanner.app and have a quick question before paying.`;
 
   const ch = document.getElementById("checkoutChannels");
   ch.innerHTML = `
@@ -421,14 +441,15 @@ function openCheckout(tierKey) {
         <span class="stripe-brand-pill">${stripeLogo}</span>
         <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay</span>
       </div>
-      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="tu-correo@ejemplo.com (para tu recibo y acceso)" autocomplete="email" />
+      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${isEs ? "tu-correo@ejemplo.com (para tu recibo y acceso)" : "your-email@example.com (for your receipt & instant access)"}" autocomplete="email" />
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
-          <strong>Pagar seguro con Stripe</strong>
+          <strong>${isEs ? "Pagar seguro con Stripe" : "Pay securely with Stripe"}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
         <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
       </button>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Acceso inmediato al Portal de Descarga.` : `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant access to the Download Portal.`}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
     <a class="channel-btn etsy-channel-btn" href="${cfg.etsyUrl}" target="_blank" rel="noopener">
@@ -441,8 +462,20 @@ function openCheckout(tierKey) {
       </div>
       <span style="font-family:var(--font-mono);color:var(--ink);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">ETSY →</span>
     </a>
+    <div class="modal-help-strip">
+      <span class="modal-help-label">${isEs ? "¿Tienes alguna duda antes de pagar?" : "Have a question before checking out?"}</span>
+      <div class="modal-help-actions">
+        <button type="button" class="modal-help-btn" id="modalAskSpecialistBtn">${isEs ? "Preguntar al Especialista (en vivo)" : "Ask Brand Specialist (live)"}</button>
+        <a class="modal-help-btn wa" href="https://wa.me/524421812822?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${isEs ? "Dudas por WhatsApp →" : "Ask on WhatsApp →"}</a>
+      </div>
+    </div>
   `;
   window.hydrateTBPIcons?.();
+
+  document.getElementById("modalAskSpecialistBtn")?.addEventListener("click", () => {
+    document.getElementById("checkoutModal")?.classList.remove("open");
+    window.openBrandConcierge?.({ tier: `${modalTitleText} (${cfg.price})` });
+  });
 
   // Wire interactive 1 / 3 product picker
   if (cfg.maxPick > 0) {
@@ -483,7 +516,16 @@ function openCheckout(tierKey) {
     const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
     payBtn.disabled = true;
     statusEl.style.display = "block";
-    statusEl.textContent = "Abriendo pasarela segura Stripe...";
+    statusEl.textContent = isEs ? "Abriendo pasarela segura Stripe..." : "Opening secure Stripe checkout...";
+
+    if (email && email.includes("@")) {
+      window.TBP_CAPTURE_LEAD?.({
+        email,
+        tier: tierKey,
+        question: `Checkout modal iniciado (${selected.length ? selected.join(",") : "all5"})`,
+        event_type: "checkout_modal_email",
+      });
+    }
 
     if (cfg.stripePaymentLink) {
       window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
@@ -637,14 +679,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Interactive Signature Style Gallery cards jump into the Live Inspector
+  // Interactive Signature Style Gallery cards & Hero Platform chips jump smoothly (zero dead clicks)
   document.querySelectorAll("[data-jump-edition]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const ed = btn.getAttribute("data-jump-edition");
       if (EDITIONS[ed]) {
         setActiveEdition(ed, 0);
         renderInspector();
-        document.getElementById("inspector")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const target = document.getElementById("inspector");
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-jump-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sel = btn.getAttribute("data-jump-target");
+      const target = sel ? document.querySelector(sel) : null;
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.remove("tbp-focus-pulse");
+        void target.offsetWidth;
+        target.classList.add("tbp-focus-pulse");
       }
     });
   });
