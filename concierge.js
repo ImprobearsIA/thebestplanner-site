@@ -243,10 +243,29 @@
       waLink.href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(txt)}`;
     }
 
+    function formatSafeRichText(raw) {
+      const escaped = String(raw || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+      return escaped
+        .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(https?:\/\/[^\s<)"']+)/g, (url) => {
+          const clean = url.replace(/[.,;:!?]+$/, "");
+          const tail = url.slice(clean.length);
+          return `<a href="${clean}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${clean}</a>${tail}`;
+        });
+    }
+
     function appendMsg(role, text, isTemp) {
       const div = document.createElement("div");
       div.className = "tbp-c-msg " + (role === "user" ? "tbp-c-user" : "tbp-c-bot") + (isTemp ? " tbp-c-temp" : "");
-      div.textContent = text;
+      if (role === "user" || isTemp) {
+        div.textContent = text;
+      } else {
+        div.innerHTML = formatSafeRichText(text);
+      }
       msgBox.appendChild(div);
       msgBox.scrollTop = msgBox.scrollHeight;
       return div;
