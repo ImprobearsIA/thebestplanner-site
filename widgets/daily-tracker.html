@@ -104,19 +104,19 @@
     const syncBar = document.getElementById("syncBar");
     const syncInput = document.getElementById("syncInput");
     const SYNC_L = {
-      es: { btn: "Sync Nube", gen: "Nuevo", off: "Quitar" },
-      en: { btn: "Cloud Sync", gen: "New", off: "Off" },
-      de: { btn: "Cloud-Sync", gen: "Neu", off: "Aus" },
-      pt: { btn: "Sync Nuvem", gen: "Novo", off: "Desligar" },
-      fr: { btn: "Sync Cloud", gen: "Nouveau", off: "Désact." },
-      it: { btn: "Sync Cloud", gen: "Nuovo", off: "Off" }
-    }[lang] || { btn: "Cloud Sync", gen: "New", off: "Off" };
+      es: { btn: "Sync Nube", pfx: "Nube: ", gen: "Nuevo", off: "Quitar" },
+      en: { btn: "Cloud Sync", pfx: "Cloud: ", gen: "New", off: "Off" },
+      de: { btn: "Cloud-Sync", pfx: "Cloud: ", gen: "Neu", off: "Aus" },
+      pt: { btn: "Sync Nuvem", pfx: "Nuvem: ", gen: "Novo", off: "Desligar" },
+      fr: { btn: "Sync Cloud", pfx: "Cloud : ", gen: "Nouveau", off: "Désact." },
+      it: { btn: "Sync Cloud", pfx: "Cloud: ", gen: "Nuovo", off: "Off" }
+    }[lang] || { btn: "Cloud Sync", pfx: "Cloud: ", gen: "New", off: "Off" };
     document.getElementById("syncGen").textContent = SYNC_L.gen;
     document.getElementById("syncOff").textContent = SYNC_L.off;
     syncBtn.title = SYNC_L.btn;
     function updateSyncBadge() {
       if (syncCode) {
-        syncBtn.textContent = "Cloud: " + syncCode;
+        syncBtn.textContent = (SYNC_L.pfx || "Cloud: ") + syncCode;
         syncBtn.classList.add("on");
       } else {
         syncBtn.textContent = SYNC_L.btn;

@@ -187,7 +187,8 @@
     const t = I18N[lang];
     document.documentElement.lang = lang;
 
-    const todayIso = new Date().toISOString().slice(0, 10);
+    const _now = new Date();
+    const todayIso = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;
     const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? q.get("d") : todayIso;
     const target = (q.get("target") || "").toLowerCase();
 
