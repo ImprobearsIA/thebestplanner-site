@@ -656,17 +656,17 @@
         <div id="notion-os" class="reveal" style="margin-top:34px;background:linear-gradient(135deg,#0D2540 0%,#1B3F6B 100%);border-radius:22px;padding:28px 30px;color:#FFFFFF;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;">
           <div>
             <p style="font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;color:#FF9A3D;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              <span data-logo="notion"></span> NUEVO · NOTION OS 2027 ULTIMATE (7 TEMAS · 0 EMOJIS)
+              <span data-logo="notion"></span> <span id="notionKickerTxt" data-i18n="notion_kicker">NUEVO · NOTION OS 2027 ULTIMATE (0 SCRIPTS · 6 IDIOMAS)</span>
             </p>
-            <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:900;line-height:1.18;margin-bottom:10px;">
-              5 Hubs Despejados · 18 Bases Relacionales · Fórmulas 2.0 · Modo ADHD
+            <h3 id="notionTitleTxt" data-i18n="notion_title" style="font-family:var(--font-display);font-size:1.55rem;font-weight:900;line-height:1.18;margin-bottom:10px;">
+              5 Hubs · Plantilla 1-Clic (ES) &amp; .ZIP Limpio 6 Idiomas · 5 Widgets Cloud
             </h3>
-            <p style="font-size:.92rem;color:#DCE6F2;line-height:1.58;margin-bottom:18px;">
-              Tablero revista en 3 columnas reales, Vision Board editorial, Daily Key 3 + Energía ADHD, Hábitos con Momentum XP, Comidas, Fitness, Viajes, Home Reset, Finanzas P&amp;L, Suscripciones, CRM Ponderado, Decision Journal 90D y los 5 widgets propios ya incrustados.
+            <p id="notionDescTxt" data-i18n="notion_desc" style="font-size:.92rem;color:#DCE6F2;line-height:1.58;margin-bottom:18px;">
+              Duplicación 1-Clic con 18 bases relacionales en Español + archivo .ZIP 100% sin scripts (8 tablas ejecutivas limpias) en los 6 idiomas, Edición B2B Equipos y 5 Widgets propios con sincronización en vivo.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="notion-preview.html" class="btn btn-primary">Explorar Simulador en Vivo →</a>
-              <a href="widgets/index.html" class="btn" style="background:#FFFFFF;color:#0D2540;">Estudio de Widgets Cloud →</a>
+              <a href="notion-preview.html" id="notionDemoLink" data-i18n="notion_demo_btn" class="btn btn-primary">Explorar Simulador en Vivo →</a>
+              <a href="widgets/index.html" id="notionWidgetsLink" data-i18n="notion_widgets_btn" class="btn" style="background:#FFFFFF;color:#0D2540;">Estudio de Widgets Cloud →</a>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -830,7 +830,7 @@
         <!-- DIRECT BRAND SPECIALIST & WHATSAPP CONSULTATION BAR -->
         <div class="reveal" style="margin-top:16px;padding:18px 24px;border-radius:16px;background:linear-gradient(135deg,#0D2540 0%,#163558 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div>
-            <span style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#FF9A3D;letter-spacing:.08em;">ASESORÍA TÉCNICO-COMERCIAL EN VIVO</span>
+            <span id="specialistBannerKicker" style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#FF9A3D;letter-spacing:.08em;">ASESORÍA TÉCNICO-COMERCIAL EN VIVO</span>
             <div id="specialistBannerTitle" style="font-family:var(--font-display);font-weight:800;font-size:1.02rem;color:#FFFFFF;margin-top:3px;">¿Dudas sobre compatibilidad, metodología o qué plan te conviene antes de pagar?</div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -878,13 +878,13 @@
         <span>THEBESTPLANNER</span>
         <span class="brand-year">2027</span>
       </a>
-      <div class="footer-links">
-        <a href="notion-preview.html">Demo Notion OS Ultimate</a>
-        <a href="ai-coach.html">AI Focus Coach ($0/mo)</a>
-        <a href="empezar.html">Portal de Descarga</a>
-        <a href="widgets/index.html">Widgets Notion</a>
-        <a href="soporte.html">Soporte</a>
-        <a href="privacidad.html">Privacidad y Stripe</a>
+      <div class="footer-links" id="footerLinks">
+        <a href="notion-preview.html" data-i18n="ft_notion">Demo Notion OS</a>
+        <a href="ai-coach.html" data-i18n="ft_ai">AI Focus Coach ($0/mo)</a>
+        <a href="empezar.html" data-i18n="ft_portal">Portal de Descarga</a>
+        <a href="widgets/index.html" data-i18n="ft_widgets">Widgets Cloud</a>
+        <a href="soporte.html" data-i18n="ft_support">Soporte</a>
+        <a href="privacidad.html" data-i18n="ft_privacy">Privacidad y Stripe</a>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
         <img src="assets/icons/logo-improbears-ai.png" alt="ImproBears AI" style="height:36px;width:auto;display:block;" />
@@ -922,8 +922,8 @@
   </div>
 
   <script src="icons.js?v=6"></script>
-  <script src="i18n.js?v=7"></script>
-  <script src="app.js?v=8"></script>
-  <script src="concierge.js?v=5" defer></script>
+  <script src="i18n.js?v=8"></script>
+  <script src="app.js?v=9"></script>
+  <script src="concierge.js?v=6" defer></script>
 </body>
 </html>

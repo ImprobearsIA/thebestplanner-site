@@ -237,17 +237,30 @@ function applyLang(lang, syncInspector = true) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
-  const isEs = lang === "es";
+  const UI6 = {
+    es: { hint: "Toca cualquier plataforma para verla por dentro:", sk: "ASESORÍA TÉCNICO-COMERCIAL EN VIVO", st: "¿Dudas sobre compatibilidad, metodología o qué plan te conviene antes de pagar?", sb: "Preguntar al Especialista →", sw: "WhatsApp Directo" },
+    en: { hint: "Tap any platform to preview inside:", sk: "LIVE TECHNICAL & PRODUCT SPECIALIST", st: "Questions on device compatibility, methodology, or which plan fits you best?", sb: "Ask Brand Specialist →", sw: "Direct WhatsApp" },
+    de: { hint: "Tippe auf eine Plattform für die Live-Vorschau:", sk: "LIVE TECHNIK- & PRODUKTBERATUNG", st: "Fragen zu Kompatibilität (iPad, reMarkable, Notion, Excel) oder dem passenden Plan?", sb: "Spezialist fragen →", sw: "WhatsApp Support" },
+    pt: { hint: "Toque em qualquer plataforma para ver por dentro:", sk: "CONSULTORIA TÉCNICA AO VIVO", st: "Dúvidas sobre compatibilidade, metodologia ou qual plano escolher antes de pagar?", sb: "Falar com Especialista →", sw: "WhatsApp Direto" },
+    fr: { hint: "Touchez une plateforme pour l’aperçu en direct :", sk: "CONSEIL TECHNIQUE & PRODUIT EN DIRECT", st: "Questions sur la compatibilité (iPad, reMarkable, Notion, Excel) ou la formule idéale ?", sb: "Demander au Spécialiste →", sw: "WhatsApp Direct" },
+    it: { hint: "Tocca una piattaforma per l’anteprima dal vivo:", sk: "CONSULENZA TECNICA IN TEMPO REALE", st: "Domande su compatibilità (iPad, reMarkable, Notion, Excel) o sul piano più adatto?", sb: "Chiedi allo Specialista →", sw: "WhatsApp Diretto" }
+  };
+  const u6 = UI6[lang] || UI6.en;
   const hintEl = document.getElementById("brandLogosHint");
-  if (hintEl) hintEl.textContent = isEs ? "Toca cualquier plataforma para verla por dentro:" : "Tap any platform to preview inside:";
+  if (hintEl) hintEl.textContent = u6.hint;
+  const specKicker = document.getElementById("specialistBannerKicker");
+  if (specKicker) specKicker.textContent = u6.sk;
   const specTitle = document.getElementById("specialistBannerTitle");
-  if (specTitle) specTitle.textContent = isEs
-    ? "¿Dudas sobre compatibilidad, metodología o qué plan te conviene antes de pagar?"
-    : "Questions on device compatibility, methodology, or which plan fits you best?";
+  if (specTitle) specTitle.textContent = u6.st;
   const specBtn = document.getElementById("specialistBannerBtn");
-  if (specBtn) specBtn.textContent = isEs ? "Preguntar al Especialista →" : "Ask Brand Specialist →";
+  if (specBtn) specBtn.textContent = u6.sb;
   const specWa = document.getElementById("specialistBannerWa");
-  if (specWa) specWa.textContent = isEs ? "WhatsApp Directo" : "Direct WhatsApp";
+  if (specWa) specWa.textContent = u6.sw;
+  // Pass ?lang= cleanly across all internal navigation & footer links
+  document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"]').forEach((a) => {
+    const base = (a.getAttribute("href") || "").split("?")[0];
+    if (base && !base.startsWith("http") && !base.startsWith("#")) a.setAttribute("href", `${base}?lang=${lang}`);
+  });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
@@ -381,12 +394,15 @@ function initCurtain() {
 /* ---------- Production Stripe Checkout + Interactive 1 / 3 / All-In Picker Modal (6 Languages) ---------- */
 const MODAL_I18N = {
   es: {
-    pick1: "Selecciona tu plataforma (todos los estilos e idiomas incluidos) y accede al instante.",
+    titles: { single: "Edición Individual 2027 (1 Plataforma)", pack3: "Pack de 3 Plataformas (-43%)", suite: "Todo Incluido 2027 + Bonus 2028", teams: "Licencia Corporativa Equipos (10 Líderes)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro & Zurdos Vertical", notion: "Notion OS Ultimate + 5 Widgets Cloud Sync", m365: "Excel PMO + Google Sheets 1-Clic + OneNote + Planner", phone: "Teléfono Pocket 9:16 + Imprimible Dúplex 19mm" },
+    pick1: "Selecciona tu plataforma y accede al instante (descarga directa CDN).",
     pick3: "Arma tu combo eligiendo exactamente 3 plataformas completas.",
     lbl1: "Elige 1 plataforma:", lbl3: "Elige tus 3 plataformas:",
     upsell: "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong>",
     upsellBtn: "Cambiar a Todo Incluido ($29) →",
-    gift: "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas + 84 Stickers PNG & GoodNotes + Cloud Sync.",
+    gift: "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo (ES) + Calendario 2028 (6 idiomas) + Atemporal Claro/OLED + 5 Plataformas + Cloud Sync.",
+    stripeNote: "Pago único {price} (tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.",
     emailPh: "tu-correo@ejemplo.com (para recibo y recuperación instantánea)",
     payBtn: "Pagar seguro con Stripe",
     opening: "Abriendo pasarela segura Stripe...",
@@ -396,12 +412,15 @@ const MODAL_I18N = {
     selErr: "Selecciona las plataformas antes de continuar."
   },
   en: {
-    pick1: "Pick 1 platform (all included styles & languages) with instant CDN delivery.",
+    titles: { single: "Single Edition 2027 (1 Platform)", pack3: "Custom 3-Platform Pack (-43%)", suite: "All-In Suite 2027 + 2028 Bonus", teams: "Corporate Teams License (10 Leaders)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro & Left-Handed Vertical", notion: "Notion OS Ultimate + 5 Cloud-Synced Widgets", m365: "Excel PMO + 1-Click Google Sheets + OneNote + Planner", phone: "Fillable Phone Pocket 9:16 + 19mm Duplex Printable" },
+    pick1: "Pick 1 platform (Light & Midnight OLED + 16 Covers) with instant CDN delivery.",
     pick3: "Build your custom bundle by choosing any 3 complete platforms.",
     lbl1: "Pick 1 platform:", lbl3: "Pick your 3 platforms:",
-    upsell: "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> unlock all 5 platforms + <strong>FREE 2028 Gift</strong>",
+    upsell: "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> unlock all 5 platforms + <strong>FREE 2028 Bonus</strong>",
     upsellBtn: "Switch to All-In Suite ($29) →",
-    gift: "<strong>INCLUDED GIFT:</strong> Full 2028 Planner + Undated Lifetime + 6 Languages + All 5 Platforms + PNG & GoodNotes Stickers + Cloud Sync.",
+    gift: "<strong>INCLUDED BONUS:</strong> 2028 Leap-Year Calendar & OKRs + Lifetime Undated (Light & OLED) + 6 Languages + All 5 Platforms + Cloud Sync.",
+    stripeNote: "One-time payment {price} (auto-converted by your card · $0/mo). Instant direct CDN portal + Stripe PDF invoice — zero Google Drive login.",
     emailPh: "your-email@example.com (for receipt & instant portal recovery)",
     payBtn: "Pay securely with Stripe",
     opening: "Opening secure Stripe Checkout...",
@@ -411,12 +430,15 @@ const MODAL_I18N = {
     selErr: "Please select your platform(s) first."
   },
   de: {
+    titles: { single: "Einzel-Edition 2027 (1 Plattform)", pack3: "3-Plattformen-Paket (-43%)", suite: "Komplett-Suite 2027 + 2028 Bonus", teams: "Firmenlizenz Teams (10 Führungskräfte)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertikal & Linkshänder", notion: "Notion OS Ultimate (DE) + 5 Cloud-Sync Widgets", m365: "Excel PMO (EUR) + 1-Klick Google Sheets + OneNote (DE)", phone: "Handy Pocket 9:16 + A4/Letter Duplex-Druck (EN)" },
     pick1: "Wähle 1 Plattform mit sofortigem Direkt-Download (ohne Google Drive Login).",
     pick3: "Stelle dein individuelles 3-Plattformen-Paket zusammen.",
     lbl1: "1 Plattform wählen:", lbl3: "3 Plattformen wählen:",
-    upsell: "<strong>SPAR-TIPP:</strong> Für nur <strong>+$5 USD</strong> alle 5 Plattformen + <strong>GRATIS 2028</strong>",
-    upsellBtn: "Zu All-In Suite ($29) wechseln →",
-    gift: "<strong>GESCHENK INKLUSIVE:</strong> Komplett 2028 + Undatiert + 6 Sprachen + alle 5 Plattformen + Cloud Sync.",
+    upsell: "<strong>SPAR-TIPP:</strong> Für nur <strong>+$5 USD</strong> alle 5 Plattformen + <strong>2028 BONUS GRATIS</strong>",
+    upsellBtn: "Zu Komplett-Suite ($29) wechseln →",
+    gift: "<strong>BONUS INKLUSIVE:</strong> 2028 Kalender & OKRs (DE) + Undatiert Hell/OLED (EN) + 6 Sprachen + alle 5 Plattformen + Cloud Sync.",
+    stripeNote: "Einmalzahlung {price} (automatische EUR-Umrechnung · 0 €/Mo). Sofortiger CDN-Download + Stripe PDF-Rechnung — kein Google Drive.",
     emailPh: "deine-email@beispiel.de (für Beleg & Sofortzugang)",
     payBtn: "Sicher mit Stripe bezahlen",
     opening: "Stripe Checkout wird geöffnet...",
@@ -426,12 +448,15 @@ const MODAL_I18N = {
     selErr: "Bitte Plattform(en) auswählen."
   },
   pt: {
+    titles: { single: "Edição Individual 2027 (1 Plataforma)", pack3: "Pacote de 3 Plataformas (-43%)", suite: "Suíte Completa 2027 + Bônus 2028", teams: "Licença Corporativa Equipes (10 Líderes)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertical & Canhotos", notion: "Notion OS Ultimate (PT) + 5 Widgets Cloud Sync", m365: "Excel PMO (BRL) + Google Sheets 1-Clique + OneNote (PT)", phone: "Celular Pocket 9:16 + Imprimível Duplex 19mm (EN)" },
     pick1: "Escolha 1 plataforma com download direto CDN imediato (sem login Google Drive).",
     pick3: "Monte seu combo escolhendo 3 plataformas completas.",
     lbl1: "Escolha 1 plataforma:", lbl3: "Escolha 3 plataformas:",
-    upsell: "<strong>DICA DE ECONOMIA:</strong> Por apenas <strong>+$5 USD</strong> leve todas as 5 plataformas + <strong>BRINDE 2028</strong>",
-    upsellBtn: "Mudar para Suite Completa ($29) →",
-    gift: "<strong>BRINDE INCLUSO:</strong> Planner 2028 Completo + Permanente + 6 Idiomas + 5 Plataformas + Cloud Sync.",
+    upsell: "<strong>DICA DE ECONOMIA:</strong> Por apenas <strong>+$5 USD</strong> leve todas as 5 plataformas + <strong>BÔNUS 2028</strong>",
+    upsellBtn: "Mudar para Suíte Completa ($29) →",
+    gift: "<strong>BÔNUS INCLUSO:</strong> Calendário & OKRs 2028 (PT) + Atemporal Claro/OLED (EN) + 6 Idiomas + 5 Plataformas + Cloud Sync.",
+    stripeNote: "Pagamento único {price} (conversão automática · R$0/mês). Download direto CDN imediato + recibo Stripe PDF — sem Google Drive.",
     emailPh: "seu-email@exemplo.com (para recibo e acesso imediato)",
     payBtn: "Pagar seguro com Stripe",
     opening: "Abrindo Stripe Checkout seguro...",
@@ -441,12 +466,15 @@ const MODAL_I18N = {
     selErr: "Selecione suas plataformas antes de continuar."
   },
   fr: {
+    titles: { single: "Édition Individuelle 2027 (1 Plateforme)", pack3: "Pack 3 Plateformes (-43%)", suite: "Suite Complète 2027 + Bonus 2028", teams: "Licence Équipes B2B (10 Leaders)" },
+    picks: { ipad: "iPad & Tablettes PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertical & Gauchers", notion: "Notion OS Ultimate (FR) + 5 Widgets Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (FR)", phone: "Téléphone Pocket 9:16 + Imprimable Recto-Verso 19mm (EN)" },
     pick1: "Choisissez 1 plateforme avec téléchargement direct CDN immédiat (sans compte Google Drive).",
     pick3: "Composez votre pack sur mesure de 3 plateformes complètes.",
     lbl1: "Choisir 1 plateforme :", lbl3: "Choisir 3 plateformes :",
-    upsell: "<strong>ASTUCE :</strong> Pour seulement <strong>+$5 USD</strong> obtenez les 5 plateformes + <strong>2028 OFFERT</strong>",
+    upsell: "<strong>ASTUCE :</strong> Pour seulement <strong>+$5 USD</strong> obtenez les 5 plateformes + <strong>BONUS 2028 OFFERT</strong>",
     upsellBtn: "Passer à la Suite Complète ($29) →",
-    gift: "<strong>CADEAU INCLUS :</strong> Planner 2028 Complet + Non daté à vie + 6 Langues + 5 Plateformes + Cloud Sync.",
+    gift: "<strong>BONUS INCLUS :</strong> Calendrier & OKR 2028 (FR) + Non Daté Clair/OLED (EN) + 6 Langues + 5 Plateformes + Cloud Sync.",
+    stripeNote: "Paiement unique {price} (conversion EUR automatique · 0 €/mois). Téléchargement direct CDN + facture Stripe PDF — sans Google Drive.",
     emailPh: "votre-email@exemple.fr (pour reçu et accès instantané)",
     payBtn: "Payer en sécurité avec Stripe",
     opening: "Ouverture de Stripe Checkout...",
@@ -456,12 +484,15 @@ const MODAL_I18N = {
     selErr: "Veuillez sélectionner vos plateformes."
   },
   it: {
+    titles: { single: "Edizione Singola 2027 (1 Piattaforma)", pack3: "Pacchetto 3 Piattaforme (-43%)", suite: "Suite Completa 2027 + Bonus 2028", teams: "Licenza Aziendale Team (10 Leader)" },
+    picks: { ipad: "iPad & Tablet PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Verticale & Mancini", notion: "Notion OS Ultimate (IT) + 5 Widget Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (IT)", phone: "Telefono Pocket 9:16 + Stampabile Fronte-Retro 19mm (EN)" },
     pick1: "Scegli 1 piattaforma con download diretto CDN immediato (senza login Google Drive).",
     pick3: "Componi il tuo pacchetto con 3 piattaforme complete.",
     lbl1: "Scegli 1 piattaforma:", lbl3: "Scegli 3 piattaforme:",
-    upsell: "<strong>CONSIGLIO:</strong> Con soli <strong>+$5 USD</strong> ottieni tutte e 5 le piattaforme + <strong>2028 GRATIS</strong>",
-    upsellBtn: "Passa a All-In Suite ($29) →",
-    gift: "<strong>OMAGGIO INCLUSO:</strong> Planner 2028 Completo + Perpetuo + 6 Lingue + 5 Piattaforme + Cloud Sync.",
+    upsell: "<strong>CONSIGLIO:</strong> Con soli <strong>+$5 USD</strong> ottieni tutte e 5 le piattaforme + <strong>BONUS 2028 GRATIS</strong>",
+    upsellBtn: "Passa alla Suite Completa ($29) →",
+    gift: "<strong>OMAGGIO INCLUSO:</strong> Calendario & OKR 2028 (IT) + Perpetuo Chiaro/OLED (EN) + 6 Lingue + 5 Piattaforme + Cloud Sync.",
+    stripeNote: "Pagamento unico {price} (conversione EUR automatica · 0 €/mese). Download diretto CDN + fattura Stripe PDF — zero Google Drive.",
     emailPh: "tua-email@esempio.it (per ricevuta e accesso immediato)",
     payBtn: "Paga sicuro con Stripe",
     opening: "Apertura Stripe Checkout sicuro...",
@@ -481,8 +512,9 @@ function openCheckout(tierKey) {
   const stripeLogo = (window.TBP_LOGOS && window.TBP_LOGOS.stripe) || "Stripe";
   const shieldIco = (window.TBP_ICONS && window.TBP_ICONS.shield) || "";
 
+  const modalTitleText = (m.titles && m.titles[tierKey]) || (isEs ? cfg.titleEs : cfg.titleEn);
   document.getElementById("modalKicker").textContent = dict.modal_kicker;
-  document.getElementById("modalTitle").textContent = isEs ? cfg.titleEs : cfg.titleEn;
+  document.getElementById("modalTitle").textContent = modalTitleText;
   document.getElementById("modalDesc").textContent =
     cfg.maxPick === 1 ? m.pick1 : cfg.maxPick === 3 ? m.pick3 : dict.modal_desc;
   document.getElementById("modalFoot").innerHTML = `${shieldIco} ${dict.modal_foot}`;
@@ -500,7 +532,7 @@ function openCheckout(tierKey) {
           <button type="button" class="picker-opt ${selected.includes(p.id) ? "active" : ""}" data-pid="${p.id}">
             <span class="picker-check">${selected.includes(p.id) ? "✓" : ""}</span>
             <span data-logo="${p.logo}"></span>
-            <span class="picker-label">${isEs ? p.es : p.en}</span>
+            <span class="picker-label">${(m.picks && m.picks[p.id]) || (isEs ? p.es : p.en)}</span>
           </button>
         `).join("")}
       </div>
@@ -515,10 +547,7 @@ function openCheckout(tierKey) {
     <div class="gift-banner">${m.gift}</div>
   ` : "");
 
-  const modalTitleText = isEs ? cfg.titleEs : cfg.titleEn;
-  const waMsg = isEs
-    ? `Hola, estoy viendo "${cfg.titleEs}" (${cfg.price}) en thebestplanner.app y tengo una duda antes de pagar.`
-    : `Hi, I am viewing "${cfg.titleEn}" (${cfg.price}) on thebestplanner.app and have a quick question before paying.`;
+  const waMsg = `${modalTitleText} (${cfg.price}) — thebestplanner.app`;
 
   const ch = document.getElementById("checkoutChannels");
   ch.innerHTML = `
@@ -792,5 +821,5 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLang = (navigator.language || "es").slice(0, 2).toLowerCase();
   const supported = ["es", "en", "de", "pt", "fr", "it"];
   const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));
-  applyLang(initLang, false);
+  applyLang(initLang, true);
 });

@@ -77,16 +77,19 @@
     document.getElementById("energyLbl").textContent = UI.energy;
     document.getElementById("focusLbl").textContent = UI.focus;
 
-    /* Local timezone YYYY-MM-DD — NEVER resets early at 18:00 MX or 21:00 AR */
-    const today = window.getLocalDateISO();
+    /* Local timezone YYYY-MM-DD — auto-rolls over past midnight if Notion Desktop stays open! */
+    let today = window.getLocalDateISO();
     document.getElementById("todayLbl").textContent = today;
     let syncCode = window.TBPCloudSync.getCode("daily");
     const getSkey = () => "tbp_tracker_" + today + (syncCode ? "_" + syncCode : "");
 
-    let st = JSON.parse(localStorage.getItem(getSkey()) || "null") || {
-      keys: UI.defs.map(t => ({ t, d: false })),
-      water: 4, energy: 4, focus: 4
-    };
+    function loadDayState() {
+      return JSON.parse(localStorage.getItem(getSkey()) || "null") || {
+        keys: UI.defs.map(t => ({ t, d: false })),
+        water: 4, energy: 4, focus: 4
+      };
+    }
+    let st = loadDayState();
 
     let pushTimer = null;
     function save() {
@@ -164,6 +167,13 @@
 
     updateSyncBadge(); render();
     function pullIfIdle() {
+      const nowDay = window.getLocalDateISO();
+      if (nowDay !== today) {
+        today = nowDay;
+        document.getElementById("todayLbl").textContent = today;
+        st = loadDayState();
+        render();
+      }
       if (!syncCode) return;
       const ae = document.activeElement;
       if (ae && ae.classList && ae.classList.contains("key-in")) return;

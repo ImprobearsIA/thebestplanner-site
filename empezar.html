@@ -133,6 +133,9 @@
         </div>
       </section>
 
+      <!-- Corporate B2B Teams Kit Bar (Highlighted automatically when plan_id === 'teams'!) -->
+      <section class="card hidden" id="teamKitBar" style="border-color:#426EAE;background:#EFF6FF;"></section>
+
       <!-- Platform Selector Tabs -->
       <div class="plat-tabs" id="platTabs"></div>
 
@@ -218,8 +221,8 @@
         buyCta: "View Plans from $14 USD →",
         samplerBtn: "Free 2027 Interactive Sampler (PDF EN)",
         samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
-        bonusKicker: "INCLUDED GIFTS UNLOCKED · FULL 2028 + LIFETIME UNDATED",
-        bonusDesc: "Download your 2028 Bonus and Lifetime Undated editions (Light & Midnight OLED) right here:",
+        bonusKicker: "INCLUDED GIFTS UNLOCKED · 2028 CALENDAR & OKRs + LIFETIME UNDATED",
+        bonusDesc: "Download your 2028 Leap-Year Calendar & OKRs and Lifetime Undated editions (Light & Midnight OLED):",
         tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Phone & Printable" },
         lockedTitle: "Platform not included in your current plan",
         lockedDesc: "Your current plan unlocks your selected platform(s). Upgrade anytime to the All-In Suite ($29) for all 5 platforms + FREE 2028.",
@@ -246,8 +249,8 @@
         buyCta: "Pläne ab $14 USD ansehen →",
         samplerBtn: "Gratis 2027 Muster (PDF)",
         samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
-        bonusKicker: "INKLUSIV-GESCHENKE · KOMPLETT 2028 + UNDATIERT",
-        bonusDesc: "Lade deine Bonus-Edition 2028 und die undatierte Lebenszeit-Edition direkt hier herunter:",
+        bonusKicker: "INKLUSIV-BONUS · 2028 KALENDER & OKRs + UNDATIERT",
+        bonusDesc: "Lade deinen 2028 Schaltjahr-Kalender & OKRs (DE) sowie die undatierte Edition (EN, Hell & OLED) herunter:",
         tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Handy & Druckversion" },
         lockedTitle: "Plattform nicht in deinem aktuellen Plan enthalten",
         lockedDesc: "Upgrade jederzeit auf die All-In Suite ($29) für alle 5 Plattformen + 2028 Gratis.",
@@ -274,8 +277,8 @@
         buyCta: "Ver Planos a partir de $14 USD →",
         samplerBtn: "Amostra Grátis 2027 (PDF)",
         samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
-        bonusKicker: "BRINDES LIBERADOS · ANO 2028 COMPLETO + PERMANENTE",
-        bonusDesc: "Baixe sua edição Bônus 2028 e a Edição Permanente (Claro e Midnight OLED) aqui:",
+        bonusKicker: "BRINDES LIBERADOS · CALENDÁRIO & OKRs 2028 + ATEMPORAL",
+        bonusDesc: "Baixe seu Bônus 2028 (Calendário Bissexto & OKRs em PT) e a Edição Atemporal (EN, Claro & OLED):",
         tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Celular & Imprimível" },
         lockedTitle: "Plataforma não incluída no seu plano atual",
         lockedDesc: "Atualize para a Suite Completa ($29) para liberar todas as 5 plataformas + 2028 Grátis.",
@@ -302,8 +305,8 @@
         buyCta: "Voir les offres dès $14 USD →",
         samplerBtn: "Échantillon Gratuit 2027 (PDF)",
         samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
-        bonusKicker: "CADEAUX DÉBLOQUÉS · 2028 COMPLET + NON DATÉ À VIE",
-        bonusDesc: "Téléchargez votre Bonus 2028 et vos éditions Non Datées (Clair et Midnight OLED) ici :",
+        bonusKicker: "CADEAUX DÉBLOQUÉS · CALENDRIER & OKR 2028 + NON DATÉ",
+        bonusDesc: "Téléchargez votre Bonus 2028 (Calendrier Bissextile & OKR en FR) et vos éditions Non Datées (EN, Clair & OLED) :",
         tabs: { ipad: "iPad & Tablettes PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Téléphone & Imprimable" },
         lockedTitle: "Plateforme non incluse dans votre forfait actuel",
         lockedDesc: "Passez à la Suite Complète ($29) pour débloquer les 5 plateformes + 2028 Offert.",
@@ -330,8 +333,8 @@
         buyCta: "Vedi i Piani da $14 USD →",
         samplerBtn: "Campione Gratuito 2027 (PDF)",
         samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
-        bonusKicker: "OMAGGI SBLOCCATI · ANNO 2028 COMPLETO + PERPETUO",
-        bonusDesc: "Scarica il tuo Bonus 2028 e le edizioni Perpetue (Chiaro e Midnight OLED) qui:",
+        bonusKicker: "OMAGGI SBLOCCATI · CALENDARIO & OKR 2028 + PERPETUO",
+        bonusDesc: "Scarica il tuo Bonus 2028 (Calendario Bisestile & OKR in IT) e le edizioni Perpetue (EN, Chiaro & OLED):",
         tabs: { ipad: "iPad & Tablet PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Telefono & Stampabile" },
         lockedTitle: "Piattaforma non inclusa nel piano attuale",
         lockedDesc: "Passa alla Suite All-In ($29) per sbloccare tutte e 5 le piattaforme + 2028 Gratis.",
@@ -585,7 +588,22 @@
       const defCountry = { es: "MX", en: "US", de: "DE", pt: "BR", fr: "FR", it: "IT" }[lang] || "US";
       document.getElementById("cCountry").value = defCountry;
       document.getElementById("cReg").value = lang === "es" ? "601" : "INTL";
-      document.getElementById("cUse").value = lang === "es" ? "G03" : "INTL";
+      const cUse = document.getElementById("cUse");
+      const cRfc = document.getElementById("cRfc");
+      const cCp = document.getElementById("cCp");
+      if (lang === "es") {
+        cUse.innerHTML = '<option value="G03">G03 · Gastos en general</option><option value="G01">G01 · Adquisición</option><option value="S01">S01 · Sin efectos fiscales</option><option value="INTL">International Invoice</option>';
+        cUse.value = "G03";
+        cRfc.placeholder = "XAXX010101000";
+        cCp.placeholder = "76000";
+        cCp.required = true;
+      } else {
+        cUse.innerHTML = '<option value="INTL">Commercial / VAT Tax Invoice (PDF)</option>';
+        cUse.value = "INTL";
+        cRfc.placeholder = { en: "EIN / VAT / Tax ID", de: "DE123456789 (USt-IdNr.)", pt: "CNPJ / CPF", fr: "FR12345678901 (TVA)", it: "IT12345678901 (P.IVA)" }[lang] || "Tax ID / VAT";
+        cCp.placeholder = { en: "10001", de: "80331", pt: "01310-100", fr: "75001", it: "20121" }[lang] || "Postal Code";
+        cCp.required = false;
+      }
       if (lang !== "es" && !["light", "midnight"].includes(activeStyle)) activeStyle = "light";
       if (lang === "es" && activeStyle === "light") activeStyle = "cobalt";
       if (sessionState) renderPortal();
@@ -621,6 +639,36 @@
         bonusBar.classList.remove("show");
       }
 
+      // Corporate B2B Teams Kit Bar (highlighted at top for $99 Teams licenses!)
+      const teamBar = document.getElementById("teamKitBar");
+      if (sessionState.is_team) {
+        const gs = sessionState.gsheets_copy_urls || {};
+        const tXl = lang === "es" ? "excel_team_es" : "excel_team_en";
+        const tNt = lang === "es" ? "notion_team_es" : "notion_team_en";
+        const tGs = gs[lang === "es" ? "team_es" : "team_en"] || "";
+        const tHead = {
+          es: ["KIT CORPORATIVO EQUIPOS B2B (10 LÍDERES)", "Descarga directa de tus herramientas corporativas sin pestañas personales + factura Stripe PDF y CFDI 4.0:"],
+          en: ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks (zero personal clutter) + Stripe Tax Invoice:"],
+          de: ["B2B TEAM-KIT (10 FÜHRUNGSKRÄFTE)", "Direkter Zugriff auf alle Firmen-Vorlagen (ohne Privat-Tabs) + Rechnung:"],
+          pt: ["KIT CORPORATIVO EQUIPES B2B (10 LÍDERES)", "Acesso direto às planilhas corporativas (sem abas pessoais) + Fatura:"],
+          fr: ["KIT ÉQUIPES B2B (10 LEADERS)", "Accès direct à vos outils d'équipe sans onglets personnels + Facture TVA :"],
+          it: ["KIT AZIENDALE TEAM B2B (10 LEADER)", "Accesso diretto ai file corporate senza schede personali + Fattura P.IVA:"]
+        }[lang] || ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks:"];
+        teamBar.classList.remove("hidden");
+        teamBar.innerHTML = `
+          <p class="kicker" style="color:#1E40AF;">${tHead[0]}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:#1E3A8A;font-weight:600;">${tHead[1]}</p>
+          <div class="btn-row">
+            <a class="btn btn-navy btn-sm" href="${dlUrl(tXl)}">↓ Excel PMO Team B2B (${lang==='es'?'ES':'EN'})</a>
+            ${tGs ? `<a class="btn btn-green btn-sm" href="${tGs}" target="_blank" rel="noopener">Google Sheets Team 1-Click →</a>` : ""}
+            <a class="btn btn-cobalt btn-sm" href="${dlUrl(tNt)}">↓ Notion Team B2B (.zip)</a>
+            <a class="btn btn-outline btn-sm" href="widgets/index.html?theme=cobalt&lang=${lang}&sync=TBP-TEAM1&id=sales" target="_blank">Team OKR Widgets Studio →</a>
+          </div>
+        `;
+      } else {
+        teamBar.classList.add("hidden");
+      }
+
       // Platform tabs
       const pOrder = ["ipad", "remarkable", "notion", "m365", "phone"];
       document.getElementById("platTabs").innerHTML = pOrder.map(p => {
@@ -644,12 +692,13 @@
         const colKey = `stickers_${lang}_${mode}_col`;
         const pngKey = `stickers_${lang}_${mode}_png`;
 
+        const pdfLangBadge = (handMode === "left" && lang !== "es") ? "EN" : lang.toUpperCase();
         panel.innerHTML = `
           <p class="kicker">IPAD · GOODNOTES · NOTABILITY · SAMSUNG NOTES · PENLY (${lang.toUpperCase()})</p>
           <h2>${t.tabs.ipad}</h2>
           <div class="toggle-row">
             <button type="button" class="tbtn ${handMode==='right'?'active':''}" id="hRight">${t.rightHand}</button>
-            <button type="button" class="tbtn ${handMode==='left'?'active':''}" id="hLeft">${t.leftHand}</button>
+            <button type="button" class="tbtn ${handMode==='left'?'active':''}" id="hLeft">${t.leftHand}${lang !== "es" && lang !== "en" ? " (EN)" : ""}</button>
           </div>
           <div class="style-pills">
             ${(handMode === "left" ? [{id: lang==="es"?"cobalt":"light", name:"Light / Claro", dark:false}, {id:"midnight", name:"Midnight OLED", dark:true}] : styles).map(s => `
@@ -658,10 +707,10 @@
           </div>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${curStyleObj.name} (${handMode === "left" ? t.leftHand : "486p · ~4.8 MB"})</h3>
+              <h3>${curStyleObj.name} (${handMode === "left" ? t.leftHand + " · " + pdfLangBadge : "485p · ~4.8 MB"})</h3>
               <p>${c.ipadDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${lang.toUpperCase()})</a>
+                <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${pdfLangBadge})</a>
               </div>
             </div>
             <div class="dl-box">
@@ -792,24 +841,25 @@
 
       } else if (activePlat === "phone") {
         const isEs = lang === "es";
+        const phBadge = isEs ? "ES" : "EN";
         panel.innerHTML = `
-          <p class="kicker">PHONE POCKET 9:16 + DUPLEX PRINTABLE (US LETTER &amp; ISO A4)</p>
+          <p class="kicker">PHONE POCKET 9:16 + DUPLEX PRINTABLE (US LETTER &amp; ISO A4 · ${phBadge})</p>
           <h2>${t.tabs.phone}</h2>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${c.phTitle}</h3>
+              <h3>${c.phTitle} (${phBadge})</h3>
               <p>${c.phDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-navy" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ Midnight OLED (9:16)</a>
-                <a class="btn btn-orange" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Light Mode (9:16)</a>
+                <a class="btn btn-navy" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ Midnight OLED 9:16 (${phBadge})</a>
+                <a class="btn btn-orange" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Light Mode 9:16 (${phBadge})</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>${c.prTitle}</h3>
+              <h3>${c.prTitle} (${phBadge})</h3>
               <p>${c.prDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ US Letter / Carta (19mm)</a>
-                <a class="btn btn-outline" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (19mm)</a>
+                <a class="btn btn-cobalt" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ US Letter / Carta 19mm (${phBadge})</a>
+                <a class="btn btn-outline" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 19mm (${phBadge})</a>
               </div>
             </div>
           </div>

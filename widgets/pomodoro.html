@@ -197,17 +197,19 @@
     updateSyncBadge();
     if (state.running) startLoop();
     draw();
-    if (syncCode) {
-      const pullPomo = () => window.TBPCloudSync.pull("pomo", syncCode).then(r => {
+    function pullPomo() {
+      if (!syncCode) return;
+      window.TBPCloudSync.pull("pomo", syncCode).then(r => {
         if (r && typeof r.total === "number") {
           state = r; persist(false);
           if (state.running) startLoop(); else { clearInterval(tickHandle); tickHandle = null; }
           draw();
         }
       });
-      pullPomo();
-      setInterval(pullPomo, 15000);
     }
+    if (syncCode) pullPomo();
+    setInterval(pullPomo, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullPomo(); });
   </script>
 </body>
 </html>

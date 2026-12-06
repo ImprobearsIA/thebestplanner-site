@@ -214,7 +214,12 @@
 
   function localExpertFallback(msg, lang) {
     const m = (msg || "").toLowerCase();
-    const isEn = lang !== "es";
+    const l = ["es", "en", "de", "pt", "fr", "it"].includes(lang) ? lang : "en";
+    if (l === "de") return "TheBestPlanner 2027 läuft auf iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (720×960 vertikal), Notion OS (ohne Skripte), Excel/Google Sheets/OneNote (DE, EUR, ohne Makros) & Handy/Druck (19mm Duplex). Einmalzahlung $14–$29 USD (0 €/Mo) mit direktem CDN-Portal & Stripe PDF-Rechnung.";
+    if (l === "pt") return "O TheBestPlanner 2027 funciona no iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro, Notion OS (PT sem scripts), Excel/Google Sheets/OneNote (PT, BRL, sem macros) e Celular/Imprimível. Pagamento único $14–$29 USD (R$0/mês) com portal CDN direto e recibo Stripe.";
+    if (l === "fr") return "TheBestPlanner 2027 fonctionne sur iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (vertical 720×960), Notion OS (FR sans scripts), Excel/Google Sheets/OneNote (FR, EUR, sans macros) et Téléphone/Imprimable. Paiement unique $14–$29 USD (0 €/mois) avec portail CDN direct et facture Stripe.";
+    if (l === "it") return "TheBestPlanner 2027 funziona su iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (verticale 720×960), Notion OS (IT senza script), Excel/Google Sheets/OneNote (IT, EUR, senza macro) e Telefono/Stampabile. Pagamento unico $14–$29 USD (0 €/mese) con portale CDN diretto e fattura Stripe.";
+    const isEn = l !== "es";
     if (/notion|widget|database|base|plantilla|template/.test(m)) {
       return isEn
         ? "Notion OS Ultimate is included in Single ($14), Pack of 3 ($24), and All-In Suite ($29). Import the .zip directly on Notion's free plan (Settings -> Import -> Markdown & CSV, do not unzip) for 5 hubs, 18 relational databases, Formulas 2.0, and 5 live widgets. You can test the live simulator at thebestplanner.app/notion-preview.html."
