@@ -435,7 +435,8 @@
       document.getElementById("tbpConciergeTitle").textContent = c.title;
       document.getElementById("tbpConciergeSub").textContent = c.sub;
       drawer.setAttribute("aria-label", c.title + " — TheBestPlanner 2027");
-      closeBtn.setAttribute("aria-label", getUiLang() === "es" ? "Cerrar" : "Close");
+      const closeLbl = { es: "Cerrar", en: "Close", de: "Schließen", pt: "Fechar", fr: "Fermer", it: "Chiudi" }[getUiLang()] || "Close";
+      closeBtn.setAttribute("aria-label", closeLbl);
       input.placeholder = c.placeholder;
       sendBtn.textContent = c.send;
       leadToggle.textContent = c.leadToggle;

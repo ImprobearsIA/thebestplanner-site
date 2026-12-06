@@ -1010,9 +1010,17 @@
           }[wLang] || "Interactive 18-Database Workspace Preview (native 6-language Notion .zip + live widgets included).";
           document.querySelector(".top-bar")?.insertAdjacentElement("afterend", note);
         }
-        document.getElementById("installCtaTop").innerHTML = isEs ? '<span data-logo="notion"></span> Obtener Notion OS (Desde $14)' : '<span data-logo="notion"></span> Get Notion OS (From $14)';
-        document.getElementById("installCtaPage").innerHTML = isEs ? '<span data-logo="notion"></span> Desbloquear los 7 Temas →' : '<span data-logo="notion"></span> Unlock All 7 Themes →';
-        document.getElementById("installCtaSb").textContent = isEs ? "Desbloquear Notion OS →" : "Unlock Notion OS →";
+        const cta6 = {
+          es: ['<span data-logo="notion"></span> Obtener Notion OS (Desde $14)', '<span data-logo="notion"></span> Desbloquear los 7 Temas →', 'Desbloquear Notion OS →'],
+          en: ['<span data-logo="notion"></span> Get Notion OS (From $14)', '<span data-logo="notion"></span> Unlock Notion OS (6 Langs) →', 'Unlock Notion OS →'],
+          de: ['<span data-logo="notion"></span> Notion OS holen (ab $14)', '<span data-logo="notion"></span> Notion OS freischalten (DE) →', 'Notion OS freischalten →'],
+          pt: ['<span data-logo="notion"></span> Obter Notion OS (Desde $14)', '<span data-logo="notion"></span> Desbloquear Notion OS (PT) →', 'Desbloquear Notion OS →'],
+          fr: ['<span data-logo="notion"></span> Obtenir Notion OS (Dès $14)', '<span data-logo="notion"></span> Débloquer Notion OS (FR) →', 'Débloquer Notion OS →'],
+          it: ['<span data-logo="notion"></span> Ottieni Notion OS (Da $14)', '<span data-logo="notion"></span> Sblocca Notion OS (IT) →', 'Sblocca Notion OS →']
+        }[wLang] || ['<span data-logo="notion"></span> Get Notion OS (From $14)', '<span data-logo="notion"></span> Unlock Notion OS (6 Langs) →', 'Unlock Notion OS →'];
+        document.getElementById("installCtaTop").innerHTML = cta6[0];
+        document.getElementById("installCtaPage").innerHTML = cta6[1];
+        document.getElementById("installCtaSb").textContent = cta6[2];
         window.hydrateTBPIcons?.();
       }
 

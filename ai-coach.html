@@ -869,6 +869,18 @@
       state.lang = DICT[lang] ? lang : "es";
       localStorage.setItem("tbp_coach_lang", state.lang);
       document.documentElement.lang = state.lang;
+      document.title = {
+        es: "AI Focus Coach · TheBestPlanner 2027",
+        en: "AI Focus Coach · TheBestPlanner 2027",
+        de: "KI-Fokus-Coach · TheBestPlanner 2027",
+        pt: "AI Focus Coach · TheBestPlanner 2027",
+        fr: "Coach Focus IA · TheBestPlanner 2027",
+        it: "AI Focus Coach · TheBestPlanner 2027"
+      }[state.lang] || "AI Focus Coach · TheBestPlanner 2027";
+      const sbEl = $("#coachSyncBtn");
+      if (sbEl && !getCoachSyncCode()) {
+        sbEl.textContent = { es: "Sync Nube", en: "Cloud Sync", de: "Cloud-Sync", pt: "Sync Nuvem", fr: "Sync Cloud", it: "Sync Cloud" }[state.lang] || "Cloud Sync";
+      }
       const d = DICT[state.lang];
       $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
       $$("[data-t]").forEach((el) => { if (d[el.dataset.t]) el.textContent = d[el.dataset.t]; });
@@ -1312,7 +1324,11 @@
       const sb = document.createElement("button");
       sb.id = "coachSyncBtn"; sb.type = "button";
       sb.style.cssText = "border:1.5px solid #10b981;background:transparent;color:#059669;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;";
-      const refreshSb = () => { const c = getCoachSyncCode(); sb.textContent = c ? `Cloud: ${c}` : "Cloud Sync"; };
+      const refreshSb = () => {
+        const c = getCoachSyncCode();
+        const idleLbl = { es: "Sync Nube", en: "Cloud Sync", de: "Cloud-Sync", pt: "Sync Nuvem", fr: "Sync Cloud", it: "Sync Cloud" }[state.lang] || "Cloud Sync";
+        sb.textContent = c ? `Cloud: ${c}` : idleLbl;
+      };
       const syncBar = $("#coachSyncBar");
       const syncIn = $("#coachSyncInput");
       async function applyCoachSync(rawVal) {

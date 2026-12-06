@@ -160,6 +160,23 @@
       document.getElementById("backLink").href = `../empezar.html?lang=${activeLang}`;
       const brandL = document.querySelector(".brand");
       if (brandL) brandL.href = `../index.html?lang=${activeLang}`;
+      document.title = {
+        es: "Estudio de Widgets Notion · TheBestPlanner 2027",
+        en: "Notion Live Widgets Studio · TheBestPlanner 2027",
+        de: "Notion Live-Widgets Studio · TheBestPlanner 2027",
+        pt: "Estúdio de Widgets Notion · TheBestPlanner 2027",
+        fr: "Studio Widgets Notion · TheBestPlanner 2027",
+        it: "Studio Widget Notion · TheBestPlanner 2027"
+      }[activeLang] || "Notion Live Widgets Studio · TheBestPlanner 2027";
+      const kEl = document.getElementById("kicker");
+      if (kEl) kEl.textContent = {
+        es: "5 WIDGETS EN VIVO · 7 ESTILOS EDITORIALES · CLOUD SYNC GRATIS",
+        en: "5 LIVE WIDGETS · 7 EDITORIAL STYLES · FREE CLOUD SYNC",
+        de: "5 LIVE-WIDGETS · 7 EDITORIAL-STILE · KOSTENLOSER CLOUD-SYNC",
+        pt: "5 WIDGETS AO VIVO · 7 ESTILOS EDITORIAIS · CLOUD SYNC GRÁTIS",
+        fr: "5 WIDGETS EN DIRECT · 7 STYLES ÉDITORIAUX · CLOUD SYNC GRATUIT",
+        it: "5 WIDGET LIVE · 7 STILI EDITORIALI · CLOUD SYNC GRATUITO"
+      }[activeLang] || "5 LIVE WIDGETS · 7 EDITORIAL STYLES · FREE CLOUD SYNC";
       const L = LUI[activeLang] || LUI.en;
       document.getElementById("headline").innerHTML = L.h;
       document.getElementById("sub").textContent = L.sub;

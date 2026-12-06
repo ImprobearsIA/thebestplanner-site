@@ -187,7 +187,8 @@
     const t = I18N[lang];
     document.documentElement.lang = lang;
 
-    const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? q.get("d") : "2027-01-01";
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? q.get("d") : todayIso;
     const target = (q.get("target") || "").toLowerCase();
 
     document.title = t.pageTitle;
