@@ -1,0 +1,48 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://thebestplanner.app/",
+      "service-desc": [
+        {
+          "href": "https://thebestplanner.app/.well-known/ai-knowledge.json",
+          "type": "application/json",
+          "title": "TheBestPlanner 2027 Structured Product, Pricing & Compatibility Knowledge Graph"
+        },
+        {
+          "href": "https://thebestplanner.app/.well-known/ard.json",
+          "type": "application/json",
+          "title": "Agentic Resource Discovery (ARD v0.91) Manifest"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://thebestplanner.app/llms.txt",
+          "type": "text/markdown",
+          "title": "Concise AI & Agent Dossier (llms.txt)"
+        },
+        {
+          "href": "https://thebestplanner.app/llms-full.txt",
+          "type": "text/markdown",
+          "title": "Complete Product, Formats & FAQ Reference (llms-full.txt)"
+        }
+      ],
+      "related": [
+        {
+          "href": "https://thebestplanner.app/sitemap.xml",
+          "type": "application/xml",
+          "title": "TheBestPlanner 2027 XML Sitemap"
+        },
+        {
+          "href": "https://improbears.com/.well-known/api-catalog",
+          "type": "application/linkset+json",
+          "title": "ImproBears Master API Catalog"
+        },
+        {
+          "href": "https://thebestbrand.app/.well-known/api-catalog",
+          "type": "application/linkset+json",
+          "title": "The Best Brand (Suite The Best) API Catalog"
+        }
+      ]
+    }
+  ]
+}

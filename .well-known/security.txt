@@ -1,0 +1,6 @@
+Contact: mailto:jorge.benitez@improbears.com
+Contact: mailto:soporte@thebestplanner.app
+Canonical: https://thebestplanner.app/.well-known/security.txt
+Policy: https://thebestplanner.app/privacidad.html
+Preferred-Languages: es, en, de, pt, fr, it
+Expires: 2027-12-31T23:59:59.000Z

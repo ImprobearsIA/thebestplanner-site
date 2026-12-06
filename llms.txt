@@ -17,6 +17,7 @@
 - [Especificación Completa para IA (llms-full.txt)](https://thebestplanner.app/llms-full.txt): Documentación técnica completa del ecosistema.
 - [Knowledge Graph JSON](https://thebestplanner.app/.well-known/ai-knowledge.json): Grafo estructurado de producto.
 - [Agentic Resource Discovery Manifest (ARD v0.91)](https://thebestplanner.app/.well-known/ard.json): Manifiesto oficial ARD.
+- [Catálogo de Recursos RFC 9727 (api-catalog)](https://thebestplanner.app/.well-known/api-catalog): Índice linkset+json para agentes y automatizaciones.
 - [Ecosystem Parent: ImproBears AI](https://improbears.com/ai) · [Sister Product: The Best Brand](https://thebestbrand.app/)
 
 ## Planes y Precios Oficiales (Pago Único · Cero Suscripciones)

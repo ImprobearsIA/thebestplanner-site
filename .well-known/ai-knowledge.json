@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026.12",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-05",
   "entity": {
     "name": "TheBestPlanner 2027",
     "alternateNames": [
@@ -105,6 +105,8 @@
     "privacy": "https://thebestplanner.app/privacidad.html",
     "llmsTxt": "https://thebestplanner.app/llms.txt",
     "llmsFullTxt": "https://thebestplanner.app/llms-full.txt",
+    "ard": "https://thebestplanner.app/.well-known/ard.json",
+    "apiCatalog": "https://thebestplanner.app/.well-known/api-catalog",
     "sitemap": "https://thebestplanner.app/sitemap.xml"
   },
   "contact": {

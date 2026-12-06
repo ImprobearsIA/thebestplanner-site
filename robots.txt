@@ -2,13 +2,17 @@
 # Official 2026 SEO, AEO, GEO & Agentic Discovery Directives
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /.well-known/ard.json
 Allow: /.well-known/ai-knowledge.json
+Allow: /.well-known/api-catalog
+Allow: /.well-known/security.txt
 Allow: /sitemap.xml
 Disallow: /etsy-callback.html
+Disallow: /creador-notion.html
 
 # Google Search & AI Overviews / Gemini
 User-agent: Googlebot
