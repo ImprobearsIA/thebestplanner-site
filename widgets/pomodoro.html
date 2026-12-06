@@ -23,11 +23,26 @@
     .btn { border: 0; border-radius: 999px; padding: 9px 20px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; }
     .btn-main { background: var(--accent); color: #fff; }
     .btn-alt { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+    .sync-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .sync-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .sync-btn.on { border-color: #10b981; color: #059669; }
+    .sync-bar { display: none; align-items: center; gap: 6px; margin-bottom: 10px; padding: 7px 9px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); flex-wrap: wrap; }
+    .sync-bar.open { display: flex; }
+    .sync-bar input { flex: 1; min-width: 100px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+    .sync-bar button { border: 0; border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff; }
+    .sync-bar button.alt { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="top-bar"></div>
+    <div class="sync-row"><button class="sync-btn" id="syncBtn">Cloud Sync</button></div>
+    <div class="sync-bar" id="syncBar">
+      <input type="text" id="syncInput" placeholder="TBP-4928" maxlength="32" />
+      <button type="button" id="syncSave">OK</button>
+      <button type="button" class="alt" id="syncGen">New</button>
+      <button type="button" class="alt" id="syncOff">Off</button>
+    </div>
     <div class="modes">
       <button class="m-btn active" data-min="25" id="m25">25m Focus</button>
       <button class="m-btn" data-min="50" id="m50">50m Deep</button>
@@ -64,16 +79,54 @@
     ["m25","m50","m90","m5"].forEach((id, i) => document.getElementById(id).textContent = UI.m[i]);
     document.getElementById("resetBtn").textContent = UI.reset;
 
-    /* Timestamp-based persistent timer: survives Notion page switches & iPad screen lock! */
-    const PKEY = "tbp_pomo_state_v2";
+    /* Timestamp-based persistent timer + optional Cloud Sync across Mac, iPhone & iPad! */
+    let syncCode = window.TBPCloudSync.getCode("pomo");
+    const getPKey = () => "tbp_pomo_state_v3" + (syncCode ? "_" + syncCode : "");
     const CIRC = 2 * Math.PI * 52;
     const disp = document.getElementById("disp"), arc = document.getElementById("arc"),
-          lbl = document.getElementById("stateLbl"), tBtn = document.getElementById("toggleBtn");
+          lbl = document.getElementById("stateLbl"), tBtn = document.getElementById("toggleBtn"),
+          syncBtn = document.getElementById("syncBtn"), syncBar = document.getElementById("syncBar"),
+          syncInput = document.getElementById("syncInput");
 
-    let state = JSON.parse(localStorage.getItem(PKEY) || "null") || { total: 25 * 60, left: 25 * 60, running: false, endAt: 0 };
+    let state = JSON.parse(localStorage.getItem(getPKey()) || "null") || { total: 25 * 60, left: 25 * 60, running: false, endAt: 0 };
     let tickHandle = null;
 
-    function persist() { localStorage.setItem(PKEY, JSON.stringify(state)); }
+    function updateSyncBadge() {
+      syncBtn.textContent = syncCode ? ("Cloud: " + syncCode) : "Cloud Sync";
+      syncBtn.classList.toggle("on", !!syncCode);
+    }
+
+    function persist(pushCloud) {
+      localStorage.setItem(getPKey(), JSON.stringify(state));
+      if (pushCloud && syncCode) {
+        window.TBPCloudSync.push("pomo", syncCode, state);
+      }
+    }
+
+    async function applySyncCode(rawVal) {
+      syncCode = window.TBPCloudSync.setCode("pomo", rawVal || "");
+      updateSyncBadge();
+      syncBar.classList.remove("open");
+      if (syncCode) {
+        const remote = await window.TBPCloudSync.pull("pomo", syncCode);
+        if (remote && typeof remote.total === "number") {
+          state = remote; persist(false);
+          if (state.running) startLoop(); else { clearInterval(tickHandle); tickHandle = null; }
+          draw();
+        } else {
+          await window.TBPCloudSync.push("pomo", syncCode, state);
+        }
+      }
+    }
+    syncBtn.onclick = () => {
+      syncInput.value = syncCode || window.TBPCloudSync.genCode();
+      syncBar.classList.toggle("open");
+      if (syncBar.classList.contains("open")) syncInput.focus();
+    };
+    document.getElementById("syncSave").onclick = () => applySyncCode(syncInput.value);
+    document.getElementById("syncGen").onclick = () => { syncInput.value = window.TBPCloudSync.genCode(); };
+    document.getElementById("syncOff").onclick = () => applySyncCode("");
+    syncInput.onkeydown = (e) => { if (e.key === "Enter") applySyncCode(syncInput.value); };
     function chime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -99,7 +152,7 @@
       arc.style.strokeDashoffset = String(CIRC * (1 - left / Math.max(1, state.total)));
       document.querySelectorAll(".m-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.min) * 60 === state.total));
       if (state.running && left === 0) {
-        state.running = false; state.left = 0; state.endAt = 0; persist();
+        state.running = false; state.left = 0; state.endAt = 0; persist(true);
         clearInterval(tickHandle); tickHandle = null;
         tBtn.textContent = UI.start; lbl.textContent = UI.done; chime();
       } else if (state.running) {
@@ -125,24 +178,36 @@
         state.running = true; state.endAt = Date.now() + baseLeft * 1000;
         startLoop();
       }
-      persist(); draw();
+      persist(true); draw();
     };
 
     document.getElementById("resetBtn").onclick = () => {
       clearInterval(tickHandle); tickHandle = null;
       state.running = false; state.endAt = 0; state.left = state.total;
-      persist(); draw();
+      persist(true); draw();
     };
 
     document.querySelectorAll(".m-btn").forEach(b => b.onclick = () => {
       clearInterval(tickHandle); tickHandle = null;
       state.total = Number(b.dataset.min) * 60; state.left = state.total;
       state.running = false; state.endAt = 0;
-      persist(); draw();
+      persist(true); draw();
     });
 
+    updateSyncBadge();
     if (state.running) startLoop();
     draw();
+    if (syncCode) {
+      const pullPomo = () => window.TBPCloudSync.pull("pomo", syncCode).then(r => {
+        if (r && typeof r.total === "number") {
+          state = r; persist(false);
+          if (state.running) startLoop(); else { clearInterval(tickHandle); tickHandle = null; }
+          draw();
+        }
+      });
+      pullPomo();
+      setInterval(pullPomo, 15000);
+    }
   </script>
 </body>
 </html>

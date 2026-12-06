@@ -89,24 +89,67 @@
     langSel.value = activeLang;
     syncIn.value = activeSync;
 
+    const LUI = {
+      es: {
+        h: 'Personaliza tu Notion.<br /><em>Pega en 1 clic con /embed.</em>',
+        sub: "Elige tu estilo, idioma y (opcional) un Código Cloud Sync para sincronizar tu Daily Key 3, Pomodoro y OKRs en vivo entre Mac, iPhone, iPad o todo tu equipo — $0/mes.",
+        copy: "Copiar link /embed", copied: "Copiado", syncPh: "Cloud Sync ID (ej. TBP-TEAM1)",
+        how: '<strong>Cómo pegarlos en Notion (5 segundos):</strong> Haz clic en <strong>Copiar link /embed</strong> → en tu página de Notion escribe <code>/embed</code> → pega el enlace y presiona Enter. Si agregas un <strong>Cloud Sync ID</strong> arriba, el enlace incluye sincronización multi-dispositivo y multi-equipo automática.',
+        w: ["01 · Reloj Ejecutivo + Frase Diaria", "02 · Progreso Real (Año · Q · Mes · Semana)", "03 · Daily Key 3 + Hidratación + Energía (Cloud Sync)", "04 · Pomodoro Deep Work Persistente (Cloud Sync)", "05 · Velocímetro OKRs Q1–Q4 (Team Cloud Sync)"]
+      },
+      en: {
+        h: 'Customize your Notion.<br /><em>Paste in 1 click via /embed.</em>',
+        sub: "Pick your editorial style, language, and optional Cloud Sync Code to keep Daily Key 3, Pomodoro & OKR Gauge synced live across Mac, iPhone, iPad, or your entire team — $0/mo.",
+        copy: "Copy /embed link", copied: "Copied", syncPh: "Cloud Sync ID (e.g. TBP-TEAM1)",
+        how: '<strong>How to embed in Notion (5 seconds):</strong> Click <strong>Copy /embed link</strong> → type <code>/embed</code> on any Notion page → paste the URL and press Enter. Add a <strong>Cloud Sync ID</strong> above to auto-sync across devices & teammates.',
+        w: ["01 · Executive Clock + Daily Quote", "02 · Real-Time Progress (Year · Q · Month · Week)", "03 · Daily Key 3 + Hydration + Energy (Cloud Sync)", "04 · Persistent Deep Work Pomodoro (Cloud Sync)", "05 · Quarterly OKR Gauge (Team Cloud Sync)"]
+      },
+      de: {
+        h: 'Personalisiere dein Notion.<br /><em>In 1 Klick via /embed einfügen.</em>',
+        sub: "Wähle Stil, Sprache und optional einen Cloud-Sync-Code für Live-Synchronisierung auf Mac, iPhone, iPad oder im Team — 0 €/Monat.",
+        copy: "/embed-Link kopieren", copied: "Kopiert", syncPh: "Cloud-Sync-ID (z.B. TBP-TEAM1)",
+        how: '<strong>In Notion einfügen (5 Sekunden):</strong> Klicke <strong>/embed-Link kopieren</strong> → tippe <code>/embed</code> in Notion → Link einfügen & Enter drücken.',
+        w: ["01 · Executive-Uhr + Tageszitat", "02 · Echtzeit-Fortschritt (Jahr · Q · Monat · Woche)", "03 · Daily Key 3 + Wasser + Energie (Cloud Sync)", "04 · Persistenter Deep-Work-Pomodoro (Cloud Sync)", "05 · Quartals-OKR-Tacho (Team Cloud Sync)"]
+      },
+      pt: {
+        h: 'Personalize seu Notion.<br /><em>Cole em 1 clique com /embed.</em>',
+        sub: "Escolha estilo, idioma e (opcional) um Código Cloud Sync para sincronizar Daily Key 3, Pomodoro e OKRs ao vivo entre Mac, iPhone, iPad ou equipe — R$0/mês.",
+        copy: "Copiar link /embed", copied: "Copiado", syncPh: "ID Cloud Sync (ex. TBP-TEAM1)",
+        how: '<strong>Como colar no Notion (5 segundos):</strong> Clique em <strong>Copiar link /embed</strong> → digite <code>/embed</code> no Notion → cole o link e pressione Enter.',
+        w: ["01 · Relógio Executivo + Frase do Dia", "02 · Progresso Real (Ano · Q · Mês · Semana)", "03 · Daily Key 3 + Hidratação + Energia (Cloud Sync)", "04 · Pomodoro Deep Work Persistente (Cloud Sync)", "05 · Velocímetro OKRs Q1–Q4 (Team Cloud Sync)"]
+      },
+      fr: {
+        h: 'Personnalisez votre Notion.<br /><em>Collez en 1 clic via /embed.</em>',
+        sub: "Choisissez votre style, langue et (optionnel) un Code Cloud Sync pour synchroniser Daily Key 3, Pomodoro et OKR en direct sur Mac, iPhone, iPad ou en équipe — 0 €/mois.",
+        copy: "Copier le lien /embed", copied: "Copié", syncPh: "Code Cloud Sync (ex. TBP-TEAM1)",
+        how: '<strong>Comment intégrer dans Notion (5 secondes) :</strong> Cliquez sur <strong>Copier le lien /embed</strong> → tapez <code>/embed</code> dans Notion → collez l’URL et validez.',
+        w: ["01 · Horloge Exécutive + Citation du Jour", "02 · Progression en Direct (Année · T · Mois · Sem.)", "03 · Daily Key 3 + Hydratation + Énergie (Cloud Sync)", "04 · Pomodoro Deep Work Persistant (Cloud Sync)", "05 · Jauge OKR Trimestrielle (Team Cloud Sync)"]
+      },
+      it: {
+        h: 'Personalizza il tuo Notion.<br /><em>Incolla in 1 clic con /embed.</em>',
+        sub: "Scegli stile, lingua e (opzionale) un Codice Cloud Sync per sincronizzare Daily Key 3, Pomodoro e OKR dal vivo su Mac, iPhone, iPad o in team — 0 €/mese.",
+        copy: "Copia link /embed", copied: "Copiato", syncPh: "ID Cloud Sync (es. TBP-TEAM1)",
+        how: '<strong>Come incorporare in Notion (5 secondi):</strong> Clicca <strong>Copia link /embed</strong> → scrivi <code>/embed</code> su Notion → incolla l’URL e premi Invio.',
+        w: ["01 · Orologio Esecutivo + Frase del Giorno", "02 · Progresso Reale (Anno · Q · Mese · Settimana)", "03 · Daily Key 3 + Idratazione + Energia (Cloud Sync)", "04 · Pomodoro Deep Work Persistente (Cloud Sync)", "05 · Indicatore OKR Trimestrale (Team Cloud Sync)"]
+      }
+    };
+
     const WIDGETS = [
-      { id: "clock", file: "clock.html", es: "01 · Reloj Ejecutivo + Frase Diaria", en: "01 · Executive Clock + Daily Quote", h: 225 },
-      { id: "year", file: "year-progress.html", es: "02 · Progreso Real (Año · Q · Mes · Semana)", en: "02 · Real-Time Progress (Year · Q · Month · Week)", h: 255 },
-      { id: "track", file: "daily-tracker.html", es: "03 · Daily Key 3 + Hidratación + Energía (Cloud Sync)", en: "03 · Daily Key 3 + Hydration + Energy (Cloud Sync)", h: 285 },
-      { id: "pomo", file: "pomodoro.html", es: "04 · Pomodoro Deep Work Persistente (25/50/90m)", en: "04 · Persistent Deep Work Pomodoro (25/50/90m)", h: 290 },
-      { id: "okr", file: "okr-gauge.html", es: "05 · Velocímetro OKRs Q1–Q4 (Team Cloud Sync)", en: "05 · Quarterly OKR Gauge (Team Cloud Sync)", h: 275 }
+      { id: "clock", file: "clock.html", h: 225 },
+      { id: "year", file: "year-progress.html", h: 255 },
+      { id: "track", file: "daily-tracker.html", h: 295 },
+      { id: "pomo", file: "pomodoro.html", h: 305 },
+      { id: "okr", file: "okr-gauge.html", h: 285 }
     ];
 
     function renderAll() {
       window.applyTBPTheme(activeTheme);
       document.getElementById("backLink").href = `../empezar.html?lang=${activeLang}`;
-      const isEs = activeLang === "es";
-      document.getElementById("headline").innerHTML = isEs
-        ? 'Personaliza tu Notion.<br /><em>Pega en 1 clic con /embed.</em>'
-        : 'Customize your Notion.<br /><em>Paste in 1 click via /embed.</em>';
-      document.getElementById("sub").textContent = isEs
-        ? "Elige tu estilo, idioma y (opcional) un Código Cloud Sync para sincronizar tu Daily Key 3 y OKRs en vivo entre Mac, iPhone, iPad o todo tu equipo — 100% gratis ($0/mes)."
-        : "Pick your editorial style, language, and optional Cloud Sync Code to keep Daily Key 3 and OKR Gauge synced live across Mac, iPhone, iPad, or your entire team — $0/mo.";
+      const L = LUI[activeLang] || LUI.en;
+      document.getElementById("headline").innerHTML = L.h;
+      document.getElementById("sub").textContent = L.sub;
+      document.getElementById("howBox").innerHTML = L.how;
+      syncIn.placeholder = L.syncPh;
 
       const pills = document.getElementById("themePills");
       pills.innerHTML = Object.entries(window.TBP_THEMES).map(([k, t]) => `
@@ -119,15 +162,15 @@
       const cleanSync = (activeSync || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const qs = `?theme=${activeTheme}&lang=${activeLang}` + (cleanSync ? `&sync=${encodeURIComponent(cleanSync)}` : "");
       const grid = document.getElementById("widgetGrid");
-      grid.innerHTML = WIDGETS.map(w => {
-        const title = isEs ? w.es : w.en;
+      grid.innerHTML = WIDGETS.map((w, idx) => {
+        const title = L.w[idx];
         const liveUrl = `${BASE}/${w.file}${qs}`;
         const localSrc = `${w.file}${qs}`;
         return `
           <div class="w-card">
             <div class="w-head">
               <div class="w-title">${title}</div>
-              <button type="button" class="copy-btn" data-url="${liveUrl}">${isEs ? "Copiar link /embed" : "Copy /embed link"}</button>
+              <button type="button" class="copy-btn" data-url="${liveUrl}">${L.copy}</button>
             </div>
             <iframe src="${localSrc}" height="${w.h}" title="${title}"></iframe>
             <div class="url-box">${liveUrl}</div>
@@ -138,7 +181,7 @@
       grid.querySelectorAll(".copy-btn").forEach(btn => btn.onclick = async () => {
         try { await navigator.clipboard.writeText(btn.dataset.url); } catch (e) {}
         const prev = btn.textContent;
-        btn.textContent = isEs ? "Copiado" : "Copied";
+        btn.textContent = L.copied;
         btn.classList.add("ok");
         setTimeout(() => { btn.textContent = prev; btn.classList.remove("ok"); }, 1600);
       });

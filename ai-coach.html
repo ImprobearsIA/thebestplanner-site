@@ -97,6 +97,9 @@
       color: var(--orange); background: var(--orange-soft); padding: 3px 8px; border-radius: 999px;
     }
     .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .coach-sync-bar { display: none; max-width: 1180px; margin: 0 auto; padding: 8px 20px 12px; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    .coach-sync-bar.open { display: flex; }
+    .coach-sync-bar input { max-width: 210px; padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
     .lang-group {
       display: inline-flex; background: var(--surface-alt); border: 1px solid var(--line);
       border-radius: 999px; padding: 2px; gap: 2px;
@@ -342,6 +345,13 @@
         <button type="button" class="theme-btn" id="themeToggle"><span data-icon="moon"></span><span data-t="theme_dark">Modo OLED</span></button>
       </div>
     </div>
+    <div class="coach-sync-bar" id="coachSyncBar">
+      <input type="text" id="coachSyncInput" placeholder="TBP-4928" maxlength="32" />
+      <button type="button" class="btn btn-primary btn-sm" id="coachSyncSave">OK</button>
+      <button type="button" class="btn btn-outline btn-sm" id="coachSyncGen">New</button>
+      <button type="button" class="btn btn-outline btn-sm" id="coachSyncCopy">Copy Sync URL</button>
+      <button type="button" class="btn btn-outline btn-sm" id="coachSyncOff">Off</button>
+    </div>
   </header>
 
   <main class="wrap">
@@ -400,12 +410,12 @@
           </div>
 
           <details class="byok">
-            <summary data-t="byok_sum">Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)</summary>
+            <summary data-t="byok_sum">IA Gemini Gratis Incluida ($0/mes) · Opcional: Conectar tu propia clave OpenAI/Gemini</summary>
             <div style="display:grid;gap:8px;">
               <select id="apiProvider">
-                <option value="local" data-t="byok_local">Motor Inteligente Local (Instantáneo · $0 · Sin clave)</option>
-                <option value="openai">OpenAI (GPT-4o-mini)</option>
-                <option value="gemini">Google Gemini (2.5 Flash)</option>
+                <option value="local" data-t="byok_local">Gemini AI Incluido Gratis ($0 · Sin clave · En la nube)</option>
+                <option value="openai">OpenAI (GPT-4o-mini · BYOK)</option>
+                <option value="gemini">Google Gemini (2.5 Flash · BYOK)</option>
               </select>
               <input type="password" id="apiKeyInput" placeholder="sk-... / AIza..." autocomplete="off" />
             </div>
@@ -510,8 +520,9 @@
             <p data-t="b1_d">Crea eventos directos en tus tres calendarios o descarga el paquete anual .ics con rituales ejecutivos 2027.</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-gcal btn-sm" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bloque+Deep+Work+TheBestPlanner+2027&details=Creado+desde+TheBestPlanner+AI+Focus+Coach">＋ Google</a>
-            <a class="btn btn-outlook btn-sm" target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/action/compose?rru=addevent&path=%2Fcalendar%2Faction%2Fcompose&subject=Bloque+Deep+Work+TheBestPlanner+2027&body=Creado+desde+TheBestPlanner+AI+Focus+Coach">＋ Outlook</a>
+            <a class="btn btn-gcal btn-sm" id="bridgeGcalBtn" target="_blank" rel="noopener" href="cal.html?target=google">＋ Google</a>
+            <a class="btn btn-outlook btn-sm" id="bridgeOutlookBtn" target="_blank" rel="noopener" href="cal.html?target=outlook">＋ Outlook (M365 / Personal)</a>
+            <a class="btn btn-navy btn-sm" id="bridgeAppleBtn" target="_blank" rel="noopener" href="cal.html?target=apple">＋ Apple (.ics)</a>
           </div>
         </div>
 
@@ -559,8 +570,13 @@
         en_high: "Alta (Foco profundo)", en_med: "Media (Ritmo constante)", en_low: "Baja (Pasos ligeros)",
         btn_gen: "Generar Pasos con Colchón 2 Días",
         btn_prompt: "Copiar Prompt IA",
-        byok_sum: "Opcional: Conectar tu propia clave de OpenAI o Gemini (100% local en tu navegador)",
-        byok_local: "Motor Inteligente Local (Instantáneo · $0 · Sin clave)",
+        byok_sum: "IA Gemini Gratis Incluida ($0/mes) · Opcional: Conectar clave propia OpenAI/Gemini",
+        byok_local: "Gemini AI Incluido Gratis ($0 · Sin clave · Automático)",
+        goal_ph: "Ej. Lanzar nueva campaña comercial Q2, preparar presentación para socios y organizar pendientes...",
+        k3_ph: ["Prioridad innegociable #1 del día...", "Prioridad innegociable #2 del día...", "Prioridad innegociable #3 del día..."],
+        dump_ph: "Escribe todo lo que traes en la cabeza (una línea por pendiente)...",
+        t_lbls: ["ARRANQUE 10M", "POMODORO 25M", "DEEP WORK 50M", "FLUJO 90M"],
+        cal_footer: "Creado con TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Plan Listo para tu Calendario",
         btn_ics: "Descargar .ics (Apple · Outlook · Google)",
         btn_csv: "Exportar CSV (Notion · Excel · Planner)",
@@ -612,8 +628,13 @@
         en_high: "High (Deep Focus)", en_med: "Medium (Steady Pace)", en_low: "Low (Gentle Steps)",
         btn_gen: "Break Into Steps (2-Day Buffer)",
         btn_prompt: "Copy AI Prompt",
-        byok_sum: "Optional: Connect your own OpenAI or Gemini API key (100% local in browser)",
-        byok_local: "Local Smart Engine (Instant · $0 · No API key)",
+        byok_sum: "Free Built-In Gemini AI Included ($0/mo) · Optional: Bring Your Own OpenAI/Gemini Key",
+        byok_local: "Free Built-In Gemini AI ($0 · No API Key Needed)",
+        goal_ph: "e.g. Launch Q2 executive campaign, prepare board presentation, clear client backlog...",
+        k3_ph: ["Non-negotiable priority #1 today...", "Non-negotiable priority #2 today...", "Non-negotiable priority #3 today..."],
+        dump_ph: "Empty your head here (one line per task or thought)...",
+        t_lbls: ["10M START", "POMODORO 25M", "DEEP WORK 50M", "90M FLOW"],
+        cal_footer: "Created with TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Calendar-Ready Action Plan",
         btn_ics: "Download .ics (Apple · Outlook · Google)",
         btn_csv: "Export CSV (Notion · Excel · Planner)",
@@ -661,7 +682,12 @@
         lbl_deadline: "Zieldatum", lbl_energy: "Energie heute", lbl_block: "Blocklänge",
         en_high: "Hoch (Deep Work)", en_med: "Mittel (Konstant)", en_low: "Niedrig (Leicht)",
         btn_gen: "Schritte mit 2-Tage-Puffer erstellen", btn_prompt: "KI-Prompt kopieren",
-        byok_sum: "Optional: Eigenen OpenAI/Gemini Key nutzen (lokal im Browser)", byok_local: "Lokale Engine (Sofort · 0€)",
+        byok_sum: "Kostenlose Gemini-KI inklusive (0 €/Mo) · Optional: Eigener OpenAI/Gemini Key", byok_local: "Kostenlose Gemini-KI (0 € · Kein API-Key nötig)",
+        goal_ph: "z.B. Q2-Kampagne planen, Quartalsbericht erstellen, offene Aufgaben sortieren...",
+        k3_ph: ["Wichtigste Priorität #1 heute...", "Wichtigste Priorität #2 heute...", "Wichtigste Priorität #3 heute..."],
+        dump_ph: "Schreib alle offenen Gedanken hier hinein (eine Zeile pro Punkt)...",
+        t_lbls: ["10M START", "POMODORO 25M", "DEEP WORK 50M", "90M FLOW"],
+        cal_footer: "Erstellt mit TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Kalenderfertiger Aktionsplan", btn_ics: ".ics laden (Apple · Outlook · Google)", btn_csv: "CSV Export (Notion · Excel)",
         timer_title: "Deep-Work-Timer", t_start: "Start", t_pause: "Pause", t_reset: "Reset",
         k3_title: "Daily Key 3 · Deine 3 Top-Prioritäten", reset_title: "Heute neu starten · Ohne Schuldgefühl",
@@ -691,7 +717,12 @@
         lbl_deadline: "Prazo Final", lbl_energy: "Energia Hoje", lbl_block: "Blocos",
         en_high: "Alta (Foco profundo)", en_med: "Média (Ritmo constante)", en_low: "Baixa (Passos leves)",
         btn_gen: "Gerar Passos (2 Dias de Folga)", btn_prompt: "Copiar Prompt IA",
-        byok_sum: "Opcional: Conectar chave OpenAI/Gemini (100% local)", byok_local: "Motor Local (Instantâneo · Grátis)",
+        byok_sum: "IA Gemini Gratuita Inclusa (R$0/mês) · Opcional: Chave própria OpenAI/Gemini", byok_local: "Gemini AI Gratuito Incluso (Sem chave API)",
+        goal_ph: "Ex. Lançar campanha Q2, preparar apresentação de diretoria, organizar pendências...",
+        k3_ph: ["Prioridade inegociável #1 de hoje...", "Prioridade inegociável #2 de hoje...", "Prioridade inegociável #3 de hoje..."],
+        dump_ph: "Esvazie sua mente aqui (uma linha por pendência)...",
+        t_lbls: ["INÍCIO 10M", "POMODORO 25M", "DEEP WORK 50M", "FLUXO 90M"],
+        cal_footer: "Criado com TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Plano Pronto para Calendário", btn_ics: "Baixar .ics (Apple · Outlook · Google)", btn_csv: "Exportar CSV (Notion · Excel)",
         timer_title: "Temporizador Deep Work", t_start: "Iniciar", t_pause: "Pausar", t_reset: "Zerar",
         k3_title: "Daily Key 3 · 3 Prioridades de Hoje", reset_title: "Recomeçar Hoje · Zero Culpa",
@@ -721,7 +752,12 @@
         lbl_deadline: "Échéance", lbl_energy: "Énergie", lbl_block: "Durée",
         en_high: "Haute (Deep Work)", en_med: "Moyenne (Régulier)", en_low: "Basse (Pas doux)",
         btn_gen: "Générer le Plan (2 Jours d'Avance)", btn_prompt: "Copier Prompt IA",
-        byok_sum: "Optionnel : Votre clé OpenAI/Gemini (100% locale)", byok_local: "Moteur Local (Instantané · Gratuit)",
+        byok_sum: "IA Gemini Gratuite Incluse (0 €/mois) · Optionnel : Clé OpenAI/Gemini", byok_local: "Gemini AI Gratuit Inclus (Sans clé API)",
+        goal_ph: "Ex. Lancer la campagne T2, préparer le comité de direction, clarifier ma semaine...",
+        k3_ph: ["Priorité non négociable n°1...", "Priorité non négociable n°2...", "Priorité non négociable n°3..."],
+        dump_ph: "Videz votre esprit ici (une ligne par tâche)...",
+        t_lbls: ["DÉPART 10M", "POMODORO 25M", "DEEP WORK 50M", "FLOW 90M"],
+        cal_footer: "Créé avec TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Plan Prêt pour Calendrier", btn_ics: "Télécharger .ics (Apple · Outlook · Google)", btn_csv: "Exporter CSV (Notion · Excel)",
         timer_title: "Minuteur Deep Work", t_start: "Démarrer", t_pause: "Pause", t_reset: "Réinitialiser",
         k3_title: "Daily Key 3 · 3 Priorités du Jour", reset_title: "Repartir Aujourd'hui · Zéro Culpabilité",
@@ -751,7 +787,12 @@
         lbl_deadline: "Scadenza", lbl_energy: "Energia", lbl_block: "Blocchi",
         en_high: "Alta (Deep Work)", en_med: "Media (Costante)", en_low: "Bassa (Passi leggeri)",
         btn_gen: "Genera Passi (2 Giorni di Margine)", btn_prompt: "Copia Prompt IA",
-        byok_sum: "Opzionale: Collega chiave OpenAI/Gemini (locale)", byok_local: "Motore Locale (Istantaneo · Gratis)",
+        byok_sum: "IA Gemini Gratuita Inclusa (0 €/mese) · Opzionale: Chiave OpenAI/Gemini", byok_local: "Gemini AI Gratuito Incluso (Senza chiave API)",
+        goal_ph: "Es. Lanciare campagna Q2, preparare presentazione board, riordinare le priorità...",
+        k3_ph: ["Priorità non negoziabile #1 oggi...", "Priorità non negoziabile #2 oggi...", "Priorità non negoziabile #3 oggi..."],
+        dump_ph: "Svuota la mente qui (una riga per attività)...",
+        t_lbls: ["AVVIO 10M", "POMODORO 25M", "DEEP WORK 50M", "FLOW 90M"],
+        cal_footer: "Creato con TheBestPlanner 2027 AI Focus Coach.",
         out_title: "Piano Pronto per Calendario", btn_ics: "Scarica .ics (Apple · Outlook · Google)", btn_csv: "Esporta CSV (Notion · Excel)",
         timer_title: "Timer Deep Work", t_start: "Avvia", t_pause: "Pausa", t_reset: "Reset",
         k3_title: "Daily Key 3 · 3 Priorità di Oggi", reset_title: "Riparti Oggi · Zero Sensi di Colpa",
@@ -821,6 +862,18 @@
       $$("[data-t]").forEach((el) => { if (d[el.dataset.t]) el.textContent = d[el.dataset.t]; });
       $$("[data-t-html]").forEach((el) => { if (d[el.dataset.tHtml]) el.innerHTML = d[el.dataset.tHtml]; });
       $("#bufferBadge").textContent = d.buffer_lbl;
+      if ($("#goalInput") && d.goal_ph) $("#goalInput").placeholder = d.goal_ph;
+      if ($("#brainDumpInput") && d.dump_ph) $("#brainDumpInput").placeholder = d.dump_ph;
+      if (Array.isArray(d.k3_ph)) {
+        $$(".k3-input").forEach((el, i) => { if (d.k3_ph[i]) el.placeholder = d.k3_ph[i]; });
+      }
+      if (Array.isArray(d.t_lbls)) {
+        $$(".timer-preset").forEach((b, i) => { if (d.t_lbls[i]) b.dataset.lbl = d.t_lbls[i]; });
+      }
+      const todayIso = fmtDateISO(new Date());
+      if ($("#bridgeGcalBtn")) $("#bridgeGcalBtn").href = `cal.html?d=${todayIso}&target=google&lang=${state.lang}`;
+      if ($("#bridgeOutlookBtn")) $("#bridgeOutlookBtn").href = `cal.html?d=${todayIso}&target=outlook&lang=${state.lang}`;
+      if ($("#bridgeAppleBtn")) $("#bridgeAppleBtn").href = `cal.html?d=${todayIso}&target=apple&lang=${state.lang}`;
       applyTheme(state.theme);
 
       const pr = $("#presetsRow");
@@ -839,29 +892,24 @@
       const endDate = new Date(`${step.date}T${String(step.hour).padStart(2, "0")}:00:00`);
       endDate.setMinutes(endDate.getMinutes() + step.minutes);
       const endH = String(endDate.getHours()).padStart(2, "0") + String(endDate.getMinutes()).padStart(2, "0") + "00";
+      const d = DICT[state.lang] || DICT.en;
       const q = new URLSearchParams({
         action: "TEMPLATE",
         text: `[TheBestPlanner] ${step.title}`,
         dates: `${dt}T${startH}/${dt}T${endH}`,
-        details: `${step.tip}\n\nGenerado por TheBestPlanner 2027 AI Focus Coach.`
+        details: `${step.tip}\n\n${d.cal_footer || "Created with TheBestPlanner 2027 AI Focus Coach."}`
       });
       return `https://calendar.google.com/calendar/render?${q.toString()}`;
     }
 
     function makeOutlookUrl(step) {
-      const startIso = `${step.date}T${String(step.hour).padStart(2, "0")}:00:00`;
-      const endDate = new Date(startIso);
-      endDate.setMinutes(endDate.getMinutes() + step.minutes);
-      const endIso = `${step.date}T${String(endDate.getHours()).padStart(2, "0")}:${String(endDate.getMinutes()).padStart(2, "0")}:00`;
       const q = new URLSearchParams({
-        rru: "addevent",
-        path: "/calendar/action/compose",
-        subject: `[TheBestPlanner] ${step.title}`,
-        startdt: startIso,
-        enddt: endIso,
-        body: `${step.tip} — TheBestPlanner 2027 AI Focus Coach`
+        d: step.date,
+        target: "outlook",
+        lang: state.lang,
+        title: `[TheBestPlanner] ${step.title}`
       });
-      return `https://outlook.live.com/calendar/0/action/compose?${q.toString()}`;
+      return `cal.html?${q.toString()}`;
     }
 
     function buildLocalSteps(rawText, deadlineStr, blockMin, energy) {
@@ -955,7 +1003,7 @@
           const res = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/ai-coach", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ goal: text, lang: state.lang, energy, deadline })
+            body: JSON.stringify({ goal: text, lang: state.lang, energy, deadline, block_minutes: blockMin })
           });
           if (res.ok) {
             const data = await res.json();
@@ -965,12 +1013,13 @@
                 ...s,
                 title: aiSteps[i]?.title || s.title,
                 tip: aiSteps[i]?.tip || s.tip,
-                minutes: Number(aiSteps[i]?.minutes) || s.minutes
+                minutes: Number(aiSteps[i]?.minutes) || blockMin
               }));
-              if (Array.isArray(data?.plan?.daily_key_3) && data.plan.daily_key_3.length >= 3) {
+              const hasUserK3 = state.key3.some((k) => (k?.t || "").trim().length > 0);
+              if (!hasUserK3 && Array.isArray(data?.plan?.daily_key_3) && data.plan.daily_key_3.length >= 3) {
                 state.key3 = data.plan.daily_key_3.slice(0, 3).map((t) => ({ t: String(t), d: false }));
                 localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
-                $$(".k3-input").forEach((inp) => { const idx = parseInt(inp.dataset.k, 10); inp.value = state.key3[idx]?.t || ""; });
+                syncKey3Dom();
               }
             }
           }
@@ -1016,6 +1065,7 @@
         card.querySelector(".step-check").addEventListener("change", (e) => {
           state.steps[idx].done = e.target.checked;
           localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
+          pushCoachCloud();
           renderSteps();
         });
         list.appendChild(card);
@@ -1093,13 +1143,25 @@
       if (u) { const c = u.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""); localStorage.setItem("tbp_coach_sync", c); return c; }
       return localStorage.getItem("tbp_coach_sync") || "";
     }
-    function pushCoachCloud() {
+    let _cloudDebounce = null;
+    function pushCoachCloud(immediate) {
       const code = getCoachSyncCode();
       if (!code) return;
-      fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(code)}`, {
+      const send = () => fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(code)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ state: { steps: state.steps, key3: state.key3, goal: $("#goalInput")?.value || "" } })
       }).catch(() => {});
+      clearTimeout(_cloudDebounce);
+      if (immediate) send();
+      else _cloudDebounce = setTimeout(send, 500);
+    }
+    function syncKey3Dom() {
+      $$(".k3-input").forEach((el) => { const idx = parseInt(el.dataset.k, 10); el.value = state.key3[idx]?.t || ""; });
+      $$(".k3-check").forEach((chk) => {
+        const idx = parseInt(chk.dataset.k, 10);
+        chk.checked = !!state.key3[idx]?.d;
+        chk.closest(".key3-item")?.classList.toggle("checked", chk.checked);
+      });
     }
     function updateTimerUI() {
       if (timerEndAt > 0) timerLeft = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
@@ -1227,14 +1289,14 @@
       sb.id = "coachSyncBtn"; sb.type = "button";
       sb.style.cssText = "border:1.5px solid #10b981;background:transparent;color:#059669;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;";
       const refreshSb = () => { const c = getCoachSyncCode(); sb.textContent = c ? `Cloud: ${c}` : "Cloud Sync"; };
-      sb.onclick = async () => {
-        const cur = getCoachSyncCode() || ("TBP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-        const inp = prompt(state.lang === "es" ? "Código Cloud Sync (Mac / iPad / iPhone):" : "Cloud Sync Code (Mac / iPad / iPhone):", cur);
-        if (inp === null) return;
-        const clean = inp.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const syncBar = $("#coachSyncBar");
+      const syncIn = $("#coachSyncInput");
+      async function applyCoachSync(rawVal) {
+        const clean = (rawVal || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
         if (clean) localStorage.setItem("tbp_coach_sync", clean);
         else localStorage.removeItem("tbp_coach_sync");
         refreshSb();
+        syncBar?.classList.remove("open");
         if (clean) {
           try {
             const r = await fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(clean)}`);
@@ -1244,13 +1306,28 @@
               if (j.state.key3) state.key3 = j.state.key3;
               localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
               localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
-              $$(".k3-input").forEach((el) => { const idx = parseInt(el.dataset.k, 10); el.value = state.key3[idx]?.t || ""; });
+              syncKey3Dom();
               renderSteps();
-              showToast("Cloud Sync OK");
-            } else { pushCoachCloud(); showToast("Cloud Sync OK"); }
+              showToast("Cloud Sync OK (" + clean + ")");
+            } else { pushCoachCloud(true); showToast("Cloud Sync OK (" + clean + ")"); }
           } catch (_) {}
         }
+      }
+      sb.onclick = () => {
+        if (syncIn) syncIn.value = getCoachSyncCode() || ("TBP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+        syncBar?.classList.toggle("open");
+        if (syncBar?.classList.contains("open")) syncIn?.focus();
       };
+      $("#coachSyncSave")?.addEventListener("click", () => applyCoachSync(syncIn?.value));
+      $("#coachSyncGen")?.addEventListener("click", () => { if (syncIn) syncIn.value = "TBP-" + Math.random().toString(36).slice(2, 8).toUpperCase(); });
+      $("#coachSyncOff")?.addEventListener("click", () => applyCoachSync(""));
+      $("#coachSyncCopy")?.addEventListener("click", () => {
+        const c = (syncIn?.value || getCoachSyncCode() || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (!c) return;
+        const shareUrl = `https://thebestplanner.app/ai-coach.html?lang=${state.lang}&sync=${encodeURIComponent(c)}`;
+        copyText(shareUrl);
+      });
+      syncIn?.addEventListener("keydown", (e) => { if (e.key === "Enter") applyCoachSync(syncIn.value); });
       refreshSb();
       hdrActions.insertBefore(sb, $("#themeToggle"));
     }

@@ -105,11 +105,111 @@
       waPrefix: "Hi, I am on thebestplanner.app and have a question about TheBestPlanner 2027",
       ctxPrefix: "I am looking at the plan",
     },
+    de: {
+      fab: "Fragen? Produktspezialist",
+      kicker: "PRODUKTBERATUNG · THEBESTPLANNER 2027",
+      title: "Technik- & Produktspezialist",
+      sub: "Kompatibilität (iPad, reMarkable, Notion, Excel), 60-Sek.-Setup & Planberatung.",
+      welcome:
+        "Hallo! Ich bin dein Technik- & Produktspezialist für TheBestPlanner 2027. Frag mich alles zu Kompatibilität (iPad, GoodNotes, Notion, reMarkable, Excel), Preisen oder dem direkten CDN-Download. Wie kann ich helfen?",
+      chips: [
+        "Funktioniert es auf iPad, Notion oder reMarkable?",
+        "Welcher Plan passt zu mir ($14, $24 oder $29)?",
+        "Wie lade ich nach dem Kauf herunter?",
+      ],
+      placeholder: "Stelle eine technische oder Produktfrage...",
+      send: "Senden",
+      thinking: "Prüfe Spezifikationen...",
+      waBtn: "Direkt per WhatsApp",
+      plansBtn: "Pläne ansehen",
+      leadToggle: "Möchtest du eine Zusammenfassung per E-Mail?",
+      leadPlaceholder: "Deine E-Mail oder WhatsApp (optional)",
+      leadSend: "Kontakt speichern",
+      leadOk: "Gespeichert! Unser Team meldet sich bei dir.",
+      leadErr: "Bitte gib eine gültige E-Mail oder WhatsApp-Nummer ein.",
+      waPrefix: "Hallo, ich bin auf thebestplanner.app und habe eine Frage zu TheBestPlanner 2027",
+      ctxPrefix: "Ich schaue mir den Plan an",
+    },
+    pt: {
+      fab: "Dúvidas? Especialista",
+      kicker: "CONSULTORIA · THEBESTPLANNER 2027",
+      title: "Especialista Técnico e de Produto",
+      sub: "Compatibilidade (iPad, reMarkable, Notion, Excel), instalação em 60s e planos.",
+      welcome:
+        "Olá! Sou o Especialista Técnico do TheBestPlanner 2027. Posso tirar dúvidas sobre compatibilidade (iPad, GoodNotes, Notion, reMarkable, Excel), planos ($14–$29) ou download direto CDN. Como posso ajudar?",
+      chips: [
+        "Funciona no iPad, Notion ou reMarkable?",
+        "Qual plano vale mais a pena ($14, $24 ou $29)?",
+        "Como recebo e instalo após pagar?",
+      ],
+      placeholder: "Digite sua dúvida técnica ou comercial...",
+      send: "Enviar",
+      thinking: "Consultando especificações...",
+      waBtn: "WhatsApp direto",
+      plansBtn: "Ver planos",
+      leadToggle: "Quer receber um resumo por e-mail ou WhatsApp?",
+      leadPlaceholder: "Seu e-mail ou WhatsApp (opcional)",
+      leadSend: "Salvar contato",
+      leadOk: "Salvo! Nossa equipe pode te orientar diretamente.",
+      leadErr: "Digite um e-mail ou WhatsApp válido.",
+      waPrefix: "Olá, estou em thebestplanner.app e tenho uma dúvida sobre o TheBestPlanner 2027",
+      ctxPrefix: "Estou vendo o plano",
+    },
+    fr: {
+      fab: "Questions ? Spécialiste",
+      kicker: "CONSEIL PRODUIT · THEBESTPLANNER 2027",
+      title: "Spécialiste Technique & Produit",
+      sub: "Compatibilité (iPad, reMarkable, Notion, Excel), installation 60s et offres.",
+      welcome:
+        "Bonjour ! Je suis le Spécialiste Produit TheBestPlanner 2027. Posez vos questions sur la compatibilité (iPad, GoodNotes, Notion, reMarkable, Excel), les tarifs ($14–$29) ou le téléchargement direct CDN. Comment puis-je vous aider ?",
+      chips: [
+        "Est-ce compatible iPad, Notion ou reMarkable ?",
+        "Quelle formule choisir ($14, $24 ou $29) ?",
+        "Comment télécharger après le paiement ?",
+      ],
+      placeholder: "Posez votre question technique ou produit...",
+      send: "Envoyer",
+      thinking: "Vérification des spécifications...",
+      waBtn: "WhatsApp direct",
+      plansBtn: "Voir les offres",
+      leadToggle: "Souhaitez-vous recevoir un résumé par e-mail ?",
+      leadPlaceholder: "Votre e-mail ou WhatsApp (optionnel)",
+      leadSend: "Enregistrer",
+      leadOk: "Enregistré ! Notre équipe reste à votre écoute.",
+      leadErr: "Veuillez saisir un e-mail ou WhatsApp valide.",
+      waPrefix: "Bonjour, je suis sur thebestplanner.app et j'ai une question sur TheBestPlanner 2027",
+      ctxPrefix: "Je consulte l'offre",
+    },
+    it: {
+      fab: "Domande? Specialista",
+      kicker: "CONSULENZA PRODOTTO · THEBESTPLANNER 2027",
+      title: "Specialista Tecnico & Prodotto",
+      sub: "Compatibilità (iPad, reMarkable, Notion, Excel), setup 60s e piani.",
+      welcome:
+        "Ciao! Sono lo Specialista Prodotto di TheBestPlanner 2027. Chiedimi qualsiasi cosa su compatibilità (iPad, GoodNotes, Notion, reMarkable, Excel), prezzi ($14–$29) o download diretto CDN. Come posso aiutarti?",
+      chips: [
+        "Funziona su iPad, Notion o reMarkable?",
+        "Quale piano conviene ($14, $24 o $29)?",
+        "Come scarico e installo dopo il pagamento?",
+      ],
+      placeholder: "Scrivi la tua domanda tecnica o commerciale...",
+      send: "Invia",
+      thinking: "Controllo specifiche...",
+      waBtn: "WhatsApp diretto",
+      plansBtn: "Vedi i piani",
+      leadToggle: "Vuoi ricevere un riepilogo via email?",
+      leadPlaceholder: "La tua email o WhatsApp (opzionale)",
+      leadSend: "Salva contatto",
+      leadOk: "Salvato! Il nostro team può ricontattarti.",
+      leadErr: "Inserisci un'email o WhatsApp valido.",
+      waPrefix: "Ciao, sono su thebestplanner.app e ho una domanda su TheBestPlanner 2027",
+      ctxPrefix: "Sto guardando il piano",
+    },
   };
 
   function getCopy() {
     const l = getUiLang();
-    return l === "es" ? COPY.es : COPY.en;
+    return COPY[l] || COPY.en;
   }
 
   function localExpertFallback(msg, lang) {

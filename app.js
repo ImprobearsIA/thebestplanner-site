@@ -536,7 +536,7 @@ function openCheckout(tierKey) {
         </div>
         <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
       </button>
-      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`}</p>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", cfg.price)}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
     <div class="modal-help-strip">
@@ -787,5 +787,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initCurtain();
-  applyLang("es", false);
+  const urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
+  const savedLang = (localStorage.getItem("tbp_lang_v1") || "").slice(0, 2).toLowerCase();
+  const navLang = (navigator.language || "es").slice(0, 2).toLowerCase();
+  const supported = ["es", "en", "de", "pt", "fr", "it"];
+  const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));
+  applyLang(initLang, false);
 });

@@ -156,16 +156,16 @@
       </div>
       <p class="sub" id="cfdiModalSub">Completa tus datos fiscales (México SAT CFDI 4.0 o VAT/Invoice Internacional). Recibirás tu factura PDF+XML en menos de 12 horas.</p>
       <form id="cfdiForm">
-        <div class="m-field"><label for="cEmail">Email</label><input id="cEmail" type="email" required /></div>
-        <div class="m-field"><label for="cRfc">RFC (México) / Tax ID / VAT</label><input id="cRfc" required placeholder="XAXX010101000 / EU VAT" /></div>
-        <div class="m-field"><label for="cName">Razón Social / Legal Name</label><input id="cName" required /></div>
+        <div class="m-field"><label for="cEmail" id="lblCEmail">Email</label><input id="cEmail" type="email" required /></div>
+        <div class="m-field"><label for="cRfc" id="lblCRfc">RFC (México) / Tax ID / VAT</label><input id="cRfc" required placeholder="XAXX010101000 / EU VAT" /></div>
+        <div class="m-field"><label for="cName" id="lblCName">Razón Social / Legal Name</label><input id="cName" required /></div>
         <div class="grid2">
-          <div class="m-field"><label for="cReg">Régimen Fiscal (MX)</label><input id="cReg" value="601" placeholder="601 / 612 / 626 / INTL" /></div>
-          <div class="m-field"><label for="cCp">Código Postal / ZIP</label><input id="cCp" placeholder="76000" /></div>
+          <div class="m-field"><label for="cReg" id="lblCReg">Régimen Fiscal (MX)</label><input id="cReg" value="601" placeholder="601 / 612 / 626 / INTL" /></div>
+          <div class="m-field"><label for="cCp" id="lblCCp">Código Postal / ZIP</label><input id="cCp" placeholder="76000" /></div>
         </div>
         <div class="grid2">
-          <div class="m-field"><label for="cUse">Uso CFDI</label><select id="cUse"><option value="G03">G03 · Gastos en general</option><option value="G01">G01 · Adquisición</option><option value="S01">S01 · Sin efectos fiscales</option><option value="INTL">International Invoice</option></select></div>
-          <div class="m-field"><label for="cCountry">País / Country</label><input id="cCountry" value="MX" /></div>
+          <div class="m-field"><label for="cUse" id="lblCUse">Uso CFDI / Type</label><select id="cUse"><option value="G03">G03 · Gastos en general</option><option value="G01">G01 · Adquisición</option><option value="S01">S01 · Sin efectos fiscales</option><option value="INTL">International Tax Invoice</option></select></div>
+          <div class="m-field"><label for="cCountry" id="lblCCountry">País / Country</label><input id="cCountry" value="MX" /></div>
         </div>
         <button type="submit" class="btn btn-orange" style="width:100%;margin-top:6px;" id="cfdiSubmitBtn">Enviar solicitud fiscal →</button>
         <p id="cfdiStatus" style="font-size:12.5px;font-weight:700;margin-top:10px;"></p>
@@ -349,6 +349,183 @@
       }
     };
 
+    const PORTAL_COPY = {
+      es: {
+        loadingT: "Verificando tu orden en Stripe…", loadingS: "Generando tus enlaces privados de descarga directa CDN (sin Google Drive).",
+        ipadDesc: "17,124 hipervínculos + Triple Calendario 1-Toque (Apple .ics, Google, Outlook M365 y Personal).",
+        stkTitle: "84 Stickers Smart Tiles", stkDesc: "Pack GoodNotes (.collection) + PNGs transparentes para Notability, Samsung Notes y Penly.",
+        covTitle: "16 Portadas de Lujo y 5 Íconos iPad", covDesc: "Portadas editoriales intercambiables (PDF) + íconos HD para tu pantalla de inicio.",
+        rmTitle: "Edición reMarkable e-Ink Limpia", rmDesc: "Formato vertical 3:4 (720×960) con margen para barra izquierda, 0 enlaces web muertos y +17,000 saltos internos.",
+        rmBtn: "↓ Descargar PDF reMarkable", leftTitle: "Edición Vertical para Zurdos", leftDesc: "Pestañas a la izquierda sin toques accidentales (Claro + Midnight OLED vectorial).",
+        nZipTitle: "Notion OS Ultimate (Importación .ZIP Limpia)", nZipDesc: "100% sin scripts (.command/.py). En Notion: Configuración → Importar → Markdown & CSV → sube el .zip.",
+        nBtn: "↓ Descargar Notion .ZIP", nTeamTitle: "Edición Equipos B2B + 5 Widgets Cloud Sync", nTeamDesc: "Sin pestañas personales, con columna Responsable y 5 widgets con sincronización en vivo.",
+        nStudio: "Abrir Estudio de Widgets →",
+        xlTitle: "Excel PMO 2027 + Vista Rápida Móvil", xlDesc: "Fórmulas desacopladas del idioma (0 #REF!), listas desplegables limpias, Predecesora y tabla Power Automate.",
+        xlBtn: "↓ Descargar Excel (.xlsx)", xlTeamBtn: "↓ PMO Equipos B2B (Sin Hábitos)",
+        gsTitle: "Google Sheets Nativo (Copia en 1 Clic)", gsDesc: "Se abre directo en tu Google Sheets sin importar manual + pestaña móvil 00_Mobile_Quick_View.",
+        gsBtn: "Hacer Copia en 1 Clic →", gsTeamBtn: "Copia Equipos B2B →",
+        onTitle: "OneNote Master Kit (0 Scripts · Seguro IT/Mac)", onDesc: "Sin scripts ni macros: PDF listo para Copia Impresa + plantillas PNG nítidas en tu idioma.",
+        onBtn: "↓ Descargar Kit OneNote (.zip)",
+        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV limpio + guía paso a paso conectada a la tabla real tbl_Kanban_Tasks del Excel PMO.",
+        mpBtn: "↓ Descargar Kit MS Planner (.zip)",
+        phTitle: "Teléfono Pocket 9:16 (Rellenable · Claro y OLED)", phDesc: "Formato exacto 9:16 con campos rellenables AcroForm de alto contraste para escribir con el pulgar.",
+        prTitle: "Imprimible Dúplex para Carpeta (Carta US y A4)", prDesc: "Margen interior espejado real de 19 mm + Índice Mensual exacto en Página 2 + ahorro de tinta.",
+        aiTitle: "AI Focus Coach ($0/mes · Gemini Gratis + Cloud Sync)", aiDesc: "Divide cualquier meta en pasos concretos con Gemini incluido (sin API key) y sincroniza entre dispositivos.",
+        aiBtn: "Abrir AI Focus Coach →", calBtn: "Puente Calendario 1-Toque →",
+        icsTitle: "Rituales Ejecutivos (.ics) + Guía Rápida 60s", icsDesc: "Eventos recurrentes 2027 en tu idioma + Guía Visual PDF actualizada para todos los dispositivos.",
+        icsBtn: "↓ Rituales Calendario (.ics)", qsBtn: "↓ Guía Rápida 60s (PDF)",
+        bonus28: "↓ Bonus 2028 Completo (PDF)", undL: "↓ Atemporal Claro", undD: "↓ Atemporal Midnight OLED",
+        cfdiT: "Solicitar Factura CFDI 4.0 / Invoice", cfdiS: "Completa tus datos fiscales. Recibirás tu factura PDF + XML en menos de 12 horas.",
+        cfdiRfc: "RFC (México) / Tax ID", cfdiName: "Razón Social / Nombre Legal", cfdiReg: "Régimen Fiscal (SAT)", cfdiCp: "Código Postal", cfdiUse: "Uso CFDI", cfdiCountry: "País", cfdiBtn: "Enviar solicitud fiscal →",
+        cfdiSending: "Enviando solicitud...", cfdiOk: "✓ Folio registrado: {f}. Recibirás tu factura en {e}."
+      },
+      en: {
+        loadingT: "Verifying your Stripe order…", loadingS: "Generating your private direct CDN download links (zero Google Drive walls).",
+        ipadDesc: "17,124 hyperlinks + 1-Tap Triple Calendar (Apple .ics, Google, Outlook Work M365 & Personal).",
+        stkTitle: "84 Smart Tiles Stickers", stkDesc: "GoodNotes 1-tap .collection AND Universal Transparent PNG ZIP for Notability, Samsung Notes & Penly.",
+        covTitle: "16 Luxury Covers & 5 iPad Icons", covDesc: "Interchangeable editorial covers (PDF) + HD HomeScreen shortcut icons.",
+        rmTitle: "reMarkable e-Ink Clean Edition", rmDesc: "True vertical 3:4 (720×960) with 44pt left toolbar margin, 0 dead web links & 17,000+ internal jumps.",
+        rmBtn: "↓ Download reMarkable PDF", leftTitle: "Left-Handed Vertical Edition", leftDesc: "Left-aligned tabs for zero palm touches (Light + true vector Midnight OLED).",
+        nZipTitle: "Notion OS Ultimate (Clean .ZIP Import)", nZipDesc: "100% zero scripts (macOS Gatekeeper safe). In Notion: Settings → Import → Markdown & CSV → upload .zip.",
+        nBtn: "↓ Download Notion .ZIP", nTeamTitle: "B2B Team Edition + 5 Cloud-Synced Widgets", nTeamDesc: "Zero personal clutter, Owner columns included, plus 5 live widgets synced across devices & teams.",
+        nStudio: "Open Cloud Widgets Studio →",
+        xlTitle: "Excel PMO 2027 + Mobile Quick View", xlDesc: "Language-safe Config formulas (0 #REF!), clean dropdowns, Predecessor & Power Automate table.",
+        xlBtn: "↓ Download Excel (.xlsx)", xlTeamBtn: "↓ Corporate B2B PMO (No Habits)",
+        gsTitle: "Google Sheets Native (1-Click Make a Copy)", gsDesc: "Opens directly in Google Sheets with 0 manual import + dedicated 00_Mobile_Quick_View tab.",
+        gsBtn: "1-Click Make a Copy →", gsTeamBtn: "Team B2B Copy →",
+        onTitle: "OneNote Master Kit (Zero Scripts · IT/Mac Safe)", onDesc: "Zero scripts/macros: Printout PDF (15s setup) + crisp native PNG templates in your language.",
+        onBtn: "↓ Download OneNote Kit (.zip)",
+        mpTitle: "Microsoft Planner + Power Automate Kit", mpDesc: "Clean CSV + step-by-step Power Automate guide linked to Excel Table tbl_Kanban_Tasks.",
+        mpBtn: "↓ Download MS Planner Kit (.zip)",
+        phTitle: "Phone Pocket 9:16 (Fillable · Light & OLED)", phDesc: "True 9:16 portrait PDF with high-contrast fillable AcroForm fields for one-thumb typing.",
+        prTitle: "Duplex Ring-Binder Printable (US Letter & A4)", prDesc: "True 19mm mirrored inner binding gutter + Exact Page 2 Monthly Index + Eco-Ink layout.",
+        aiTitle: "AI Focus Coach ($0/mo · Free Gemini AI + Sync)", aiDesc: "Break goals into calm timed steps with built-in Gemini AI (no API key) & cross-device Cloud Sync.",
+        aiBtn: "Open AI Focus Coach →", calBtn: "1-Tap Calendar Bridge →",
+        icsTitle: "Executive Rituals (.ics) + 60s Visual QuickStart", icsDesc: "Recurring 2027 calendar rituals in your language + visual 60-second QuickStart PDF.",
+        icsBtn: "↓ Calendar Rituals (.ics)", qsBtn: "↓ 60s QuickStart PDF",
+        bonus28: "↓ Bonus 2028 Calendar & OKRs (EN)", undL: "↓ Lifetime Undated Light", undD: "↓ Lifetime Undated OLED",
+        cfdiT: "Request Tax / VAT Invoice", cfdiS: "Enter your billing details below. Receive your PDF Tax Invoice within 12 hours.",
+        cfdiRfc: "Tax ID / VAT / EIN", cfdiName: "Company / Legal Name", cfdiReg: "Tax Category (INTL)", cfdiCp: "ZIP / Postal Code", cfdiUse: "Invoice Type", cfdiCountry: "Country", cfdiBtn: "Submit Invoice Request →",
+        cfdiSending: "Submitting request...", cfdiOk: "✓ Request logged: {f}. Your PDF invoice arrives within {e}."
+      },
+      de: {
+        loadingT: "Stripe-Bestellung wird geprüft…", loadingS: "Deine direkten CDN-Download-Links werden erstellt (kein Google Drive).",
+        ipadDesc: "17.124 Hyperlinks + 1-Klick Dreifach-Kalender (Apple .ics, Google, Outlook M365 & Privat).",
+        stkTitle: "84 Smart Tiles Sticker", stkDesc: "GoodNotes .collection UND 84 transparente PNGs für Notability, Samsung Notes & Penly.",
+        covTitle: "16 Luxus-Cover & 5 iPad Icons", covDesc: "Austauschbare Cover (PDF) + HD-HomeScreen-Icons.",
+        rmTitle: "reMarkable e-Ink Edition (Vertikal 3:4)", rmDesc: "720×960 Hochformat mit 44pt Werkzeugleisten-Rand, 0 tote Weblinks, 17.000+ interne Sprünge.",
+        rmBtn: "↓ reMarkable PDF laden", leftTitle: "Linkshänder Vertikal Edition", leftDesc: "Linksseitige Tabs gegen Fehleingaben (Hell + echtes Midnight OLED).",
+        nZipTitle: "Notion OS Ultimate (Sauberer .ZIP Import)", nZipDesc: "100% ohne Skripte. In Notion: Einstellungen → Importieren → Markdown & CSV → .zip wählen.",
+        nBtn: "↓ Notion .ZIP laden", nTeamTitle: "B2B Team Edition + 5 Cloud-Sync Widgets", nTeamDesc: "Ohne Privat-Ballast, mit Verantwortlichen-Spalte & 5 Live-Widgets.",
+        nStudio: "Widgets Studio öffnen →",
+        xlTitle: "Excel PMO 2027 + Mobil-Ansicht", xlDesc: "Sprachunabhängige Config-Formeln (0 #REF!), saubere Dropdowns & Power-Automate-Tabelle.",
+        xlBtn: "↓ Excel laden (.xlsx)", xlTeamBtn: "↓ B2B Team PMO (Ohne Routinen)",
+        gsTitle: "Google Sheets Nativ (1-Klick Kopie)", gsDesc: "Öffnet direkt in Google Sheets ohne Import + mobile Ansicht 00_Mobile_Quick_View.",
+        gsBtn: "1-Klick Kopie erstellen →", gsTeamBtn: "Team B2B Kopie →",
+        onTitle: "OneNote Master Kit (0 Skripte · Firmen-Windows sicher)", onDesc: "Ohne Skripte/Makros: Ausdruck-PDF + native deutsche PNG-Vorlagen.",
+        onBtn: "↓ OneNote Kit laden (.zip)",
+        mpTitle: "Microsoft Planner + Power Automate Kit", mpDesc: "Sauberes CSV + Anleitung verknüpft mit Excel-Tabelle tbl_Kanban_Tasks.",
+        mpBtn: "↓ MS Planner Kit laden (.zip)",
+        phTitle: "Handy Pocket 9:16 (Ausfüllbar · Hell & OLED)", phDesc: "Echtes 9:16 Hochformat mit kontrastreichen AcroForm-Feldern.",
+        prTitle: "Duplex Ringordner-Druck (US Letter & A4)", prDesc: "Echter 19mm gespiegelter Bundsteg + exakter Seitenindex auf Seite 2.",
+        aiTitle: "AI Focus Coach (0 €/Mo · Gemini KI gratis + Sync)", aiDesc: "Zerlege Ziele in ruhige Fokusblöcke mit integrierter Gemini-KI (ohne API-Key).",
+        aiBtn: "AI Focus Coach öffnen →", calBtn: "1-Klick Kalenderbrücke →",
+        icsTitle: "Executive-Rituale (.ics) + 60s Kurzanleitung", icsDesc: "Wiederkehrende 2027 Kalender-Rituale (DE) + visuelle 60s Kurzanleitung (PDF).",
+        icsBtn: "↓ Kalender-Rituale (.ics)", qsBtn: "↓ 60s Kurzanleitung (PDF)",
+        bonus28: "↓ Bonus 2028 Kalender & OKRs (DE)", undL: "↓ Undatiert Hell (EN)", undD: "↓ Undatiert OLED (EN)",
+        cfdiT: "Rechnung / USt-Beleg anfordern", cfdiS: "Gib deine Rechnungsdaten ein. Du erhältst deine PDF-Rechnung in unter 12 Stunden.",
+        cfdiRfc: "USt-IdNr. / Steuernummer", cfdiName: "Firmenname / Name", cfdiReg: "Steuerart", cfdiCp: "PLZ", cfdiUse: "Rechnungstyp", cfdiCountry: "Land", cfdiBtn: "Rechnung anfordern →",
+        cfdiSending: "Wird gesendet...", cfdiOk: "✓ Anfrage gespeichert: {f}. PDF-Rechnung folgt in {e}."
+      },
+      pt: {
+        loadingT: "Verificando seu pedido no Stripe…", loadingS: "Gerando seus links diretos CDN privados (sem Google Drive).",
+        ipadDesc: "17.124 hiperlinks + Triplo Calendário 1-Toque (Apple .ics, Google, Outlook M365 e Pessoal).",
+        stkTitle: "84 Stickers Smart Tiles", stkDesc: "GoodNotes .collection E 84 PNGs transparentes para Notability, Samsung Notes e Penly.",
+        covTitle: "16 Capas de Luxo e 5 Ícones iPad", covDesc: "Capas editoriais intercambiáveis (PDF) + ícones HD para tela inicial.",
+        rmTitle: "Edição reMarkable e-Ink (Vertical 3:4)", rmDesc: "Formato vertical 720×960 com margem esquerda de 44pt, 0 links web quebrados e +17.000 links internos.",
+        rmBtn: "↓ Baixar PDF reMarkable", leftTitle: "Edição Canhotos Vertical", leftDesc: "Abas à esquerda sem toques acidentais (Claro + Midnight OLED vetorial).",
+        nZipTitle: "Notion OS Ultimate (Importação .ZIP Limpa)", nZipDesc: "100% sem scripts. No Notion: Configurações → Importar → Markdown & CSV → envie o .zip.",
+        nBtn: "↓ Baixar Notion .ZIP", nTeamTitle: "Edição Equipes B2B + 5 Widgets Cloud Sync", nTeamDesc: "Sem abas pessoais, coluna Responsável e 5 widgets sincronizados em tempo real.",
+        nStudio: "Abrir Estúdio de Widgets →",
+        xlTitle: "Excel PMO 2027 + Visão Móvel", xlDesc: "Fórmulas seguras via Config (0 #REF!), menus limpos e tabela Power Automate.",
+        xlBtn: "↓ Baixar Excel (.xlsx)", xlTeamBtn: "↓ PMO Equipes B2B (Sem Hábitos)",
+        gsTitle: "Google Sheets Nativo (Cópia em 1 Clique)", gsDesc: "Abre direto no Google Sheets sem importar manual + aba 00_Mobile_Quick_View.",
+        gsBtn: "Fazer Cópia em 1 Clique →", gsTeamBtn: "Cópia Equipes B2B →",
+        onTitle: "Kit Mestre OneNote (0 Scripts · Seguro Empresas)", onDesc: "Zero scripts/macros: PDF para Impressão + modelos PNG nativos em Português.",
+        onBtn: "↓ Baixar Kit OneNote (.zip)",
+        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV limpo + guia passo a passo conectado à tabela tbl_Kanban_Tasks.",
+        mpBtn: "↓ Baixar Kit MS Planner (.zip)",
+        phTitle: "Celular Pocket 9:16 (Preenchível · Claro & OLED)", phDesc: "Formato real 9:16 com campos AcroForm de alto contraste para digitar com o polegar.",
+        prTitle: "Imprimível Frente e Verso (Carta US e A4)", prDesc: "Margem espelhada real de 19mm + Índice Mensal exato na Página 2.",
+        aiTitle: "AI Focus Coach (R$0/mês · Gemini Grátis + Sync)", aiDesc: "Divida metas em blocos objetivos com Gemini incluído (sem API key) e Cloud Sync.",
+        aiBtn: "Abrir AI Focus Coach →", calBtn: "Ponte Calendário 1-Toque →",
+        icsTitle: "Rituais Executivos (.ics) + Guia Rápido 60s", icsDesc: "Rituais recorrentes 2027 em Português + Guia Visual 60s em PDF.",
+        icsBtn: "↓ Rituais Calendário (.ics)", qsBtn: "↓ Guia Rápido 60s (PDF)",
+        bonus28: "↓ Bônus 2028 Calendário & OKRs (PT)", undL: "↓ Atemporal Claro (EN)", undD: "↓ Atemporal OLED (EN)",
+        cfdiT: "Solicitar Fatura / Nota Fiscal", cfdiS: "Informe seus dados fiscais abaixo. Enviaremos sua fatura PDF em menos de 12 horas.",
+        cfdiRfc: "CNPJ / CPF / Tax ID", cfdiName: "Razão Social / Nome", cfdiReg: "Regime Tributário", cfdiCp: "CEP", cfdiUse: "Tipo de Fatura", cfdiCountry: "País", cfdiBtn: "Enviar solicitação →",
+        cfdiSending: "Enviando...", cfdiOk: "✓ Solicitação registrada: {f}. Fatura PDF enviada em {e}."
+      },
+      fr: {
+        loadingT: "Vérification de votre commande Stripe…", loadingS: "Génération de vos liens directs CDN privés (sans Google Drive).",
+        ipadDesc: "17 124 hyperliens + Triple Calendrier 1-Clic (Apple .ics, Google, Outlook M365 & Perso).",
+        stkTitle: "84 Stickers Smart Tiles", stkDesc: "Pack GoodNotes (.collection) + 84 PNG transparents pour Notability, Samsung Notes & Penly.",
+        covTitle: "16 Couvertures Luxe & 5 Icônes iPad", covDesc: "Couvertures éditoriales interchangeables (PDF) + icônes HD.",
+        rmTitle: "Édition reMarkable e-Ink (Vertical 3:4)", rmDesc: "Format vertical 720×960 avec marge gauche 44pt, 0 lien web mort et 17 000+ liens internes.",
+        rmBtn: "↓ Télécharger PDF reMarkable", leftTitle: "Édition Gauchers Verticale", leftDesc: "Onglets à gauche sans appuis accidentels (Clair + vrai Midnight OLED).",
+        nZipTitle: "Notion OS Ultimate (Import .ZIP Propre)", nZipDesc: "100% sans scripts. Dans Notion : Paramètres → Importer → Markdown & CSV → importez le .zip.",
+        nBtn: "↓ Télécharger Notion .ZIP", nTeamTitle: "Édition Équipes B2B + 5 Widgets Cloud Sync", nTeamDesc: "Sans onglets personnels, colonne Responsable et 5 widgets synchronisés.",
+        nStudio: "Ouvrir le Studio Widgets →",
+        xlTitle: "Excel PMO 2027 + Vue Mobile", xlDesc: "Formules multilingues via Config (0 #REF!), menus propres et table Power Automate.",
+        xlBtn: "↓ Télécharger Excel (.xlsx)", xlTeamBtn: "↓ PMO Équipes B2B (Sans Rituels)",
+        gsTitle: "Google Sheets Natif (Copie en 1 Clic)", gsDesc: "Ouvre directement dans Google Sheets + onglet mobile 00_Mobile_Quick_View.",
+        gsBtn: "Copier en 1 Clic →", gsTeamBtn: "Copie Équipes B2B →",
+        onTitle: "Kit Maître OneNote (0 Scripts · Sécurisé IT/Mac)", onDesc: "Sans scripts ni macros : PDF d'impression + modèles PNG natifs en Français.",
+        onBtn: "↓ Télécharger Kit OneNote (.zip)",
+        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV propre + guide Power Automate relié à la table tbl_Kanban_Tasks.",
+        mpBtn: "↓ Télécharger Kit MS Planner (.zip)",
+        phTitle: "Téléphone Pocket 9:16 (Remplissable · Clair & OLED)", phDesc: "Vrai format 9:16 avec champs AcroForm haut contraste pour saisie au pouce.",
+        prTitle: "Imprimable Recto-Verso Classeur (Letter & A4)", prDesc: "Vraie marge de reliure miroir 19 mm + Index mensuel exact en Page 2.",
+        aiTitle: "AI Focus Coach (0 €/mois · Gemini Gratuit + Sync)", aiDesc: "Découpez vos objectifs avec Gemini inclus (sans clé API) et Cloud Sync multi-appareils.",
+        aiBtn: "Ouvrir AI Focus Coach →", calBtn: "Pont Calendrier 1-Clic →",
+        icsTitle: "Rituels Exécutifs (.ics) + Guide Rapide 60s", icsDesc: "Rituels récurrents 2027 en Français + Guide Visuel PDF 60 secondes.",
+        icsBtn: "↓ Rituels Calendrier (.ics)", qsBtn: "↓ Guide Rapide 60s (PDF)",
+        bonus28: "↓ Bonus 2028 Calendrier & OKR (FR)", undL: "↓ Non Daté Clair (EN)", undD: "↓ Non Daté OLED (EN)",
+        cfdiT: "Demander une Facture / TVA", cfdiS: "Renseignez vos coordonnées de facturation. Facture PDF livrée en moins de 12 heures.",
+        cfdiRfc: "N° TVA / SIRET", cfdiName: "Raison Sociale / Nom", cfdiReg: "Régime Fiscal", cfdiCp: "Code Postal", cfdiUse: "Type de Facture", cfdiCountry: "Pays", cfdiBtn: "Envoyer la demande →",
+        cfdiSending: "Envoi en cours...", cfdiOk: "✓ Demande enregistrée : {f}. Facture PDF envoyée sous {e}."
+      },
+      it: {
+        loadingT: "Verifica ordine Stripe in corso…", loadingS: "Generazione dei link diretti CDN privati (zero Google Drive).",
+        ipadDesc: "17.124 collegamenti + Triplo Calendario 1-Tocco (Apple .ics, Google, Outlook M365 & Personale).",
+        stkTitle: "84 Sticker Smart Tiles", stkDesc: "GoodNotes .collection E 84 PNG trasparenti per Notability, Samsung Notes e Penly.",
+        covTitle: "16 Copertine di Lusso e 5 Icone iPad", covDesc: "Copertine editoriali intercambiabili (PDF) + icone HD HomeScreen.",
+        rmTitle: "Edizione reMarkable e-Ink (Verticale 3:4)", rmDesc: "Formato verticale 720×960 con margine sinistro 44pt, 0 link web morti e 17.000+ link interni.",
+        rmBtn: "↓ Scarica PDF reMarkable", leftTitle: "Edizione Mancini Verticale", leftDesc: "Schede a sinistra senza tocchi involontari (Chiaro + vero Midnight OLED).",
+        nZipTitle: "Notion OS Ultimate (Importazione .ZIP Pulita)", nZipDesc: "100% senza script. In Notion: Impostazioni → Importa → Markdown & CSV → carica il .zip.",
+        nBtn: "↓ Scarica Notion .ZIP", nTeamTitle: "Edizione Team B2B + 5 Widget Cloud Sync", nTeamDesc: "Senza schede personali, colonna Responsabile e 5 widget live sincronizzati.",
+        nStudio: "Apri Studio Widget →",
+        xlTitle: "Excel PMO 2027 + Vista Mobile", xlDesc: "Formule sicure via Config (0 #REF!), menu puliti e tabella Power Automate.",
+        xlBtn: "↓ Scarica Excel (.xlsx)", xlTeamBtn: "↓ PMO Team B2B (Senza Abitudini)",
+        gsTitle: "Google Sheets Nativo (Copia 1-Clic)", gsDesc: "Si apre direttamente in Google Sheets + scheda mobile 00_Mobile_Quick_View.",
+        gsBtn: "Crea Copia 1-Clic →", gsTeamBtn: "Copia Team B2B →",
+        onTitle: "Kit Maestro OneNote (0 Script · Sicuro IT/Mac)", onDesc: "Zero script o macro: PDF di stampa + modelli PNG nativi in Italiano.",
+        onBtn: "↓ Scarica Kit OneNote (.zip)",
+        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV pulito + guida Power Automate collegata alla tabella tbl_Kanban_Tasks.",
+        mpBtn: "↓ Scarica Kit MS Planner (.zip)",
+        phTitle: "Telefono Pocket 9:16 (Compilabile · Chiaro & OLED)", phDesc: "Vero formato 9:16 con campi AcroForm ad alto contrasto per scrivere con il pollice.",
+        prTitle: "Stampabile Fronte-Retro (US Letter & A4)", prDesc: "Vero margine interno specchiato 19 mm + Indice Mensile esatto a Pagina 2.",
+        aiTitle: "AI Focus Coach (0 €/mese · Gemini Gratis + Sync)", aiDesc: "Dividi i tuoi obiettivi in blocchi chiari con Gemini incluso (senza API key) e Cloud Sync.",
+        aiBtn: "Apri AI Focus Coach →", calBtn: "Ponte Calendario 1-Tocco →",
+        icsTitle: "Rituali Esecutivi (.ics) + Guida Rapida 60s", icsDesc: "Rituali ricorrenti 2027 in Italiano + Guida Visiva PDF 60 secondi.",
+        icsBtn: "↓ Rituali Calendario (.ics)", qsBtn: "↓ Guida Rapida 60s (PDF)",
+        bonus28: "↓ Bonus 2028 Calendario & OKR (IT)", undL: "↓ Perpetuo Chiaro (EN)", undD: "↓ Perpetuo OLED (EN)",
+        cfdiT: "Richiedi Fattura / Partita IVA", cfdiS: "Inserisci i tuoi dati fiscali. Riceverai la fattura PDF in meno di 12 ore.",
+        cfdiRfc: "Partita IVA / Codice Fiscale", cfdiName: "Ragione Sociale / Nome", cfdiReg: "Regime Fiscale", cfdiCp: "CAP", cfdiUse: "Tipo Fattura", cfdiCountry: "Paese", cfdiBtn: "Invia richiesta fattura →",
+        cfdiSending: "Invio in corso...", cfdiOk: "✓ Richiesta registrata: {f}. Fattura PDF inviata entro {e}."
+      }
+    };
+
     const STYLES_ES = [
       { id: "cobalt", name: "Cobalt Ejecutivo", dark: false },
       { id: "midnight", name: "Midnight OLED", dark: true },
@@ -376,11 +553,14 @@
 
     function renderLangUI() {
       const t = I18N[lang] || I18N.en;
+      const c = PORTAL_COPY[lang] || PORTAL_COPY.en;
       document.documentElement.lang = lang;
       document.querySelectorAll(".lp").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("verifiedTitle").textContent = t.verifiedTitle;
       document.getElementById("verifiedSub").textContent = t.verifiedSub;
       document.getElementById("openCfdiBtn").textContent = t.cfdiBtn;
+      document.getElementById("loadingTitle").textContent = c.loadingT;
+      document.getElementById("loadingSub").textContent = c.loadingS;
       document.getElementById("gateKicker").textContent = t.gateKicker;
       document.getElementById("gateTitle").textContent = t.gateTitle;
       document.getElementById("gateSub").textContent = t.gateSub;
@@ -392,6 +572,20 @@
       document.getElementById("bonusKicker").textContent = t.bonusKicker;
       document.getElementById("bonusDesc").textContent = t.bonusDesc;
       document.getElementById("utilKicker").textContent = t.utilKicker;
+      // Localize CFDI / Tax Invoice Modal labels & smart country defaults
+      document.getElementById("cfdiModalTitle").textContent = c.cfdiT;
+      document.getElementById("cfdiModalSub").textContent = c.cfdiS;
+      document.getElementById("lblCRfc").textContent = c.cfdiRfc;
+      document.getElementById("lblCName").textContent = c.cfdiName;
+      document.getElementById("lblCReg").textContent = c.cfdiReg;
+      document.getElementById("lblCCp").textContent = c.cfdiCp;
+      document.getElementById("lblCUse").textContent = c.cfdiUse;
+      document.getElementById("lblCCountry").textContent = c.cfdiCountry;
+      document.getElementById("cfdiSubmitBtn").textContent = c.cfdiBtn;
+      const defCountry = { es: "MX", en: "US", de: "DE", pt: "BR", fr: "FR", it: "IT" }[lang] || "US";
+      document.getElementById("cCountry").value = defCountry;
+      document.getElementById("cReg").value = lang === "es" ? "601" : "INTL";
+      document.getElementById("cUse").value = lang === "es" ? "G03" : "INTL";
       if (lang !== "es" && !["light", "midnight"].includes(activeStyle)) activeStyle = "light";
       if (lang === "es" && activeStyle === "light") activeStyle = "cobalt";
       if (sessionState) renderPortal();
@@ -399,6 +593,7 @@
 
     function renderPortal() {
       const t = I18N[lang] || I18N.en;
+      const c = PORTAL_COPY[lang] || PORTAL_COPY.en;
       const allowed = new Set(sessionState.allowed_platforms || []);
       if (!allowed.has(activePlat) && sessionState.allowed_platforms?.length) {
         activePlat = sessionState.allowed_platforms[0];
@@ -410,15 +605,17 @@
       document.getElementById("verifiedBanner").classList.add("show");
       document.getElementById("folioBadge").textContent = `${sessionState.order_folio} · ${String(sessionState.plan_id || "").toUpperCase()}`;
 
-      // Bonus 2028 + Undated Global Top Bar
+      // Bonus 2028 (Native Language!) + Undated Global Top Bar (Light & OLED)
       const bonusBar = document.getElementById("bonusBar");
       if (sessionState.bonus_2028) {
         bonusBar.classList.add("show");
         const bBtns = [];
-        if (hasFile("bonus_2028_es_ipad")) bBtns.push(`<a class="btn btn-gold btn-sm" href="${dlUrl('bonus_2028_es_ipad')}">↓ Bonus 2028 Full PDF</a>`);
+        const b28Key = hasFile(`bonus_2028_${lang}_ipad`) ? `bonus_2028_${lang}_ipad` : "bonus_2028_es_ipad";
+        if (hasFile(b28Key)) bBtns.push(`<a class="btn btn-gold btn-sm" href="${dlUrl(b28Key)}">${c.bonus28}</a>`);
         const uLight = lang === "es" ? "undated_es_light" : "undated_en_light";
-        if (hasFile(uLight)) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl(uLight)}">↓ Undated Light</a>`);
-        if (hasFile("undated_en_midnight")) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl('undated_en_midnight')}">↓ Undated Midnight OLED</a>`);
+        const uDark = lang === "es" ? "undated_es_midnight" : "undated_en_midnight";
+        if (hasFile(uLight)) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl(uLight)}">${c.undL}</a>`);
+        if (hasFile(uDark)) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl(uDark)}">${c.undD}</a>`);
         document.getElementById("bonusBtns").innerHTML = bBtns.join("");
       } else {
         bonusBar.classList.remove("show");
@@ -461,23 +658,23 @@
           </div>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${curStyleObj.name} (${handMode === "left" ? "Vertical Left-Handed" : "486p · ~4.8 MB"})</h3>
-              <p>17,124 hyperlinks + Triple Calendar 1-Tap (Apple .ics, Google, Outlook Work M365 &amp; Personal).</p>
+              <h3>${curStyleObj.name} (${handMode === "left" ? t.leftHand : "486p · ~4.8 MB"})</h3>
+              <p>${c.ipadDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${lang.toUpperCase()})</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>84 Smart Tiles Stickers (${isDark ? "Midnight OLED" : "Light Mode"} · ${lang.toUpperCase()})</h3>
-              <p>GoodNotes 1-tap .collection AND Universal Transparent PNG ZIP for Notability, Samsung Notes &amp; Penly.</p>
+              <h3>${c.stkTitle} (${isDark ? "Midnight OLED" : "Light"} · ${lang.toUpperCase()})</h3>
+              <p>${c.stkDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
                 <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>16 Luxury Covers &amp; 5 iPad Icons</h3>
-              <p>Interchangeable editorial covers (PDF) + HD HomeScreen shortcut icons.</p>
+              <h3>${c.covTitle}</h3>
+              <p>${c.covDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>
                 <a class="btn btn-outline btn-sm" href="${dlUrl('ipad_icons_5')}">↓ ${t.dlIcons}</a>
@@ -497,18 +694,18 @@
           <h2>${t.tabs.remarkable}</h2>
           <div class="grid2">
             <div class="dl-box">
-              <h3>reMarkable e-Ink Clean Edition (${lang.toUpperCase()})</h3>
-              <p>Zero dead web calendar buttons, high-contrast e-Ink palette, instant 17,000+ internal page jumps.</p>
+              <h3>${c.rmTitle} (${lang.toUpperCase()})</h3>
+              <p>${c.rmDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-orange" href="${dlUrl(rmKey)}">↓ Download reMarkable PDF (${lang.toUpperCase()})</a>
+                <a class="btn btn-orange" href="${dlUrl(rmKey)}">${c.rmBtn} (${lang.toUpperCase()})</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>Left-Handed Vertical Edition (${lang === "es" ? "ES" : "EN"})</h3>
-              <p>Left-aligned tabs for zero palm touches (Light + Midnight OLED).</p>
+              <h3>${c.leftTitle} (${lang === "es" ? "ES" : "EN"})</h3>
+              <p>${c.leftDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-navy btn-sm" href="${dlUrl(lang==='es'?'left_es_light':'left_en_light')}">↓ Vertical Light</a>
-                <a class="btn btn-outline btn-sm" href="${dlUrl(lang==='es'?'left_es_oled':'left_en_oled')}">↓ Vertical OLED</a>
+                <a class="btn btn-navy btn-sm" href="${dlUrl(lang==='es'?'left_es_light':'left_en_light')}">↓ Light</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl(lang==='es'?'left_es_oled':'left_en_oled')}">↓ Midnight OLED</a>
               </div>
             </div>
           </div>
@@ -521,25 +718,25 @@
         const zipKey = lang === "es" ? `notion_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'cobalt'}` : `notion_${lang}_ultimate`;
         const teamKey = lang === "es" ? "notion_team_es" : "notion_team_en";
         panel.innerHTML = `
-          <p class="kicker">NOTION OS ULTIMATE · 18 RELATIONAL DATABASES · ZERO SCRIPTS (${lang.toUpperCase()})</p>
+          <p class="kicker">NOTION OS ULTIMATE · ZERO SCRIPTS (${lang.toUpperCase()})</p>
           <h2>${t.tabs.notion}</h2>
           ${lang === "es" ? `<div class="style-pills">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-sid="${s.id}">${s.name}</button>`).join("")}</div>` : ""}
           <div class="grid2">
             <div class="dl-box">
-              <h3>${lang === "es" && hasDup ? "Duplicación 1-Clic + Importación .ZIP Limpia" : `Notion OS Ultimate ${lang.toUpperCase()} (Clean .ZIP Import)`}</h3>
-              <p>100% zero .command/.py scripts (macOS Gatekeeper safe). In Notion: Settings → Import → Markdown &amp; CSV → upload .zip.</p>
+              <h3>${lang === "es" && hasDup ? "Duplicación 1-Clic + Importación .ZIP Limpia" : `${c.nZipTitle} (${lang.toUpperCase()})`}</h3>
+              <p>${c.nZipDesc}</p>
               <div class="btn-row">
                 ${lang === "es" && hasDup ? `<a class="btn btn-orange" href="${dupUrls[activeStyle] || dupUrls.cobalt}" target="_blank" rel="noopener">Duplicar 1-Clic en Notion (ES) →</a>` : ""}
-                <a class="btn ${lang==='es'&&hasDup?'btn-navy':'btn-orange'}" href="${dlUrl(zipKey)}">↓ Download Notion .ZIP (${lang.toUpperCase()})</a>
+                <a class="btn ${lang==='es'&&hasDup?'btn-navy':'btn-orange'}" href="${dlUrl(zipKey)}">${c.nBtn} (${lang.toUpperCase()})</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>B2B Team Edition + 5 Live Cloud-Synced Widgets</h3>
-              <p>Team Edition includes Owner/Responsable columns &amp; zero personal clutter. Widgets sync live across Mac, iPhone, iPad &amp; Teams.</p>
+              <h3>${c.nTeamTitle}</h3>
+              <p>${c.nTeamDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">↓ Notion B2B Team (.zip)</a>
                 <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">↓ 330 HD Icons/Covers</a>
-                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}" target="_blank">Open Cloud Widgets Studio →</a>
+                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}" target="_blank">${c.nStudio}</a>
               </div>
             </div>
           </div>
@@ -553,40 +750,40 @@
         const teamExcelKey = lang === "es" ? "excel_team_es" : "excel_team_en";
         const gsUrl = gs[lang] || gs.en || "";
         const gsTeamUrl = gs[lang === "es" ? "team_es" : "team_en"] || "";
-        const onKey = lang === "es" ? "onenote_kit_es" : "onenote_kit_en";
+        const onKey = hasFile(`onenote_kit_${lang}`) ? `onenote_kit_${lang}` : "onenote_kit_en";
         panel.innerHTML = `
-          <p class="kicker">MICROSOFT 365 · EXCEL PMO · GOOGLE SHEETS 1-CLICK · ZERO-SCRIPT ONENOTE (${lang.toUpperCase()})</p>
+          <p class="kicker">MICROSOFT 365 · EXCEL PMO · GOOGLE SHEETS 1-CLICK · ONENOTE (${lang.toUpperCase()})</p>
           <h2>${t.tabs.m365}</h2>
           ${lang === "es" ? `<div class="style-pills">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-sid="${s.id}">${s.name}</button>`).join("")}</div>` : ""}
           <div class="grid2">
             <div class="dl-box">
-              <h3>Excel PMO 2027 (${lang.toUpperCase()}) + Mobile Quick View</h3>
-              <p>Language-safe Config formulas (0% dashboard bug eliminated), dropdown validation, Predecessor &amp; Owner columns, 0 macros.</p>
+              <h3>${c.xlTitle} (${lang.toUpperCase()})</h3>
+              <p>${c.xlDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-orange" href="${dlUrl(excelKey)}">↓ Download Excel (.xlsx · ${lang.toUpperCase()})</a>
-                <a class="btn btn-navy btn-sm" href="${dlUrl(teamExcelKey)}">↓ Corporate B2B PMO (No Habits Tab)</a>
+                <a class="btn btn-orange" href="${dlUrl(excelKey)}">${c.xlBtn} (${lang.toUpperCase()})</a>
+                <a class="btn btn-navy btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>Google Sheets Native (1-Click Make a Copy)</h3>
-              <p>Opens directly inside Google Sheets with 0 manual import + dedicated <code>00_Mobile_Quick_View</code> tab for iPhone/Android.</p>
+              <h3>${c.gsTitle}</h3>
+              <p>${c.gsDesc}</p>
               <div class="btn-row">
-                ${gsUrl ? `<a class="btn btn-green" href="${gsUrl}" target="_blank" rel="noopener">1-Click Make a Copy (${lang.toUpperCase()}) →</a>` : ""}
-                ${gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">Team B2B Copy →</a>` : ""}
+                ${gsUrl ? `<a class="btn btn-green" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()})</a>` : ""}
+                ${gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">${c.gsTeamBtn}</a>` : ""}
               </div>
             </div>
             <div class="dl-box">
-              <h3>OneNote Master Kit (Zero Scripts · Win Corp &amp; Mac Safe)</h3>
-              <p>ZERO .bat/.command/Python scripts! Insert-as-Printout PDF (15s setup) + 55 crisp 220-DPI PNG backgrounds.</p>
+              <h3>${c.onTitle}</h3>
+              <p>${c.onDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt" href="${dlUrl(onKey)}">↓ Download OneNote Kit (.zip)</a>
+                <a class="btn btn-cobalt" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>Microsoft Planner Advanced Kit (Power Automate)</h3>
-              <p>24-task CSV + Power Automate Flow JSON (note: MS Planner has no native CSV import button; requires M365 Power Automate permission).</p>
+              <h3>${c.mpTitle}</h3>
+              <p>${c.mpDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-outline btn-sm" href="${dlUrl('ms_planner_kit')}">↓ Download Advanced Kit (.zip)</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl('ms_planner_kit')}">${c.mpBtn}</a>
               </div>
             </div>
           </div>
@@ -596,23 +793,23 @@
       } else if (activePlat === "phone") {
         const isEs = lang === "es";
         panel.innerHTML = `
-          <p class="kicker">FILLABLE PHONE POCKET 9:16 + DUPLEX PRINTABLE (US LETTER &amp; ISO A4)</p>
+          <p class="kicker">PHONE POCKET 9:16 + DUPLEX PRINTABLE (US LETTER &amp; ISO A4)</p>
           <h2>${t.tabs.phone}</h2>
           <div class="grid2">
             <div class="dl-box">
-              <h3>Phone Pocket 9:16 (Fillable AcroForm · Light &amp; OLED)</h3>
-              <p>Both Light and Midnight OLED right here — includes AcroForm fillable text boxes for one-thumb typing on iPhone &amp; Android.</p>
+              <h3>${c.phTitle}</h3>
+              <p>${c.phDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-navy" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ Phone Midnight OLED (Fillable)</a>
-                <a class="btn btn-orange" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Phone Light Mode (Fillable)</a>
+                <a class="btn btn-navy" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ Midnight OLED (9:16)</a>
+                <a class="btn btn-orange" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Light Mode (9:16)</a>
               </div>
             </div>
             <div class="dl-box">
-              <h3>Duplex Binder Printable (Separate US Letter &amp; A4)</h3>
-              <p>Mirrored inner binding gutter (≥18 mm) for 2/3-hole ring binders + Page 2 Monthly Page-Range Index + Eco-Ink layout.</p>
+              <h3>${c.prTitle}</h3>
+              <p>${c.prDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ US Letter / Carta (Duplex)</a>
-                <a class="btn btn-outline" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (Duplex)</a>
+                <a class="btn btn-cobalt" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ US Letter / Carta (19mm)</a>
+                <a class="btn btn-outline" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (19mm)</a>
               </div>
             </div>
           </div>
@@ -620,22 +817,23 @@
         `;
       }
 
-      // Utility cards
+      // Utility cards (100% localized + native quickstart_${lang}!)
+      const qsKey = hasFile(`quickstart_${lang}`) ? `quickstart_${lang}` : "quickstart_en";
       document.getElementById("utilGrid").innerHTML = `
         <div class="dl-box">
-          <h3>AI Focus Coach ($0/mo · Free Gemini AI + Cloud Sync)</h3>
-          <p>Break any goal into 25-min blocks with real AI (no API key needed) and sync Daily Key 3 across Mac, iPad &amp; iPhone.</p>
+          <h3>${c.aiTitle}</h3>
+          <p>${c.aiDesc}</p>
           <div class="btn-row">
-            <a class="btn btn-orange btn-sm" href="ai-coach.html?lang=${lang}" target="_blank">Open AI Focus Coach →</a>
-            <a class="btn btn-outline btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">1-Tap Calendar Bridge →</a>
+            <a class="btn btn-orange btn-sm" href="ai-coach.html?lang=${lang}" target="_blank">${c.aiBtn}</a>
+            <a class="btn btn-outline btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">${c.calBtn}</a>
           </div>
         </div>
         <div class="dl-box">
-          <h3>Executive Rituals (.ics) + 60s QuickStart Guide</h3>
-          <p>Deterministic .ics calendar rituals (${lang.toUpperCase()}) + updated QuickStart PDF (all devices).</p>
+          <h3>${c.icsTitle}</h3>
+          <p>${c.icsDesc}</p>
           <div class="btn-row">
-            <a class="btn btn-navy btn-sm" href="${dlUrl('ics_' + lang)}">↓ Calendar Rituals (${lang.toUpperCase()} .ics)</a>
-            <a class="btn btn-outline btn-sm" href="${dlUrl(lang==='es'?'quickstart_es':'quickstart_en')}">↓ 60s QuickStart PDF</a>
+            <a class="btn btn-navy btn-sm" href="${dlUrl('ics_' + lang)}">${c.icsBtn} (${lang.toUpperCase()})</a>
+            <a class="btn btn-outline btn-sm" href="${dlUrl(qsKey)}">${c.qsBtn} (${lang.toUpperCase()})</a>
           </div>
         </div>
       `;
@@ -672,17 +870,20 @@
       }
     };
 
-    // Wire CFDI / Tax Invoice Modal
+    // Wire CFDI / Tax Invoice Modal (auto-prefills email, RFC/Tax ID & Company from Stripe!)
     const cfdiModal = document.getElementById("cfdiModal");
     document.getElementById("openCfdiBtn").onclick = () => {
       if (sessionState?.customer_email) document.getElementById("cEmail").value = sessionState.customer_email;
+      if (sessionState?.prefill_tax_id && !document.getElementById("cRfc").value) document.getElementById("cRfc").value = sessionState.prefill_tax_id;
+      if (sessionState?.prefill_company && !document.getElementById("cName").value) document.getElementById("cName").value = sessionState.prefill_company;
       cfdiModal.classList.add("open");
     };
     document.getElementById("closeCfdiBtn").onclick = () => cfdiModal.classList.remove("open");
     document.getElementById("cfdiForm").onsubmit = async (e) => {
       e.preventDefault();
+      const c = PORTAL_COPY[lang] || PORTAL_COPY.en;
       const st = document.getElementById("cfdiStatus");
-      st.style.color = "#426EAE"; st.textContent = "Enviando...";
+      st.style.color = "#426EAE"; st.textContent = c.cfdiSending;
       try {
         const r = await fetch(`${API}/api/v1/tbp/cfdi-request`, {
           method: "POST", headers: { "Content-Type": "application/json" },
@@ -700,11 +901,11 @@
         const j = await r.json();
         if (r.ok && j.ok) {
           st.style.color = "#059669";
-          st.textContent = `✓ Folio registrado: ${j.cfdi_folio}. Recibirás tu factura PDF+XML en ${j.eta}.`;
+          st.textContent = c.cfdiOk.replace("{f}", j.cfdi_folio).replace("{e}", j.eta);
         } else {
-          st.style.color = "#DC2626"; st.textContent = j.error || "Verifica los campos.";
+          st.style.color = "#DC2626"; st.textContent = j.error || "Check required fields.";
         }
-      } catch (_) { st.style.color = "#DC2626"; st.textContent = "Error de red. Escribe a soporte@thebestplanner.app"; }
+      } catch (_) { st.style.color = "#DC2626"; st.textContent = "Network error. Please email soporte@thebestplanner.app"; }
     };
 
     // Boot: verify Stripe session_id if present, else restore sessionStorage

@@ -15,6 +15,11 @@
     .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
     .sync-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
     .sync-btn.on { border-color: #10b981; color: #059669; }
+    .sync-bar { display: none; align-items: center; gap: 6px; margin: 8px 0 4px; padding: 7px 9px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); flex-wrap: wrap; }
+    .sync-bar.open { display: flex; }
+    .sync-bar input { flex: 1; min-width: 100px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+    .sync-bar button { border: 0; border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff; }
+    .sync-bar button.alt { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
     .goal-in { width: 100%; text-align: center; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; margin: 8px 0; outline: none; }
     .gauge { width: 220px; margin: 0 auto; position: relative; }
     .val { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 900; color: var(--ink); margin-top: -36px; }
@@ -30,6 +35,12 @@
     <div class="top-row">
       <div class="kicker" id="kickerLbl">QUARTERLY KEY OKR</div>
       <button class="sync-btn" id="syncBtn">Team Sync</button>
+    </div>
+    <div class="sync-bar" id="syncBar">
+      <input type="text" id="syncInput" placeholder="TBP-TEAM1" maxlength="32" />
+      <button type="button" id="syncSave">OK</button>
+      <button type="button" class="alt" id="syncGen">New</button>
+      <button type="button" class="alt" id="syncOff">Off</button>
     </div>
     <input class="goal-in" id="goalName" value="Q1 Goal · 2027 Strategic Growth" aria-label="OKR Name" />
     <div class="gauge">
@@ -59,11 +70,14 @@
     document.getElementById("kickerLbl").textContent = UI.k;
 
     const ARC = Math.PI * 90;
-    let syncCode = window.TBPCloudSync.getCode("okr");
-    const saved = JSON.parse(localStorage.getItem("tbp_okr_gauge") || "null") || { name: UI.def, pct: 68 };
+    const wid = (new URLSearchParams(location.search).get("id") || "default").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) || "default";
+    let syncCode = window.TBPCloudSync.getCode("okr_" + wid) || window.TBPCloudSync.getCode("okr");
+    const getStoreKey = () => "tbp_okr_gauge_" + wid + (syncCode ? "_" + syncCode : "");
+    const saved = JSON.parse(localStorage.getItem(getStoreKey()) || "null") || { name: UI.def, pct: 68 };
     const nameIn = document.getElementById("goalName"), slider = document.getElementById("slider"),
           valTxt = document.getElementById("valTxt"), fillArc = document.getElementById("fillArc"),
-          syncBtn = document.getElementById("syncBtn");
+          syncBtn = document.getElementById("syncBtn"), syncBar = document.getElementById("syncBar"),
+          syncInput = document.getElementById("syncInput");
     nameIn.value = saved.name; slider.value = saved.pct;
 
     let pushTimer = null;
@@ -72,51 +86,64 @@
       syncBtn.classList.toggle("on", !!syncCode);
     }
 
-    function drawOnly(name, pct) {
+    function drawOnly(name, pct, preserveNameFocus) {
       const p = Math.max(0, Math.min(100, Number(pct)));
-      nameIn.value = name; slider.value = p; valTxt.textContent = p + "%";
+      if (!preserveNameFocus || document.activeElement !== nameIn) nameIn.value = name;
+      slider.value = p; valTxt.textContent = p + "%";
       fillArc.style.strokeDashoffset = String(ARC * (1 - p / 100));
     }
 
     function saveLocalAndCloud() {
       const p = Math.max(0, Math.min(100, Number(slider.value)));
       const payload = { name: nameIn.value, pct: p };
-      drawOnly(payload.name, payload.pct);
-      localStorage.setItem("tbp_okr_gauge", JSON.stringify(payload));
+      drawOnly(payload.name, payload.pct, true);
+      localStorage.setItem(getStoreKey(), JSON.stringify(payload));
       if (syncCode) {
         clearTimeout(pushTimer);
-        pushTimer = setTimeout(() => window.TBPCloudSync.push("okr", syncCode, payload), 300);
+        pushTimer = setTimeout(() => window.TBPCloudSync.push("okr_" + wid, syncCode, payload), 300);
       }
     }
 
-    syncBtn.onclick = async () => {
-      const input = prompt(UI.p, syncCode || window.TBPCloudSync.genCode());
-      if (input === null) return;
-      syncCode = window.TBPCloudSync.setCode("okr", input);
+    async function applySyncCode(rawVal) {
+      syncCode = window.TBPCloudSync.setCode("okr_" + wid, rawVal || "");
       updateSyncBadge();
+      syncBar.classList.remove("open");
       if (syncCode) {
-        const remote = await window.TBPCloudSync.pull("okr", syncCode);
+        const remote = await window.TBPCloudSync.pull("okr_" + wid, syncCode);
         if (remote && typeof remote.pct === "number") {
-          localStorage.setItem("tbp_okr_gauge", JSON.stringify(remote));
-          drawOnly(remote.name, remote.pct);
+          localStorage.setItem(getStoreKey(), JSON.stringify(remote));
+          drawOnly(remote.name, remote.pct, false);
         } else {
-          await window.TBPCloudSync.push("okr", syncCode, { name: nameIn.value, pct: Number(slider.value) });
+          await window.TBPCloudSync.push("okr_" + wid, syncCode, { name: nameIn.value, pct: Number(slider.value) });
         }
       }
+    }
+
+    syncBtn.onclick = () => {
+      syncInput.value = syncCode || window.TBPCloudSync.genCode();
+      syncBar.classList.toggle("open");
+      if (syncBar.classList.contains("open")) syncInput.focus();
     };
+    document.getElementById("syncSave").onclick = () => applySyncCode(syncInput.value);
+    document.getElementById("syncGen").onclick = () => { syncInput.value = window.TBPCloudSync.genCode(); };
+    document.getElementById("syncOff").onclick = () => applySyncCode("");
+    syncInput.onkeydown = (e) => { if (e.key === "Enter") applySyncCode(syncInput.value); };
 
     nameIn.oninput = saveLocalAndCloud; slider.oninput = saveLocalAndCloud;
     document.getElementById("minus").onclick = () => { slider.value = Number(slider.value) - 5; saveLocalAndCloud(); };
     document.getElementById("plus").onclick = () => { slider.value = Number(slider.value) + 5; saveLocalAndCloud(); };
-    updateSyncBadge(); drawOnly(saved.name, saved.pct);
+    updateSyncBadge(); drawOnly(saved.name, saved.pct, false);
 
-    if (syncCode) {
-      const pullLive = () => window.TBPCloudSync.pull("okr", syncCode).then(r => {
-        if (r && typeof r.pct === "number") { localStorage.setItem("tbp_okr_gauge", JSON.stringify(r)); drawOnly(r.name, r.pct); }
+    function pullLive() {
+      if (!syncCode) return;
+      if (document.activeElement === nameIn || document.activeElement === slider) return;
+      window.TBPCloudSync.pull("okr_" + wid, syncCode).then(r => {
+        if (r && typeof r.pct === "number") { localStorage.setItem(getStoreKey(), JSON.stringify(r)); drawOnly(r.name, r.pct, true); }
       });
-      pullLive();
-      setInterval(pullLive, 20000);
     }
+    if (syncCode) pullLive();
+    setInterval(pullLive, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullLive(); });
   </script>
 </body>
 </html>
