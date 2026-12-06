@@ -1,7 +1,7 @@
 /* ==========================================================================
    TheBestPlanner 2027 — Technical-Commercial Brand Specialist Concierge
    Live Gemini Server-Side API (Railway) + Instant Deterministic Fallback
-   + Voluntary Lead Capture (Neon) + Direct WhatsApp Handoff (+52 442 181 2822)
+   + Voluntary Lead Capture (Neon) + Direct WhatsApp Handoff (+52 442 131 1937)
    ========================================================================== */
 (function () {
   "use strict";
@@ -85,7 +85,7 @@
       fab: "Questions? Brand Specialist",
       kicker: "BRAND LEAD · THEBESTPLANNER 2027",
       title: "Technical & Product Specialist",
-      sub: "Compatibility, 4.77 MB vector architecture, productivity science & plan guidance.",
+      sub: "Compatibility, ~5 MB vector architecture, productivity science & plan guidance.",
       welcome:
         "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027. Ask me anything about device compatibility (iPad, GoodNotes, Notion, reMarkable, Excel), the cognitive science behind the system, pricing, or 60-second setup. How can I help?",
       chips: [
@@ -243,8 +243,8 @@
         : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante a tu Portal Verificado de Descarga Directa (empezar.html) con enlaces directos CDN (cero login de Google Drive) y recuperación por correo en cualquier momento. Incluye stickers .collection para GoodNotes y ZIP de 84 PNGs transparentes para Notability, Samsung Notes y Penly, Google Sheets Make a Copy en 1 clic y OneNote 100% sin scripts.";
     }
     return isEn
-      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 486 vector pages in 4.77 MB with 7 styles (Light + Midnight OLED) for $14–$29 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
-      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 486 páginas vectoriales en 4.77 MB, 7 estilos (Claro + Midnight OLED) y pago único ($14–$29 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
+      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 486 vector pages in ~5 MB with 7 styles (Light + Midnight OLED) for $14–$29 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
+      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 486 páginas vectoriales en ~5 MB, 7 estilos (Claro + Midnight OLED) y pago único ($14–$29 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
   }
 
   function track(evName, params) {

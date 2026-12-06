@@ -387,7 +387,7 @@
         ipadDesc: "17,124 hyperlinks + 1-Tap Triple Calendar (Apple .ics, Google, Outlook Work M365 & Personal).",
         stkTitle: "84 Smart Tiles Stickers", stkDesc: "GoodNotes 1-tap .collection AND Universal Transparent PNG ZIP for Notability, Samsung Notes & Penly.",
         covTitle: "16 Luxury Covers & 5 iPad Icons", covDesc: "Interchangeable editorial covers (PDF) + HD HomeScreen shortcut icons.",
-        rmTitle: "reMarkable e-Ink Clean Edition", rmDesc: "720×960 portrait (ES/EN) · 960×720 4:3 landscape (DE/PT/FR/IT), 44pt left toolbar margin, 0 dead web links & 16,600+ internal jumps.",
+        rmTitle: "reMarkable e-Ink Clean Edition", rmDesc: "720×960 portrait (ES/EN) · 960×720 4:3 landscape (DE/PT/FR/IT), 44pt left toolbar margin, 0 dead web links & 14,500+ internal jumps.",
         rmBtn: "↓ Download reMarkable PDF", leftTitle: "Left-Handed Vertical Edition", leftDesc: "Left-aligned tabs for zero palm touches (Light + true vector Midnight OLED).",
         nZipTitle: "Notion OS Ultimate (Clean .ZIP Import)", nZipDesc: "100% zero scripts (macOS Gatekeeper safe). In Notion: Settings → Import → Markdown & CSV → upload .zip.",
         nBtn: "↓ Download Notion .ZIP", nTeamTitle: "B2B Team Edition + 5 Cloud-Synced Widgets", nTeamDesc: "Zero personal clutter, Owner columns included, plus 5 live widgets synced across devices & teams.",
@@ -755,7 +755,7 @@
           </div>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${handMode === "left" ? (isDark ? "Midnight OLED" : ({es:"Claro",en:"Light",de:"Hell",pt:"Claro",fr:"Clair",it:"Chiaro"}[lang]||"Light")) : curStyleObj.name} (${handMode === "left" ? t.leftHand + " · " + pdfLangBadge : "486p · ~5 MB"})</h3>
+              <h3>${handMode === "left" ? (isDark ? "Midnight OLED" : ({es:"Claro",en:"Light",de:"Hell",pt:"Claro",fr:"Clair",it:"Chiaro"}[lang]||"Light")) : curStyleObj.name} (${handMode === "left" ? t.leftHand.replace(/\s*\([^)]*\)/g, "") + " · " + pdfLangBadge : "486p · ~5 MB"})</h3>
               <p>${c.ipadDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${pdfLangBadge})</a>
@@ -974,11 +974,14 @@
       const cpEl = document.getElementById("cCp");
       const regEl = document.getElementById("cReg");
       cpEl.required = isMx;
+      const lblReg = document.getElementById("lblCReg");
       if (isMx) {
-        cpEl.pattern = "[0-9]{5}"; cpEl.maxLength = 5; cpEl.title = "Ingresa 5 dígitos (ej. 37000)";
+        cpEl.pattern = "[0-9]{5}"; cpEl.maxLength = 5; cpEl.title = "Ingresa 5 dígitos (ej. 37000)"; cpEl.placeholder = "76000";
+        if (lblReg && lang === "es") lblReg.textContent = "Régimen Fiscal (SAT)";
         if (regEl && regEl.value === "INTL") regEl.value = "601";
       } else {
-        cpEl.removeAttribute("pattern"); cpEl.removeAttribute("title"); cpEl.maxLength = 16;
+        cpEl.removeAttribute("pattern"); cpEl.removeAttribute("title"); cpEl.maxLength = 16; cpEl.placeholder = "Postal / ZIP";
+        if (lblReg && lang === "es") lblReg.textContent = "Régimen / Tipo Fiscal (INTL)";
         if (regEl && /^\d{3}$/.test(regEl.value.trim())) regEl.value = "INTL";
       }
       if (!isMx && document.getElementById("cUse")) document.getElementById("cUse").value = "INTL";
