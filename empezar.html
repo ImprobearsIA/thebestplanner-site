@@ -176,7 +176,7 @@
     </div>
   </div>
 
-  <script src="concierge.js?v=4" defer></script>
+  <script src="concierge.js?v=7" defer></script>
   <script>
     const API = "https://thebestbrand-api-studio-production.up.railway.app";
     const SUPPORTED_LANGS = ["es", "en", "de", "pt", "fr", "it"];
@@ -575,6 +575,8 @@
       document.getElementById("bonusKicker").textContent = t.bonusKicker;
       document.getElementById("bonusDesc").textContent = t.bonusDesc;
       document.getElementById("utilKicker").textContent = t.utilKicker;
+      const brandEl = document.querySelector(".brand");
+      if (brandEl) brandEl.href = "index.html?lang=" + lang;
       // Localize CFDI / Tax Invoice Modal labels & smart country defaults
       document.getElementById("cfdiModalTitle").textContent = c.cfdiT;
       document.getElementById("cfdiModalSub").textContent = c.cfdiS;
@@ -587,7 +589,9 @@
       document.getElementById("cfdiSubmitBtn").textContent = c.cfdiBtn;
       const defCountry = { es: "MX", en: "US", de: "DE", pt: "BR", fr: "FR", it: "IT" }[lang] || "US";
       document.getElementById("cCountry").value = defCountry;
-      document.getElementById("cReg").value = lang === "es" ? "601" : "INTL";
+      const cRegEl = document.getElementById("cReg");
+      cRegEl.value = lang === "es" ? "601" : "INTL";
+      cRegEl.placeholder = lang === "es" ? "601 / 612 / 626" : "INTL / VAT";
       const cUse = document.getElementById("cUse");
       const cRfc = document.getElementById("cRfc");
       const cCp = document.getElementById("cCp");
@@ -598,7 +602,14 @@
         cCp.placeholder = "76000";
         cCp.required = true;
       } else {
-        cUse.innerHTML = '<option value="INTL">Commercial / VAT Tax Invoice (PDF)</option>';
+        const intlOptLbl = {
+          en: "Commercial / VAT Tax Invoice (PDF)",
+          de: "Handels- / USt-Rechnung (PDF)",
+          pt: "Fatura Comercial / Recibo Fiscal (PDF)",
+          fr: "Facture Commerciale / TVA (PDF)",
+          it: "Fattura Commerciale / P.IVA (PDF)"
+        }[lang] || "Commercial / VAT Tax Invoice (PDF)";
+        cUse.innerHTML = `<option value="INTL">${intlOptLbl}</option>`;
         cUse.value = "INTL";
         cRfc.placeholder = { en: "EIN / VAT / Tax ID", de: "DE123456789 (USt-IdNr.)", pt: "CNPJ / CPF", fr: "FR12345678901 (TVA)", it: "IT12345678901 (P.IVA)" }[lang] || "Tax ID / VAT";
         cCp.placeholder = { en: "10001", de: "80331", pt: "01310-100", fr: "75001", it: "20121" }[lang] || "Postal Code";
@@ -639,30 +650,32 @@
         bonusBar.classList.remove("show");
       }
 
-      // Corporate B2B Teams Kit Bar (highlighted at top for $99 Teams licenses!)
+      // Corporate B2B Teams Kit Bar (highlighted at top for $99 Teams licenses — private unique team sync code per order folio!)
       const teamBar = document.getElementById("teamKitBar");
       if (sessionState.is_team) {
         const gs = sessionState.gsheets_copy_urls || {};
         const tXl = lang === "es" ? "excel_team_es" : "excel_team_en";
         const tNt = lang === "es" ? "notion_team_es" : "notion_team_en";
         const tGs = gs[lang === "es" ? "team_es" : "team_en"] || "";
-        const tHead = {
-          es: ["KIT CORPORATIVO EQUIPOS B2B (10 LÍDERES)", "Descarga directa de tus herramientas corporativas sin pestañas personales + factura Stripe PDF y CFDI 4.0:"],
-          en: ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks (zero personal clutter) + Stripe Tax Invoice:"],
-          de: ["B2B TEAM-KIT (10 FÜHRUNGSKRÄFTE)", "Direkter Zugriff auf alle Firmen-Vorlagen (ohne Privat-Tabs) + Rechnung:"],
-          pt: ["KIT CORPORATIVO EQUIPES B2B (10 LÍDERES)", "Acesso direto às planilhas corporativas (sem abas pessoais) + Fatura:"],
-          fr: ["KIT ÉQUIPES B2B (10 LEADERS)", "Accès direct à vos outils d'équipe sans onglets personnels + Facture TVA :"],
-          it: ["KIT AZIENDALE TEAM B2B (10 LEADER)", "Accesso diretto ai file corporate senza schede personali + Fattura P.IVA:"]
-        }[lang] || ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks:"];
+        const folioClean = String(sessionState.order_folio || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+        const privateSync = "TEAM-" + (folioClean.slice(-8) || Math.random().toString(36).slice(2, 8).toUpperCase());
+        const tCopy = {
+          es: ["KIT CORPORATIVO EQUIPOS B2B (10 LÍDERES)", "Descarga directa de tus herramientas corporativas sin pestañas personales + código privado Cloud Sync para tu empresa:", "↓ Excel PMO Equipos B2B (ES)", "Google Sheets Equipos 1-Clic →", "↓ Notion Equipos B2B (.zip)", "Widgets OKR de Equipo (Privado) →"],
+          en: ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks (zero personal clutter) + private Cloud Sync code for your company:", "↓ Excel PMO Team B2B (EN)", "Google Sheets Team 1-Click →", "↓ Notion Team B2B (.zip)", "Private Team OKR Widgets →"],
+          de: ["B2B TEAM-KIT (10 FÜHRUNGSKRÄFTE)", "Direkter Zugriff auf alle Firmen-Vorlagen (ohne Privat-Tabs) + privater Team Cloud-Sync-Code:", "↓ Excel PMO Team B2B (EN)", "Google Sheets Team 1-Klick →", "↓ Notion Team B2B (.zip · EN)", "Private Team OKR-Widgets →"],
+          pt: ["KIT CORPORATIVO EQUIPES B2B (10 LÍDERES)", "Acesso direto às planilhas corporativas (sem abas pessoais) + código privado Cloud Sync da equipe:", "↓ Excel PMO Equipes B2B (EN)", "Google Sheets Equipes 1-Clique →", "↓ Notion Equipes B2B (.zip · EN)", "Widgets OKR da Equipe (Privado) →"],
+          fr: ["KIT ÉQUIPES B2B (10 LEADERS)", "Accès direct à vos outils d'équipe sans onglets personnels + code privé Cloud Sync pour votre entreprise :", "↓ Excel PMO Équipes B2B (EN)", "Google Sheets Équipes 1-Clic →", "↓ Notion Équipes B2B (.zip · EN)", "Widgets OKR d'Équipe (Privé) →"],
+          it: ["KIT AZIENDALE TEAM B2B (10 LEADER)", "Accesso diretto ai file corporate senza schede personali + codice privato Cloud Sync per la tua azienda:", "↓ Excel PMO Team B2B (EN)", "Google Sheets Team 1-Clic →", "↓ Notion Team B2B (.zip · EN)", "Widget OKR Team (Privato) →"]
+        }[lang] || ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks:", "↓ Excel PMO Team B2B (EN)", "Google Sheets Team 1-Click →", "↓ Notion Team B2B (.zip)", "Private Team OKR Widgets →"];
         teamBar.classList.remove("hidden");
         teamBar.innerHTML = `
-          <p class="kicker" style="color:#1E40AF;">${tHead[0]}</p>
-          <p style="margin:0 0 12px;font-size:13.5px;color:#1E3A8A;font-weight:600;">${tHead[1]}</p>
+          <p class="kicker" style="color:#1E40AF;">${tCopy[0]}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:#1E3A8A;font-weight:600;">${tCopy[1]}</p>
           <div class="btn-row">
-            <a class="btn btn-navy btn-sm" href="${dlUrl(tXl)}">↓ Excel PMO Team B2B (${lang==='es'?'ES':'EN'})</a>
-            ${tGs ? `<a class="btn btn-green btn-sm" href="${tGs}" target="_blank" rel="noopener">Google Sheets Team 1-Click →</a>` : ""}
-            <a class="btn btn-cobalt btn-sm" href="${dlUrl(tNt)}">↓ Notion Team B2B (.zip)</a>
-            <a class="btn btn-outline btn-sm" href="widgets/index.html?theme=cobalt&lang=${lang}&sync=TBP-TEAM1&id=sales" target="_blank">Team OKR Widgets Studio →</a>
+            <a class="btn btn-navy btn-sm" href="${dlUrl(tXl)}">${tCopy[2]}</a>
+            ${tGs ? `<a class="btn btn-green btn-sm" href="${tGs}" target="_blank" rel="noopener">${tCopy[3]}</a>` : ""}
+            <a class="btn btn-cobalt btn-sm" href="${dlUrl(tNt)}">${tCopy[4]}</a>
+            <a class="btn btn-outline btn-sm" href="widgets/index.html?theme=cobalt&lang=${lang}&sync=${encodeURIComponent(privateSync)}&id=team" target="_blank">${tCopy[5]}</a>
           </div>
         `;
       } else {
@@ -783,8 +796,8 @@
               <h3>${c.nTeamTitle}</h3>
               <p>${c.nTeamDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">↓ Notion B2B Team (.zip)</a>
-                <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">↓ 330 HD Icons/Covers</a>
+                <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">${{ es: "↓ Notion Equipos B2B (.zip)", en: "↓ Notion B2B Team (.zip)", de: "↓ Notion B2B Team (.zip · EN)", pt: "↓ Notion Equipes B2B (.zip · EN)", fr: "↓ Notion Équipes B2B (.zip · EN)", it: "↓ Notion Team B2B (.zip · EN)" }[lang] || "↓ Notion B2B Team (.zip)"}</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">${{ es: "↓ 330 Íconos/Portadas HD", en: "↓ 330 HD Icons/Covers", de: "↓ 330 HD-Icons & Cover", pt: "↓ 330 Ícones/Capas HD", fr: "↓ 330 Icônes/Couvertures HD", it: "↓ 330 Icone/Copertine HD" }[lang] || "↓ 330 HD Icons/Covers"}</a>
                 <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}" target="_blank">${c.nStudio}</a>
               </div>
             </div>
@@ -898,7 +911,7 @@
       const email = document.getElementById("recoverEmail").value.trim();
       const msg = document.getElementById("recoverMsg");
       msg.style.color = "#426EAE";
-      msg.textContent = lang === "es" ? "Verificando en Stripe..." : "Verifying with Stripe...";
+      msg.textContent = { es: "Verificando en Stripe...", en: "Verifying with Stripe...", de: "Überprüfe Bestellung bei Stripe...", pt: "Verificando no Stripe...", fr: "Vérification auprès de Stripe...", it: "Verifica ordine su Stripe..." }[lang] || "Verifying with Stripe...";
       try {
         const r = await fetch(`${API}/api/v1/tbp/recover-access`, {
           method: "POST", headers: { "Content-Type": "application/json" },

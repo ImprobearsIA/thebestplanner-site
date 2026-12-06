@@ -25,6 +25,8 @@
 
   function getUiLang() {
     try {
+      const sel = document.getElementById("langSel");
+      if (sel && sel.value) return sel.value.slice(0, 2).toLowerCase();
       const activeBtn = document.querySelector(".lang-btn.active");
       if (activeBtn && activeBtn.dataset.lang) return activeBtn.dataset.lang.toLowerCase();
       const htmlLang = (document.documentElement.lang || "es").slice(0, 2).toLowerCase();
@@ -222,8 +224,8 @@
     const isEn = l !== "es";
     if (/notion|widget|database|base|plantilla|template/.test(m)) {
       return isEn
-        ? "Notion OS Ultimate is included in Single ($14), Pack of 3 ($24), and All-In Suite ($29). Import the .zip directly on Notion's free plan (Settings -> Import -> Markdown & CSV, do not unzip) for 5 hubs, 18 relational databases, Formulas 2.0, and 5 live widgets. You can test the live simulator at thebestplanner.app/notion-preview.html."
-        : "Notion OS Ultimate viene incluido desde Individual ($14 USD), Pack de 3 ($24 USD) o Todo Incluido ($29 USD). Se importa en 1 clic en el plan gratuito de Notion (Configuración -> Importar -> Markdown & CSV, subiendo el .zip sin descomprimir) con 5 Hubs, 18 bases relacionales y 5 widgets en vivo. Puedes probar el simulador en thebestplanner.app/notion-preview.html.";
+        ? "Notion OS Ultimate is included in Single ($14), Pack of 3 ($24), and All-In Suite ($29). Import the .zip directly on Notion's free plan (Settings -> Import -> Markdown & CSV, do not unzip) for 8 clean relational tables in 6 languages (+ 18-database 1-click Spanish template) and 5 live widgets. You can test the live simulator at thebestplanner.app/notion-preview.html."
+        : "Notion OS Ultimate viene incluido desde Individual ($14 USD), Pack de 3 ($24 USD) o Todo Incluido ($29 USD). Incluye plantilla oficial 1-clic en español (18 bases relacionales) y paquetes .zip en 6 idiomas (8 tablas ejecutivas listas para importar en Configuración -> Importar -> Markdown & CSV sin descomprimir) + 5 widgets en vivo. Prueba el simulador en thebestplanner.app/notion-preview.html.";
     }
     if (/teor|metodolog|cienc|science|method|gtd|okr|deep work|cognit|adhd|tdah|fundament/.test(m)) {
       return isEn
@@ -270,8 +272,58 @@
 
   window.TBP_CAPTURE_LEAD = sendLeadBeacon;
 
+  function injectConciergeCss() {
+    if (document.getElementById("tbpConciergeCss")) return;
+    const st = document.createElement("style");
+    st.id = "tbpConciergeCss";
+    st.textContent = `
+      .tbp-concierge-root{position:fixed;right:18px;bottom:18px;z-index:950;font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif)}
+      .tbp-concierge-fab{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:#0d2540;color:#fff;font-family:inherit;font-size:.82rem;font-weight:700;letter-spacing:-.01em;box-shadow:0 14px 34px rgba(13,37,64,.32);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+      .tbp-concierge-fab:hover{transform:translateY(-2px);background:#14365c;box-shadow:0 18px 40px rgba(13,37,64,.4)}
+      .tbp-concierge-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);flex-shrink:0}
+      .tbp-concierge-drawer{position:fixed;right:18px;bottom:70px;width:min(390px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 96px));background:#fff;border:1px solid #cbd5e1;border-radius:20px;box-shadow:0 28px 70px rgba(13,37,64,.28);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+      .tbp-concierge-drawer.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+      .tbp-concierge-head{background:linear-gradient(135deg,#0d2540 0%,#173a63 100%);color:#fff;padding:15px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .tbp-concierge-kicker{font-family:var(--font-mono,monospace);font-size:.64rem;font-weight:700;letter-spacing:.08em;color:#ff9a3d}
+      .tbp-concierge-title{font-family:var(--font-display,inherit);font-size:1rem;font-weight:800;margin-top:2px}
+      .tbp-concierge-sub{font-size:.74rem;color:#cbd5e1;margin-top:3px;line-height:1.35}
+      .tbp-concierge-close{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;width:28px;height:28px;border-radius:8px;font-size:.82rem;cursor:pointer;flex-shrink:0}
+      .tbp-concierge-close:hover{background:rgba(255,255,255,.18)}
+      .tbp-concierge-messages{flex:1 1 auto;overflow-y:auto;padding:13px 14px;display:flex;flex-direction:column;gap:10px;background:#f8fafc}
+      .tbp-c-msg{max-width:90%;padding:10px 12px;border-radius:13px;font-size:.82rem;line-height:1.5;white-space:pre-wrap}
+      .tbp-c-bot{align-self:flex-start;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+      .tbp-c-user{align-self:flex-end;background:#0d2540;color:#fff;border-bottom-right-radius:4px}
+      .tbp-c-temp{opacity:.72;font-style:italic}
+      .tbp-concierge-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 4px;background:#f8fafc;border-top:1px solid #eef2f6}
+      .tbp-c-chip{padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0d2540;font-family:inherit;font-size:.72rem;font-weight:600;cursor:pointer;text-align:left}
+      .tbp-c-chip:hover{border-color:#c25300;background:#fff7ed}
+      .tbp-concierge-form{display:flex;gap:7px;padding:10px 12px;background:#fff;border-top:1px solid #e2e8f0}
+      .tbp-concierge-input{flex:1 1 auto;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:.82rem;color:#0f172a;outline:none}
+      .tbp-concierge-input:focus{border-color:#0d2540}
+      .tbp-concierge-send{padding:9px 13px;border-radius:10px;border:none;background:#c25300;color:#fff;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;flex-shrink:0}
+      .tbp-concierge-send:hover{background:#a84600}
+      .tbp-concierge-send:disabled{opacity:.55;cursor:default}
+      .tbp-concierge-followup{padding:6px 12px 8px;background:#fff;border-top:1px solid #f1f5f9}
+      .tbp-concierge-lead-toggle{border:none;background:transparent;padding:0;font-family:inherit;font-size:.72rem;font-weight:700;color:#475569;text-decoration:underline;cursor:pointer}
+      .tbp-concierge-lead-box{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px}
+      .tbp-concierge-lead-input{flex:1 1 160px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;font-size:.76rem}
+      .tbp-concierge-lead-btn{padding:7px 10px;border-radius:8px;border:none;background:#0d2540;color:#fff;font-family:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+      .tbp-concierge-lead-msg{width:100%;font-size:.72rem;font-weight:600}
+      .tbp-concierge-lead-msg.ok{color:#15803d}
+      .tbp-concierge-lead-msg.err{color:#b91c1c}
+      .tbp-concierge-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#f8fafc;border-top:1px solid #e2e8f0}
+      .tbp-concierge-wa{font-size:.75rem;font-weight:700;color:#15803d;text-decoration:none;padding:5px 10px;border-radius:8px;background:#f0fdf4;border:1px solid #86efac}
+      .tbp-concierge-wa:hover{background:#dcfce7}
+      .tbp-concierge-plans{font-family:inherit;font-size:.75rem;font-weight:700;color:#0d2540;background:#fff;border:1px solid #cbd5e1;padding:5px 10px;border-radius:8px;cursor:pointer}
+      .tbp-concierge-plans:hover{border-color:#0d2540}
+      @media(max-width:520px){.tbp-concierge-root{right:12px;bottom:12px}.tbp-concierge-drawer{right:12px;bottom:64px;width:calc(100vw - 24px);max-height:calc(100vh - 84px)}}
+    `;
+    document.head.appendChild(st);
+  }
+
   function mountConcierge() {
     if (document.getElementById("tbpConciergeRoot")) return;
+    injectConciergeCss();
 
     const root = document.createElement("div");
     root.id = "tbpConciergeRoot";
@@ -526,10 +578,14 @@
       }
     };
 
-    // React when visitor switches site language
+    // React when visitor switches site language (buttons OR #langSel dropdown)
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => setTimeout(syncCopy, 60));
     });
+    const langSel = document.getElementById("langSel");
+    if (langSel) {
+      langSel.addEventListener("change", () => setTimeout(syncCopy, 60));
+    }
 
     syncCopy();
   }

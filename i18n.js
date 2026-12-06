@@ -370,7 +370,7 @@ window.TBP_I18N = {
     "t2_btn": "Build My Pack of 3 — $24",
     "t3_k": "BEST VALUE · FREE 2028 GIFT",
     "t3_n": "All-In 2027 + FREE 2028 Gift",
-    "t3_s": "Just $5 more than Pack of 3 · 2 full years + all 5 platforms",
+    "t3_s": "Just $5 more than Pack of 3 · 2027 + 2028 Bonus + Lifetime Undated + all 5 platforms",
     "t3_i1": "FREE BONUS INCLUDED: 2028 Executive Leap-Year Calendar & OKRs (in your language) + Lifetime Undated Planner (Light & Midnight OLED)",
     "t3_i2": "ALL 5 PLATFORMS: iPad/Tablets + Notion OS (Zero-Script) + Excel/Google Sheets 1-Click/OneNote + reMarkable Vertical/Left-Handed + Fillable Phone/19mm Duplex Print",
     "t3_i3": "All 6 native languages (EN, ES, DE, PT, FR, IT) · Light & Midnight OLED + 16 Covers (7 styles in ES) + 84 Stickers per language",

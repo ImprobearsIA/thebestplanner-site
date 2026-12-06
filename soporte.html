@@ -70,7 +70,7 @@
     </section>
   </main>
 
-  <script src="concierge.js?v=4" defer></script>
+  <script src="concierge.js?v=7" defer></script>
   <script>
     const COPY = {
       es: {
@@ -102,7 +102,7 @@
         faqs: [
           ["How do I receive my files after Stripe checkout?", "Right after paying via Card, Apple Pay, or Google Pay, Stripe verifies your order and unlocks direct CDN downloads in empezar.html. Lost the tab? Enter your purchase email on empezar.html to restore instant access anytime."],
           ["How do hyperlinks & stickers work in GoodNotes, Notability, Samsung Notes & Penly?", "GoodNotes: tap the crossed-out Pencil (Read-Only). Notability: use the Hand tool. Samsung Notes: tap the Book icon (Reading Mode). Penly: switch to Link mode. Every language includes BOTH GoodNotes .collection AND 84 Transparent PNG ZIPs (Light + Midnight OLED) for Notability, Samsung Notes & Penly."],
-          ["How do I install Notion OS Ultimate (18 relational databases) & Cloud Sync Widgets?", "Zero Mac/Windows scripts! Use our clean Notion 1-Click Import .zip in all 6 languages (Settings -> Import -> Markdown & CSV -> upload the .zip without unzipping) plus 5 live widgets with optional cross-device & team Cloud Sync. Note: Notion Free is unlimited for solo use ($0/mo); shared multi-editor Teamspaces require Notion Plus, or use our included Team Excel / Google Sheets PMO + 10 solo Notion workspaces at $0/mo."],
+          ["How do I install Notion OS Ultimate & Cloud Sync Widgets?", "Zero Mac/Windows scripts! Includes 8 clean relational tables ready to import via .zip in all 6 languages (Settings -> Import -> Markdown & CSV -> upload the .zip without unzipping) + 1-click 18-database official Spanish template + 5 live widgets with optional cross-device & team Cloud Sync. Note: Notion Free is unlimited for solo use ($0/mo); shared multi-editor Teamspaces require Notion Plus, or use our included Team Excel / Google Sheets PMO + 10 solo Notion workspaces at $0/mo."],
           ["Is the OneNote Kit safe for locked corporate Windows laptops & OneNote for Mac?", "100% safe — zero .bat, .command, or Python scripts! Includes an Insert-as-Printout PDF (15-second setup on Windows Corp, Mac, iPad & Web) plus 14 crisp HD PNG page backgrounds (1901×1344) rendered natively in each language."],
           ["How do I request a Corporate Tax Invoice / VAT / CFDI 4.0?", "Click 'Request Invoice / CFDI 4.0' directly inside your Download Portal (empezar.html) or email soporte@thebestplanner.app with your Stripe folio and tax details (<12h turnaround)."]
         ]
@@ -174,6 +174,8 @@
     function render() {
       const c = COPY[lang] || COPY.en;
       document.documentElement.lang = lang;
+      const brandLink = document.querySelector(".brand");
+      if (brandLink) brandLink.href = "index.html?lang=" + lang;
       document.getElementById("backHome").textContent = c.back;
       document.getElementById("backHome").href = "index.html?lang=" + lang;
       document.getElementById("kicker").textContent = c.kicker;
@@ -182,7 +184,17 @@
       document.getElementById("portalBtn").textContent = c.portal;
       document.getElementById("portalBtn").href = "empezar.html?lang=" + lang;
       document.getElementById("emailBtn").textContent = c.email;
-      document.getElementById("waBtn").textContent = c.wa;
+      const waEl = document.getElementById("waBtn");
+      waEl.textContent = c.wa;
+      const waTexts = {
+        es: "Hola, necesito ayuda con TheBestPlanner 2027.",
+        en: "Hi, I need support with TheBestPlanner 2027.",
+        de: "Hallo, ich brauche Hilfe zu TheBestPlanner 2027.",
+        pt: "Olá, preciso de ajuda com o TheBestPlanner 2027.",
+        fr: "Bonjour, j'ai besoin d'aide avec TheBestPlanner 2027.",
+        it: "Ciao, ho bisogno di supporto per TheBestPlanner 2027."
+      };
+      waEl.href = "https://wa.me/524421311937?text=" + encodeURIComponent(waTexts[lang] || waTexts.en);
       document.getElementById("faqTitle").textContent = c.faqTitle;
       document.getElementById("faqList").innerHTML = c.faqs.map(([qTxt, aTxt], i) => `
         <details ${i === 0 ? "open" : ""}>

@@ -97,7 +97,7 @@
       es: { cobalt: "Cobalt Ejecutivo", midnight: "Midnight OLED", blush: "Rosa Pastel", beige: "Beige & Latte", rainbow: "Clásico Multicolor", paper: "Papel & Salvia", moleskine: "Moleskine Clásico" },
       en: { cobalt: "Executive Cobalt", midnight: "Midnight OLED", blush: "Blush Pastel", beige: "Aesthetic Beige", rainbow: "Classic Multicolor", paper: "Cotton Paper & Sage", moleskine: "Classic Moleskine" },
       de: { cobalt: "Executive Kobalt", midnight: "Midnight OLED", blush: "Pastellrosa", beige: "Aesthetic Beige", rainbow: "Klassisch Mehrfarbig", paper: "Baumwollpapier & Salbei", moleskine: "Klassisch Moleskine" },
-      pt: { cobalt: "Cobalto Executivo", midnight: "Midnight OLED", blush: "Rosa Pastel", beige: "Beige & Latte", rainbow: "Clássico Multicor", paper: "Papel & Sálvia", moleskine: "Moleskine Clássico" },
+      pt: { cobalt: "Cobalto Executivo", midnight: "Midnight OLED", blush: "Rosa Pastel", beige: "Bege & Latte", rainbow: "Clássico Multicor", paper: "Papel & Sálvia", moleskine: "Moleskine Clássico" },
       fr: { cobalt: "Cobalt Exécutif", midnight: "Midnight OLED", blush: "Rose Pastel", beige: "Beige & Latte", rainbow: "Classique Multicolore", paper: "Papier & Sauge", moleskine: "Moleskine Classique" },
       it: { cobalt: "Cobalto Esecutivo", midnight: "Midnight OLED", blush: "Rosa Pastello", beige: "Beige & Latte", rainbow: "Classico Multicolore", paper: "Carta & Salvia", moleskine: "Moleskine Classico" }
     };
@@ -106,15 +106,15 @@
       es: {
         h: 'Personaliza tu Notion.<br /><em>Pega en 1 clic con /embed.</em>',
         sub: "Elige tu estilo, idioma y (opcional) un Código Cloud Sync para sincronizar tu Daily Key 3, Pomodoro y OKRs en vivo entre Mac, iPhone, iPad o todo tu equipo — $0/mes.",
-        copy: "Copiar link /embed", copied: "Copiado", syncPh: "Cloud Sync ID (ej. TBP-TEAM1)",
-        how: '<strong>Cómo pegarlos en Notion (5 segundos):</strong> Haz clic en <strong>Copiar link /embed</strong> → en tu página de Notion escribe <code>/embed</code> → pega el enlace y presiona Enter. Si agregas un <strong>Cloud Sync ID</strong> arriba, el enlace incluye sincronización multi-dispositivo y multi-equipo automática.',
+        copy: "Copiar link /embed", copied: "Copiado", syncPh: "Cloud Sync ID (ej. TBP-TEAM1)", widPh: "ID OKR (ej. ventas)", widTitle: "ID opcional para varios velocímetros OKR independientes en la misma página",
+        how: '<strong>Cómo pegarlos en Notion (5 segundos):</strong> Haz clic en <strong>Copiar link /embed</strong> → en tu página de Notion escribe <code>/embed</code> → pega el enlace y presiona Enter. Si agregas un <strong>Cloud Sync ID</strong> arriba, se sincroniza en vivo entre dispositivos o equipo; usa <strong>ID OKR</strong> para poner varios velocímetros separados en la misma página.',
         w: ["01 · Reloj Ejecutivo + Frase Diaria", "02 · Progreso Real (Año · Q · Mes · Semana)", "03 · Daily Key 3 + Hidratación + Energía (Cloud Sync)", "04 · Pomodoro Deep Work Persistente (Cloud Sync)", "05 · Velocímetro OKRs Q1–Q4 (Team Cloud Sync)"]
       },
       en: {
         h: 'Customize your Notion.<br /><em>Paste in 1 click via /embed.</em>',
         sub: "Pick your editorial style, language, and optional Cloud Sync Code to keep Daily Key 3, Pomodoro & OKR Gauge synced live across Mac, iPhone, iPad, or your entire team — $0/mo.",
-        copy: "Copy /embed link", copied: "Copied", syncPh: "Cloud Sync ID (e.g. TBP-TEAM1)",
-        how: '<strong>How to embed in Notion (5 seconds):</strong> Click <strong>Copy /embed link</strong> → type <code>/embed</code> on any Notion page → paste the URL and press Enter. Add a <strong>Cloud Sync ID</strong> above to auto-sync across devices & teammates.',
+        copy: "Copy /embed link", copied: "Copied", syncPh: "Cloud Sync ID (e.g. TBP-TEAM1)", widPh: "OKR ID (e.g. sales)", widTitle: "Optional ID to embed multiple independent OKR Gauges on the same page",
+        how: '<strong>How to embed in Notion (5 seconds):</strong> Click <strong>Copy /embed link</strong> → type <code>/embed</code> on any Notion page → paste the URL and press Enter. Add a <strong>Cloud Sync ID</strong> above to auto-sync across devices & teammates, and use <strong>OKR ID</strong> to embed multiple separate OKR Gauges on one page.',
         w: ["01 · Executive Clock + Daily Quote", "02 · Real-Time Progress (Year · Q · Month · Week)", "03 · Daily Key 3 + Hydration + Energy (Cloud Sync)", "04 · Persistent Deep Work Pomodoro (Cloud Sync)", "05 · Quarterly OKR Gauge (Team Cloud Sync)"]
       },
       de: {
@@ -158,12 +158,15 @@
     function renderAll() {
       window.applyTBPTheme(activeTheme);
       document.getElementById("backLink").href = `../empezar.html?lang=${activeLang}`;
+      const brandL = document.querySelector(".brand");
+      if (brandL) brandL.href = `../index.html?lang=${activeLang}`;
       const L = LUI[activeLang] || LUI.en;
       document.getElementById("headline").innerHTML = L.h;
       document.getElementById("sub").textContent = L.sub;
       document.getElementById("howBox").innerHTML = L.how;
       syncIn.placeholder = L.syncPh;
       widIn.placeholder = L.widPh || (activeLang === "es" ? "ID OKR (ej. ventas)" : "OKR ID (e.g. sales)");
+      if (L.widTitle) widIn.title = L.widTitle;
       const tNames = THEME_LABELS[activeLang] || THEME_LABELS.en;
 
       const pills = document.getElementById("themePills");

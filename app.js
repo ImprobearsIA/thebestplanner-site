@@ -222,7 +222,9 @@ function setActiveEdition(edKey, pageIdx = 0) {
   currentEdition = edKey;
   currentPageIdx = pageIdx;
   document.querySelectorAll(".edition-pill").forEach((p) => {
-    p.classList.toggle("active", p.dataset.edition === edKey);
+    const isAct = p.dataset.edition === edKey;
+    p.classList.toggle("active", isAct);
+    p.setAttribute("aria-selected", isAct ? "true" : "false");
   });
 }
 
@@ -255,15 +257,26 @@ function applyLang(lang, syncInspector = true) {
   const specBtn = document.getElementById("specialistBannerBtn");
   if (specBtn) specBtn.textContent = u6.sb;
   const specWa = document.getElementById("specialistBannerWa");
-  if (specWa) specWa.textContent = u6.sw;
-  // Pass ?lang= cleanly across all internal navigation & footer links
-  document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"]').forEach((a) => {
-    const base = (a.getAttribute("href") || "").split("?")[0];
-    if (base && !base.startsWith("http") && !base.startsWith("#")) a.setAttribute("href", `${base}?lang=${lang}`);
-  });
+  if (specWa) {
+    specWa.textContent = u6.sw;
+    const waPre = {
+      es: "Hola, estoy en thebestplanner.app y tengo una duda antes de comprar TheBestPlanner 2027.",
+      en: "Hi, I'm on thebestplanner.app and have a quick question before buying TheBestPlanner 2027.",
+      de: "Hallo, ich bin auf thebestplanner.app und habe eine Frage vor dem Kauf von TheBestPlanner 2027.",
+      pt: "Olá, estou em thebestplanner.app e tenho uma dúvida antes de comprar o TheBestPlanner 2027.",
+      fr: "Bonjour, je suis sur thebestplanner.app et j'ai une question avant d'acheter TheBestPlanner 2027.",
+      it: "Ciao, sono su thebestplanner.app e ho una domanda prima di acquistare TheBestPlanner 2027."
+    };
+    specWa.href = "https://wa.me/524421311937?text=" + encodeURIComponent(waPre[lang] || waPre.en);
+  }
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
+  });
+  // Pass ?lang= cleanly across ALL internal navigation, cards & footer links (runs AFTER data-i18n-html!)
+  document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"], a[href^="notion-preview.html"], a[href^="soporte.html"], a[href^="empezar.html"]').forEach((a) => {
+    const base = (a.getAttribute("href") || "").split("?")[0];
+    if (base && !base.startsWith("http") && !base.startsWith("#")) a.setAttribute("href", `${base}?lang=${lang}`);
   });
   document.querySelectorAll(".lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === lang);
@@ -789,12 +802,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Interactive Signature Style Gallery cards & Hero Platform chips jump smoothly (zero dead clicks)
+  // Interactive Signature Style Gallery cards & Hero Platform chips jump smoothly (respecting active language!)
   document.querySelectorAll("[data-jump-edition]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const ed = btn.getAttribute("data-jump-edition");
+      let ed = btn.getAttribute("data-jump-edition");
+      let pgIdx = 0;
+      if (btn.classList.contains("brand-chip-btn") && (ed === "cobalt_es" || ed === "midnight_es") && currentLang !== "es") {
+        if (currentLang === "en") ed = "obsidian_en";
+        else {
+          ed = "intl6";
+          pgIdx = { de: 0, pt: 1, fr: 2, it: 3 }[currentLang] || 0;
+        }
+      }
       if (EDITIONS[ed]) {
-        setActiveEdition(ed, 0);
+        setActiveEdition(ed, pgIdx);
         renderInspector();
         const target = document.getElementById("inspector");
         target?.scrollIntoView({ behavior: "smooth", block: "start" });

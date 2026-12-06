@@ -103,12 +103,22 @@
     const syncBtn = document.getElementById("syncBtn");
     const syncBar = document.getElementById("syncBar");
     const syncInput = document.getElementById("syncInput");
+    const SYNC_L = {
+      es: { btn: "Sync Nube", gen: "Nuevo", off: "Quitar" },
+      en: { btn: "Cloud Sync", gen: "New", off: "Off" },
+      de: { btn: "Cloud-Sync", gen: "Neu", off: "Aus" },
+      pt: { btn: "Sync Nuvem", gen: "Novo", off: "Desligar" },
+      fr: { btn: "Sync Cloud", gen: "Nouveau", off: "Désact." },
+      it: { btn: "Sync Cloud", gen: "Nuovo", off: "Off" }
+    }[lang] || { btn: "Cloud Sync", gen: "New", off: "Off" };
+    document.getElementById("syncGen").textContent = SYNC_L.gen;
+    document.getElementById("syncOff").textContent = SYNC_L.off;
     function updateSyncBadge() {
       if (syncCode) {
         syncBtn.textContent = "Cloud: " + syncCode;
         syncBtn.classList.add("on");
       } else {
-        syncBtn.textContent = "Cloud Sync";
+        syncBtn.textContent = SYNC_L.btn;
         syncBtn.classList.remove("on");
       }
     }

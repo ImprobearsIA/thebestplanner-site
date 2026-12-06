@@ -80,9 +80,19 @@
           syncInput = document.getElementById("syncInput");
     nameIn.value = saved.name; slider.value = saved.pct;
 
+    const SYNC_L = {
+      es: { btn: "Sync Equipo", gen: "Nuevo", off: "Quitar" },
+      en: { btn: "Team Sync", gen: "New", off: "Off" },
+      de: { btn: "Team-Sync", gen: "Neu", off: "Aus" },
+      pt: { btn: "Sync Equipe", gen: "Novo", off: "Desligar" },
+      fr: { btn: "Sync Équipe", gen: "Nouveau", off: "Désact." },
+      it: { btn: "Sync Team", gen: "Nuovo", off: "Off" }
+    }[lang] || { btn: "Team Sync", gen: "New", off: "Off" };
+    document.getElementById("syncGen").textContent = SYNC_L.gen;
+    document.getElementById("syncOff").textContent = SYNC_L.off;
     let pushTimer = null;
     function updateSyncBadge() {
-      syncBtn.textContent = syncCode ? ("Sync: " + syncCode) : "Team Sync";
+      syncBtn.textContent = syncCode ? ("Sync: " + syncCode) : SYNC_L.btn;
       syncBtn.classList.toggle("on", !!syncCode);
     }
 

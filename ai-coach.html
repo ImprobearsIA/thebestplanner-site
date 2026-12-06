@@ -479,17 +479,17 @@
             <div class="key3-item">
               <input type="checkbox" class="step-check k3-check" data-k="0" />
               <span class="key3-badge">01</span>
-              <input type="text" class="key3-input" data-k="0" placeholder="Prioridad innegociable #1 del día..." />
+              <input type="text" class="key3-input k3-input" data-k="0" placeholder="Prioridad innegociable #1 del día..." />
             </div>
             <div class="key3-item">
               <input type="checkbox" class="step-check k3-check" data-k="1" />
               <span class="key3-badge">02</span>
-              <input type="text" class="key3-input" data-k="1" placeholder="Prioridad innegociable #2 del día..." />
+              <input type="text" class="key3-input k3-input" data-k="1" placeholder="Prioridad innegociable #2 del día..." />
             </div>
             <div class="key3-item">
               <input type="checkbox" class="step-check k3-check" data-k="2" />
               <span class="key3-badge">03</span>
-              <input type="text" class="key3-input" data-k="2" placeholder="Prioridad innegociable #3 del día..." />
+              <input type="text" class="key3-input k3-input" data-k="2" placeholder="Prioridad innegociable #3 del día..." />
             </div>
           </div>
 
@@ -884,8 +884,13 @@
       }
       const todayIso = fmtDateISO(new Date());
       if ($("#bridgeGcalBtn")) $("#bridgeGcalBtn").href = `cal.html?d=${todayIso}&target=google&lang=${state.lang}`;
-      if ($("#bridgeOutlookBtn")) $("#bridgeOutlookBtn").href = `cal.html?d=${todayIso}&target=outlook&lang=${state.lang}`;
+      if ($("#bridgeOutlookBtn")) {
+        $("#bridgeOutlookBtn").href = `cal.html?d=${todayIso}&target=outlook&lang=${state.lang}`;
+        const outLbl = { es: "＋ Outlook (M365 / Personal)", en: "＋ Outlook (M365 / Personal)", de: "＋ Outlook (M365 / Privat)", pt: "＋ Outlook (M365 / Pessoal)", fr: "＋ Outlook (M365 / Perso)", it: "＋ Outlook (M365 / Personale)" };
+        $("#bridgeOutlookBtn").textContent = outLbl[state.lang] || outLbl.en;
+      }
       if ($("#bridgeAppleBtn")) $("#bridgeAppleBtn").href = `cal.html?d=${todayIso}&target=apple&lang=${state.lang}`;
+      $$('a[href^="index.html"]').forEach((a) => { a.href = `index.html?lang=${state.lang}`; });
       if ($("#coachSyncGen") && d.sync_new) $("#coachSyncGen").textContent = d.sync_new;
       if ($("#coachSyncCopy") && d.sync_copy) $("#coachSyncCopy").textContent = d.sync_copy;
       if ($("#coachSyncOff") && d.sync_off) $("#coachSyncOff").textContent = d.sync_off;
@@ -1060,11 +1065,12 @@
       $("#progressText").textContent = `${doneCount} / ${state.steps.length} (${pct}%)`;
       $("#progressBar").style.width = `${pct}%`;
 
+      const stepAria = { es: "Completar paso", en: "Complete step", de: "Schritt abschließen", pt: "Concluir etapa", fr: "Terminer l'étape", it: "Completa passo" }[state.lang] || "Complete step";
       state.steps.forEach((step, idx) => {
         const card = document.createElement("div");
         card.className = `step-card${step.done ? " done" : ""}`;
         card.innerHTML = `
-          <input type="checkbox" class="step-check" ${step.done ? "checked" : ""} aria-label="Completar paso ${idx + 1}" />
+          <input type="checkbox" class="step-check" ${step.done ? "checked" : ""} aria-label="${stepAria} ${idx + 1}" />
           <div class="step-body">
             <div class="step-top">
               <span class="step-num">0${idx + 1}</span>
@@ -1322,6 +1328,7 @@
             if (j?.ok && j.state?.steps) {
               state.steps = j.state.steps;
               if (j.state.key3) state.key3 = j.state.key3;
+              if (j.state.goal && $("#goalInput")) $("#goalInput").value = j.state.goal;
               localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
               localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
               syncKey3Dom();
@@ -1364,6 +1371,7 @@
           if (j?.ok && Array.isArray(j.state?.steps) && j.state.steps.length) {
             state.steps = j.state.steps;
             if (Array.isArray(j.state.key3)) state.key3 = j.state.key3;
+            if (j.state.goal && $("#goalInput")) $("#goalInput").value = j.state.goal;
             localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
             localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
             syncKey3Dom();
