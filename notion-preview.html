@@ -312,7 +312,7 @@
     </div>
     <div class="theme-pills" id="themePills" aria-label="Selector de 7 temas visuales"></div>
     <div class="top-actions">
-      <a class="btn btn-ghost" href="empezar.html#panel-notion">Volver al Portal</a>
+      <a class="btn btn-ghost" id="backPortalLink" href="empezar.html#panel-notion">Volver al Portal</a>
       <a class="btn btn-primary" id="installCtaTop" href="notion-installer.html?theme=cobalt">
         <span data-icon="download"></span> Instalar 1-Clic en mi Notion
       </a>
@@ -992,6 +992,24 @@
           el.removeAttribute("rel");
         });
         const isEs = wLang === "es";
+        const backP = document.getElementById("backPortalLink");
+        if (backP) {
+          backP.href = `empezar.html?lang=${wLang}#panel-notion`;
+          backP.textContent = { es: "Volver al Portal", en: "Back to Portal", de: "Zurück zum Portal", pt: "Voltar ao Portal", fr: "Retour au Portail", it: "Torna al Portale" }[wLang] || "Back to Portal";
+        }
+        if (!isEs && !document.getElementById("intlDemoNote")) {
+          const note = document.createElement("div");
+          note.id = "intlDemoNote";
+          note.style.cssText = "background:#EFF6FF;border-bottom:1px solid #BFDBFE;color:#1E3A8A;padding:8px 18px;font-size:12.5px;font-weight:600;text-align:center;";
+          note.textContent = {
+            en: "Interactive 18-Database Workspace Preview (ES reference layout · your download includes native 6-language EN/DE/PT/FR/IT Notion .zip + localized live widgets below).",
+            de: "Interaktive 18-Datenbanken-Vorschau (ES-Referenzlayout · dein Download enthält das native deutsche Notion .zip + lokalisierte Live-Widgets unten).",
+            pt: "Prévia Interativa de 18 Bancos (layout referência ES · seu download inclui o Notion .zip nativo em Português + widgets ao vivo abaixo).",
+            fr: "Aperçu Interactif 18 Bases (layout de référence ES · votre téléchargement inclut le Notion .zip natif en Français + widgets live ci-dessous).",
+            it: "Anteprima Interattiva 18 Database (layout di riferimento ES · il tuo download include il Notion .zip nativo in Italiano + widget live qui sotto)."
+          }[wLang] || "Interactive 18-Database Workspace Preview (native 6-language Notion .zip + live widgets included).";
+          document.querySelector(".top-bar")?.insertAdjacentElement("afterend", note);
+        }
         document.getElementById("installCtaTop").innerHTML = isEs ? '<span data-logo="notion"></span> Obtener Notion OS (Desde $14)' : '<span data-logo="notion"></span> Get Notion OS (From $14)';
         document.getElementById("installCtaPage").innerHTML = isEs ? '<span data-logo="notion"></span> Desbloquear los 7 Temas →' : '<span data-logo="notion"></span> Unlock All 7 Themes →';
         document.getElementById("installCtaSb").textContent = isEs ? "Desbloquear Notion OS →" : "Unlock Notion OS →";

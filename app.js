@@ -231,6 +231,7 @@ function setActiveEdition(edKey, pageIdx = 0) {
 function applyLang(lang, syncInspector = true) {
   if (!window.TBP_I18N || !window.TBP_I18N[lang]) return;
   currentLang = lang;
+  try { localStorage.setItem("tbp_lang_v1", lang); } catch (_) {}
   document.documentElement.lang = lang;
   const dict = getDict();
   if (dict.page_title) document.title = dict.page_title;
@@ -444,7 +445,7 @@ const MODAL_I18N = {
   },
   de: {
     titles: { single: "Einzel-Edition 2027 (1 Plattform)", pack3: "3-Plattformen-Paket (-43%)", suite: "Komplett-Suite 2027 + 2028 Bonus", teams: "Firmenlizenz Teams (10 Führungskräfte)" },
-    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertikal & Linkshänder", notion: "Notion OS Ultimate (DE) + 5 Cloud-Sync Widgets", m365: "Excel PMO (EUR) + 1-Klick Google Sheets + OneNote (DE)", phone: "Handy Pocket 9:16 + A4/Letter Duplex-Druck (EN)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Landscape 960×720 & Linkshänder", notion: "Notion OS Ultimate (DE) + 5 Cloud-Sync Widgets", m365: "Excel PMO (EUR) + 1-Klick Google Sheets + OneNote (DE)", phone: "Handy Pocket 9:16 + A4/Letter Duplex-Druck (EN)" },
     pick1: "Wähle 1 Plattform mit sofortigem Direkt-Download (ohne Google Drive Login).",
     pick3: "Stelle dein individuelles 3-Plattformen-Paket zusammen.",
     lbl1: "1 Plattform wählen:", lbl3: "3 Plattformen wählen:",
@@ -462,7 +463,7 @@ const MODAL_I18N = {
   },
   pt: {
     titles: { single: "Edição Individual 2027 (1 Plataforma)", pack3: "Pacote de 3 Plataformas (-43%)", suite: "Suíte Completa 2027 + Bônus 2028", teams: "Licença Corporativa Equipes (10 Líderes)" },
-    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertical & Canhotos", notion: "Notion OS Ultimate (PT) + 5 Widgets Cloud Sync", m365: "Excel PMO (BRL) + Google Sheets 1-Clique + OneNote (PT)", phone: "Celular Pocket 9:16 + Imprimível Duplex 19mm (EN)" },
+    picks: { ipad: "iPad & Tablets PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Landscape 960×720 & Canhotos", notion: "Notion OS Ultimate (PT) + 5 Widgets Cloud Sync", m365: "Excel PMO (BRL) + Google Sheets 1-Clique + OneNote (PT)", phone: "Celular Pocket 9:16 + Imprimível Duplex 19mm (EN)" },
     pick1: "Escolha 1 plataforma com download direto CDN imediato (sem login Google Drive).",
     pick3: "Monte seu combo escolhendo 3 plataformas completas.",
     lbl1: "Escolha 1 plataforma:", lbl3: "Escolha 3 plataformas:",
@@ -480,7 +481,7 @@ const MODAL_I18N = {
   },
   fr: {
     titles: { single: "Édition Individuelle 2027 (1 Plateforme)", pack3: "Pack 3 Plateformes (-43%)", suite: "Suite Complète 2027 + Bonus 2028", teams: "Licence Équipes B2B (10 Leaders)" },
-    picks: { ipad: "iPad & Tablettes PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Vertical & Gauchers", notion: "Notion OS Ultimate (FR) + 5 Widgets Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (FR)", phone: "Téléphone Pocket 9:16 + Imprimable Recto-Verso 19mm (EN)" },
+    picks: { ipad: "iPad & Tablettes PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Paysage 960×720 & Gauchers", notion: "Notion OS Ultimate (FR) + 5 Widgets Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (FR)", phone: "Téléphone Pocket 9:16 + Imprimable Recto-Verso 19mm (EN)" },
     pick1: "Choisissez 1 plateforme avec téléchargement direct CDN immédiat (sans compte Google Drive).",
     pick3: "Composez votre pack sur mesure de 3 plateformes complètes.",
     lbl1: "Choisir 1 plateforme :", lbl3: "Choisir 3 plateformes :",
@@ -498,7 +499,7 @@ const MODAL_I18N = {
   },
   it: {
     titles: { single: "Edizione Singola 2027 (1 Piattaforma)", pack3: "Pacchetto 3 Piattaforme (-43%)", suite: "Suite Completa 2027 + Bonus 2028", teams: "Licenza Aziendale Team (10 Leader)" },
-    picks: { ipad: "iPad & Tablet PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Verticale & Mancini", notion: "Notion OS Ultimate (IT) + 5 Widget Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (IT)", phone: "Telefono Pocket 9:16 + Stampabile Fronte-Retro 19mm (EN)" },
+    picks: { ipad: "iPad & Tablet PDF (GoodNotes, Notability, Samsung, Penly)", remarkable: "reMarkable Paper Pro Orizzontale 960×720 & Mancini", notion: "Notion OS Ultimate (IT) + 5 Widget Cloud Sync", m365: "Excel PMO (EUR) + Google Sheets 1-Clic + OneNote (IT)", phone: "Telefono Pocket 9:16 + Stampabile Fronte-Retro 19mm (EN)" },
     pick1: "Scegli 1 piattaforma con download diretto CDN immediato (senza login Google Drive).",
     pick3: "Componi il tuo pacchetto con 3 piattaforme complete.",
     lbl1: "Scegli 1 piattaforma:", lbl3: "Scegli 3 piattaforme:",
@@ -808,7 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let ed = btn.getAttribute("data-jump-edition");
       let pgIdx = 0;
       if (btn.classList.contains("brand-chip-btn") && (ed === "cobalt_es" || ed === "midnight_es") && currentLang !== "es") {
-        if (currentLang === "en") ed = "obsidian_en";
+        if (currentLang === "en") { pgIdx = (ed === "midnight_es") ? 3 : 0; ed = "obsidian_en"; }
         else {
           ed = "intl6";
           pgIdx = { de: 0, pt: 1, fr: 2, it: 3 }[currentLang] || 0;

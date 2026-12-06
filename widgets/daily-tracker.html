@@ -113,6 +113,7 @@
     }[lang] || { btn: "Cloud Sync", gen: "New", off: "Off" };
     document.getElementById("syncGen").textContent = SYNC_L.gen;
     document.getElementById("syncOff").textContent = SYNC_L.off;
+    syncBtn.title = SYNC_L.btn;
     function updateSyncBadge() {
       if (syncCode) {
         syncBtn.textContent = "Cloud: " + syncCode;
