@@ -158,6 +158,7 @@
     function renderAll() {
       window.applyTBPTheme(activeTheme);
       document.getElementById("backLink").href = `../empezar.html?lang=${activeLang}#panel-notion`;
+      document.getElementById("backLink").textContent = ({ es: "← Portal", en: "← Portal", de: "← Portal", pt: "← Portal", fr: "← Portail", it: "← Portale" }[activeLang] || "← Portal");
       const brandL = document.querySelector(".brand");
       if (brandL) brandL.href = `../index.html?lang=${activeLang}`;
       document.title = {

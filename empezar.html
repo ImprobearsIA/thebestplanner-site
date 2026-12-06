@@ -755,7 +755,7 @@
           </div>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${handMode === "left" ? (isDark ? "Midnight OLED" : ({es:"Claro",en:"Light",de:"Hell",pt:"Claro",fr:"Clair",it:"Chiaro"}[lang]||"Light")) : curStyleObj.name} (${handMode === "left" ? t.leftHand.replace(/\s*\([^)]*\)/g, "") + " · " + pdfLangBadge : "486p · ~5 MB"})</h3>
+              <h3>${handMode === "left" ? (isDark ? "Midnight OLED" : ({es:"Claro",en:"Light",de:"Hell",pt:"Claro",fr:"Clair",it:"Chiaro"}[lang]||"Light")) : curStyleObj.name} (${handMode === "left" ? t.leftHand.replace(/\s*\([^)]*\)/g, "") + " · " + pdfLangBadge : (lang === "en" ? "Sunday-Start US · 492p · 6 Paper Templates" : "Lunes–Domingo · 492p · 6 Plantillas")})</h3>
               <p>${c.ipadDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${pdfLangBadge})</a>
@@ -833,7 +833,7 @@
               <div class="btn-row">
                 <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">${{ es: "↓ Notion Equipos B2B (.zip)", en: "↓ Notion B2B Team (.zip)", de: "↓ Notion B2B Team (.zip · EN)", pt: "↓ Notion Equipes B2B (.zip · EN)", fr: "↓ Notion Équipes B2B (.zip · EN)", it: "↓ Notion Team B2B (.zip · EN)" }[lang] || "↓ Notion B2B Team (.zip)"}</a>
                 <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">${{ es: "↓ 330 Íconos/Portadas HD", en: "↓ 330 HD Icons/Covers", de: "↓ 330 HD-Icons & Cover", pt: "↓ 330 Ícones/Capas HD", fr: "↓ 330 Icônes/Couvertures HD", it: "↓ 330 Icone/Copertine HD" }[lang] || "↓ 330 HD Icons/Covers"}</a>
-                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}" target="_blank">${c.nStudio}</a>
+                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>
               </div>
             </div>
           </div>
