@@ -3,42 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Temporizador Deep Work Pomodoro — TheBestPlanner 2027</title>
+  <title>Persistent Deep Work Pomodoro — TheBestPlanner 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg, #fff); color: var(--ink, #0d2540);
-      font-family: 'Montserrat', -apple-system, sans-serif;
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
-    }
-    .card {
-      width: 100%; max-width: 440px; background: var(--surface);
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
-      position: relative; overflow: hidden; text-align: center;
-    }
+    body { background: var(--bg, #fff); color: var(--ink, #0d2540); font-family: 'Montserrat', -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .card { width: 100%; max-width: 440px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px; position: relative; overflow: hidden; text-align: center; }
     .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
     .modes { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .m-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-      padding: 5px 10px; border-radius: 999px; cursor: pointer;
-    }
+    .m-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
     .m-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .ring-wrap { position: relative; width: 152px; height: 152px; margin: 0 auto 14px; }
     .ring-wrap svg { transform: rotate(-90deg); width: 152px; height: 152px; }
-    .time-txt {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-    }
+    .time-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .clock { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; color: var(--ink); }
     .sub { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; margin-top: 2px; }
     .ctrls { display: flex; justify-content: center; gap: 8px; }
-    .btn {
-      border: 0; border-radius: 999px; padding: 9px 20px; font-family: inherit; font-weight: 800;
-      font-size: 12px; cursor: pointer;
-    }
+    .btn { border: 0; border-radius: 999px; padding: 9px 20px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; }
     .btn-main { background: var(--accent); color: #fff; }
     .btn-alt { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
   </style>
@@ -47,10 +29,10 @@
   <div class="card">
     <div class="top-bar"></div>
     <div class="modes">
-      <button class="m-btn active" data-min="25">25m Foco</button>
-      <button class="m-btn" data-min="50">50m Deep</button>
-      <button class="m-btn" data-min="90">90m Élite</button>
-      <button class="m-btn" data-min="5">5m Pausa</button>
+      <button class="m-btn active" data-min="25" id="m25">25m Focus</button>
+      <button class="m-btn" data-min="50" id="m50">50m Deep</button>
+      <button class="m-btn" data-min="90" id="m90">90m Elite</button>
+      <button class="m-btn" data-min="5" id="m5">5m Break</button>
     </div>
     <div class="ring-wrap">
       <svg viewBox="0 0 120 120">
@@ -59,22 +41,39 @@
       </svg>
       <div class="time-txt">
         <div class="clock" id="disp">25:00</div>
-        <div class="sub" id="stateLbl">LISTO</div>
+        <div class="sub" id="stateLbl">READY</div>
       </div>
     </div>
     <div class="ctrls">
-      <button class="btn btn-main" id="toggleBtn">Iniciar</button>
-      <button class="btn btn-alt" id="resetBtn">Reiniciar</button>
+      <button class="btn btn-main" id="toggleBtn">Start</button>
+      <button class="btn btn-alt" id="resetBtn">Reset</button>
     </div>
   </div>
-  <script src="themes.js"></script>
+  <script src="themes.js?v=2"></script>
   <script>
-    window.applyTBPTheme();
+    const { lang } = window.applyTBPTheme();
+    const UI = {
+      es: { m: ["25m Foco", "50m Deep", "90m Élite", "5m Pausa"], start: "Iniciar", pause: "Pausar", reset: "Reiniciar", ready: "LISTO", run: "ENFOCADO", paused: "PAUSA", done: "COMPLETADO" },
+      en: { m: ["25m Focus", "50m Deep", "90m Elite", "5m Break"], start: "Start", pause: "Pause", reset: "Reset", ready: "READY", run: "DEEP WORK", paused: "PAUSED", done: "COMPLETED" },
+      de: { m: ["25m Fokus", "50m Deep", "90m Elite", "5m Pause"], start: "Start", pause: "Pause", reset: "Reset", ready: "BEREIT", run: "FOKUSSIERT", paused: "PAUSE", done: "FERTIG" },
+      pt: { m: ["25m Foco", "50m Deep", "90m Elite", "5m Pausa"], start: "Iniciar", pause: "Pausar", reset: "Reiniciar", ready: "PRONTO", run: "FOCADO", paused: "PAUSA", done: "CONCLUÍDO" },
+      fr: { m: ["25m Focus", "50m Deep", "90m Élite", "5m Pause"], start: "Démarrer", pause: "Pause", reset: "Réinit.", ready: "PRÊT", run: "EN FOCUS", paused: "PAUSE", done: "TERMINÉ" },
+      it: { m: ["25m Focus", "50m Deep", "90m Elite", "5m Pausa"], start: "Avvia", pause: "Pausa", reset: "Reset", ready: "PRONTO", run: "IN FOCUS", paused: "PAUSA", done: "COMPLETATO" }
+    }[lang];
+
+    ["m25","m50","m90","m5"].forEach((id, i) => document.getElementById(id).textContent = UI.m[i]);
+    document.getElementById("resetBtn").textContent = UI.reset;
+
+    /* Timestamp-based persistent timer: survives Notion page switches & iPad screen lock! */
+    const PKEY = "tbp_pomo_state_v2";
     const CIRC = 2 * Math.PI * 52;
-    let total = 25 * 60, left = total, timer = null;
     const disp = document.getElementById("disp"), arc = document.getElementById("arc"),
           lbl = document.getElementById("stateLbl"), tBtn = document.getElementById("toggleBtn");
 
+    let state = JSON.parse(localStorage.getItem(PKEY) || "null") || { total: 25 * 60, left: 25 * 60, running: false, endAt: 0 };
+    let tickHandle = null;
+
+    function persist() { localStorage.setItem(PKEY, JSON.stringify(state)); }
     function chime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -86,35 +85,63 @@
       } catch (e) {}
     }
 
-    function draw() {
-      const m = Math.floor(left / 60), s = left % 60;
-      disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-      arc.style.strokeDashoffset = String(CIRC * (1 - left / total));
+    function computeLeft() {
+      if (state.running && state.endAt > 0) {
+        return Math.max(0, Math.ceil((state.endAt - Date.now()) / 1000));
+      }
+      return Math.max(0, state.left);
     }
 
-    function stop() {
-      clearInterval(timer); timer = null;
-      tBtn.textContent = "Iniciar";
-      lbl.textContent = left === 0 ? "COMPLETADO" : "PAUSA";
+    function draw() {
+      const left = computeLeft();
+      const m = Math.floor(left / 60), s = left % 60;
+      disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      arc.style.strokeDashoffset = String(CIRC * (1 - left / Math.max(1, state.total)));
+      document.querySelectorAll(".m-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.min) * 60 === state.total));
+      if (state.running && left === 0) {
+        state.running = false; state.left = 0; state.endAt = 0; persist();
+        clearInterval(tickHandle); tickHandle = null;
+        tBtn.textContent = UI.start; lbl.textContent = UI.done; chime();
+      } else if (state.running) {
+        tBtn.textContent = UI.pause; lbl.textContent = UI.run;
+      } else {
+        tBtn.textContent = UI.start;
+        lbl.textContent = left === 0 ? UI.done : (left === state.total ? UI.ready : UI.paused);
+      }
+    }
+
+    function startLoop() {
+      clearInterval(tickHandle);
+      tickHandle = setInterval(draw, 500);
     }
 
     tBtn.onclick = () => {
-      if (timer) { stop(); return; }
-      if (left <= 0) left = total;
-      tBtn.textContent = "Pausar";
-      lbl.textContent = "ENFOCADO";
-      timer = setInterval(() => {
-        left--; draw();
-        if (left <= 0) { stop(); chime(); }
-      }, 1000);
+      if (state.running) {
+        state.left = computeLeft();
+        state.running = false; state.endAt = 0;
+        clearInterval(tickHandle); tickHandle = null;
+      } else {
+        const baseLeft = state.left <= 0 ? state.total : state.left;
+        state.running = true; state.endAt = Date.now() + baseLeft * 1000;
+        startLoop();
+      }
+      persist(); draw();
     };
 
-    document.getElementById("resetBtn").onclick = () => { stop(); left = total; lbl.textContent = "LISTO"; draw(); };
+    document.getElementById("resetBtn").onclick = () => {
+      clearInterval(tickHandle); tickHandle = null;
+      state.running = false; state.endAt = 0; state.left = state.total;
+      persist(); draw();
+    };
+
     document.querySelectorAll(".m-btn").forEach(b => b.onclick = () => {
-      document.querySelectorAll(".m-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      stop(); total = Number(b.dataset.min) * 60; left = total; lbl.textContent = "LISTO"; draw();
+      clearInterval(tickHandle); tickHandle = null;
+      state.total = Number(b.dataset.min) * 60; state.left = state.total;
+      state.running = false; state.endAt = 0;
+      persist(); draw();
     });
+
+    if (state.running) startLoop();
     draw();
   </script>
 </body>

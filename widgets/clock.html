@@ -3,38 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reloj Ejecutivo &amp; Frase del Día — TheBestPlanner 2027</title>
+  <title>Executive Clock &amp; Daily Quote — TheBestPlanner 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg, #fff); color: var(--ink, #0d2540);
-      font-family: 'Montserrat', -apple-system, sans-serif;
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
-    }
-    .card {
-      width: 100%; max-width: 520px; background: var(--surface, #f5f8fc);
-      border: 1.5px solid var(--border, #d7e2f0); border-radius: 20px; padding: 20px 22px;
-      position: relative; overflow: hidden;
-    }
+    body { background: var(--bg, #fff); color: var(--ink, #0d2540); font-family: 'Montserrat', -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .card { width: 100%; max-width: 520px; background: var(--surface, #f5f8fc); border: 1.5px solid var(--border, #d7e2f0); border-radius: 20px; padding: 20px 22px; position: relative; overflow: hidden; }
     .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
     .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
-    .pill-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-      padding: 4px 9px; border-radius: 999px; cursor: pointer;
-    }
+    .pill-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
     .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
     .clock-row { display: flex; align-items: baseline; gap: 10px; }
     .time { font-size: clamp(36px, 8vw, 52px); font-weight: 900; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
     .sec { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--accent); }
     .date { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; text-transform: capitalize; }
-    .quote-box {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-    }
+    .quote-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
     .quote { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.4; color: var(--ink); }
   </style>
 </head>
@@ -42,41 +27,42 @@
   <div class="card">
     <div class="top-bar"></div>
     <div class="head">
-      <span class="kicker" id="greeting">BUENOS DÍAS · ENFOQUE 2027</span>
-      <button class="pill-btn" id="nextQuote" title="Cambiar frase">↻ Frase</button>
+      <span class="kicker" id="greeting">DAILY KEY 3</span>
+      <button class="pill-btn" id="nextQuote">↻</button>
     </div>
     <div class="clock-row">
       <div class="time" id="time">--:--</div>
       <div class="sec" id="sec">00</div>
     </div>
-    <div class="date" id="date">Cargando fecha...</div>
-    <div class="quote-box">
-      <div class="quote" id="quote">«La claridad estratégica convierte el caos diario en progreso compuesto.»</div>
-    </div>
+    <div class="date" id="date">...</div>
+    <div class="quote-box"><div class="quote" id="quote"></div></div>
   </div>
-  <script src="themes.js"></script>
+  <script src="themes.js?v=2"></script>
   <script>
-    window.applyTBPTheme();
-    let qIdx = new Date().getDate() % window.TBP_DAILY_QUOTES.length;
-    function renderQuote() {
-      document.getElementById("quote").textContent = "«" + window.TBP_DAILY_QUOTES[qIdx] + "»";
-    }
+    const { lang } = window.applyTBPTheme();
+    const locale = window.getTBPLocale(lang);
+    const UI = {
+      es: { am: "BUENOS DÍAS · DAILY KEY 3", pm: "BUENAS TARDES · DEEP WORK", ev: "CIERRE DEL DÍA · CALMA", btn: "↻ Frase" },
+      en: { am: "GOOD MORNING · DAILY KEY 3", pm: "GOOD AFTERNOON · DEEP WORK", ev: "EVENING RESET · CALM", btn: "↻ Quote" },
+      de: { am: "GUTEN MORGEN · DAILY KEY 3", pm: "GUTEN TAG · DEEP WORK", ev: "TAGESABSCHLUSS · RUHE", btn: "↻ Zitat" },
+      pt: { am: "BOM DIA · DAILY KEY 3", pm: "BOA TARDE · DEEP WORK", ev: "ENCERRAMENTO · CALMA", btn: "↻ Frase" },
+      fr: { am: "BONJOUR · DAILY KEY 3", pm: "BON APRÈS-MIDI · DEEP WORK", ev: "CLÔTURE DU JOUR · CALME", btn: "↻ Citation" },
+      it: { am: "BUONGIORNO · DAILY KEY 3", pm: "BUON POMERIGGIO · DEEP WORK", ev: "CHIUSURA · CALMA", btn: "↻ Citazione" }
+    }[lang];
+    const quotes = window.TBP_QUOTES_I18N[lang] || window.TBP_QUOTES_I18N.en;
+    document.getElementById("nextQuote").textContent = UI.btn;
+    let qIdx = new Date().getDate() % quotes.length;
+    function renderQuote() { document.getElementById("quote").textContent = "«" + quotes[qIdx] + "»"; }
     function tick() {
       const now = new Date();
       const h = now.getHours();
-      const greet = h < 12 ? "BUENOS DÍAS · DAILY KEY 3" : (h < 19 ? "BUENAS TARDES · DEEP WORK" : "CIERRE DEL DÍA · CALMA");
-      document.getElementById("greeting").textContent = greet;
+      document.getElementById("greeting").textContent = h < 12 ? UI.am : (h < 19 ? UI.pm : UI.ev);
       document.getElementById("time").textContent = String(h).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
       document.getElementById("sec").textContent = ":" + String(now.getSeconds()).padStart(2, "0");
-      document.getElementById("date").textContent = now.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("date").textContent = now.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
-    document.getElementById("nextQuote").addEventListener("click", () => {
-      qIdx = (qIdx + 1) % window.TBP_DAILY_QUOTES.length;
-      renderQuote();
-    });
-    renderQuote();
-    tick();
-    setInterval(tick, 1000);
+    document.getElementById("nextQuote").addEventListener("click", () => { qIdx = (qIdx + 1) % quotes.length; renderQuote(); });
+    renderQuote(); tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>

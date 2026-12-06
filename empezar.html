@@ -3,750 +3,742 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empezar en 60 Segundos — TheBestPlanner 2027 (Guía Visual Cero Fricción)</title>
-  <meta name="description" content="Portal gráfico de instalación cero fricción para TheBestPlanner 2027: descarga e importa tus archivos en 60 segundos para GoodNotes, Notability, reMarkable, Notion OS, Excel Gantt, OneNote y Triple Calendario." />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <link rel="canonical" href="https://thebestplanner.app/empezar.html" />
-  <link rel="api-catalog" type="application/linkset+json" href="https://thebestplanner.app/.well-known/api-catalog" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="TheBestPlanner 2027" />
-  <meta property="og:title" content="Empezar en 60 Segundos — Portal de Instalación TheBestPlanner 2027" />
-  <meta property="og:description" content="Guía visual de instalación inmediata para iPad (GoodNotes/Notability), reMarkable, Notion OS, Excel PMO y Triple Calendario." />
-  <meta property="og:url" content="https://thebestplanner.app/empezar.html" />
-  <meta property="og:image" content="https://thebestplanner.app/assets/screens/cobalt_cover.jpg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Cómo empezar con TheBestPlanner 2027 en 60 segundos",
-    "description": "Guía paso a paso para descargar e instalar TheBestPlanner 2027 en iPad, reMarkable, Notion y Microsoft 365.",
-    "url": "https://thebestplanner.app/empezar.html",
-    "inLanguage": "es-MX",
-    "publisher": { "@type": "Organization", "name": "ImproBears AI", "url": "https://improbears.com" }
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
-  <script src="icons.js"></script>
-  <script src="notion-links.js"></script>
+  <title>Download &amp; Setup Portal — TheBestPlanner 2027</title>
+  <meta name="robots" content="noindex, nofollow" />
   <script src="pixel.js?v=2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #FFFFFF; --surface: #F7F9FC; --card: #FFFFFF;
-      --deep: #0D2540; --blue: #426EAE; --orange: #FF7A00; --green: #15803D;
-      --ink: #1E293B; --muted: #5B6B82; --line: #E2E8F0;
-      --shadow: 0 10px 30px rgba(13,37,64,.06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
-    .tbp-logo, .tbp-ico { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 20px 84px; }
-
-    /* Top Bar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 26px;
-    }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--deep); font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; }
-    .brand-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--orange); }
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .lang-pill { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--deep); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .lang-pill.active { background: var(--deep); color: #fff; border-color: var(--deep); }
-    .link-btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--deep); text-decoration: none; font-size: 12.5px; font-weight: 700; }
-    .link-btn:hover { border-color: var(--blue); }
-
-    /* Stripe Confirmation Banner */
-    .stripe-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #ECFDF5; border: 1px solid #86EFAC; color: #166534; padding: 14px 18px; border-radius: 14px; margin-bottom: 22px; font-size: 13.5px; font-weight: 600; }
-    .stripe-banner.show { display: flex; }
-    .stripe-folio { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #166534; color: #fff; padding: 4px 10px; border-radius: 999px; }
-
-    /* Calm Hero */
-    .hero { text-align: center; max-width: 720px; margin: 0 auto 30px; }
-    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; }
-    h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(26px, 4.5vw, 38px); color: var(--deep); line-height: 1.12; margin: 8px 0 10px; }
-    .hero p { font-size: 15.5px; color: var(--muted); }
-
-    /* Step Block */
-    .step-block { margin-bottom: 26px; }
-    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
-    .step-num {
-      width: 28px; height: 28px; border-radius: 9px; background: var(--deep); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 800; flex-shrink: 0;
-    }
-    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--deep); }
-
-    /* Step 1: 5 Platform Cards */
-    .plat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    .plat-btn {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-      padding: 15px 10px; border-radius: 15px; border: 2px solid var(--line); background: #fff;
-      cursor: pointer; transition: all .16s ease; color: var(--deep);
-    }
-    .plat-btn:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .plat-btn.active { border-color: var(--orange); background: #FFFBF7; box-shadow: 0 10px 24px rgba(255,122,0,.13); }
-    .plat-logos { display: flex; align-items: center; gap: 5px; height: 24px; }
-    .plat-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; }
-    .plat-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
-
-    /* Step 2: 7 Visual Color Swatches */
-    .style-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; }
-    .style-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center;
-      padding: 11px 6px; border-radius: 13px; border: 2px solid var(--line); background: #fff;
-      cursor: pointer; transition: all .16s ease; color: var(--deep);
-    }
-    .style-btn:hover { border-color: var(--blue); transform: translateY(-1px); }
-    .style-btn.active { border-color: var(--orange); background: #FFFBF7; box-shadow: 0 8px 18px rgba(255,122,0,.12); }
-    .swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(13,37,64,.14); position: relative; }
-    .style-btn.active .swatch::after {
-      content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 900; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,.45);
-    }
-    .style-lbl { font-weight: 700; font-size: 11.5px; line-height: 1.25; }
-
-    /* Step 3: Single Focused Action Card */
-    .action-card {
-      border: 2px solid var(--deep); border-radius: 20px; overflow: hidden; background: #fff;
-      box-shadow: var(--shadow); margin-bottom: 22px;
-    }
-    .action-banner { width: 100%; max-height: 175px; object-fit: cover; display: block; background: var(--deep); }
-    .action-body { padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .action-meta { flex: 1; min-width: 260px; }
-    .action-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 5px; display: flex; align-items: center; gap: 7px; }
-    .action-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--deep); line-height: 1.2; margin-bottom: 6px; }
-    .action-desc { font-size: 14px; color: var(--muted); }
-    .action-btns { display: flex; flex-direction: column; gap: 9px; min-width: 245px; }
-
-    .cta-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      padding: 15px 22px; border-radius: 12px; background: var(--orange); color: #fff;
-      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14.5px;
-      text-decoration: none; border: none; cursor: pointer; text-align: center;
-      box-shadow: 0 10px 22px rgba(255,122,0,.26); transition: all .16s ease;
-    }
-    .cta-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .cta-secondary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 16px; border-radius: 10px; background: var(--surface); color: var(--deep);
-      border: 1px solid var(--line); font-weight: 700; font-size: 13px; text-decoration: none; text-align: center;
-    }
-    .cta-secondary:hover { border-color: var(--blue); }
-
-    /* 3 Visual Steps */
-    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
-    .v-step { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--surface); }
-    .v-step svg { width: 100%; height: auto; border-radius: 10px; display: block; margin-bottom: 12px; background: #fff; border: 1px solid var(--line); }
-    .v-step-row { display: flex; align-items: flex-start; gap: 10px; }
-    .v-num { width: 24px; height: 24px; border-radius: 7px; background: var(--orange); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-    .v-step h3 { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 800; color: var(--deep); margin-bottom: 3px; }
-    .v-step p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-    /* Clean Collapsible Accordions (Extras + Anti-Support FAQ) */
-    details.acc {
-      border: 1px solid var(--line); border-radius: 15px; background: #fff;
-      margin-bottom: 14px; overflow: hidden;
-    }
-    details.acc summary {
-      list-style: none; padding: 16px 20px; font-family: 'Montserrat', sans-serif; font-weight: 800;
-      font-size: 14.5px; color: var(--deep); cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      background: var(--surface);
-    }
-    details.acc summary::-webkit-details-marker { display: none; }
-    details.acc summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--orange); }
-    details.acc[open] summary::after { content: "−"; }
-    .acc-body { padding: 16px 20px; border-top: 1px solid var(--line); }
-
-    .extras-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .extra-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
-    }
-    .extra-name { font-weight: 700; font-size: 13px; color: var(--deep); }
-    .extra-sub { font-size: 11.5px; color: var(--muted); }
-    .extra-dl {
-      padding: 7px 12px; border-radius: 8px; background: var(--deep); color: #fff;
-      font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
-    }
-    .extra-dl:hover { background: var(--blue); }
-
-    .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    .faq-item { padding: 13px 15px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-    .faq-q { font-weight: 800; font-size: 13.5px; color: var(--deep); margin-bottom: 4px; }
-    .faq-a { font-size: 13px; color: var(--muted); }
-    .faq-a strong { color: var(--deep); }
-
+    :root { --navy:#0D2540; --cobalt:#426EAE; --orange:#FF7A00; --orange-d:#C25300; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --ink:#0F172A; --muted:#475569; --green:#059669; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .top { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px; }
+    .top-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; color: var(--navy); }
+    .bar { width: 4px; height: 20px; border-radius: 3px; background: var(--orange); }
+    .lang-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .lp { border: 1px solid var(--border); background: #fff; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
+    .lp.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+    .banner-ok { display: none; background: #ECFDF5; border: 1.5px solid #10B981; border-radius: 18px; padding: 16px 20px; margin-bottom: 18px; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .banner-ok.show { display: flex; }
+    .banner-ok strong { color: #065F46; font-family: 'Montserrat', sans-serif; }
+    .folio-tag { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: #fff; border: 1px solid #A7F3D0; color: #065F46; padding: 5px 11px; border-radius: 999px; font-weight: 700; }
+    .bonus-bar { display: none; background: linear-gradient(135deg, #0D2540, #1E3A5F); color: #fff; border-radius: 20px; padding: 18px 22px; margin-bottom: 20px; }
+    .bonus-bar.show { display: block; }
+    .bonus-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: 0 12px 32px rgba(13,37,64,0.05); margin-bottom: 20px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--orange-d); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px; }
+    h1 { margin: 0 0 8px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(22px, 3.2vw, 32px); color: var(--navy); }
+    h2 { margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); }
+    .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .gate-box { max-width: 620px; margin: 28px auto; text-align: center; }
+    .gate-form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+    .in-txt { flex: 1; min-width: 240px; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 11px 14px; font-size: 14px; font-family: inherit; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 12px; padding: 11px 16px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer; text-decoration: none; transition: transform 0.12s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-cobalt { background: var(--cobalt); color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #CBD5E1; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; border-radius: 10px; }
+    .btn-gold { background: #F59E0B; color: #0D2540; }
+    .plat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .ptab { border: 1.5px solid var(--border); background: #fff; color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12.5px; padding: 10px 15px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .ptab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ptab.locked { opacity: 0.55; background: #F1F5F9; }
+    .style-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
+    .spill { border: 1.5px solid var(--border); background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .spill.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .dl-box { background: #F8FAFC; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .dl-box h3 { margin: 0; font-family: 'Montserrat', sans-serif; font-size: 14.5px; color: var(--navy); }
+    .dl-box p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .guide-strip { margin-top: 16px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 14px; padding: 14px 16px; font-size: 12.5px; color: #1E3A8A; line-height: 1.55; }
+    .warn-strip { margin-top: 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 14px; padding: 12px 15px; font-size: 12.5px; color: #92400E; }
+    .toggle-row { display: inline-flex; background: #E2E8F0; border-radius: 999px; padding: 3px; gap: 3px; margin-bottom: 12px; }
+    .tbtn { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .tbtn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(13,37,64,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; border-radius: 22px; max-width: 520px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    .m-field { margin-bottom: 10px; }
+    .m-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+    .m-field input, .m-field select { width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; }
     .hidden { display: none !important; }
-    .foot { text-align: center; margin-top: 36px; font-size: 12.5px; color: var(--muted); }
-    .foot a { color: var(--blue); font-weight: 700; text-decoration: none; }
-
-    @media (max-width: 860px) {
-      .plat-grid { grid-template-columns: repeat(2, 1fr); }
-      .style-grid { grid-template-columns: repeat(4, 1fr); }
-      .steps-3, .extras-grid { grid-template-columns: 1fr; }
-      .action-btns { width: 100%; }
-    }
+    @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="index.html">
-        <span class="brand-bar"></span>
-        <span>THEBESTPLANNER 2027</span>
-      </a>
-      <div class="top-right">
-        <button type="button" class="lang-pill active" data-lang="es">ES</button>
-        <button type="button" class="lang-pill" data-lang="en">EN</button>
-        <a class="link-btn" href="soporte.html" id="navSupport">Soporte</a>
-        <a class="link-btn" href="index.html" id="navHome">Inicio</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html"><span class="bar"></span>THEBESTPLANNER 2027 · PORTAL</a>
+      <div class="lang-pills" id="langPills">
+        <button class="lp" data-lang="es">ES</button>
+        <button class="lp" data-lang="en">EN</button>
+        <button class="lp" data-lang="de">DE</button>
+        <button class="lp" data-lang="pt">PT</button>
+        <button class="lp" data-lang="fr">FR</button>
+        <button class="lp" data-lang="it">IT</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div id="stripeVerifiedBanner" class="stripe-banner">
-      <span id="stripeVerifiedText">Pago confirmado con Stripe · Acceso completo a tu Suite 2027 activado.</span>
-      <span id="stripeFolioBadge" class="stripe-folio">TBP-STRIPE</span>
+  <main class="wrap">
+    <!-- Verified Stripe Order Banner -->
+    <div class="banner-ok" id="verifiedBanner">
+      <div>
+        <strong id="verifiedTitle">Pago confirmado · Descargas directas CDN desbloqueadas</strong>
+        <div style="font-size:12.5px;color:#065F46;" id="verifiedSub">Cero muro de Google Drive · Funciona en iPad, Mac, Android y redes corporativas.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="folio-tag" id="folioBadge">FOLIO</span>
+        <button type="button" class="btn btn-outline btn-sm" id="openCfdiBtn">Factura CFDI 4.0 / Invoice</button>
+      </div>
     </div>
 
-    <section class="hero">
-      <div class="kicker" id="heroKicker">INSTALACIÓN SIN FRICCIÓN · 60 SEGUNDOS</div>
-      <h1 id="heroTitle">Empieza en 3 clics simples.</h1>
-      <p id="heroSub">Elige tu dispositivo y tu color favorito. Te mostramos únicamente el archivo que necesitas y 3 pasos claros con dibujos — cero complicaciones técnicas.</p>
+    <!-- Loading state while verifying Stripe session_id -->
+    <section class="card gate-box hidden" id="loadingBox">
+      <p class="kicker">STRIPE VERIFICATION</p>
+      <h1 id="loadingTitle">Verificando tu orden en Stripe…</h1>
+      <p class="sub" id="loadingSub">Generando tus enlaces privados de descarga directa CDN (sin Google Drive).</p>
     </section>
 
-    <!-- PASO 1: PLATAFORMA -->
-    <section class="step-block">
-      <div class="step-head">
-        <span class="step-num">1</span>
-        <h2 class="step-title" id="s1Title">¿Dónde vas a usar tu planner?</h2>
-      </div>
-      <div class="plat-grid" id="platGrid">
-        <button type="button" class="plat-btn active" data-plat="ipad">
-          <div class="plat-logos"><span data-logo="goodnotes"></span><span data-logo="notability"></span><span data-logo="remarkable"></span></div>
-          <span class="plat-name">iPad / Tablet</span>
-          <span class="plat-sub">GoodNotes · Notability · reMarkable</span>
-        </button>
-        <button type="button" class="plat-btn" data-plat="notion">
-          <div class="plat-logos"><span data-logo="notion"></span></div>
-          <span class="plat-name">Notion</span>
-          <span class="plat-sub">Mac · Web · iPhone (Gratis)</span>
-        </button>
-        <button type="button" class="plat-btn" data-plat="m365">
-          <div class="plat-logos"><span data-logo="excel"></span><span data-logo="sheets"></span><span data-logo="onenote"></span></div>
-          <span class="plat-name">Excel / Sheets</span>
-          <span class="plat-sub">Excel · Google Sheets · OneNote</span>
-        </button>
-        <button type="button" class="plat-btn" data-plat="phone">
-          <div class="plat-logos"><span data-logo="apple"></span><span data-icon="phone"></span></div>
-          <span class="plat-name">Teléfono / Papel</span>
-          <span class="plat-sub">iPhone · Android · Imprimible</span>
-        </button>
-        <button type="button" class="plat-btn" data-plat="cal">
-          <div class="plat-logos"><span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span></div>
-          <span class="plat-name">Calendarios &amp; IA</span>
-          <span class="plat-sub">Google · Apple · Outlook · Coach</span>
-        </button>
+    <!-- Paywall Gate / Email Recovery Screen -->
+    <section class="card gate-box" id="gateBox">
+      <p class="kicker" id="gateKicker">PORTAL PRIVADO DE CLIENTES · DESCARGA DIRECTA CDN</p>
+      <h1 id="gateTitle">Accede a tu TheBestPlanner 2027</h1>
+      <p class="sub" id="gateSub">Si ya compraste con Stripe, ingresa tu correo de compra para desbloquear al instante tus archivos en los 6 idiomas sin cuentas de Google Drive.</p>
+      <form class="gate-form" id="recoverForm">
+        <input type="email" class="in-txt" id="recoverEmail" required placeholder="tu-correo-de-compra@ejemplo.com" autocomplete="email" />
+        <button type="submit" class="btn btn-orange" id="recoverBtn">Desbloquear mis descargas →</button>
+      </form>
+      <p id="recoverMsg" style="font-size:13px;font-weight:700;min-height:20px;"></p>
+      <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-navy" id="buyCta" href="index.html#precios">Ver Planes desde $14 USD →</a>
+        <a class="btn btn-outline" id="freeSamplerBtn" href="downloads/TheBestPlanner_2027_GRATIS_Muestra_Interactiva_ES.pdf" download>Descargar Muestra Gratis 2027 (PDF)</a>
       </div>
     </section>
 
-    <!-- PASO 2: ESTILO VISUAL -->
-    <section class="step-block" id="step2Section">
-      <div class="step-head">
-        <span class="step-num">2</span>
-        <h2 class="step-title" id="s2Title">Elige tu estilo y color favorito</h2>
-      </div>
-      <div class="style-grid" id="styleGrid"></div>
-    </section>
-
-    <!-- PASO 3: TU ÚNICO BOTÓN + 3 PASOS VISUALES -->
-    <section class="step-block">
-      <div class="step-head">
-        <span class="step-num" id="s3Num">3</span>
-        <h2 class="step-title" id="s3Title">Descarga e instala en 60 segundos</h2>
-      </div>
-
-      <div class="action-card" id="actionCard">
-        <img id="actionBanner" class="action-banner" src="assets/notion_hd/cobalt/cover_hub.jpg" alt="Vista previa del estilo elegido" />
-        <div class="action-body">
-          <div class="action-meta">
-            <div class="action-kicker" id="actionKicker"></div>
-            <h3 class="action-title" id="actionTitle"></h3>
-            <p class="action-desc" id="actionDesc"></p>
-          </div>
-          <div class="action-btns" id="actionBtns"></div>
+    <!-- Unlocked Portal Content -->
+    <div id="portalMain" class="hidden">
+      <!-- Global Top Bonus 2028 + Lifetime Undated Banner (Visible for Suite $29 & Teams $99!) -->
+      <section class="bonus-bar" id="bonusBar">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#FDBA74;font-weight:700;letter-spacing:0.08em;" id="bonusKicker">REGALOS INCLUIDOS EN TU PLAN · 2028 + ATEMPORAL DE POR VIDA</div>
+        <div class="bonus-row">
+          <div style="font-size:14px;font-weight:700;" id="bonusDesc">Descarga tu Año 2028 Completo y tu Edición Atemporal (Claro y Midnight OLED) desde aquí:</div>
+          <div class="btn-row" id="bonusBtns"></div>
         </div>
+      </section>
+
+      <!-- Platform Selector Tabs -->
+      <div class="plat-tabs" id="platTabs"></div>
+
+      <!-- Active Platform Panel -->
+      <section class="card" id="platPanel"></section>
+
+      <!-- Global Companion Tools: .ics Rituals, AI Focus Coach, QuickStart & CFDI -->
+      <section class="card">
+        <p class="kicker" id="utilKicker">HERRAMIENTAS INCLUIDAS ($0/MES) · CALENDARIOS, IA Y FACTURACIÓN</p>
+        <div class="grid2" id="utilGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Instant CFDI 4.0 / International Invoice Modal -->
+  <div class="modal-bg" id="cfdiModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;" id="cfdiModalTitle">Solicitar Factura CFDI 4.0 / Tax Invoice</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeCfdiBtn">✕</button>
       </div>
-
-      <div class="steps-3" id="visualSteps"></div>
-    </section>
-
-    <!-- EXTRAS OPCIONALES (CERRADO POR DEFECTO PARA CERO SATURACIÓN) -->
-    <details class="acc" id="extrasAcc">
-      <summary id="extrasSummary">Ver extras opcionales (84 Stickers, 16 Portadas, Zurdos, reMarkable, Bonus 2028 y más)</summary>
-      <div class="acc-body">
-        <div class="extras-grid" id="extrasGrid"></div>
-      </div>
-    </details>
-
-    <!-- ANTI-SOPORTE FAQ (RESUELVE 95% DE DUDAS EN 10 SEGUNDOS) -->
-    <details class="acc" open>
-      <summary id="faqSummary">¿Atorado? 5 respuestas rápidas en 10 segundos</summary>
-      <div class="acc-body">
-        <div class="faq-list" id="faqList"></div>
-      </div>
-    </details>
-
-    <footer class="foot">
-      TheBestPlanner 2027 · Suite The Best por ImproBears · <a href="soporte.html">Soporte directo</a> · <a href="privacidad.html">Privacidad</a>
-    </footer>
+      <p class="sub" id="cfdiModalSub">Completa tus datos fiscales (México SAT CFDI 4.0 o VAT/Invoice Internacional). Recibirás tu factura PDF+XML en menos de 12 horas.</p>
+      <form id="cfdiForm">
+        <div class="m-field"><label for="cEmail">Email</label><input id="cEmail" type="email" required /></div>
+        <div class="m-field"><label for="cRfc">RFC (México) / Tax ID / VAT</label><input id="cRfc" required placeholder="XAXX010101000 / EU VAT" /></div>
+        <div class="m-field"><label for="cName">Razón Social / Legal Name</label><input id="cName" required /></div>
+        <div class="grid2">
+          <div class="m-field"><label for="cReg">Régimen Fiscal (MX)</label><input id="cReg" value="601" placeholder="601 / 612 / 626 / INTL" /></div>
+          <div class="m-field"><label for="cCp">Código Postal / ZIP</label><input id="cCp" placeholder="76000" /></div>
+        </div>
+        <div class="grid2">
+          <div class="m-field"><label for="cUse">Uso CFDI</label><select id="cUse"><option value="G03">G03 · Gastos en general</option><option value="G01">G01 · Adquisición</option><option value="S01">S01 · Sin efectos fiscales</option><option value="INTL">International Invoice</option></select></div>
+          <div class="m-field"><label for="cCountry">País / Country</label><input id="cCountry" value="MX" /></div>
+        </div>
+        <button type="submit" class="btn btn-orange" style="width:100%;margin-top:6px;" id="cfdiSubmitBtn">Enviar solicitud fiscal →</button>
+        <p id="cfdiStatus" style="font-size:12.5px;font-weight:700;margin-top:10px;"></p>
+      </form>
+    </div>
   </div>
 
+  <script src="concierge.js?v=4" defer></script>
   <script>
-    (function () {
-      const DL = (id) => `https://drive.google.com/uc?export=download&id=${id}`;
+    const API = "https://thebestbrand-api-studio-production.up.railway.app";
+    const SUPPORTED_LANGS = ["es", "en", "de", "pt", "fr", "it"];
 
-      const STYLES = [
-        {
-          key: "cobalt", num: "01", name_es: "Cobalt Ejecutivo", name_en: "Cobalt Executive",
-          color: "#0D2540", ring: "#FF7A00",
-          ipad: DL("1ZoRzK6_nmhMyIH-4bMkaKyrZg_ymAuky"),
-          notion: DL("1Uf0fxe7YUwHIBF-nScGD0QNPA6PjszaR"),
-          excel: DL("1Ed0yNPMU_xp62mfJxnIv1cLZuoxpvOnm"),
-          banner_ipad: "assets/screens/cobalt_cover.jpg",
-          banner_notion: "assets/notion_hd/cobalt/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_cobalt.jpg"
-        },
-        {
-          key: "midnight", num: "02", name_es: "Midnight OLED", name_en: "Midnight OLED",
-          color: "#0B0E14", ring: "#FF8C1A",
-          ipad: DL("1kDDZO6LlJCQkJFBa2VyFWBVNbOMvZY7g"),
-          notion: DL("15izioUCVMf-LDrMEJ51O60mJT_Tq2PBR"),
-          excel: DL("1eUZhqDZBkgvrg0pKe7u7ZbadAN3s5SrF"),
-          banner_ipad: "assets/screens/midnight_cover.jpg",
-          banner_notion: "assets/notion_hd/midnight/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_midnight.jpg"
-        },
-        {
-          key: "blush", num: "03", name_es: "Rosa Pastel", name_en: "Blush Pastel",
-          color: "#D96B8C", ring: "#8E3E5B",
-          ipad: DL("1f0SN7FThl4o29loUk5Ms9n8c2B6QeVr3"),
-          notion: DL("15pHZztxddkMaF7r_fm_IOYiNHO5fg4M4"),
-          excel: DL("1A4p8ylq-zo6nrrYsKG1rZE5VSxFvdYl7"),
-          banner_ipad: "assets/screens/style_blush_cover.jpg",
-          banner_notion: "assets/notion_hd/blush/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_blush.jpg"
-        },
-        {
-          key: "beige", num: "04", name_es: "Beige & Latte", name_en: "Beige & Latte",
-          color: "#C27A54", ring: "#4A392E",
-          ipad: DL("1lKpBTR3FZgw4Yts8vG0hmemW02bolPCN"),
-          notion: DL("1pe8nro-qMBsvyCz_q-RNJ5y6rcOQNfmE"),
-          excel: DL("172Hlh4nrx-2BNTFAgTajvB_BusNk0lfl"),
-          banner_ipad: "assets/screens/style_beige_cover.jpg",
-          banner_notion: "assets/notion_hd/beige/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_beige.jpg"
-        },
-        {
-          key: "rainbow", num: "05", name_es: "Multicolor 12M", name_en: "Rainbow 12M",
-          color: "conic-gradient(#E11D48,#F97316,#EAB308,#10B981,#0284C7,#7C3AED,#E11D48)", ring: "#2563EB",
-          ipad: DL("1SS77nfOaPvw0BFecWQ_eTM21fEumzxRn"),
-          notion: DL("169MMBLJd8MZNJN56VqYp0WbgGkqkVMQo"),
-          excel: DL("16W6-d07O2oCEZRCBPIcmyVJUeZI1za22"),
-          banner_ipad: "assets/screens/style_rainbow_cover.jpg",
-          banner_notion: "assets/notion_hd/rainbow/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_rainbow.jpg"
-        },
-        {
-          key: "paper", num: "06", name_es: "Papel & Salvia", name_en: "Cotton & Sage",
-          color: "#486659", ring: "#C4664A",
-          ipad: DL("1RSjaU4pKNYbnHEkyGlBdwpit9QVQtYRC"),
-          notion: DL("15DHJSF9ABCy98e5XwYgsoJ8Sm5-RLsp-"),
-          excel: DL("1YvZ8D4PJqB51sq6KSGfMsDmKKo8MPxD1"),
-          banner_ipad: "assets/screens/style_paper_cover.jpg",
-          banner_notion: "assets/notion_hd/paper/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_paper.jpg"
-        },
-        {
-          key: "moleskine", num: "07", name_es: "Moleskine", name_en: "Moleskine",
-          color: "#1D1C1A", ring: "#B3261E",
-          ipad: DL("1DfPEaGKKHazak3E3tKqGuViMo1rlTfBC"),
-          notion: DL("1x6yTxCd230a5YvVb0WccEiRgYU4LqGP8"),
-          excel: DL("1k12Sj8U-vL5o8Npk2W4afIFyxab3k-1z"),
-          banner_ipad: "assets/screens/style_moleskine_cover.jpg",
-          banner_notion: "assets/notion_hd/moleskine/cover_hub.jpg",
-          banner_m365: "assets/m365_banners/banner_moleskine.jpg"
-        }
-      ];
+    const I18N = {
+      es: {
+        verifiedTitle: "Pago verificado · Descargas directas CDN activas",
+        verifiedSub: "Descarga directa HTTP sin muro de Google Drive · Compatible con redes corporativas, iPad, Mac y Android.",
+        cfdiBtn: "Solicitar Factura CFDI 4.0 / Invoice",
+        gateKicker: "PORTAL PRIVADO DE CLIENTES · DESCARGA DIRECTA CDN",
+        gateTitle: "Accede a tu TheBestPlanner 2027",
+        gateSub: "Ingresa tu correo de compra de Stripe para desbloquear al instante tus archivos en los 6 idiomas sin cuentas de Google Drive.",
+        recoverBtn: "Desbloquear mis descargas →",
+        buyCta: "Comprar Plan desde $14 USD →",
+        samplerBtn: "Muestra Gratis 2027 (PDF ES)",
+        samplerHref: "downloads/TheBestPlanner_2027_GRATIS_Muestra_Interactiva_ES.pdf",
+        bonusKicker: "REGALOS DESBLOQUEADOS · AÑO 2028 + ATEMPORAL DE POR VIDA",
+        bonusDesc: "Disponibles en cualquier momento sin importar la plataforma que estés usando:",
+        tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Teléfono & Imprimible" },
+        lockedTitle: "Plataforma no incluida en tu plan actual",
+        lockedDesc: "Tu compra actual desbloqueó tus plataformas elegidas. Puedes actualizar a la Suite Todo Incluido ($29) con las 5 plataformas + 2028 Gratis.",
+        upgradeBtn: "Ver Suite Todo Incluido ($29) →",
+        rightHand: "Diestros (Estándar)", leftHand: "Zurdos Vertical (Claro & OLED)",
+        dlPdf: "Descargar PDF 2027", dlCol: "84 Stickers GoodNotes (.collection)", dlPng: "84 Stickers PNG (Notability / Samsung / Penly)",
+        dlCovers: "16 Portadas de Lujo (PDF)", dlIcons: "5 Íconos iPad HomeScreen",
+        tabletGuide: "<strong>Cómo activar los 17,124 hipervínculos en cada app:</strong> GoodNotes 5/6 → toca el <em>lápiz tachado</em> (Modo Lectura) · Notability → herramienta <em>Mano</em> · Samsung Notes → ícono de <em>Libro</em> (Modo Lectura) · Penly → modo <em>Navegación</em>. Para cambiar portada: abre <em>16 Portadas</em>, copia tu favorita y pégala como Página 1.",
+        rmGuide: "<strong>Instalación en reMarkable (30 segundos):</strong> Abre <code>my.remarkable.com</code> o la app de escritorio reMarkable → arrastra tu PDF (edición limpia e-Ink sin enlaces web muertos).",
+        notionNote: "<strong>Nota transparente para Equipos:</strong> Notion Gratis es 100% ilimitado para uso individual ($0/mes). Para workspaces compartidos con 2+ editores simultáneos Notion limita a 1,000 bloques en prueba (requiere Notion Plus) — o usa el <strong>Excel / Google Sheets Team PMO</strong> incluido + 10 workspaces individuales a $0/mes.",
+        phoneGuide: "<strong>Consejo clave para escribir con el pulgar en iPhone/Android:</strong> Este PDF incluye campos rellenables <strong>AcroForm</strong>. Ábrelo en <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books, que solo permite rayar sin teclado).",
+        printGuide: "<strong>Impresión Dúplex perfecta para Carpeta de Argollas:</strong> Elige tu tamaño exacto (<strong>Carta US</strong> o <strong>A4</strong>). Incluye margen interior espejado (≥18 mm) para perforar sin cortar texto e <strong>Índice de Páginas por Mes en la Página 2</strong>. Imprime en Escala 100% · Voltear por borde largo.",
+        utilKicker: "HERRAMIENTAS INCLUIDAS ($0/MES) · CALENDARIOS, IA Y FACTURACIÓN",
+        notFound: "No encontramos una orden pagada con ese correo. Verifica que sea el correo usado en Stripe o escribe a soporte@thebestplanner.app."
+      },
+      en: {
+        verifiedTitle: "Payment Verified · Direct CDN Downloads Unlocked",
+        verifiedSub: "Zero Google Drive login walls · Works instantly on iPad, Mac, Android & corporate firewalls.",
+        cfdiBtn: "Request Tax Invoice / CFDI 4.0",
+        gateKicker: "PRIVATE CUSTOMER PORTAL · DIRECT CDN DELIVERY",
+        gateTitle: "Access Your TheBestPlanner 2027",
+        gateSub: "Already purchased via Stripe? Enter your checkout email to unlock all your files across 6 languages instantly — zero Google Drive login required.",
+        recoverBtn: "Unlock My Downloads →",
+        buyCta: "View Plans from $14 USD →",
+        samplerBtn: "Free 2027 Interactive Sampler (PDF EN)",
+        samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
+        bonusKicker: "INCLUDED GIFTS UNLOCKED · FULL 2028 + LIFETIME UNDATED",
+        bonusDesc: "Download your 2028 Bonus and Lifetime Undated editions (Light & Midnight OLED) right here:",
+        tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Phone & Printable" },
+        lockedTitle: "Platform not included in your current plan",
+        lockedDesc: "Your current plan unlocks your selected platform(s). Upgrade anytime to the All-In Suite ($29) for all 5 platforms + FREE 2028.",
+        upgradeBtn: "Explore All-In Suite ($29) →",
+        rightHand: "Right-Handed (Standard)", leftHand: "Left-Handed Vertical (Light & OLED)",
+        dlPdf: "Download 2027 PDF", dlCol: "84 GoodNotes Stickers (.collection)", dlPng: "84 Transparent PNGs (Notability / Samsung / Penly)",
+        dlCovers: "16 Luxury Covers (PDF)", dlIcons: "5 iPad HomeScreen Icons",
+        tabletGuide: "<strong>Activating 17,124 hyperlinks in every app:</strong> GoodNotes 5/6 → tap the <em>crossed-out Pencil</em> (Read-Only) · Notability → <em>Hand</em> tool · Samsung Notes → <em>Book</em> icon (Reading Mode) · Penly → <em>Link</em> mode. To swap covers: copy any page from <em>16 Luxury Covers</em> and paste as Page 1.",
+        rmGuide: "<strong>30-Second reMarkable Setup:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your clean link-free e-Ink PDF right in.",
+        notionNote: "<strong>Transparent Teams Note:</strong> Notion Free has unlimited blocks for solo workspaces ($0/mo). Shared Notion Teamspaces with 2+ concurrent editors trigger Notion's 1,000-block team trial (Notion Plus recommended) — or use our included <strong>Team Excel / Google Sheets PMO</strong> + 10 solo Notion workspaces at $0/mo.",
+        phoneGuide: "<strong>Thumb-Typing Tip (iPhone & Android):</strong> Includes fillable <strong>AcroForm</strong> text fields! Open in <strong>PDF Expert, GoodNotes iOS, Xodo, or Adobe Reader</strong> (avoid Apple Books, which disables keyboard text entry).",
+        printGuide: "<strong>Perfect Duplex Ring-Binder Printing:</strong> Choose exact <strong>US Letter</strong> or <strong>ISO A4</strong>. Features mirrored inner binding gutter (≥18 mm) so 2/3-hole punching never clips text, plus a <strong>Monthly Page-Range Index on Page 2</strong>. Print at 100% Scale · Flip on Long Edge.",
+        utilKicker: "INCLUDED COMPANION TOOLS ($0/MO) · CALENDARS, AI & INVOICING",
+        notFound: "No paid Stripe order found for that email. Double-check your Stripe receipt email or contact soporte@thebestplanner.app."
+      }
+      de: {
+        verifiedTitle: "Zahlung bestätigt · Direkte CDN-Downloads freigeschaltet",
+        verifiedSub: "Kein Google-Drive-Login · Funktioniert sofort auf iPad, Mac, Windows & Firmennetzwerken.",
+        cfdiBtn: "Rechnung / VAT Invoice anfordern",
+        gateKicker: "PRIVATES KUNDENPORTAL · DIREKTER CDN-DOWNLOAD",
+        gateTitle: "Zugang zu deinem TheBestPlanner 2027",
+        gateSub: "Bereits über Stripe gekauft? Gib deine Kauf-E-Mail ein, um alle Dateien in 6 Sprachen sofort freizuschalten.",
+        recoverBtn: "Meine Downloads freischalten →",
+        buyCta: "Pläne ab $14 USD ansehen →",
+        samplerBtn: "Gratis 2027 Muster (PDF)",
+        samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
+        bonusKicker: "INKLUSIV-GESCHENKE · KOMPLETT 2028 + UNDATIERT",
+        bonusDesc: "Lade deine Bonus-Edition 2028 und die undatierte Lebenszeit-Edition direkt hier herunter:",
+        tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Handy & Druckversion" },
+        lockedTitle: "Plattform nicht in deinem aktuellen Plan enthalten",
+        lockedDesc: "Upgrade jederzeit auf die All-In Suite ($29) für alle 5 Plattformen + 2028 Gratis.",
+        upgradeBtn: "All-In Suite ($29) ansehen →",
+        rightHand: "Rechtshänder (Standard)", leftHand: "Linkshänder Vertikal (Hell & OLED)",
+        dlPdf: "PDF 2027 herunterladen", dlCol: "84 GoodNotes Sticker (.collection)", dlPng: "84 Transparente PNGs (Notability / Samsung / Penly)",
+        dlCovers: "16 Luxus-Cover (PDF)", dlIcons: "5 iPad HomeScreen Icons",
+        tabletGuide: "<strong>17.124 Hyperlinks aktivieren:</strong> GoodNotes → durchgestrichener Stift · Notability → Hand-Werkzeug · Samsung Notes → Buch-Symbol (Lesemodus) · Penly → Link-Modus.",
+        rmGuide: "<strong>reMarkable Setup (30 Sek.):</strong> Öffne <code>my.remarkable.com</code> und ziehe deine saubere e-Ink-PDF ohne tote Weblinks hinein.",
+        notionNote: "<strong>Team-Hinweis:</strong> Notion Gratis ist für Einzelpersonen unbegrenzt ($0/Mo). Gemeinsame Teamspaces mit 2+ Mitgliedern erfordern Notion Plus — oder nutze das enthaltene Team Excel / Google Sheets PMO.",
+        phoneGuide: "<strong>Daumen-Tipp (iPhone & Android):</strong> Enthält ausfüllbare AcroForm-Felder. Öffne in PDF Expert, GoodNotes oder Xodo (nicht Apple Books).",
+        printGuide: "<strong>Duplex-Druck für Ringordner:</strong> Gespiegelter Bundsteg (≥18 mm) + Monats-Seitenindex auf Seite 2. 100% Skalierung · Lange Kante spiegeln.",
+        utilKicker: "ENTHALTENE TOOLS ($0/MO) · KALENDER, KI & RECHNUNG",
+        notFound: "Keine bezahlte Stripe-Bestellung für diese E-Mail gefunden. Kontaktiere soporte@thebestplanner.app."
+      },
+      pt: {
+        verifiedTitle: "Pagamento Verificado · Downloads Diretos CDN Liberados",
+        verifiedSub: "Zero muro do Google Drive · Funciona direto no iPad, Mac, Android e redes corporativas.",
+        cfdiBtn: "Solicitar Fatura / Invoice",
+        gateKicker: "PORTAL PRIVADO DE CLIENTES · DOWNLOAD DIRETO CDN",
+        gateTitle: "Acesse seu TheBestPlanner 2027",
+        gateSub: "Já comprou via Stripe? Digite seu e-mail de compra para liberar todos os arquivos nos 6 idiomas na hora.",
+        recoverBtn: "Liberar meus downloads →",
+        buyCta: "Ver Planos a partir de $14 USD →",
+        samplerBtn: "Amostra Grátis 2027 (PDF)",
+        samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
+        bonusKicker: "BRINDES LIBERADOS · ANO 2028 COMPLETO + PERMANENTE",
+        bonusDesc: "Baixe sua edição Bônus 2028 e a Edição Permanente (Claro e Midnight OLED) aqui:",
+        tabs: { ipad: "iPad & Tablets PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Celular & Imprimível" },
+        lockedTitle: "Plataforma não incluída no seu plano atual",
+        lockedDesc: "Atualize para a Suite Completa ($29) para liberar todas as 5 plataformas + 2028 Grátis.",
+        upgradeBtn: "Ver Suite Completa ($29) →",
+        rightHand: "Destros (Padrão)", leftHand: "Canhotos Vertical (Claro & OLED)",
+        dlPdf: "Baixar PDF 2027", dlCol: "84 Stickers GoodNotes (.collection)", dlPng: "84 PNGs Transparentes (Notability / Samsung / Penly)",
+        dlCovers: "16 Capas de Luxo (PDF)", dlIcons: "5 Ícones iPad HomeScreen",
+        tabletGuide: "<strong>Ativar os 17.124 hiperlinks:</strong> GoodNotes → lápis riscado (Leitura) · Notability → Mão · Samsung Notes → ícone Livro · Penly → modo Link.",
+        rmGuide: "<strong>Instalação reMarkable (30s):</strong> Abra <code>my.remarkable.com</code> e arraste seu PDF e-Ink limpo sem links quebrados.",
+        notionNote: "<strong>Nota para Equipes:</strong> Notion Grátis é ilimitado para uso individual ($0/mês). Teamspaces com 2+ editores exigem Notion Plus — ou use nosso Excel / Google Sheets Team PMO incluso.",
+        phoneGuide: "<strong>Dica para digitar com o polegar:</strong> Inclui campos preenchíveis AcroForm. Abra no PDF Expert, GoodNotes iOS ou Xodo (evite Apple Books).",
+        printGuide: "<strong>Impressão Frente e Verso para Fichário:</strong> Margem interna espelhada (≥18 mm) + Índice Mensal na Página 2. Escala 100% · Borda longa.",
+        utilKicker: "FERRAMENTAS INCLUSAS ($0/MÊS) · CALENDÁRIOS, IA E FATURA",
+        notFound: "Nenhum pedido pago encontrado para este e-mail. Fale com soporte@thebestplanner.app."
+      },
+      fr: {
+        verifiedTitle: "Paiement Vérifié · Téléchargements Directs CDN Débloqués",
+        verifiedSub: "Aucun mur Google Drive · Fonctionne sur iPad, Mac, Android et réseaux d'entreprise.",
+        cfdiBtn: "Demander une Facture / TVA",
+        gateKicker: "PORTAIL CLIENT PRIVÉ · TÉLÉCHARGEMENT DIRECT CDN",
+        gateTitle: "Accédez à votre TheBestPlanner 2027",
+        gateSub: "Déjà commandé via Stripe ? Saisissez votre e-mail d'achat pour débloquer instantanément tous vos fichiers dans les 6 langues.",
+        recoverBtn: "Débloquer mes téléchargements →",
+        buyCta: "Voir les offres dès $14 USD →",
+        samplerBtn: "Échantillon Gratuit 2027 (PDF)",
+        samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
+        bonusKicker: "CADEAUX DÉBLOQUÉS · 2028 COMPLET + NON DATÉ À VIE",
+        bonusDesc: "Téléchargez votre Bonus 2028 et vos éditions Non Datées (Clair et Midnight OLED) ici :",
+        tabs: { ipad: "iPad & Tablettes PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Téléphone & Imprimable" },
+        lockedTitle: "Plateforme non incluse dans votre forfait actuel",
+        lockedDesc: "Passez à la Suite Complète ($29) pour débloquer les 5 plateformes + 2028 Offert.",
+        upgradeBtn: "Voir la Suite Complète ($29) →",
+        rightHand: "Droitiers (Standard)", leftHand: "Gauchers Vertical (Clair & OLED)",
+        dlPdf: "Télécharger le PDF 2027", dlCol: "84 Stickers GoodNotes (.collection)", dlPng: "84 PNG Transparents (Notability / Samsung / Penly)",
+        dlCovers: "16 Couvertures Luxe (PDF)", dlIcons: "5 Icônes iPad HomeScreen",
+        tabletGuide: "<strong>Activer les 17 124 hyperliens :</strong> GoodNotes → crayon barré · Notability → outil Main · Samsung Notes → icône Livre · Penly → mode Navigation.",
+        rmGuide: "<strong>Installation reMarkable (30s) :</strong> Ouvrez <code>my.remarkable.com</code> et glissez votre PDF e-Ink épuré (zéro lien web mort).",
+        notionNote: "<strong>Note Équipes :</strong> Notion Gratuit est illimité en solo ($0/mois). Un Teamspace partagé (2+ éditeurs) nécessite Notion Plus — ou utilisez notre Excel / Google Sheets Team PMO inclus.",
+        phoneGuide: "<strong>Astuce saisie au pouce :</strong> Inclut des champs AcroForm remplissables. Ouvrez dans PDF Expert, GoodNotes iOS ou Xodo (évitez Apple Books).",
+        printGuide: "<strong>Impression Recto-Verso pour Classeur :</strong> Marge de reliure en miroir (≥18 mm) + Index mensuel Page 2. Échelle 100% · Bord long.",
+        utilKicker: "OUTILS INCLUS ($0/MOIS) · CALENDRIERS, IA ET FACTURE",
+        notFound: "Aucune commande Stripe payée trouvée pour cet e-mail. Contactez soporte@thebestplanner.app."
+      },
+      it: {
+        verifiedTitle: "Pagamento Verificato · Download Diretti CDN Attivi",
+        verifiedSub: "Zero blocchi Google Drive · Funziona subito su iPad, Mac, Android e reti aziendali.",
+        cfdiBtn: "Richiedi Fattura / VAT Invoice",
+        gateKicker: "PORTALE CLIENTI PRIVATO · DOWNLOAD DIRETTO CDN",
+        gateTitle: "Accedi al tuo TheBestPlanner 2027",
+        gateSub: "Hai già acquistato con Stripe? Inserisci la tua email d'acquisto per sbloccare subito tutti i file nelle 6 lingue.",
+        recoverBtn: "Sblocca i miei download →",
+        buyCta: "Vedi i Piani da $14 USD →",
+        samplerBtn: "Campione Gratuito 2027 (PDF)",
+        samplerHref: "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf",
+        bonusKicker: "OMAGGI SBLOCCATI · ANNO 2028 COMPLETO + PERPETUO",
+        bonusDesc: "Scarica il tuo Bonus 2028 e le edizioni Perpetue (Chiaro e Midnight OLED) qui:",
+        tabs: { ipad: "iPad & Tablet PDF", remarkable: "reMarkable e-Ink", notion: "Notion OS Ultimate", m365: "Excel · Sheets · OneNote", phone: "Telefono & Stampabile" },
+        lockedTitle: "Piattaforma non inclusa nel piano attuale",
+        lockedDesc: "Passa alla Suite All-In ($29) per sbloccare tutte e 5 le piattaforme + 2028 Gratis.",
+        upgradeBtn: "Scopri All-In Suite ($29) →",
+        rightHand: "Destrimani (Standard)", leftHand: "Mancini Verticale (Chiaro & OLED)",
+        dlPdf: "Scarica PDF 2027", dlCol: "84 Sticker GoodNotes (.collection)", dlPng: "84 PNG Trasparenti (Notability / Samsung / Penly)",
+        dlCovers: "16 Copertine di Lusso (PDF)", dlIcons: "5 Icone iPad HomeScreen",
+        tabletGuide: "<strong>Attivare i 17.124 collegamenti:</strong> GoodNotes → matita barrata · Notability → Mano · Samsung Notes → icona Libro · Penly → modalità Link.",
+        rmGuide: "<strong>Setup reMarkable (30s):</strong> Apri <code>my.remarkable.com</code> e trascina il PDF e-Ink pulito (zero link web morti).",
+        notionNote: "<strong>Nota Team:</strong> Notion Gratis è illimitato per uso individuale ($0/mese). Per Teamspace condivisi (2+ editor) serve Notion Plus — oppure usa il nostro Excel / Google Sheets Team PMO incluso.",
+        phoneGuide: "<strong>Consiglio per scrivere col pollice:</strong> Include campi compilabili AcroForm. Apri in PDF Expert, GoodNotes iOS o Xodo (evita Apple Books).",
+        printGuide: "<strong>Stampa Fronte-Retro per Raccoglitore:</strong> Margine interno specchiato (≥18 mm) + Indice mensile Pagina 2. Scala 100% · Lato lungo.",
+        utilKicker: "STRUMENTI INCLUSI ($0/MESE) · CALENDARI, IA E FATTURA",
+        notFound: "Nessun ordine Stripe pagato trovato per questa email. Scrivi a soporte@thebestplanner.app."
+      }
+    };
 
-      const EXTRAS = {
-        ipad: [
-          { n: "84 Stickers Ejecutivos GoodNotes (Claro)", s: "Archivo .collection · Importación en 1 toque", u: DL("13S2ssszrPwEshQO1CSi1bt6jZxSeIxy6") },
-          { n: "84 Stickers Ejecutivos GoodNotes (OLED Oscuro)", s: "Archivo .collection · Para fondo nocturno", u: DL("1g8qKozLnDkCEYcRxkIG869-0Z8KcN8Fu") },
-          { n: "16 Portadas de Lujo Intercambiables", s: "Personaliza la tapa de tu agenda", u: DL("1XsPWZgMVXpBkPDi1VyYbmgHgKNoZ5qPz") },
-          { n: "Bonus 2028 Completo (iPad)", s: "Todo el año 2028 incluido sin costo", u: DL("1pd8EkZVuiYkDeDSgV3et9heyyaesw6Hy") },
-          { n: "Edición Vertical para Zurdos", s: "Pestañas del lado izquierdo", u: DL("1Yv5ETpDPD6N-QCVDk75lG6AJNYt6xJLZ") },
-          { n: "reMarkable Paper Pro Color", s: "Margen libre para barra lateral", u: DL("1EyzZnBOeQRXXwHWFTRVRmBaZcnLf0X4B") },
-          { n: "Planner Atemporal (Cualquier Año)", s: "Reutilizable de por vida", u: DL("1_UXBXrnSEAqMKZi7u9A8neD8FDME2CJs") },
-          { n: "Muestra Gratis (77 Páginas)", s: "Prueba la velocidad en tu iPad", u: DL("1RuoX182B3bmEgGhDMeRiJ1joleQEJIUr") }
-        ],
-        notion: [
-          { n: "Simulador Interactivo en Vivo (7 Temas)", s: "Explora los 5 Hubs y 18 bases antes de instalar", u: "notion-preview.html" },
-          { n: "Estudio de 5 Widgets en Vivo (/embed)", s: "Reloj, Año %, Hidratación, Pomodoro y OKRs", u: "widgets/index.html" },
-          { n: "Pack Maestro de Personalización (330 Archivos HD)", s: "42 Portadas, 210 Íconos minimalistas y Vision Board", u: DL("1VxMv9Fu8q12_M-8T7cLuC3KvKFtG7aK1") }
-        ],
-        m365: [
-          { n: "Tablero Microsoft Planner 2027 (.csv)", s: "24 tareas en 6 depósitos listos para importar", u: DL("1xortyNRR_XcIPnOrntkZ5C1brCTOhPuF") },
-          { n: "Cuaderno Microsoft OneNote (.zip)", s: "6 secciones ejecutivas listas", u: DL("1ENEnM9-lVL4FXs-Gr4xeT0srwFGfzSko") },
-          { n: "Sincronización Excel → MS Planner (.json)", s: "Opcional para Power Automate", u: DL("14KFrS5N3HDYlZf53M_UNyMKblbxBZJgE") }
-        ],
-        phone: [
-          { n: "Teléfono Pocket · Modo Oscuro OLED (9:16)", s: "Lectura cómoda en iPhone y Android de noche", u: DL("1RP0pU_ARMZAAWjsWfEhQpUsfAM8WstDX") },
-          { n: "Imprimible Ahorro de Tinta — Español (A4 / Carta)", s: "Listo para imprimir en casa u oficina", u: DL("1c3RE1FQY86bcn76UU69ZLvvwZKiJ92do") },
-          { n: "Printable Light-Ink — English (A4 / Letter)", s: "Clean black & soft gray ink-saver edition", u: DL("1DmaWnfQbPuZAV-tAr0xsWDaOJH9uqQhF") }
-        ],
-        cal: [
-          { n: "Hitos Trimestrales Q1–Q4 2027 (.ics)", s: "Doble clic para agendar cierres de trimestre", u: DL("1wDOtU4XVyNEBdggn82kDlbGCidtDMybg") },
-          { n: "Descargar AI Focus Coach Offline (.html)", s: "Úsalo incluso sin conexión a internet", u: DL("1Z3h8sIiOP0V6P2cGOEv2q_aUWC86R2D_") }
-        ]
-      };
+    const STYLES_ES = [
+      { id: "cobalt", name: "Cobalt Ejecutivo", dark: false },
+      { id: "midnight", name: "Midnight OLED", dark: true },
+      { id: "blush", name: "Rosa Pastel", dark: false },
+      { id: "beige", name: "Beige & Latte", dark: false },
+      { id: "rainbow", name: "Clásico Multicolor", dark: false },
+      { id: "paper", name: "Papel & Salvia", dark: false },
+      { id: "moleskine", name: "Moleskine Clásico", dark: false }
+    ];
+    const STYLES_INTL = [
+      { id: "light", name: "Light Executive", dark: false },
+      { id: "midnight", name: "Midnight OLED", dark: true }
+    ];
 
-      const FAQS = {
-        es: [
-          ["En GoodNotes toco los meses pero no cambia de página", "<strong>Solución (2 seg):</strong> Toca el ícono del <strong>lápiz tachado (Modo Lectura)</strong> arriba a la derecha en GoodNotes. Cuando el lápiz está activo, los enlaces se pausan para que puedas escribir sin saltos accidentales."],
-          ["¿Cómo paso el archivo de mi computadora al iPad?", "En <strong>Mac</strong>: clic derecho sobre el PDF → <strong>Compartir → AirDrop</strong> y toca tu iPad (5 seg). En <strong>Windows</strong>: súbelo a iCloud Drive o Google Drive y ábrelo desde la app <strong>Archivos</strong> en tu iPad."],
-          ["¿Necesito pagar Notion Plus o suscripciones extra?", "<strong>No.</strong> Todo funciona al 100% en el plan gratuito de Notion, Google Sheets gratuito y apps gratuitas como Samsung Notes, Xodo o GoodNotes (plan gratuito hasta 3 cuadernos)."],
-          ["¿Cómo abro el archivo de Excel en Google Sheets gratis?", "Abre <strong>sheets.google.com</strong> → clic en <strong>Archivo → Importar → Subir</strong> y elige el archivo <code>.xlsx</code>. Se conservan los colores, las 9 pestañas y las 3 gráficas."],
-          ["¿Cómo agrego los recordatorios a Google, Apple o Outlook Calendar?", "Descarga el archivo <strong>.ics</strong> y hazle <strong>doble clic</strong> (en Mac/iPhone/Windows). Tu calendario te preguntará si deseas agregar los eventos: toca <strong>Agregar</strong> y listo."]
-        ],
-        en: [
-          ["Tapping tabs in GoodNotes doesn't jump pages", "<strong>2-second fix:</strong> Tap the <strong>crossed-out pen icon (Read-Only Mode)</strong> in the top-right bar of GoodNotes. Links pause while writing mode is active."],
-          ["How do I send the PDF from my computer to my iPad?", "On <strong>Mac</strong>: right-click the PDF → <strong>Share → AirDrop</strong> to your iPad (5 sec). On <strong>Windows</strong>: save to iCloud Drive or Google Drive and open via the iPad <strong>Files</strong> app."],
-          ["Do I need a paid Notion or app subscription?", "<strong>No.</strong> Everything runs 100% on Notion Free, Google Sheets Free, and free PDF apps like Samsung Notes, Xodo, or GoodNotes free tier."],
-          ["How do I open the Excel file in Google Sheets?", "Visit <strong>sheets.google.com</strong> → click <strong>File → Import → Upload</strong> and pick your <code>.xlsx</code> file. All 9 tabs, colors and live charts import cleanly."],
-          ["How do I add the .ics calendar to Google, Apple or Outlook?", "Download the <strong>.ics</strong> file and <strong>double-click</strong> it (or tap it on iPhone/iPad), then tap <strong>Add All</strong>."]
-        ]
-      };
+    const qs = new URLSearchParams(location.search);
+    let lang = (qs.get("lang") || navigator.language || "es").slice(0, 2).toLowerCase();
+    if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
+    let sessionState = null;
+    let activePlat = "ipad";
+    let activeStyle = "cobalt";
+    let handMode = "right"; // right | left
 
-      const SVGS = {
-        ipad: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="64" y="22" width="152" height="88" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="86" y="42" width="108" height="32" rx="8" fill="#FF7A00"/><text x="140" y="62" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">↓ Descargar PDF</text><text x="140" y="94" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">Solo 5 MB · Abre al instante</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="18" width="200" height="96" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="56" y="34" width="168" height="28" rx="7" fill="#EFF6FF" stroke="#3B82F6"/><text x="140" y="52" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#1D4ED8" text-anchor="middle">Compartir → Abrir en GoodNotes</text><text x="140" y="84" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">También Notability · Samsung Notes</text><text x="140" y="100" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">o AirDrop directo desde tu Mac</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="44" y="18" width="192" height="96" rx="12" fill="#fff" stroke="#16A34A" stroke-width="1.8"/><rect x="58" y="32" width="164" height="24" rx="6" fill="#0D2540"/><text x="140" y="48" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">ENE · FEB · MAR · ABR · MAY</text><rect x="58" y="68" width="164" height="30" rx="7" fill="#DCFCE7"/><text x="140" y="87" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">✓ Toca cualquier mes o día</text></svg>`
-        ],
-        notion_dup: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="54" y="24" width="172" height="84" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="74" y="44" width="132" height="32" rx="8" fill="#FF7A00"/><text x="140" y="64" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Abrir en Notion →</text><text x="140" y="95" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">1 clic · Sin descargar archivos</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="34" y="18" width="212" height="96" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="160" y="28" width="76" height="24" rx="6" fill="#FF7A00"/><text x="198" y="44" font-family="sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Duplicar</text><text x="48" y="84" font-family="sans-serif" font-size="10" font-weight="700" fill="#0D2540">Toca «Duplicar» arriba a la derecha</text><text x="48" y="100" font-family="sans-serif" font-size="9" fill="#64748B">Se copia directo a tu cuenta gratuita</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="18" width="200" height="96" rx="12" fill="#fff" stroke="#16A34A" stroke-width="1.8"/><rect x="54" y="34" width="172" height="28" rx="7" fill="#DCFCE7"/><text x="140" y="52" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">✓ Listo en 5 segundos</text><text x="140" y="84" font-family="sans-serif" font-size="9.5" fill="#0D2540" text-anchor="middle">5 Hubs · 18 Bases · 5 Widgets</text><text x="140" y="100" font-family="sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Todo conectado automáticamente</text></svg>`
-        ],
-        notion_zip: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="54" y="20" width="172" height="92" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="74" y="36" width="132" height="32" rx="8" fill="#FF7A00"/><text x="140" y="56" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Notion_OS.zip</text><text x="140" y="88" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#15803D" text-anchor="middle">✓ NO lo descomprimas</text><text x="140" y="102" font-family="sans-serif" font-size="8.5" fill="#64748B" text-anchor="middle">Déjalo guardado en Descargas</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="34" y="16" width="212" height="100" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="46" y="32" width="188" height="28" rx="6" fill="#0D2540"/><text x="140" y="50" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">Configuración → Importar</text><rect x="64" y="70" width="152" height="28" rx="6" fill="#FFF7ED" stroke="#FF7A00" stroke-width="1.5"/><text x="140" y="88" font-family="sans-serif" font-size="10" font-weight="800" fill="#C2410C" text-anchor="middle">Markdown &amp; CSV ✓</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="18" width="200" height="96" rx="12" fill="#fff" stroke="#16A34A" stroke-width="1.8"/><rect x="54" y="34" width="172" height="28" rx="7" fill="#DCFCE7"/><text x="140" y="52" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">✓ Selecciona el .zip y listo</text><text x="140" y="84" font-family="sans-serif" font-size="9.5" fill="#0D2540" text-anchor="middle">18 Bases + Vision Board + Guías</text><text x="140" y="100" font-family="sans-serif" font-size="9" fill="#64748B" text-anchor="middle">100% compatible con Notion Gratis</text></svg>`
-        ],
-        m365: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="54" y="22" width="172" height="88" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="74" y="42" width="132" height="32" rx="8" fill="#107C41"/><text x="140" y="62" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">↓ Archivo .xlsx</text><text x="140" y="94" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">9 pestañas + 3 gráficas vivas</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="34" y="18" width="212" height="96" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><text x="140" y="48" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#0D2540" text-anchor="middle">Excel: solo haz doble clic</text><rect x="52" y="64" width="176" height="30" rx="7" fill="#ECFDF5" stroke="#10B981"/><text x="140" y="83" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">Sheets: Archivo → Importar</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="18" width="200" height="96" rx="12" fill="#fff" stroke="#16A34A" stroke-width="1.8"/><rect x="54" y="34" width="172" height="28" rx="7" fill="#DCFCE7"/><text x="140" y="52" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">✓ Todo calcula solo</text><text x="140" y="84" font-family="sans-serif" font-size="9.5" fill="#0D2540" text-anchor="middle">Gantt · Kanban · OKRs · Finanzas</text><text x="140" y="100" font-family="sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Escribe tus metas en las celdas claras</text></svg>`
-        ],
-        phone: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="108" y="14" width="64" height="104" rx="12" fill="#fff" stroke="#0D2540" stroke-width="2"/><rect x="118" y="42" width="44" height="20" rx="5" fill="#FF7A00"/><text x="140" y="55" font-family="sans-serif" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">9:16 PDF</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="44" y="22" width="192" height="88" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><text x="140" y="56" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#0D2540" text-anchor="middle">Guárdalo en Libros / Archivos</text><text x="140" y="80" font-family="sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle">iPhone, Android o GoodNotes móvil</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="44" y="22" width="192" height="88" rx="12" fill="#fff" stroke="#16A34A" stroke-width="1.8"/><rect x="64" y="42" width="152" height="28" rx="7" fill="#DCFCE7"/><text x="140" y="60" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">✓ O imprime en A4 / Carta</text><text x="140" y="92" font-family="sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Versión ahorro de tinta incluida</text></svg>`
-        ],
-        cal: [
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="54" y="20" width="172" height="92" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><rect x="54" y="20" width="172" height="28" rx="10" fill="#0D2540"/><text x="140" y="38" font-family="sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Rituales_2027.ics</text><rect x="90" y="66" width="100" height="26" rx="13" fill="#FF7A00"/><text x="140" y="83" font-family="sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Doble clic ✓</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="20" width="200" height="92" rx="12" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/><text x="140" y="54" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#0D2540" text-anchor="middle">¿Agregar eventos 2027?</text><rect x="92" y="70" width="96" height="26" rx="8" fill="#16A34A"/><text x="140" y="87" font-family="sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Agregar todo</text></svg>`,
-          `<svg viewBox="0 0 280 132" xmlns="http://www.w3.org/2000/svg"><rect width="280" height="132" fill="#F8FAFC"/><rect x="40" y="20" width="200" height="92" rx="12" fill="#0D2540"/><text x="140" y="54" font-family="sans-serif" font-size="11" font-weight="800" fill="#FF9A3D" text-anchor="middle">AI FOCUS COACH 2027</text><text x="140" y="78" font-family="sans-serif" font-size="9.5" fill="#E2E8F0" text-anchor="middle">Abre en tu navegador · 0 instalación</text></svg>`
-        ]
-      };
+    const dlUrl = (key) => sessionState ? `${API}/api/v1/tbp/download/${encodeURIComponent(key)}?token=${encodeURIComponent(sessionState.download_token)}` : "#";
+    const hasFile = (key) => !!(sessionState && sessionState.files && sessionState.files[key]);
 
-      let lang = "es";
-      let plat = "ipad";
-      let styleKey = "cobalt";
+    function renderLangUI() {
+      const t = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lp").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("verifiedTitle").textContent = t.verifiedTitle;
+      document.getElementById("verifiedSub").textContent = t.verifiedSub;
+      document.getElementById("openCfdiBtn").textContent = t.cfdiBtn;
+      document.getElementById("gateKicker").textContent = t.gateKicker;
+      document.getElementById("gateTitle").textContent = t.gateTitle;
+      document.getElementById("gateSub").textContent = t.gateSub;
+      document.getElementById("recoverBtn").textContent = t.recoverBtn;
+      document.getElementById("buyCta").textContent = t.buyCta;
+      document.getElementById("buyCta").href = `index.html?lang=${lang}#precios`;
+      document.getElementById("freeSamplerBtn").textContent = t.samplerBtn;
+      document.getElementById("freeSamplerBtn").href = t.samplerHref;
+      document.getElementById("bonusKicker").textContent = t.bonusKicker;
+      document.getElementById("bonusDesc").textContent = t.bonusDesc;
+      document.getElementById("utilKicker").textContent = t.utilKicker;
+      if (lang !== "es" && !["light", "midnight"].includes(activeStyle)) activeStyle = "light";
+      if (lang === "es" && activeStyle === "light") activeStyle = "cobalt";
+      if (sessionState) renderPortal();
+    }
 
-      function buildSwatches() {
-        const grid = document.getElementById("styleGrid");
-        grid.innerHTML = "";
-        STYLES.forEach((s) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "style-btn" + (s.key === styleKey ? " active" : "");
-          btn.dataset.style = s.key;
-          btn.innerHTML = `
-            <span class="swatch" style="background:${s.color};box-shadow:0 0 0 2px ${s.ring};"></span>
-            <span class="style-lbl">${lang === "es" ? s.name_es : s.name_en}</span>
-          `;
-          btn.addEventListener("click", () => { styleKey = s.key; renderAll(); });
-          grid.appendChild(btn);
-        });
+    function renderPortal() {
+      const t = I18N[lang] || I18N.en;
+      const allowed = new Set(sessionState.allowed_platforms || []);
+      if (!allowed.has(activePlat) && sessionState.allowed_platforms?.length) {
+        activePlat = sessionState.allowed_platforms[0];
       }
 
-      function renderSteps(items, svgs) {
-        const box = document.getElementById("visualSteps");
-        box.innerHTML = items.map((it, idx) => `
-          <div class="v-step">
-            ${svgs[idx]}
-            <div class="v-step-row">
-              <span class="v-num">${idx + 1}</span>
-              <div><h3>${it[0]}</h3><p>${it[1]}</p></div>
+      document.getElementById("gateBox").classList.add("hidden");
+      document.getElementById("loadingBox").classList.add("hidden");
+      document.getElementById("portalMain").classList.remove("hidden");
+      document.getElementById("verifiedBanner").classList.add("show");
+      document.getElementById("folioBadge").textContent = `${sessionState.order_folio} · ${String(sessionState.plan_id || "").toUpperCase()}`;
+
+      // Bonus 2028 + Undated Global Top Bar
+      const bonusBar = document.getElementById("bonusBar");
+      if (sessionState.bonus_2028) {
+        bonusBar.classList.add("show");
+        const bBtns = [];
+        if (hasFile("bonus_2028_es_ipad")) bBtns.push(`<a class="btn btn-gold btn-sm" href="${dlUrl('bonus_2028_es_ipad')}">↓ Bonus 2028 Full PDF</a>`);
+        const uLight = lang === "es" ? "undated_es_light" : "undated_en_light";
+        if (hasFile(uLight)) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl(uLight)}">↓ Undated Light</a>`);
+        if (hasFile("undated_en_midnight")) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl('undated_en_midnight')}">↓ Undated Midnight OLED</a>`);
+        document.getElementById("bonusBtns").innerHTML = bBtns.join("");
+      } else {
+        bonusBar.classList.remove("show");
+      }
+
+      // Platform tabs
+      const pOrder = ["ipad", "remarkable", "notion", "m365", "phone"];
+      document.getElementById("platTabs").innerHTML = pOrder.map(p => {
+        const ok = allowed.has(p);
+        return `<button type="button" class="ptab ${p === activePlat ? 'active' : ''} ${ok ? '' : 'locked'}" data-plat="${p}">${ok ? '✓' : '🔒'} ${t.tabs[p]}</button>`;
+      }).join("");
+      document.querySelectorAll(".ptab").forEach(b => b.onclick = () => { activePlat = b.dataset.plat; renderPortal(); });
+
+      const panel = document.getElementById("platPanel");
+      if (!allowed.has(activePlat)) {
+        panel.innerHTML = `<h2>${t.lockedTitle}</h2><p class="sub">${t.lockedDesc}</p><a class="btn btn-orange" href="index.html?lang=${lang}#precios">${t.upgradeBtn}</a>`;
+      } else if (activePlat === "ipad") {
+        const styles = lang === "es" ? STYLES_ES : STYLES_INTL;
+        const curStyleObj = styles.find(s => s.id === activeStyle) || styles[0];
+        activeStyle = curStyleObj.id;
+        const isDark = curStyleObj.dark;
+        const mode = isDark ? "oled" : "light";
+        const pdfKey = handMode === "left"
+          ? `left_${lang === "es" ? "es" : "en"}_${mode}`
+          : (lang === "es" ? `ipad_es_${activeStyle}` : `ipad_${lang}_${activeStyle}`);
+        const colKey = `stickers_${lang}_${mode}_col`;
+        const pngKey = `stickers_${lang}_${mode}_png`;
+
+        panel.innerHTML = `
+          <p class="kicker">IPAD · GOODNOTES · NOTABILITY · SAMSUNG NOTES · PENLY (${lang.toUpperCase()})</p>
+          <h2>${t.tabs.ipad}</h2>
+          <div class="toggle-row">
+            <button type="button" class="tbtn ${handMode==='right'?'active':''}" id="hRight">${t.rightHand}</button>
+            <button type="button" class="tbtn ${handMode==='left'?'active':''}" id="hLeft">${t.leftHand}</button>
+          </div>
+          <div class="style-pills">
+            ${(handMode === "left" ? [{id: lang==="es"?"cobalt":"light", name:"Light / Claro", dark:false}, {id:"midnight", name:"Midnight OLED", dark:true}] : styles).map(s => `
+              <button type="button" class="spill ${s.id===activeStyle?'active':''}" data-sid="${s.id}">${s.name}</button>
+            `).join("")}
+          </div>
+          <div class="grid2">
+            <div class="dl-box">
+              <h3>${curStyleObj.name} (${handMode === "left" ? "Vertical Left-Handed" : "486p · ~4.8 MB"})</h3>
+              <p>17,124 hyperlinks + Triple Calendar 1-Tap (Apple .ics, Google, Outlook Work M365 &amp; Personal).</p>
+              <div class="btn-row">
+                <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${lang.toUpperCase()})</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>84 Smart Tiles Stickers (${isDark ? "Midnight OLED" : "Light Mode"} · ${lang.toUpperCase()})</h3>
+              <p>GoodNotes 1-tap .collection AND Universal Transparent PNG ZIP for Notability, Samsung Notes &amp; Penly.</p>
+              <div class="btn-row">
+                <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
+                <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>16 Luxury Covers &amp; 5 iPad Icons</h3>
+              <p>Interchangeable editorial covers (PDF) + HD HomeScreen shortcut icons.</p>
+              <div class="btn-row">
+                <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl('ipad_icons_5')}">↓ ${t.dlIcons}</a>
+              </div>
             </div>
           </div>
-        `).join("");
-      }
+          <div class="guide-strip">${t.tabletGuide}</div>
+        `;
+        document.getElementById("hRight").onclick = () => { handMode = "right"; renderPortal(); };
+        document.getElementById("hLeft").onclick = () => { handMode = "left"; if (!["cobalt","light","midnight"].includes(activeStyle)) activeStyle = lang==="es"?"cobalt":"light"; renderPortal(); };
+        panel.querySelectorAll(".spill").forEach(b => b.onclick = () => { activeStyle = b.dataset.sid; renderPortal(); });
 
-      function renderAll() {
-        const isEs = lang === "es";
-        const st = STYLES.find((x) => x.key === styleKey) || STYLES[0];
-        const stName = isEs ? st.name_es : st.name_en;
-
-        // Top texts
-        document.getElementById("heroKicker").textContent = isEs ? "INSTALACIÓN SIN FRICCIÓN · 60 SEGUNDOS" : "ZERO-FRICTION SETUP · 60 SECONDS";
-        document.getElementById("heroTitle").textContent = isEs ? "Empieza en 3 clics simples." : "Start in 3 simple clicks.";
-        document.getElementById("heroSub").textContent = isEs
-          ? "Elige tu dispositivo y tu color favorito. Te mostramos únicamente el archivo que necesitas y 3 pasos claros con dibujos — cero complicaciones técnicas."
-          : "Pick your device and favorite color style. We show ONLY the 1 file you need and 3 clear visual steps — zero technical jargon.";
-        document.getElementById("s1Title").textContent = isEs ? "¿Dónde vas a usar tu planner?" : "Where will you use your planner?";
-        document.getElementById("s2Title").textContent = isEs ? "Elige tu estilo y color favorito" : "Pick your favorite color style";
-        document.getElementById("s3Title").textContent = isEs ? "Descarga e instala en 60 segundos" : "Download & install in 60 seconds";
-        document.getElementById("navSupport").textContent = isEs ? "Soporte" : "Support";
-        document.getElementById("navHome").textContent = isEs ? "Inicio" : "Home";
-
-        // Active platform buttons
-        document.querySelectorAll(".plat-btn").forEach((b) => b.classList.toggle("active", b.dataset.plat === plat));
-        document.querySelectorAll(".lang-pill").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
-
-        // Hide Step 2 for phone & cal so user sees zero irrelevant controls
-        const needsStyle = (plat === "ipad" || plat === "notion" || plat === "m365");
-        document.getElementById("step2Section").classList.toggle("hidden", !needsStyle);
-        document.getElementById("s3Num").textContent = needsStyle ? "3" : "2";
-        buildSwatches();
-
-        const banner = document.getElementById("actionBanner");
-        const kicker = document.getElementById("actionKicker");
-        const title = document.getElementById("actionTitle");
-        const desc = document.getElementById("actionDesc");
-        const btns = document.getElementById("actionBtns");
-
-        if (plat === "ipad") {
-          banner.src = st.banner_ipad;
-          kicker.innerHTML = `<span data-logo="goodnotes"></span> ${isEs ? "TU ARCHIVO PARA IPAD / TABLET · " + st.num : "YOUR IPAD / TABLET FILE · " + st.num}`;
-          title.textContent = isEs ? `Planner 2027 · ${stName} (PDF)` : `2027 Planner · ${stName} (PDF)`;
-          desc.textContent = isEs
-            ? "486 páginas hipervinculadas (5 MB). Listo para GoodNotes, Notability, Samsung Notes o reMarkable."
-            : "486 hyperlinked pages (5 MB). Ready for GoodNotes, Notability, Samsung Notes or reMarkable.";
-          btns.innerHTML = `
-            <a class="cta-primary" href="${st.ipad}"><span data-icon="download"></span> ${isEs ? "Descargar PDF (" + stName + ")" : "Download PDF (" + stName + ")"}</a>
-            <a class="cta-secondary" href="${DL("13S2ssszrPwEshQO1CSi1bt6jZxSeIxy6")}">${isEs ? "+ Descargar 84 Stickers GoodNotes" : "+ Download 84 GoodNotes Stickers"}</a>
-          `;
-          renderSteps(
-            isEs
-              ? [
-                  ["Descarga tu PDF", "Toca el botón naranja. Solo pesa ~5 MB y baja en segundos."],
-                  ["Ábrelo en tu app favorita", "Toca Compartir → Abrir en GoodNotes (o envíalo por AirDrop desde tu Mac)."],
-                  ["¡Listo para escribir!", "Toca cualquier pestaña de mes o día para navegar al instante."]
-                ]
-              : [
-                  ["Download your PDF", "Tap the orange button. Just ~5 MB — downloads in seconds."],
-                  ["Open in your favorite app", "Tap Share → Open in GoodNotes (or AirDrop from your Mac)."],
-                  ["Ready to plan!", "Tap any month or day tab to jump instantly."]
-                ],
-            SVGS.ipad
-          );
-        } else if (plat === "notion") {
-          const dupUrl = (window.TBP_NOTION_DUPLICATE_URLS && window.TBP_NOTION_DUPLICATE_URLS[st.key]) || "";
-          banner.src = st.banner_notion;
-          kicker.innerHTML = `<span data-logo="notion"></span> NOTION OS 2027 ULTIMATE · ${st.num}`;
-          title.textContent = isEs ? `Notion OS Ultimate · ${stName}` : `Notion OS Ultimate · ${stName}`;
-          if (dupUrl) {
-            desc.textContent = isEs
-              ? "5 Hubs despejados, 18 bases relacionales, Vision Board y 5 widgets en vivo. Duplicación en 1 clic — funciona en Notion Gratis."
-              : "5 clean Hubs, 18 relational databases, Vision Board and 5 live widgets. True 1-click duplicate — works on Notion Free.";
-            btns.innerHTML = `
-              <a class="cta-primary" href="${dupUrl}" target="_blank" rel="noopener"><span data-logo="notion"></span> ${isEs ? "Duplicar en mi Notion (1 Clic)" : "Duplicate to my Notion (1 Click)"}</a>
-              <a class="cta-secondary" href="notion-preview.html?theme=${st.key}">${isEs ? "Explorar Demo Interactivo" : "Explore Live Demo"}</a>
-            `;
-            renderSteps(
-              isEs
-                ? [
-                    ["Abre tu enlace de Notion", "Toca el botón naranja de arriba para abrir tu tema elegido."],
-                    ["Clic en «Duplicar»", "En la esquina superior derecha de Notion toca Duplicar (Duplicate)."],
-                    ["¡Listo en 5 segundos!", "Tus 5 Hubs, 18 bases, portada y 5 widgets quedan en tu cuenta."]
-                  ]
-                : [
-                    ["Open your Notion link", "Tap the orange button above to open your chosen theme."],
-                    ["Click «Duplicate»", "In the top-right corner of Notion click Duplicate."],
-                    ["Ready in 5 seconds!", "All 5 Hubs, 18 databases, covers and 5 widgets appear instantly."]
-                  ],
-              SVGS.notion_dup
-            );
-          } else {
-            desc.textContent = isEs
-              ? "18 bases de datos, Vision Board, 30 íconos minimalistas y 5 widgets en vivo. Importación directa en 3 clics (Notion Gratis, sin códigos)."
-              : "18 databases, Vision Board, 30 minimalist icons and 5 live widgets. Simple 3-click import (Notion Free, zero code).";
-            btns.innerHTML = `
-              <a class="cta-primary" href="${st.notion}"><span data-icon="download"></span> ${isEs ? "Descargar para Notion (" + stName + ")" : "Download for Notion (" + stName + ")"}</a>
-              <a class="cta-secondary" href="notion-preview.html?theme=${st.key}">${isEs ? "Ver Demo Interactivo en Vivo" : "View Live Interactive Demo"}</a>
-            `;
-            renderSteps(
-              isEs
-                ? [
-                    ["Descarga el .zip (NO lo abras)", "Toca el botón naranja. Déjalo tal cual en Descargas sin descomprimir."],
-                    ["En Notion: Importar → Markdown & CSV", "En Notion entra a Configuración → Importar → elige Markdown & CSV."],
-                    ["Selecciona el .zip y ¡listo!", "Notion importa tus 18 bases, portadas y guías en 15 segundos."]
-                  ]
-                : [
-                    ["Download the .zip (do NOT unzip)", "Tap the orange button and leave the .zip file in Downloads."],
-                    ["In Notion: Import → Markdown & CSV", "Open Notion Settings → Import → choose Markdown & CSV."],
-                    ["Pick the .zip & done!", "Notion imports all 18 databases, art banners and guides in 15s."]
-                  ],
-              SVGS.notion_zip
-            );
-          }
-        } else if (plat === "m365") {
-          banner.src = st.banner_m365;
-          kicker.innerHTML = `<span data-logo="excel"></span><span data-logo="sheets"></span> EXCEL &amp; GOOGLE SHEETS · ${st.num}`;
-          title.textContent = isEs ? `Dashboard Excel / Sheets · ${stName}` : `Excel / Sheets Dashboard · ${stName}`;
-          desc.textContent = isEs
-            ? "9 pestañas automáticas (Gantt 12 meses, Kanban, OKRs, Finanzas, CRM y Hábitos) + 3 gráficas en vivo."
-            : "9 automated tabs (12-Month Gantt, Kanban, OKRs, Cashflow, CRM & Habits) + 3 live charts.";
-          btns.innerHTML = `
-            <a class="cta-primary" href="${st.excel}"><span data-icon="download"></span> ${isEs ? "Descargar Excel / Sheets (.xlsx)" : "Download Excel / Sheets (.xlsx)"}</a>
-            <a class="cta-secondary" href="${DL("1ENEnM9-lVL4FXs-Gr4xeT0srwFGfzSko")}">${isEs ? "También descargar Kit OneNote" : "Also download OneNote Kit"}</a>
-          `;
-          renderSteps(
-            isEs
-              ? [
-                  ["Descarga tu archivo .xlsx", "Toca el botón naranja (solo ~130 KB, baja en 1 segundo)."],
-                  ["Ábrelo en Excel o Google Sheets", "En Excel haz doble clic. En Google Sheets: Archivo → Importar → Subir."],
-                  ["Escribe y observa la magia", "Todas las fórmulas, barras Gantt y gráficas se actualizan solas."]
-                ]
-              : [
-                  ["Download your .xlsx file", "Tap the orange button (~130 KB, instant download)."],
-                  ["Open in Excel or Google Sheets", "Double-click for Excel, or File → Import → Upload in Google Sheets."],
-                  ["Type & watch it update", "All formulas, Gantt bars and live charts update automatically."]
-                ],
-            SVGS.m365
-          );
-        } else if (plat === "phone") {
-          banner.src = "assets/screens/v3_phone_daily.jpg";
-          kicker.innerHTML = `<span data-logo="apple"></span> ${isEs ? "TELÉFONO POCKET 9:16 + IMPRIMIBLE" : "PHONE POCKET 9:16 + PRINTABLE"}`;
-          title.textContent = isEs ? "Llévalo en tu Teléfono o en Papel" : "Use on Your Phone or Print on Paper";
-          desc.textContent = isEs
-            ? "Formato vertical 9:16 diseñado para el pulgar en iPhone y Android, más edición imprimible ahorro de tinta."
-            : "Vertical 9:16 layout designed for iPhone & Android, plus ink-saver printable A4 / Letter edition.";
-          btns.innerHTML = `
-            <a class="cta-primary" href="${DL("1RRReos9ePWWOBPDFv95ktLam5K34UACI")}"><span data-icon="download"></span> ${isEs ? "Descargar Edición Teléfono (Claro)" : "Download Phone Edition (Light)"}</a>
-            <a class="cta-secondary" href="${DL("1c3RE1FQY86bcn76UU69ZLvvwZKiJ92do")}">${isEs ? "Descargar Edición Imprimible A4/Carta" : "Download Printable A4/Letter"}</a>
-          `;
-          renderSteps(
-            isEs
-              ? [
-                  ["Descarga en tu teléfono", "Toca el botón naranja desde Safari o Chrome en tu celular."],
-                  ["Ábrelo en Libros o GoodNotes", "Toca Compartir → Guardar en Archivos, Apple Books o GoodNotes."],
-                  ["Consulta en 1 toque", "Revisa tu día, tus 3 prioridades y tus metas donde estés."]
-                ]
-              : [
-                  ["Download on your phone", "Tap the orange button directly from Safari or Chrome."],
-                  ["Open in Books or GoodNotes", "Tap Share → Save to Files, Apple Books or GoodNotes."],
-                  ["Plan anywhere", "Check your daily Key 3 and goals with one thumb."]
-                ],
-            SVGS.phone
-          );
-        } else {
-          banner.src = "assets/screens/v3_print_guide.jpg";
-          kicker.innerHTML = `<span data-logo="gcal"></span><span data-logo="outlook"></span><span data-logo="applecal"></span> ${isEs ? "CALENDARIOS + AI FOCUS COACH" : "CALENDARS + AI FOCUS COACH"}`;
-          title.textContent = isEs ? "Sincroniza tu Calendario + AI Focus Coach" : "Sync Your Calendar + AI Focus Coach";
-          desc.textContent = isEs
-            ? "Agrega tus rituales semanales y trimestrales 2027 a Google, Apple o Outlook con doble clic, y usa el AI Focus Coach gratis sin instalar nada."
-            : "Add 2027 weekly & quarterly rituals to Google, Apple or Outlook in 1 double-click, plus open AI Focus Coach right in your browser.";
-          btns.innerHTML = `
-            <a class="cta-primary" href="${DL("1zp8vWLKS9OW23A0J4KL13CFtNhP74QqH")}"><span data-icon="calendar"></span> ${isEs ? "Descargar Calendario 2027 (.ics)" : "Download 2027 Calendar (.ics)"}</a>
-            <a class="cta-secondary" href="ai-coach.html"><span data-icon="spark"></span> ${isEs ? "Abrir AI Focus Coach (Sin instalar)" : "Open AI Focus Coach (No install)"}</a>
-          `;
-          renderSteps(
-            isEs
-              ? [
-                  ["Descarga el archivo .ics", "Toca el botón naranja para bajar tus rituales 2027."],
-                  ["Haz doble clic → Agregar", "Apple Calendar, Outlook o Google Calendar agregan todos los bloques solos."],
-                  ["Abre AI Focus Coach", "Divide metas grandes en bloques de 25 min sin suscripciones ($0/mes)."]
-                ]
-              : [
-                  ["Download the .ics file", "Tap the orange button to get your 2027 executive rituals."],
-                  ["Double-click → Add All", "Apple, Outlook or Google Calendar imports every ritual automatically."],
-                  ["Launch AI Focus Coach", "Break big goals into 25-min Deep Work sprints free ($0/mo)."]
-                ],
-            SVGS.cal
-          );
-        }
-
-        // Extras Accordion
-        const ex = EXTRAS[plat] || [];
-        document.getElementById("extrasSummary").textContent = isEs
-          ? `Ver extras opcionales para esta plataforma (${ex.length} incluidos)`
-          : `View optional extras for this platform (${ex.length} included)`;
-        document.getElementById("extrasGrid").innerHTML = ex.map((item) => `
-          <div class="extra-row">
-            <div><div class="extra-name">${item.n}</div><div class="extra-sub">${item.s}</div></div>
-            <a class="extra-dl" href="${item.u}">${item.u.startsWith("http") ? (isEs ? "Descargar" : "Download") : (isEs ? "Abrir →" : "Open →")}</a>
+      } else if (activePlat === "remarkable") {
+        const rmKey = `remarkable_${lang}`;
+        panel.innerHTML = `
+          <p class="kicker">REMARKABLE PAPER PRO COLOR · REMARKABLE 2 · E-INK (${lang.toUpperCase()})</p>
+          <h2>${t.tabs.remarkable}</h2>
+          <div class="grid2">
+            <div class="dl-box">
+              <h3>reMarkable e-Ink Clean Edition (${lang.toUpperCase()})</h3>
+              <p>Zero dead web calendar buttons, high-contrast e-Ink palette, instant 17,000+ internal page jumps.</p>
+              <div class="btn-row">
+                <a class="btn btn-orange" href="${dlUrl(rmKey)}">↓ Download reMarkable PDF (${lang.toUpperCase()})</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>Left-Handed Vertical Edition (${lang === "es" ? "ES" : "EN"})</h3>
+              <p>Left-aligned tabs for zero palm touches (Light + Midnight OLED).</p>
+              <div class="btn-row">
+                <a class="btn btn-navy btn-sm" href="${dlUrl(lang==='es'?'left_es_light':'left_en_light')}">↓ Vertical Light</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl(lang==='es'?'left_es_oled':'left_en_oled')}">↓ Vertical OLED</a>
+              </div>
+            </div>
           </div>
-        `).join("");
+          <div class="guide-strip">${t.rmGuide}</div>
+        `;
 
-        // Anti-Support FAQ
-        document.getElementById("faqSummary").textContent = isEs
-          ? "¿Atorado? 5 respuestas rápidas en 10 segundos"
-          : "Stuck? 5 quick 10-second answers";
-        document.getElementById("faqList").innerHTML = (FAQS[lang] || FAQS.es).map((f) => `
-          <div class="faq-item"><div class="faq-q">${f[0]}</div><div class="faq-a">${f[1]}</div></div>
-        `).join("");
+      } else if (activePlat === "notion") {
+        const dupUrls = sessionState.notion_duplicate_urls || {};
+        const hasDup = Object.keys(dupUrls).length > 0;
+        const zipKey = lang === "es" ? `notion_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'cobalt'}` : `notion_${lang}_ultimate`;
+        const teamKey = lang === "es" ? "notion_team_es" : "notion_team_en";
+        panel.innerHTML = `
+          <p class="kicker">NOTION OS ULTIMATE · 18 RELATIONAL DATABASES · ZERO SCRIPTS (${lang.toUpperCase()})</p>
+          <h2>${t.tabs.notion}</h2>
+          ${lang === "es" ? `<div class="style-pills">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-sid="${s.id}">${s.name}</button>`).join("")}</div>` : ""}
+          <div class="grid2">
+            <div class="dl-box">
+              <h3>${lang === "es" && hasDup ? "Duplicación 1-Clic + Importación .ZIP Limpia" : `Notion OS Ultimate ${lang.toUpperCase()} (Clean .ZIP Import)`}</h3>
+              <p>100% zero .command/.py scripts (macOS Gatekeeper safe). In Notion: Settings → Import → Markdown &amp; CSV → upload .zip.</p>
+              <div class="btn-row">
+                ${lang === "es" && hasDup ? `<a class="btn btn-orange" href="${dupUrls[activeStyle] || dupUrls.cobalt}" target="_blank" rel="noopener">Duplicar 1-Clic en Notion (ES) →</a>` : ""}
+                <a class="btn ${lang==='es'&&hasDup?'btn-navy':'btn-orange'}" href="${dlUrl(zipKey)}">↓ Download Notion .ZIP (${lang.toUpperCase()})</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>B2B Team Edition + 5 Live Cloud-Synced Widgets</h3>
+              <p>Team Edition includes Owner/Responsable columns &amp; zero personal clutter. Widgets sync live across Mac, iPhone, iPad &amp; Teams.</p>
+              <div class="btn-row">
+                <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">↓ Notion B2B Team (.zip)</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">↓ 330 HD Icons/Covers</a>
+                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}" target="_blank">Open Cloud Widgets Studio →</a>
+              </div>
+            </div>
+          </div>
+          <div class="warn-strip">${t.notionNote}</div>
+        `;
+        panel.querySelectorAll(".spill").forEach(b => b.onclick = () => { activeStyle = b.dataset.sid; renderPortal(); });
 
-        window.hydrateTBPIcons?.();
+      } else if (activePlat === "m365") {
+        const gs = sessionState.gsheets_copy_urls || {};
+        const excelKey = lang === "es" ? `excel_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'rainbow'}` : `excel_${lang}_executive`;
+        const teamExcelKey = lang === "es" ? "excel_team_es" : "excel_team_en";
+        const gsUrl = gs[lang] || gs.en || "";
+        const gsTeamUrl = gs[lang === "es" ? "team_es" : "team_en"] || "";
+        const onKey = lang === "es" ? "onenote_kit_es" : "onenote_kit_en";
+        panel.innerHTML = `
+          <p class="kicker">MICROSOFT 365 · EXCEL PMO · GOOGLE SHEETS 1-CLICK · ZERO-SCRIPT ONENOTE (${lang.toUpperCase()})</p>
+          <h2>${t.tabs.m365}</h2>
+          ${lang === "es" ? `<div class="style-pills">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-sid="${s.id}">${s.name}</button>`).join("")}</div>` : ""}
+          <div class="grid2">
+            <div class="dl-box">
+              <h3>Excel PMO 2027 (${lang.toUpperCase()}) + Mobile Quick View</h3>
+              <p>Language-safe Config formulas (0% dashboard bug eliminated), dropdown validation, Predecessor &amp; Owner columns, 0 macros.</p>
+              <div class="btn-row">
+                <a class="btn btn-orange" href="${dlUrl(excelKey)}">↓ Download Excel (.xlsx · ${lang.toUpperCase()})</a>
+                <a class="btn btn-navy btn-sm" href="${dlUrl(teamExcelKey)}">↓ Corporate B2B PMO (No Habits Tab)</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>Google Sheets Native (1-Click Make a Copy)</h3>
+              <p>Opens directly inside Google Sheets with 0 manual import + dedicated <code>00_Mobile_Quick_View</code> tab for iPhone/Android.</p>
+              <div class="btn-row">
+                ${gsUrl ? `<a class="btn btn-green" href="${gsUrl}" target="_blank" rel="noopener">1-Click Make a Copy (${lang.toUpperCase()}) →</a>` : ""}
+                ${gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">Team B2B Copy →</a>` : ""}
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>OneNote Master Kit (Zero Scripts · Win Corp &amp; Mac Safe)</h3>
+              <p>ZERO .bat/.command/Python scripts! Insert-as-Printout PDF (15s setup) + 55 crisp 220-DPI PNG backgrounds.</p>
+              <div class="btn-row">
+                <a class="btn btn-cobalt" href="${dlUrl(onKey)}">↓ Download OneNote Kit (.zip)</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>Microsoft Planner Advanced Kit (Power Automate)</h3>
+              <p>24-task CSV + Power Automate Flow JSON (note: MS Planner has no native CSV import button; requires M365 Power Automate permission).</p>
+              <div class="btn-row">
+                <a class="btn btn-outline btn-sm" href="${dlUrl('ms_planner_kit')}">↓ Download Advanced Kit (.zip)</a>
+              </div>
+            </div>
+          </div>
+        `;
+        panel.querySelectorAll(".spill").forEach(b => b.onclick = () => { activeStyle = b.dataset.sid; renderPortal(); });
+
+      } else if (activePlat === "phone") {
+        const isEs = lang === "es";
+        panel.innerHTML = `
+          <p class="kicker">FILLABLE PHONE POCKET 9:16 + DUPLEX PRINTABLE (US LETTER &amp; ISO A4)</p>
+          <h2>${t.tabs.phone}</h2>
+          <div class="grid2">
+            <div class="dl-box">
+              <h3>Phone Pocket 9:16 (Fillable AcroForm · Light &amp; OLED)</h3>
+              <p>Both Light and Midnight OLED right here — includes AcroForm fillable text boxes for one-thumb typing on iPhone &amp; Android.</p>
+              <div class="btn-row">
+                <a class="btn btn-navy" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ Phone Midnight OLED (Fillable)</a>
+                <a class="btn btn-orange" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Phone Light Mode (Fillable)</a>
+              </div>
+            </div>
+            <div class="dl-box">
+              <h3>Duplex Binder Printable (Separate US Letter &amp; A4)</h3>
+              <p>Mirrored inner binding gutter (≥18 mm) for 2/3-hole ring binders + Page 2 Monthly Page-Range Index + Eco-Ink layout.</p>
+              <div class="btn-row">
+                <a class="btn btn-cobalt" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ US Letter / Carta (Duplex)</a>
+                <a class="btn btn-outline" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (Duplex)</a>
+              </div>
+            </div>
+          </div>
+          <div class="guide-strip">${t.phoneGuide}<br/><br/>${t.printGuide}</div>
+        `;
       }
 
-      // Wire Platform & Lang Controls
-      document.querySelectorAll(".plat-btn").forEach((b) => b.addEventListener("click", () => {
-        plat = b.dataset.plat;
-        if (history.replaceState) history.replaceState(null, "", `#panel-${plat}`);
-        renderAll();
-      }));
-      document.querySelectorAll(".lang-pill").forEach((b) => b.addEventListener("click", () => {
-        lang = b.dataset.lang;
-        renderAll();
-      }));
+      // Utility cards
+      document.getElementById("utilGrid").innerHTML = `
+        <div class="dl-box">
+          <h3>AI Focus Coach ($0/mo · Free Gemini AI + Cloud Sync)</h3>
+          <p>Break any goal into 25-min blocks with real AI (no API key needed) and sync Daily Key 3 across Mac, iPad &amp; iPhone.</p>
+          <div class="btn-row">
+            <a class="btn btn-orange btn-sm" href="ai-coach.html?lang=${lang}" target="_blank">Open AI Focus Coach →</a>
+            <a class="btn btn-outline btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">1-Tap Calendar Bridge →</a>
+          </div>
+        </div>
+        <div class="dl-box">
+          <h3>Executive Rituals (.ics) + 60s QuickStart Guide</h3>
+          <p>Deterministic .ics calendar rituals (${lang.toUpperCase()}) + updated QuickStart PDF (all devices).</p>
+          <div class="btn-row">
+            <a class="btn btn-navy btn-sm" href="${dlUrl('ics_' + lang)}">↓ Calendar Rituals (${lang.toUpperCase()} .ics)</a>
+            <a class="btn btn-outline btn-sm" href="${dlUrl(lang==='es'?'quickstart_es':'quickstart_en')}">↓ 60s QuickStart PDF</a>
+          </div>
+        </div>
+      `;
+    }
 
-      // Auto-select platform from hash (#panel-notion, #panel-m365, etc.)
-      function syncHash() {
-        const m = (window.location.hash || "").match(/^#panel-(ipad|notion|m365|phone|cal)$/i);
-        if (m) plat = m[1].toLowerCase();
-        const t = (new URLSearchParams(window.location.search).get("theme") || "").toLowerCase();
-        if (STYLES.some((s) => s.key === t)) styleKey = t;
-        renderAll();
-      }
-      window.addEventListener("hashchange", syncHash);
-      syncHash();
+    // Wire language pills
+    document.querySelectorAll(".lp").forEach(b => b.onclick = () => { lang = b.dataset.lang; renderLangUI(); });
 
-      // Stripe session confirmation & conversion pixel
-      (async function checkStripeReturn() {
-        const sp = new URLSearchParams(window.location.search);
-        const sid = sp.get("stripe_session_id");
-        const paidFlag = sp.get("paid");
-        if (paidFlag && !sid) {
-          const tier = sp.get("tier") || "suite";
-          window.TBP_TRACK?.purchase(tier, sp.get("val"), paidFlag);
-          return;
+    // Wire Email Recovery Form
+    document.getElementById("recoverForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("recoverEmail").value.trim();
+      const msg = document.getElementById("recoverMsg");
+      msg.style.color = "#426EAE";
+      msg.textContent = lang === "es" ? "Verificando en Stripe..." : "Verifying with Stripe...";
+      try {
+        const r = await fetch(`${API}/api/v1/tbp/recover-access`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, lang })
+        });
+        const j = await r.json();
+        if (r.ok && j.ok && j.download_token) {
+          sessionState = j;
+          sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+          msg.textContent = "";
+          renderPortal();
+        } else {
+          msg.style.color = "#DC2626";
+          msg.textContent = (I18N[lang] || I18N.en).notFound;
         }
-        if (!sid) return;
+      } catch (_) {
+        msg.style.color = "#DC2626";
+        msg.textContent = "Connection error — please retry or email soporte@thebestplanner.app";
+      }
+    };
+
+    // Wire CFDI / Tax Invoice Modal
+    const cfdiModal = document.getElementById("cfdiModal");
+    document.getElementById("openCfdiBtn").onclick = () => {
+      if (sessionState?.customer_email) document.getElementById("cEmail").value = sessionState.customer_email;
+      cfdiModal.classList.add("open");
+    };
+    document.getElementById("closeCfdiBtn").onclick = () => cfdiModal.classList.remove("open");
+    document.getElementById("cfdiForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("cfdiStatus");
+      st.style.color = "#426EAE"; st.textContent = "Enviando...";
+      try {
+        const r = await fetch(`${API}/api/v1/tbp/cfdi-request`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            order_folio: sessionState?.order_folio || "",
+            email: document.getElementById("cEmail").value,
+            tax_id_rfc: document.getElementById("cRfc").value,
+            legal_name: document.getElementById("cName").value,
+            tax_regime: document.getElementById("cReg").value,
+            postal_code: document.getElementById("cCp").value,
+            cfdi_use: document.getElementById("cUse").value,
+            country: document.getElementById("cCountry").value
+          })
+        });
+        const j = await r.json();
+        if (r.ok && j.ok) {
+          st.style.color = "#059669";
+          st.textContent = `✓ Folio registrado: ${j.cfdi_folio}. Recibirás tu factura PDF+XML en ${j.eta}.`;
+        } else {
+          st.style.color = "#DC2626"; st.textContent = j.error || "Verifica los campos.";
+        }
+      } catch (_) { st.style.color = "#DC2626"; st.textContent = "Error de red. Escribe a soporte@thebestplanner.app"; }
+    };
+
+    // Boot: verify Stripe session_id if present, else restore sessionStorage
+    async function boot() {
+      renderLangUI();
+      const sid = qs.get("session_id") || qs.get("stripe_session_id");
+      if (sid && sid.startsWith("cs_")) {
+        document.getElementById("gateBox").classList.add("hidden");
+        document.getElementById("loadingBox").classList.remove("hidden");
         try {
-          const r = await fetch("/api/v1/payments/verify-stripe-session?session_id=" + encodeURIComponent(sid));
-          const d = await r.json();
-          if (r.ok && d.ok && d.paid) {
-            document.getElementById("stripeFolioBadge").textContent = d.order_folio;
-            document.getElementById("stripeVerifiedBanner").classList.add("show");
-            window.TBP_TRACK?.purchase(d.tier || "suite", d.amount_usd || 29, d.order_folio || sid);
+          const r = await fetch(`${API}/api/v1/tbp/verify-session?session_id=${encodeURIComponent(sid)}`);
+          const j = await r.json();
+          if (r.ok && j.ok && j.download_token) {
+            sessionState = j;
+            if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
+            sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+            window.TBP_TRACK?.purchase?.(j.plan_id, j.order_folio);
+            renderLangUI();
+            return;
           }
         } catch (_) {}
-      })();
-    })();
+        document.getElementById("loadingBox").classList.add("hidden");
+        document.getElementById("gateBox").classList.remove("hidden");
+      } else {
+        const cached = sessionStorage.getItem("tbp_verified_portal_v3");
+        if (cached) {
+          try {
+            const j = JSON.parse(cached);
+            if (j && j.download_token) { sessionState = j; renderLangUI(); return; }
+          } catch (_) {}
+        }
+      }
+    }
+    boot();
   </script>
 </body>
 </html>

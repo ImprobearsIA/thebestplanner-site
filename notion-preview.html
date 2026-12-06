@@ -973,26 +973,28 @@
           if (el) el.src = `assets/notion_hd/${k}/sec_0${i + 1}_${hk}.png`;
         });
 
-        // Update all 5 Live Embedded Widgets with the chosen theme!
-        document.getElementById("wClock").src = `widgets/clock.html?theme=${k}`;
-        document.getElementById("wYear").src = `widgets/year-progress.html?theme=${k}`;
-        document.getElementById("wTrack").src = `widgets/daily-tracker.html?theme=${k}`;
-        document.getElementById("wPomo").src = `widgets/pomodoro.html?theme=${k}`;
-        document.getElementById("wOkr").src = `widgets/okr-gauge.html?theme=${k}`;
+        // Update all 5 Live Embedded Widgets with the chosen theme & user language!
+        const pLang = (new URLSearchParams(location.search).get("lang") || navigator.language || "es").slice(0, 2).toLowerCase();
+        const wLang = ["es","en","de","pt","fr","it"].includes(pLang) ? pLang : "en";
+        document.getElementById("wClock").src = `widgets/clock.html?theme=${k}&lang=${wLang}`;
+        document.getElementById("wYear").src = `widgets/year-progress.html?theme=${k}&lang=${wLang}`;
+        document.getElementById("wTrack").src = `widgets/daily-tracker.html?theme=${k}&lang=${wLang}`;
+        document.getElementById("wPomo").src = `widgets/pomodoro.html?theme=${k}&lang=${wLang}`;
+        document.getElementById("wOkr").src = `widgets/okr-gauge.html?theme=${k}&lang=${wLang}`;
 
-        // Update CTA links directly to the live 1-Click Notion Duplicate template URL!
-        const dupUrl = (window.TBP_NOTION_DUPLICATE_URLS && window.TBP_NOTION_DUPLICATE_URLS[k]) || `notion-installer.html?theme=${k}`;
+        // Route public preview CTAs cleanly to official checkout (paywall protected; 1-click links unlock after Stripe verification)
+        const buyUrl = `index.html?lang=${wLang}#precios`;
         ["installCtaTop", "installCtaSb", "installCtaPage"].forEach((id) => {
           const el = document.getElementById(id);
-          el.href = dupUrl;
-          if (dupUrl.startsWith("http")) {
-            el.target = "_blank";
-            el.rel = "noopener";
-          }
+          if (!el) return;
+          el.href = buyUrl;
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
         });
-        document.getElementById("installCtaTop").innerHTML = '<span data-logo="notion"></span> Duplicar en mi Notion (1 Clic)';
-        document.getElementById("installCtaPage").innerHTML = '<span data-logo="notion"></span> Duplicar este tema (5 seg)';
-        document.getElementById("installCtaSb").textContent = "Duplicar en mi Notion (1 Clic)";
+        const isEs = wLang === "es";
+        document.getElementById("installCtaTop").innerHTML = isEs ? '<span data-logo="notion"></span> Obtener Notion OS (Desde $14)' : '<span data-logo="notion"></span> Get Notion OS (From $14)';
+        document.getElementById("installCtaPage").innerHTML = isEs ? '<span data-logo="notion"></span> Desbloquear los 7 Temas →' : '<span data-logo="notion"></span> Unlock All 7 Themes →';
+        document.getElementById("installCtaSb").textContent = isEs ? "Desbloquear Notion OS →" : "Unlock Notion OS →";
         window.hydrateTBPIcons?.();
       }
 

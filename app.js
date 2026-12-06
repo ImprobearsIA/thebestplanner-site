@@ -44,11 +44,11 @@ const CHECKOUT_LINKS = {
 };
 
 const PICKABLE_PRODUCTS = [
-  { id: "ipad", logo: "goodnotes", es: "iPad / GoodNotes / Notability (7 Estilos)", en: "iPad / GoodNotes / Notability (7 Styles)" },
-  { id: "notion", logo: "notion", es: "Notion OS Ultimate (7 Temas · Duplicar 1-Clic)", en: "Notion OS Ultimate (7 Themes · 1-Click Duplicate)" },
-  { id: "m365", logo: "excel", es: "Excel / Google Sheets / Planner / OneNote (7 Estilos)", en: "Excel / Google Sheets / Planner / OneNote (7 Styles)" },
-  { id: "remarkable", logo: "remarkable", es: "reMarkable Paper Pro Color + Zurdos Vertical", en: "reMarkable Paper Pro Color + Left-Handed" },
-  { id: "phone", logo: "apple", es: "Teléfono Pocket 9:16 + Imprimible A4 / Carta", en: "Phone Pocket 9:16 + Printable A4 / Letter" },
+  { id: "ipad", logo: "goodnotes", es: "iPad & Tablets (GoodNotes, Notability, Samsung Notes, Penly + Zurdos)", en: "iPad & Tablets (GoodNotes, Notability, Samsung Notes, Penly + Left-Handed)" },
+  { id: "notion", logo: "notion", es: "Notion OS Ultimate (18 Bases · 6 Idiomas · 5 Widgets Cloud Sync)", en: "Notion OS Ultimate (18 Databases · 6 Languages · 5 Cloud-Sync Widgets)" },
+  { id: "m365", logo: "excel", es: "Excel PMO + Google Sheets (1-Clic Copy) + OneNote Sin Scripts", en: "Excel PMO + Google Sheets (1-Click Copy) + Zero-Script OneNote" },
+  { id: "remarkable", logo: "remarkable", es: "reMarkable Paper Pro Color & e-Ink (6 Idiomas · Sin links muertos)", en: "reMarkable Paper Pro Color & e-Ink (6 Languages · Clean e-Ink)" },
+  { id: "phone", logo: "apple", es: "Teléfono Pocket 9:16 Rellenable + Imprimible Dúplex (Carta & A4)", en: "Fillable Phone Pocket 9:16 (Light & OLED) + Duplex Printable (Letter & A4)" },
 ];
 
 /* ---------- Interactive Page Inspector Data ---------- */
@@ -378,24 +378,113 @@ function initCurtain() {
   });
 }
 
-/* ---------- Production Stripe Checkout + Interactive 1 / 3 / All-In Picker Modal ---------- */
+/* ---------- Production Stripe Checkout + Interactive 1 / 3 / All-In Picker Modal (6 Languages) ---------- */
+const MODAL_I18N = {
+  es: {
+    pick1: "Selecciona tu plataforma (todos los estilos e idiomas incluidos) y accede al instante.",
+    pick3: "Arma tu combo eligiendo exactamente 3 plataformas completas.",
+    lbl1: "Elige 1 plataforma:", lbl3: "Elige tus 3 plataformas:",
+    upsell: "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong>",
+    upsellBtn: "Cambiar a Todo Incluido ($29) →",
+    gift: "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas + 84 Stickers PNG & GoodNotes + Cloud Sync.",
+    emailPh: "tu-correo@ejemplo.com (para recibo y recuperación instantánea)",
+    payBtn: "Pagar seguro con Stripe",
+    opening: "Abriendo pasarela segura Stripe...",
+    helpLbl: "¿Tienes alguna duda antes de pagar?",
+    askBtn: "Preguntar al Especialista (en vivo)",
+    waBtn: "Dudas por WhatsApp →",
+    selErr: "Selecciona las plataformas antes de continuar."
+  },
+  en: {
+    pick1: "Pick 1 platform (all included styles & languages) with instant CDN delivery.",
+    pick3: "Build your custom bundle by choosing any 3 complete platforms.",
+    lbl1: "Pick 1 platform:", lbl3: "Pick your 3 platforms:",
+    upsell: "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> unlock all 5 platforms + <strong>FREE 2028 Gift</strong>",
+    upsellBtn: "Switch to All-In Suite ($29) →",
+    gift: "<strong>INCLUDED GIFT:</strong> Full 2028 Planner + Undated Lifetime + 6 Languages + All 5 Platforms + PNG & GoodNotes Stickers + Cloud Sync.",
+    emailPh: "your-email@example.com (for receipt & instant portal recovery)",
+    payBtn: "Pay securely with Stripe",
+    opening: "Opening secure Stripe Checkout...",
+    helpLbl: "Have a question before checking out?",
+    askBtn: "Ask Brand Specialist (live)",
+    waBtn: "WhatsApp Support →",
+    selErr: "Please select your platform(s) first."
+  },
+  de: {
+    pick1: "Wähle 1 Plattform mit sofortigem Direkt-Download (ohne Google Drive Login).",
+    pick3: "Stelle dein individuelles 3-Plattformen-Paket zusammen.",
+    lbl1: "1 Plattform wählen:", lbl3: "3 Plattformen wählen:",
+    upsell: "<strong>SPAR-TIPP:</strong> Für nur <strong>+$5 USD</strong> alle 5 Plattformen + <strong>GRATIS 2028</strong>",
+    upsellBtn: "Zu All-In Suite ($29) wechseln →",
+    gift: "<strong>GESCHENK INKLUSIVE:</strong> Komplett 2028 + Undatiert + 6 Sprachen + alle 5 Plattformen + Cloud Sync.",
+    emailPh: "deine-email@beispiel.de (für Beleg & Sofortzugang)",
+    payBtn: "Sicher mit Stripe bezahlen",
+    opening: "Stripe Checkout wird geöffnet...",
+    helpLbl: "Noch eine Frage vor dem Kauf?",
+    askBtn: "Spezialist fragen (live)",
+    waBtn: "WhatsApp Support →",
+    selErr: "Bitte Plattform(en) auswählen."
+  },
+  pt: {
+    pick1: "Escolha 1 plataforma com download direto CDN imediato (sem login Google Drive).",
+    pick3: "Monte seu combo escolhendo 3 plataformas completas.",
+    lbl1: "Escolha 1 plataforma:", lbl3: "Escolha 3 plataformas:",
+    upsell: "<strong>DICA DE ECONOMIA:</strong> Por apenas <strong>+$5 USD</strong> leve todas as 5 plataformas + <strong>BRINDE 2028</strong>",
+    upsellBtn: "Mudar para Suite Completa ($29) →",
+    gift: "<strong>BRINDE INCLUSO:</strong> Planner 2028 Completo + Permanente + 6 Idiomas + 5 Plataformas + Cloud Sync.",
+    emailPh: "seu-email@exemplo.com (para recibo e acesso imediato)",
+    payBtn: "Pagar seguro com Stripe",
+    opening: "Abrindo Stripe Checkout seguro...",
+    helpLbl: "Alguma dúvida antes de finalizar?",
+    askBtn: "Falar com Especialista (ao vivo)",
+    waBtn: "Suporte WhatsApp →",
+    selErr: "Selecione suas plataformas antes de continuar."
+  },
+  fr: {
+    pick1: "Choisissez 1 plateforme avec téléchargement direct CDN immédiat (sans compte Google Drive).",
+    pick3: "Composez votre pack sur mesure de 3 plateformes complètes.",
+    lbl1: "Choisir 1 plateforme :", lbl3: "Choisir 3 plateformes :",
+    upsell: "<strong>ASTUCE :</strong> Pour seulement <strong>+$5 USD</strong> obtenez les 5 plateformes + <strong>2028 OFFERT</strong>",
+    upsellBtn: "Passer à la Suite Complète ($29) →",
+    gift: "<strong>CADEAU INCLUS :</strong> Planner 2028 Complet + Non daté à vie + 6 Langues + 5 Plateformes + Cloud Sync.",
+    emailPh: "votre-email@exemple.fr (pour reçu et accès instantané)",
+    payBtn: "Payer en sécurité avec Stripe",
+    opening: "Ouverture de Stripe Checkout...",
+    helpLbl: "Une question avant de commander ?",
+    askBtn: "Demander au Spécialiste (direct)",
+    waBtn: "Support WhatsApp →",
+    selErr: "Veuillez sélectionner vos plateformes."
+  },
+  it: {
+    pick1: "Scegli 1 piattaforma con download diretto CDN immediato (senza login Google Drive).",
+    pick3: "Componi il tuo pacchetto con 3 piattaforme complete.",
+    lbl1: "Scegli 1 piattaforma:", lbl3: "Scegli 3 piattaforme:",
+    upsell: "<strong>CONSIGLIO:</strong> Con soli <strong>+$5 USD</strong> ottieni tutte e 5 le piattaforme + <strong>2028 GRATIS</strong>",
+    upsellBtn: "Passa a All-In Suite ($29) →",
+    gift: "<strong>OMAGGIO INCLUSO:</strong> Planner 2028 Completo + Perpetuo + 6 Lingue + 5 Piattaforme + Cloud Sync.",
+    emailPh: "tua-email@esempio.it (per ricevuta e accesso immediato)",
+    payBtn: "Paga sicuro con Stripe",
+    opening: "Apertura Stripe Checkout sicuro...",
+    helpLbl: "Hai domande prima dell'acquisto?",
+    askBtn: "Chiedi allo Specialista (live)",
+    waBtn: "Supporto WhatsApp →",
+    selErr: "Seleziona prima le piattaforme."
+  }
+};
+
 function openCheckout(tierKey) {
   const cfg = CHECKOUT_LINKS[tierKey];
   if (!cfg) return;
   const dict = getDict();
   const isEs = currentLang === "es";
+  const m = MODAL_I18N[currentLang] || MODAL_I18N.en;
   const stripeLogo = (window.TBP_LOGOS && window.TBP_LOGOS.stripe) || "Stripe";
-  const etsyLogo = (window.TBP_LOGOS && window.TBP_LOGOS.etsy) || "Etsy";
   const shieldIco = (window.TBP_ICONS && window.TBP_ICONS.shield) || "";
 
   document.getElementById("modalKicker").textContent = dict.modal_kicker;
   document.getElementById("modalTitle").textContent = isEs ? cfg.titleEs : cfg.titleEn;
   document.getElementById("modalDesc").textContent =
-    cfg.maxPick === 1
-      ? (isEs ? "Selecciona tu producto favorito (todos los 7 estilos incluidos) y paga con acceso inmediato." : "Pick your 1 favorite product (all 7 styles included) for instant access.")
-      : cfg.maxPick === 3
-        ? (isEs ? "Arma tu combo eligiendo exactamente 3 productos completos." : "Build your bundle by picking any 3 complete products.")
-        : dict.modal_desc;
+    cfg.maxPick === 1 ? m.pick1 : cfg.maxPick === 3 ? m.pick3 : dict.modal_desc;
   document.getElementById("modalFoot").innerHTML = `${shieldIco} ${dict.modal_foot}`;
 
   let selected = Array.isArray(cfg.defaultPick) ? [...cfg.defaultPick] : [];
@@ -403,7 +492,7 @@ function openCheckout(tierKey) {
   const pickerHtml = cfg.maxPick > 0 ? `
     <div class="picker-box">
       <div class="picker-head">
-        <span>${cfg.maxPick === 1 ? (isEs ? "Elige 1 producto:" : "Pick 1 product:") : (isEs ? "Elige tus 3 productos:" : "Pick your 3 products:")}</span>
+        <span>${cfg.maxPick === 1 ? m.lbl1 : m.lbl3}</span>
         <strong id="pickerCounter">${selected.length} / ${cfg.maxPick}</strong>
       </div>
       <div class="picker-list" id="pickerList">
@@ -417,15 +506,13 @@ function openCheckout(tierKey) {
       </div>
       ${tierKey === "pack3" ? `
         <button type="button" class="upsell-strip" id="upsellToSuiteBtn">
-          <span>${isEs ? "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Gratis</strong>" : "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> get all 5 platforms + <strong>FREE 2028 Gift</strong>"}</span>
-          <span class="upsell-cta">${isEs ? "Cambiar a Todo Incluido ($29) →" : "Switch to All-In Suite ($29) →"}</span>
+          <span>${m.upsell}</span>
+          <span class="upsell-cta">${m.upsellBtn}</span>
         </button>
       ` : ""}
     </div>
   ` : (tierKey === "suite" ? `
-    <div class="gift-banner">
-      ${isEs ? "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo + Atemporal + 6 Idiomas + las 5 Plataformas en los 7 Estilos." : "<strong>INCLUDED GIFT:</strong> Full 2028 Planner + Undated Lifetime + 6 Languages + All 5 Platforms in 7 Styles."}
-    </div>
+    <div class="gift-banner">${m.gift}</div>
   ` : "");
 
   const modalTitleText = isEs ? cfg.titleEs : cfg.titleEn;
@@ -441,32 +528,22 @@ function openCheckout(tierKey) {
         <span class="stripe-brand-pill">${stripeLogo}</span>
         <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay</span>
       </div>
-      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${isEs ? "tu-correo@ejemplo.com (para tu recibo y acceso)" : "your-email@example.com (for your receipt & instant access)"}" autocomplete="email" />
+      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${m.emailPh}" autocomplete="email" />
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
-          <strong>${isEs ? "Pagar seguro con Stripe" : "Pay securely with Stripe"}</strong>
+          <strong>${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
         <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
       </button>
-      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Acceso inmediato al Portal de Descarga.` : `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant access to the Download Portal.`}</p>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
-    <a class="channel-btn etsy-channel-btn" href="${cfg.etsyUrl}" target="_blank" rel="noopener">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span class="brand-badge-sq">${etsyLogo}</span>
-        <div>
-          <strong>${dict.ch_etsy_t}</strong>
-          <small>${dict.ch_etsy_s}</small>
-        </div>
-      </div>
-      <span style="font-family:var(--font-mono);color:var(--ink);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">ETSY →</span>
-    </a>
     <div class="modal-help-strip">
-      <span class="modal-help-label">${isEs ? "¿Tienes alguna duda antes de pagar?" : "Have a question before checking out?"}</span>
+      <span class="modal-help-label">${m.helpLbl}</span>
       <div class="modal-help-actions">
-        <button type="button" class="modal-help-btn" id="modalAskSpecialistBtn">${isEs ? "Preguntar al Especialista (en vivo)" : "Ask Brand Specialist (live)"}</button>
-        <a class="modal-help-btn wa" href="https://wa.me/524421812822?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${isEs ? "Dudas por WhatsApp →" : "Ask on WhatsApp →"}</a>
+        <button type="button" class="modal-help-btn" id="modalAskSpecialistBtn">${m.askBtn}</button>
+        <a class="modal-help-btn wa" href="https://wa.me/524421311937?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${m.waBtn}</a>
       </div>
     </div>
   `;
@@ -510,13 +587,13 @@ function openCheckout(tierKey) {
   payBtn.addEventListener("click", async () => {
     if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
       statusEl.style.display = "block";
-      statusEl.textContent = `Selecciona ${cfg.maxPick} producto(s) antes de continuar.`;
+      statusEl.textContent = m.selErr;
       return;
     }
     const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
     payBtn.disabled = true;
     statusEl.style.display = "block";
-    statusEl.textContent = isEs ? "Abriendo pasarela segura Stripe..." : "Opening secure Stripe checkout...";
+    statusEl.textContent = m.opening;
 
     if (email && email.includes("@")) {
       window.TBP_CAPTURE_LEAD?.({
@@ -527,35 +604,39 @@ function openCheckout(tierKey) {
       });
     }
 
+    window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
+
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (carries exact selected_platforms, lang, B2B RFC fields & verified session_id redirect!)
+    try {
+      const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plan_id: tierKey,
+          selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
+          lang: currentLang,
+          email,
+        }),
+      });
+      const data = await resp.json();
+      if (resp.ok && data.ok && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+    } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
+
+    // 2) Fallback: Direct Stripe Payment Link
     if (cfg.stripePaymentLink) {
-      window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
       const url = new URL(cfg.stripePaymentLink);
       if (email) url.searchParams.set("prefilled_email", email);
       const utmTag = window.TBP_TRACK?.getUtmTag?.() || "";
       const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"]), ...(utmTag ? [utmTag] : [])];
       url.searchParams.set("client_reference_id", refParts.join("_").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 180));
-      url.searchParams.set("locale", currentLang === "es" ? "es" : currentLang);
+      url.searchParams.set("locale", currentLang === "pt" ? "pt-BR" : currentLang);
       window.location.href = url.toString();
       return;
     }
-
-    try {
-      window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
-      const resp = await fetch("/api/v1/payments/create-stripe-session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tier: tierKey, customer_email: email, lang: currentLang, selected_items: selected }),
-      });
-      const data = await resp.json();
-      if (resp.ok && data.ok && data.checkout_url) {
-        window.location.href = data.checkout_url;
-        return;
-      }
-      throw new Error(data.error || "stripe_unavailable");
-    } catch (_) {
-      statusEl.innerHTML = 'Pasarela Stripe lista para activar en <strong>thebestplanner.app</strong>. Mientras tanto puedes explorar tus descargas en el <a href="empezar.html" style="color:var(--orange);font-weight:700;">Portal de Instalación →</a>';
-      payBtn.disabled = false;
-    }
+    payBtn.disabled = false;
   });
 
   window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs);

@@ -7,7 +7,7 @@
   "use strict";
 
   const API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
-  const WHATSAPP_NUM = "524421812822";
+  const WHATSAPP_NUM = "524421311937";
   const SESSION_KEY = "tbp_concierge_sid_v1";
 
   function getSessionId() {
@@ -127,13 +127,13 @@
     }
     if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team/.test(m)) {
       return isEn
-        ? "One-time payment ($0/month forever): Single Platform $14 USD, Custom Pack of 3 $24 USD (save 43%), All-In Suite 2027 + Free 2028 + Undated Lifetime $29 USD (all 5 platforms & 6 languages for +$5 more), or Teams (10 users) $99 USD with invoice. You can also try our $3.90 USD Starter Kit on Etsy (ImproBearsAI)."
-        : "Pago único sin suscripciones ($0/mes para siempre): Individual $14 USD (~$280 MXN, 1 plataforma), Pack de 3 $24 USD (~$480 MXN, -43%), Todo Incluido 2027 + Regalo 2028 + Atemporal $29 USD (~$580 MXN, las 5 plataformas y 6 idiomas por solo +$5 USD), y Licencia Equipos (10 personas) $99 USD con factura CFDI disponible. Si prefieres iniciar en pequeño, tenemos Starter Kit en Etsy desde $3.90 USD.";
+        ? "One-time payment ($0/month forever): Single Platform $14 USD, Custom Pack of 3 $24 USD (save 43%), All-In Suite 2027 + Free 2028 + Undated Lifetime $29 USD (all 5 platforms & 6 languages for +$5 more), or Corporate Teams (10 users) $99 USD with instant tax invoice / CFDI request inside the portal. You can also download our free interactive 2027 sampler right on the homepage."
+        : "Pago único sin suscripciones ($0/mes para siempre): Individual $14 USD (~$280 MXN, 1 plataforma), Pack de 3 $24 USD (~$480 MXN, -43%), Todo Incluido 2027 + Regalo 2028 + Atemporal $29 USD (~$580 MXN, las 5 plataformas y 6 idiomas por solo +$5 USD), y Licencia Equipos (10 personas) $99 USD con solicitud de factura CFDI 4.0 directo en tu portal. También puedes probar gratis nuestra Muestra Interactiva 2027.";
     }
     if (/recib|descarg|instal|pagar|stripe|airdrop|download|deliver|install|link|hiperv/.test(m)) {
       return isEn
-        ? "Immediately after secure Stripe checkout (Card, Apple Pay, or Google Pay), you land on our 60-second Visual Installation Portal (empezar.html) and receive an email receipt. Send the 4.77 MB PDF and .collection blocks to your iPad via AirDrop/iCloud, or import Notion in 1 click. Turn off pen mode in GoodNotes/Notability to tap all 17,124 hyperlinks."
-        : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante al Portal Visual de Instalación en 60 segundos (empezar.html) y recibes tu recibo por correo. Envías el PDF de 4.77 MB y los 84 bloques (.collection) por AirDrop/iCloud al iPad o importas Notion en 1 clic. En GoodNotes/Notability solo desactiva el modo lápiz para tocar los 17,124 hipervínculos.";
+        ? "Immediately after secure Stripe checkout (Card, Apple Pay, or Google Pay), you land on your verified Direct Download Portal (empezar.html) with instant CDN links (no Google Drive login needed) and email recovery anytime. Includes GoodNotes .collection AND universal transparent PNG stickers for Notability, Samsung Notes & Penly, plus 1-click Google Sheets Make a Copy and zero-script OneNote."
+        : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante a tu Portal Verificado de Descarga Directa (empezar.html) con enlaces directos CDN (cero login de Google Drive) y recuperación por correo en cualquier momento. Incluye stickers .collection para GoodNotes y ZIP de 84 PNGs transparentes para Notability, Samsung Notes y Penly, Google Sheets Make a Copy en 1 clic y OneNote 100% sin scripts.";
     }
     return isEn
       ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 486 vector pages in 4.77 MB with 7 styles (Light + Midnight OLED) for $14–$29 USD one-time. Tell me your device and goal and I will recommend the ideal plan."

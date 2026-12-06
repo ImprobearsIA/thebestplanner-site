@@ -912,8 +912,11 @@
       const apiKey = $("#apiKeyInput").value.trim();
 
       let steps = buildLocalSteps(text, deadline, blockMin, energy);
+      const genBtn = $("#generateBtn");
+      const prevBtnTxt = genBtn ? genBtn.textContent : "";
+      if (genBtn) { genBtn.disabled = true; genBtn.textContent = state.lang === "es" ? "Generando con IA..." : "Generating with AI..."; }
 
-      // Optional BYOK live AI refinement (falls back cleanly to local engine)
+      // 1) Optional BYOK live AI refinement (explicit error reporting — NEVER silent fallback!)
       if (provider !== "local" && apiKey) {
         try {
           const prompt = `Break this goal into 5 concise ${blockMin}-minute steps in language "${state.lang}" as JSON array [{"title":"...","tip":"..."}]: ${text}`;
@@ -924,6 +927,7 @@
               headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
               body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }], temperature: 0.3 })
             });
+            if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
             const data = await res.json();
             jsonText = data?.choices?.[0]?.message?.content || "";
           } else if (provider === "gemini") {
@@ -932,21 +936,51 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
             });
+            if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
             const data = await res.json();
             jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
           }
           const match = jsonText.match(/\[[\s\S]*\]/);
-          if (match) {
-            const parsed = JSON.parse(match[0]);
-            if (Array.isArray(parsed) && parsed.length) {
-              steps = steps.map((s, i) => parsed[i] ? { ...s, title: parsed[i].title || s.title, tip: parsed[i].tip || s.tip } : s);
+          if (!match) throw new Error("Invalid AI JSON response");
+          const parsed = JSON.parse(match[0]);
+          if (Array.isArray(parsed) && parsed.length) {
+            steps = steps.map((s, i) => parsed[i] ? { ...s, title: parsed[i].title || s.title, tip: parsed[i].tip || s.tip } : s);
+          }
+        } catch (err) {
+          showToast((state.lang === "es" ? "Error API BYOK: " : "BYOK API Error: ") + (err?.message || "check API key"));
+        }
+      } else {
+        // 2) FREE Server-Side Gemini AI Coach ($0/mo, zero API key needed, all 6 languages!)
+        try {
+          const res = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/ai-coach", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ goal: text, lang: state.lang, energy, deadline })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const aiSteps = data?.plan?.steps;
+            if (Array.isArray(aiSteps) && aiSteps.length >= 3) {
+              steps = steps.slice(0, aiSteps.length).map((s, i) => ({
+                ...s,
+                title: aiSteps[i]?.title || s.title,
+                tip: aiSteps[i]?.tip || s.tip,
+                minutes: Number(aiSteps[i]?.minutes) || s.minutes
+              }));
+              if (Array.isArray(data?.plan?.daily_key_3) && data.plan.daily_key_3.length >= 3) {
+                state.key3 = data.plan.daily_key_3.slice(0, 3).map((t) => ({ t: String(t), d: false }));
+                localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+                $$(".k3-input").forEach((inp) => { const idx = parseInt(inp.dataset.k, 10); inp.value = state.key3[idx]?.t || ""; });
+              }
             }
           }
-        } catch (_) { /* Fallback silently to local engine */ }
+        } catch (_) { /* Clean offline fallback to deterministic local steps */ }
       }
 
+      if (genBtn) { genBtn.disabled = false; genBtn.textContent = prevBtnTxt; }
       state.steps = steps;
       localStorage.setItem("tbp_coach_steps", JSON.stringify(steps));
+      pushCoachCloud();
       renderSteps();
       showToast(DICT[state.lang].toast_gen);
     }
@@ -1004,9 +1038,10 @@
         end.setMinutes(end.getMinutes() + s.minutes);
         const en = `${dt}T${String(end.getHours()).padStart(2, "0")}${String(end.getMinutes()).padStart(2, "0")}00`;
         const clean = (x) => String(x).replace(/[\r\n]+/g, " ").replace(/([,;])/g, "\\$1");
+        const slug = String(s.title).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 18) || "step";
         lines.push(
           "BEGIN:VEVENT",
-          `UID:tbp-coach-${Date.now()}-${i}@thebestplanner.com`,
+          `UID:tbp-coach-${dt}-${s.hour}-${i}-${slug}@thebestplanner.app`,
           `DTSTAMP:${nowStamp}`,
           `DTSTART:${st}`,
           `DTEND:${en}`,
@@ -1050,10 +1085,24 @@
       showToast(DICT[state.lang].toast_copy);
     }
 
-    // DEEP WORK TIMER
-    let timerTotal = 25 * 60, timerLeft = 25 * 60, timerId = null;
+    // DEEP WORK TIMER (Timestamp-based drift-proof: survives iPad lock & tab sleep!)
+    let timerTotal = 25 * 60, timerLeft = 25 * 60, timerEndAt = 0, timerId = null;
     const CIRC = 2 * Math.PI * 88;
+    function getCoachSyncCode() {
+      const u = new URLSearchParams(location.search).get("sync");
+      if (u) { const c = u.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""); localStorage.setItem("tbp_coach_sync", c); return c; }
+      return localStorage.getItem("tbp_coach_sync") || "";
+    }
+    function pushCoachCloud() {
+      const code = getCoachSyncCode();
+      if (!code) return;
+      fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(code)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: { steps: state.steps, key3: state.key3, goal: $("#goalInput")?.value || "" } })
+      }).catch(() => {});
+    }
     function updateTimerUI() {
+      if (timerEndAt > 0) timerLeft = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
       const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
       const s = String(timerLeft % 60).padStart(2, "0");
       $("#timerDisplay").textContent = `${m}:${s}`;
@@ -1088,35 +1137,54 @@
     $("#copyPromptBtn").addEventListener("click", () => {
       const g = $("#goalInput").value.trim() || DICT[state.lang].presets[0];
       const dl = $("#deadlineInput").value;
-      copyText(`Actúa como mi Chief of Staff y AI Focus Coach de TheBestPlanner 2027.\nMeta: ${g}\nFecha límite: ${dl}\n\nDivide esta meta en 6 bloques de 25 a 45 minutos terminando 2 días antes de la fecha límite. Incluye título concreto, duración exacta, entregable y un resumen en formato tabla lista para Google Calendar, Microsoft Outlook y Notion.`);
+      const prompts = {
+        es: `Actúa como mi Chief of Staff y AI Focus Coach de TheBestPlanner 2027.\nMeta: ${g}\nFecha límite: ${dl}\n\nDivide esta meta en 6 bloques de 25 a 45 minutos terminando 2 días antes de la fecha límite. Incluye título concreto, duración exacta, entregable y resumen en tabla lista para Google Calendar, Microsoft Outlook y Notion.`,
+        en: `Act as my Executive Chief of Staff & AI Focus Coach for TheBestPlanner 2027.\nGoal: ${g}\nDeadline: ${dl}\n\nBreak this goal into 6 concrete 25–45 minute Deep Work blocks finishing 2 days before the deadline. Include clear title, exact duration, deliverable, and a clean table ready for Google Calendar, Outlook, and Notion.`,
+        de: `Handle als mein Executive Chief of Staff & AI Focus Coach für TheBestPlanner 2027.\nZiel: ${g}\nFrist: ${dl}\n\nTeile dieses Ziel in 6 konkrete 25–45-Minuten-Blöcke mit 2 Tagen Puffer vor der Frist auf (Tabelle für Google Kalender, Outlook und Notion).`,
+        pt: `Atue como meu Chief of Staff e AI Focus Coach do TheBestPlanner 2027.\nMeta: ${g}\nPrazo: ${dl}\n\nDivida esta meta em 6 blocos de 25 a 45 minutos terminando 2 dias antes do prazo, com tabela pronta para Google Agenda, Outlook e Notion.`,
+        fr: `Agis comme mon Chief of Staff et AI Focus Coach TheBestPlanner 2027.\nObjectif : ${g}\nÉchéance : ${dl}\n\nDécoupe cet objectif en 6 blocs Deep Work de 25 à 45 min terminant 2 jours avant l'échéance (tableau prêt pour Google Agenda, Outlook et Notion).`,
+        it: `Agisci come mio Chief of Staff e AI Focus Coach per TheBestPlanner 2027.\nObiettivo: ${g}\nScadenza: ${dl}\n\nDividi questo obiettivo in 6 blocchi Deep Work da 25–45 min con 2 giorni di margine prima della scadenza (tabella pronta per Google Calendar, Outlook e Notion).`
+      };
+      copyText(prompts[state.lang] || prompts.en);
     });
     $("#copyOcrPromptBtn").addEventListener("click", () => {
-      copyText(`Analiza esta foto de mi página manuscrita de TheBestPlanner 2027. Extrae: 1) Mis 3 prioridades Daily Key 3, 2) Tareas accionables con responsable y fecha en tabla CSV lista para Notion/Excel/Microsoft Planner, y 3) Un bloque .ics listo para importar en Apple Calendar, Outlook y Google Calendar.`);
+      const ocrPrompts = {
+        es: `Analiza esta foto de mi página manuscrita de TheBestPlanner 2027. Extrae: 1) Mis 3 prioridades Daily Key 3, 2) Tareas accionables con responsable y fecha en tabla CSV lista para Notion/Excel, y 3) Un bloque .ics listo para importar en Apple Calendar, Outlook y Google Calendar.`,
+        en: `Analyze this photo of my handwritten TheBestPlanner 2027 page. Extract: 1) My Daily Key 3 priorities, 2) Actionable tasks with owner & due date as a clean CSV table for Notion/Excel, and 3) A ready-to-import .ics block for Apple Calendar, Outlook, and Google Calendar.`,
+        de: `Analysiere dieses Foto meiner handgeschriebenen TheBestPlanner 2027 Seite. Extrahiere: 1) Daily Key 3 Prioritäten, 2) Aufgaben als CSV-Tabelle für Notion/Excel, 3) Einen .ics-Block für Apple Kalender, Outlook und Google Kalender.`,
+        pt: `Analise esta foto da minha página manuscrita do TheBestPlanner 2027. Extraia: 1) Minhas 3 prioridades Daily Key 3, 2) Tarefas em CSV para Notion/Excel, 3) Bloco .ics para Apple Calendar, Outlook e Google Agenda.`,
+        fr: `Analyse cette photo de ma page manuscrite TheBestPlanner 2027. Extrais : 1) Mes 3 priorités Daily Key 3, 2) Les tâches en CSV pour Notion/Excel, 3) Un bloc .ics pour Apple Calendrier, Outlook et Google Agenda.`,
+        it: `Analizza questa foto della mia pagina manoscritta di TheBestPlanner 2027. Estrai: 1) Le 3 priorità Daily Key 3, 2) Attività in CSV per Notion/Excel, 3) Blocco .ics per Calendario Apple, Outlook e Google Calendar.`
+      };
+      copyText(ocrPrompts[state.lang] || ocrPrompts.en);
     });
 
     $$(".timer-preset").forEach((b) => b.addEventListener("click", () => {
-      clearInterval(timerId); timerId = null;
+      clearInterval(timerId); timerId = null; timerEndAt = 0;
       timerTotal = parseInt(b.dataset.min, 10) * 60; timerLeft = timerTotal;
       $("#timerModeLbl").textContent = b.dataset.lbl;
       updateTimerUI();
     }));
     $("#timerStartBtn").addEventListener("click", () => {
       if (timerId) return;
+      if (timerLeft <= 0) timerLeft = timerTotal;
+      timerEndAt = Date.now() + timerLeft * 1000;
       timerId = setInterval(() => {
-        if (timerLeft > 0) { timerLeft--; updateTimerUI(); }
-        else { clearInterval(timerId); timerId = null; playChime(); }
-      }, 1000);
+        updateTimerUI();
+        if (timerLeft <= 0) { clearInterval(timerId); timerId = null; timerEndAt = 0; playChime(); }
+      }, 500);
     });
-    $("#timerPauseBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
-    $("#timerResetBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; timerLeft = timerTotal; updateTimerUI(); });
+    $("#timerPauseBtn").addEventListener("click", () => { updateTimerUI(); clearInterval(timerId); timerId = null; timerEndAt = 0; });
+    $("#timerResetBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; timerEndAt = 0; timerLeft = timerTotal; updateTimerUI(); });
 
-    // Key 3 persistence
+    // Key 3 persistence + Cloud Sync
     $$(".k3-input").forEach((inp) => {
       const i = parseInt(inp.dataset.k, 10);
       inp.value = state.key3[i]?.t || "";
       inp.addEventListener("input", () => {
         state.key3[i].t = inp.value;
         localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+        pushCoachCloud();
       });
     });
     $$(".k3-check").forEach((chk) => {
@@ -1127,13 +1195,15 @@
         state.key3[i].d = chk.checked;
         chk.closest(".key3-item").classList.toggle("checked", chk.checked);
         localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+        pushCoachCloud();
       });
     });
 
     $("#restartTodayBtn").addEventListener("click", () => {
-      clearInterval(timerId); timerId = null;
+      clearInterval(timerId); timerId = null; timerEndAt = 0;
       timerTotal = 10 * 60; timerLeft = 600;
-      $("#timerModeLbl").textContent = "ARRANQUE 10M";
+      const resetLbl = { es: "ARRANQUE 10M", en: "10M START", de: "10M START", pt: "INÍCIO 10M", fr: "DÉPART 10M", it: "AVVIO 10M" };
+      $("#timerModeLbl").textContent = resetLbl[state.lang] || "10M START";
       updateTimerUI();
       showToast(DICT[state.lang].toast_reset);
     });
@@ -1144,10 +1214,63 @@
       generatePlan();
     });
 
+    // Cross-device Cloud Sync button in header + auto-detect URL/browser language
+    const urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
+    if (urlLang && DICT[urlLang]) state.lang = urlLang;
+    else if (!localStorage.getItem("tbp_coach_lang")) {
+      const navL = (navigator.language || "es").slice(0, 2).toLowerCase();
+      if (DICT[navL]) state.lang = navL;
+    }
+    const hdrActions = $("#themeToggle")?.parentElement;
+    if (hdrActions && !$("#coachSyncBtn")) {
+      const sb = document.createElement("button");
+      sb.id = "coachSyncBtn"; sb.type = "button";
+      sb.style.cssText = "border:1.5px solid #10b981;background:transparent;color:#059669;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;";
+      const refreshSb = () => { const c = getCoachSyncCode(); sb.textContent = c ? `Cloud: ${c}` : "Cloud Sync"; };
+      sb.onclick = async () => {
+        const cur = getCoachSyncCode() || ("TBP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+        const inp = prompt(state.lang === "es" ? "Código Cloud Sync (Mac / iPad / iPhone):" : "Cloud Sync Code (Mac / iPad / iPhone):", cur);
+        if (inp === null) return;
+        const clean = inp.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (clean) localStorage.setItem("tbp_coach_sync", clean);
+        else localStorage.removeItem("tbp_coach_sync");
+        refreshSb();
+        if (clean) {
+          try {
+            const r = await fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(clean)}`);
+            const j = await r.json();
+            if (j?.ok && j.state?.steps) {
+              state.steps = j.state.steps;
+              if (j.state.key3) state.key3 = j.state.key3;
+              localStorage.setItem("tbp_coach_steps", JSON.stringify(state.steps));
+              localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+              $$(".k3-input").forEach((el) => { const idx = parseInt(el.dataset.k, 10); el.value = state.key3[idx]?.t || ""; });
+              renderSteps();
+              showToast("Cloud Sync OK");
+            } else { pushCoachCloud(); showToast("Cloud Sync OK"); }
+          } catch (_) {}
+        }
+      };
+      refreshSb();
+      hdrActions.insertBefore(sb, $("#themeToggle"));
+    }
+
     // BOOT
     initDefaultDate();
     applyLang(state.lang);
     updateTimerUI();
+    const initSync = getCoachSyncCode();
+    if (initSync) {
+      fetch(`https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/sync/coach_${encodeURIComponent(initSync)}`)
+        .then(r => r.json()).then(j => {
+          if (j?.ok && j.state?.steps) {
+            state.steps = j.state.steps;
+            if (j.state.key3) state.key3 = j.state.key3;
+            $$(".k3-input").forEach((el) => { const idx = parseInt(el.dataset.k, 10); el.value = state.key3[idx]?.t || ""; });
+            renderSteps();
+          }
+        }).catch(() => {});
+    }
     const saved = localStorage.getItem("tbp_coach_steps");
     if (saved) {
       try { state.steps = JSON.parse(saved); renderSteps(); } catch (_) { generatePlan(); }

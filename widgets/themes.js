@@ -1,4 +1,6 @@
-/* TheBestPlanner 2027 — Shared 7-Style Luxury Theme Engine for Live Notion /embed Widgets */
+/* TheBestPlanner 2027 — Shared 7-Style Luxury Theme, 6-Language & Cloud Sync Engine for Live Notion /embed Widgets */
+window.TBP_API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
+
 window.TBP_THEMES = {
   cobalt: {
     name: "Cobalt Ejecutivo",
@@ -45,24 +47,115 @@ window.TBP_THEMES = {
   }
 };
 
-window.TBP_DAILY_QUOTES = [
-  "Enfócate en tus 3 prioridades; todo lo demás puede esperar.",
-  "Un bloque de 25 minutos bien hecho vale más que un día disperso.",
-  "La claridad mata la ansiedad: decide hoy tu paso #1.",
-  "Protege tu primera hora del día antes de abrir mensajes.",
-  "Hecho con calma siempre supera a perfecto pero pendiente.",
-  "Tu calendario refleja lo que realmente valoras.",
-  "Simplifica hoy para ganar libertad mañana.",
-  "La constancia silenciosa siempre vence al apuro.",
-  "Cierra un frente abierto antes de abrir otro nuevo.",
-  "Descansar a tiempo también es estrategia ejecutiva.",
-  "Haz visible tu progreso y celebra el 1% de hoy.",
-  "Menos ruido, más presencia, mejores decisiones."
-];
+window.TBP_QUOTES_I18N = {
+  es: [
+    "Enfócate en tus 3 prioridades; todo lo demás puede esperar.",
+    "Un bloque de 25 minutos bien hecho vale más que un día disperso.",
+    "La claridad mata la ansiedad: decide hoy tu paso #1.",
+    "Protege tu primera hora del día antes de abrir mensajes.",
+    "Hecho con calma siempre supera a perfecto pero pendiente.",
+    "La constancia silenciosa siempre vence al apuro."
+  ],
+  en: [
+    "Focus on your Daily Key 3; everything else can wait.",
+    "One deep 25-minute block beats a scattered afternoon.",
+    "Clarity eliminates anxiety: pick your #1 step right now.",
+    "Protect your first hour before checking messages.",
+    "Calm execution beats stalled perfection every single time.",
+    "Quiet daily consistency compounds faster than intensity."
+  ],
+  de: [
+    "Fokussiere dich auf deine 3 wichtigsten Prioritäten.",
+    "Ein fokussierter 25-Minuten-Block schlägt einen zerstreuten Tag.",
+    "Klarheit beendet Stress: Entscheide heute Schritt #1.",
+    "Schütze deine erste Stunde vor Nachrichten und Meetings."
+  ],
+  pt: [
+    "Foque nas suas 3 prioridades; todo o resto pode esperar.",
+    "Um bloco de 25 minutos focado vale mais que um dia disperso.",
+    "Clareza elimina ansiedade: escolha agora seu passo #1.",
+    "Proteja sua primeira hora antes de abrir mensagens."
+  ],
+  fr: [
+    "Concentrez-vous sur vos 3 priorités ; le reste peut attendre.",
+    "Un bloc Deep Work de 25 min vaut mieux qu'une journée dispersée.",
+    "La clarté supprime l'anxiété : choisissez votre étape n°1.",
+    "Protégez votre première heure avant d'ouvrir vos messages."
+  ],
+  it: [
+    "Concentrati sulle 3 priorità chiave; il resto può attendere.",
+    "Un blocco di 25 minuti mirato batte una giornata dispersiva.",
+    "La chiarezza elimina l'ansia: decidi ora il passo #1.",
+    "Proteggi la tua prima ora prima di aprire i messaggi."
+  ]
+};
+window.TBP_DAILY_QUOTES = window.TBP_QUOTES_I18N.es;
+
+window.getTBPLang = function () {
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get("lang") || navigator.language || "es").slice(0, 2).toLowerCase();
+  return window.TBP_QUOTES_I18N[raw] ? raw : "en";
+};
+
+window.getTBPLocale = function (lang) {
+  return { es: "es-MX", en: "en-US", de: "de-DE", pt: "pt-BR", fr: "fr-FR", it: "it-IT" }[lang] || "en-US";
+};
+
+/* Fix UTC wipe bug forever: always use user's LOCAL calendar date YYYY-MM-DD */
+window.getLocalDateISO = function () {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+
+/* Cross-Device & Team Cloud Sync (Neon PostgreSQL via Railway API, $0/mo, optional ?sync=CODE) */
+window.TBPCloudSync = {
+  getCode(namespace) {
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = (params.get("sync") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    if (urlCode) {
+      localStorage.setItem("tbp_sync_code_" + namespace, urlCode);
+      return urlCode;
+    }
+    return localStorage.getItem("tbp_sync_code_" + namespace) || "";
+  },
+  setCode(namespace, code) {
+    const clean = (code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+    if (clean) localStorage.setItem("tbp_sync_code_" + namespace, clean);
+    else localStorage.removeItem("tbp_sync_code_" + namespace);
+    return clean;
+  },
+  genCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s = "TBP-";
+    for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  },
+  async pull(namespace, code) {
+    if (!code) return null;
+    try {
+      const r = await fetch(`${window.TBP_API_BASE}/api/v1/tbp/sync/${encodeURIComponent(namespace + "_" + code)}`);
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.ok && j.state ? j.state : null;
+    } catch (_) { return null; }
+  },
+  async push(namespace, code, state) {
+    if (!code) return false;
+    try {
+      const r = await fetch(`${window.TBP_API_BASE}/api/v1/tbp/sync/${encodeURIComponent(namespace + "_" + code)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state })
+      });
+      return r.ok;
+    } catch (_) { return false; }
+  }
+};
 
 window.applyTBPTheme = function (forcedKey) {
   const params = new URLSearchParams(window.location.search);
   const key = (forcedKey || params.get("theme") || "cobalt").toLowerCase();
+  const lang = window.getTBPLang();
   const t = window.TBP_THEMES[key] || window.TBP_THEMES.cobalt;
   const r = document.documentElement.style;
   r.setProperty("--bg", t.bg);
@@ -77,5 +170,6 @@ window.applyTBPTheme = function (forcedKey) {
   r.setProperty("--bar", t.rainbow || ("linear-gradient(90deg," + t.secondary + "," + t.accent + ")"));
   document.documentElement.dataset.theme = key;
   document.documentElement.dataset.dark = t.dark ? "1" : "0";
-  return { key, theme: t };
+  document.documentElement.lang = lang;
+  return { key, theme: t, lang };
 };

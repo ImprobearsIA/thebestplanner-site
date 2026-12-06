@@ -3,36 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hidratación, Energía, Foco &amp; Daily Key 3 — TheBestPlanner 2027</title>
+  <title>Daily Key 3, Energy &amp; Hydration (Cloud Sync) — TheBestPlanner 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg, #fff); color: var(--ink, #0d2540);
-      font-family: 'Montserrat', -apple-system, sans-serif;
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
-    }
-    .card {
-      width: 100%; max-width: 520px; background: var(--surface);
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
-      position: relative; overflow: hidden;
-    }
+    body { background: var(--bg, #fff); color: var(--ink, #0d2540); font-family: 'Montserrat', -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .card { width: 100%; max-width: 520px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px; position: relative; overflow: hidden; }
     .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
-    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .title { font-size: 14px; font-weight: 900; color: var(--ink); }
+    .head-r { display: flex; align-items: center; gap: 6px; }
     .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--accent); }
+    .sync-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .sync-btn.on { border-color: #10b981; color: #059669; }
     .key-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
     .chk { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-    .key-in {
-      flex: 1; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
-      border-radius: 10px; padding: 6px 10px; font-family: inherit; font-size: 12px; font-weight: 600;
-    }
+    .key-in { flex: 1; border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-family: inherit; font-size: 12px; font-weight: 600; }
     .key-in.done { text-decoration: line-through; opacity: 0.55; }
-    .track-row {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
+    .track-row { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--muted); }
     .icons { display: inline-flex; gap: 4px; align-items: center; }
     .ico-btn { background: none; border: 0; cursor: pointer; padding: 2px; line-height: 1; transition: transform 0.12s ease; }
@@ -45,40 +34,80 @@
   <div class="card">
     <div class="top-bar"></div>
     <div class="head">
-      <div class="title">Daily Key 3 &amp; Rituales</div>
-      <div class="kicker" id="todayLbl">HOY</div>
+      <div class="title" id="wTitle">Daily Key 3 &amp; Rituals</div>
+      <div class="head-r">
+        <button class="sync-btn" id="syncBtn" title="Cross-device Cloud Sync">Sync</button>
+        <div class="kicker" id="todayLbl">TODAY</div>
+      </div>
     </div>
     <div id="keys"></div>
     <div class="track-row">
-      <span class="lbl" id="waterLbl">HIDRATACIÓN (0/8)</span>
+      <span class="lbl" id="waterLbl">HYDRATION (0/8)</span>
       <div class="icons" id="waterRow"></div>
     </div>
     <div class="stars-wrap">
-      <div class="star-group">
-        <span class="lbl">ENERGÍA</span>
-        <div class="icons" id="energyRow"></div>
-      </div>
-      <div class="star-group">
-        <span class="lbl">FOCO</span>
-        <div class="icons" id="focusRow"></div>
-      </div>
+      <div class="star-group"><span class="lbl" id="energyLbl">ENERGY</span><div class="icons" id="energyRow"></div></div>
+      <div class="star-group"><span class="lbl" id="focusLbl">FOCUS</span><div class="icons" id="focusRow"></div></div>
     </div>
   </div>
-  <script src="themes.js"></script>
+  <script src="themes.js?v=2"></script>
   <script>
-    const { key } = window.applyTBPTheme();
-    const today = new Date().toISOString().slice(0, 10);
+    const { lang } = window.applyTBPTheme();
+    const UI = {
+      es: { title: "Daily Key 3 & Rituales", water: "HIDRATACIÓN", energy: "ENERGÍA", focus: "FOCO", defs: ["Prioridad #1 de alto impacto", "Bloque Deep Work de 90 min", "Cierre y planeación de mañana"], prompt: "Código Sync Nube (ej. TBP-4928) para sincronizar Mac, iPhone e iPad:" },
+      en: { title: "Daily Key 3 & Rituals", water: "HYDRATION", energy: "ENERGY", focus: "FOCUS", defs: ["#1 high-impact outcome", "90-min Deep Work block", "Evening shutdown & tomorrow prep"], prompt: "Cloud Sync Code (e.g. TBP-4928) to sync across Mac, iPhone & iPad:" },
+      de: { title: "Daily Key 3 & Rituale", water: "WASSER", energy: "ENERGIE", focus: "FOKUS", defs: ["Priorität #1 mit größter Wirkung", "90-Min. Deep-Work-Block", "Tagesabschluss & Planung"], prompt: "Cloud-Sync-Code für Mac, iPhone & Android:" },
+      pt: { title: "Daily Key 3 & Rituais", water: "HIDRATAÇÃO", energy: "ENERGIA", focus: "FOCO", defs: ["Prioridade #1 de alto impacto", "Bloco Deep Work de 90 min", "Fechamento e plano de amanhã"], prompt: "Código Cloud Sync para sincronizar Mac, iPhone e iPad:" },
+      fr: { title: "Daily Key 3 & Rituels", water: "HYDRATATION", energy: "ÉNERGIE", focus: "FOCUS", defs: ["Priorité n°1 à fort impact", "Bloc Deep Work de 90 min", "Clôture et plan de demain"], prompt: "Code Cloud Sync pour synchroniser Mac, iPhone et iPad :" },
+      it: { title: "Daily Key 3 & Rituali", water: "IDRATAZIONE", energy: "ENERGIA", focus: "FOCUS", defs: ["Priorità #1 ad alto impatto", "Blocco Deep Work da 90 min", "Chiusura e piano di domani"], prompt: "Codice Cloud Sync per sincronizzare Mac, iPhone e iPad:" }
+    }[lang];
+
+    document.getElementById("wTitle").textContent = UI.title;
+    document.getElementById("energyLbl").textContent = UI.energy;
+    document.getElementById("focusLbl").textContent = UI.focus;
+
+    /* Local timezone YYYY-MM-DD — NEVER resets early at 18:00 MX or 21:00 AR */
+    const today = window.getLocalDateISO();
     document.getElementById("todayLbl").textContent = today;
     const SKEY = "tbp_tracker_" + today;
+    let syncCode = window.TBPCloudSync.getCode("daily");
+
     let st = JSON.parse(localStorage.getItem(SKEY) || "null") || {
-      keys: [
-        { t: "Prioridad #1 de alto impacto", d: false },
-        { t: "Bloque Deep Work de 90 min", d: false },
-        { t: "Cierre y planeación de mañana", d: false }
-      ],
+      keys: UI.defs.map(t => ({ t, d: false })),
       water: 4, energy: 4, focus: 4
     };
-    const save = () => localStorage.setItem(SKEY, JSON.stringify(st));
+
+    let pushTimer = null;
+    function save() {
+      localStorage.setItem(SKEY, JSON.stringify(st));
+      if (syncCode) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => window.TBPCloudSync.push("daily_" + today, syncCode, st), 350);
+      }
+    }
+
+    const syncBtn = document.getElementById("syncBtn");
+    function updateSyncBadge() {
+      if (syncCode) {
+        syncBtn.textContent = "Cloud: " + syncCode;
+        syncBtn.classList.add("on");
+      } else {
+        syncBtn.textContent = "Cloud Sync";
+        syncBtn.classList.remove("on");
+      }
+    }
+    syncBtn.onclick = async () => {
+      const suggested = syncCode || window.TBPCloudSync.genCode();
+      const input = prompt(UI.prompt, suggested);
+      if (input === null) return;
+      syncCode = window.TBPCloudSync.setCode("daily", input);
+      updateSyncBadge();
+      if (syncCode) {
+        const remote = await window.TBPCloudSync.pull("daily_" + today, syncCode);
+        if (remote && Array.isArray(remote.keys)) { st = remote; localStorage.setItem(SKEY, JSON.stringify(st)); render(); }
+        else { await window.TBPCloudSync.push("daily_" + today, syncCode, st); }
+      }
+    };
 
     const dropSvg = (on) => `<svg width="16" height="19" viewBox="0 0 16 20"><path d="M8 1 C8 1 2 9.2 2 13.4 C2 16.8 4.7 19 8 19 C11.3 19 14 16.8 14 13.4 C14 9.2 8 1 8 1 Z" fill="${on ? 'var(--secondary)' : 'none'}" stroke="var(--secondary)" stroke-width="1.6"/></svg>`;
     const starSvg = (on, col) => `<svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2.4l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6-4.9-4.7 6.7-.9z" fill="${on ? col : 'none'}" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
@@ -86,35 +115,25 @@
     function render() {
       const kWrap = document.getElementById("keys");
       kWrap.innerHTML = "";
-      st.keys.forEach((item, i) => {
-        const row = document.createElement("div");
-        row.className = "key-row";
-        const cb = document.createElement("input");
-        cb.type = "checkbox"; cb.className = "chk"; cb.checked = item.d;
+      st.keys.forEach((item) => {
+        const row = document.createElement("div"); row.className = "key-row";
+        const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "chk"; cb.checked = !!item.d;
         cb.onchange = () => { item.d = cb.checked; save(); render(); };
-        const inp = document.createElement("input");
-        inp.type = "text"; inp.className = "key-in" + (item.d ? " done" : ""); inp.value = item.t;
+        const inp = document.createElement("input"); inp.type = "text"; inp.className = "key-in" + (item.d ? " done" : ""); inp.value = item.t;
         inp.oninput = () => { item.t = inp.value; save(); };
-        row.append(cb, inp);
-        kWrap.appendChild(row);
+        row.append(cb, inp); kWrap.appendChild(row);
       });
-
-      document.getElementById("waterLbl").textContent = `HIDRATACIÓN (${st.water}/8)`;
-      const wRow = document.getElementById("waterRow");
-      wRow.innerHTML = "";
+      document.getElementById("waterLbl").textContent = `${UI.water} (${st.water}/8)`;
+      const wRow = document.getElementById("waterRow"); wRow.innerHTML = "";
       for (let i = 1; i <= 8; i++) {
-        const b = document.createElement("button");
-        b.className = "ico-btn"; b.innerHTML = dropSvg(i <= st.water);
+        const b = document.createElement("button"); b.className = "ico-btn"; b.innerHTML = dropSvg(i <= st.water);
         b.onclick = () => { st.water = (st.water === i ? i - 1 : i); save(); render(); };
         wRow.appendChild(b);
       }
-
       const mkStars = (elId, field, col) => {
-        const el = document.getElementById(elId);
-        el.innerHTML = "";
+        const el = document.getElementById(elId); el.innerHTML = "";
         for (let i = 1; i <= 5; i++) {
-          const b = document.createElement("button");
-          b.className = "ico-btn"; b.innerHTML = starSvg(i <= st[field], col);
+          const b = document.createElement("button"); b.className = "ico-btn"; b.innerHTML = starSvg(i <= st[field], col);
           b.onclick = () => { st[field] = i; save(); render(); };
           el.appendChild(b);
         }
@@ -122,7 +141,13 @@
       mkStars("energyRow", "energy", "var(--ink)");
       mkStars("focusRow", "focus", "var(--accent)");
     }
-    render();
+
+    updateSyncBadge(); render();
+    if (syncCode) {
+      window.TBPCloudSync.pull("daily_" + today, syncCode).then(remote => {
+        if (remote && Array.isArray(remote.keys)) { st = remote; localStorage.setItem(SKEY, JSON.stringify(st)); render(); }
+      });
+    }
   </script>
 </body>
 </html>

@@ -3,35 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velocímetro Visual de OKRs 2027 — TheBestPlanner</title>
+  <title>OKR Visual Gauge (Team Cloud Sync) — TheBestPlanner 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg, #fff); color: var(--ink, #0d2540);
-      font-family: 'Montserrat', -apple-system, sans-serif;
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px;
-    }
-    .card {
-      width: 100%; max-width: 440px; background: var(--surface);
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px;
-      position: relative; overflow: hidden; text-align: center;
-    }
+    body { background: var(--bg, #fff); color: var(--ink, #0d2540); font-family: 'Montserrat', -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .card { width: 100%; max-width: 440px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 20px; position: relative; overflow: hidden; text-align: center; }
     .top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--bar); }
-    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-    .goal-in {
-      width: 100%; text-align: center; border: 0; background: transparent; color: var(--ink);
-      font-family: inherit; font-size: 14px; font-weight: 800; margin: 6px 0 8px; outline: none;
-    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+    .sync-btn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .sync-btn.on { border-color: #10b981; color: #059669; }
+    .goal-in { width: 100%; text-align: center; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; margin: 8px 0; outline: none; }
     .gauge { width: 220px; margin: 0 auto; position: relative; }
     .val { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 900; color: var(--ink); margin-top: -36px; }
     .ctrls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
-    .cbtn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
-      padding: 6px 14px; border-radius: 999px; cursor: pointer;
-    }
+    .cbtn { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
     .cbtn:hover { border-color: var(--accent); color: var(--accent); }
     input[type=range] { width: 140px; accent-color: var(--accent); }
   </style>
@@ -39,8 +27,11 @@
 <body>
   <div class="card">
     <div class="top-bar"></div>
-    <div class="kicker">OKR PRINCIPAL DEL TRIMESTRE</div>
-    <input class="goal-in" id="goalName" value="Meta Q1 · Crecimiento Digital 2027" aria-label="Nombre del OKR" />
+    <div class="top-row">
+      <div class="kicker" id="kickerLbl">QUARTERLY KEY OKR</div>
+      <button class="sync-btn" id="syncBtn">Team Sync</button>
+    </div>
+    <input class="goal-in" id="goalName" value="Q1 Goal · 2027 Strategic Growth" aria-label="OKR Name" />
     <div class="gauge">
       <svg viewBox="0 0 220 124" width="220" height="124">
         <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
@@ -54,25 +45,78 @@
       <button class="cbtn" id="plus">+5%</button>
     </div>
   </div>
-  <script src="themes.js"></script>
+  <script src="themes.js?v=2"></script>
   <script>
-    window.applyTBPTheme();
+    const { lang } = window.applyTBPTheme();
+    const UI = {
+      es: { k: "OKR PRINCIPAL DEL TRIMESTRE", def: "Meta Q1 · Crecimiento Digital 2027", p: "Código Sync Equipo/Nube (compártelo para ver cambios en vivo en todos los dispositivos):" },
+      en: { k: "QUARTERLY KEY OKR", def: "Q1 Goal · 2027 Strategic Growth", p: "Team / Cloud Sync Code (share to sync live across devices & teammates):" },
+      de: { k: "QUARTALS-OKR", def: "Q1 Ziel · Wachstum 2027", p: "Team- / Cloud-Sync-Code eingeben:" },
+      pt: { k: "OKR PRINCIPAL DO TRIMESTRE", def: "Meta Q1 · Crescimento 2027", p: "Código Sync Equipe/Nuvem:" },
+      fr: { k: "OKR CLÉ DU TRIMESTRE", def: "Objectif T1 · Croissance 2027", p: "Code Sync Équipe/Cloud :" },
+      it: { k: "OKR PRINCIPALE TRIMESTRE", def: "Obiettivo Q1 · Crescita 2027", p: "Codice Sync Team/Cloud:" }
+    }[lang];
+    document.getElementById("kickerLbl").textContent = UI.k;
+
     const ARC = Math.PI * 90;
-    const saved = JSON.parse(localStorage.getItem("tbp_okr_gauge") || "null") || { name: "Meta Q1 · Crecimiento Digital 2027", pct: 68 };
+    let syncCode = window.TBPCloudSync.getCode("okr");
+    const saved = JSON.parse(localStorage.getItem("tbp_okr_gauge") || "null") || { name: UI.def, pct: 68 };
     const nameIn = document.getElementById("goalName"), slider = document.getElementById("slider"),
-          valTxt = document.getElementById("valTxt"), fillArc = document.getElementById("fillArc");
+          valTxt = document.getElementById("valTxt"), fillArc = document.getElementById("fillArc"),
+          syncBtn = document.getElementById("syncBtn");
     nameIn.value = saved.name; slider.value = saved.pct;
 
-    function sync() {
-      const p = Math.max(0, Math.min(100, Number(slider.value)));
-      slider.value = p; valTxt.textContent = p + "%";
-      fillArc.style.strokeDashoffset = String(ARC * (1 - p / 100));
-      localStorage.setItem("tbp_okr_gauge", JSON.stringify({ name: nameIn.value, pct: p }));
+    let pushTimer = null;
+    function updateSyncBadge() {
+      syncBtn.textContent = syncCode ? ("Sync: " + syncCode) : "Team Sync";
+      syncBtn.classList.toggle("on", !!syncCode);
     }
-    nameIn.oninput = sync; slider.oninput = sync;
-    document.getElementById("minus").onclick = () => { slider.value = Number(slider.value) - 5; sync(); };
-    document.getElementById("plus").onclick = () => { slider.value = Number(slider.value) + 5; sync(); };
-    sync();
+
+    function drawOnly(name, pct) {
+      const p = Math.max(0, Math.min(100, Number(pct)));
+      nameIn.value = name; slider.value = p; valTxt.textContent = p + "%";
+      fillArc.style.strokeDashoffset = String(ARC * (1 - p / 100));
+    }
+
+    function saveLocalAndCloud() {
+      const p = Math.max(0, Math.min(100, Number(slider.value)));
+      const payload = { name: nameIn.value, pct: p };
+      drawOnly(payload.name, payload.pct);
+      localStorage.setItem("tbp_okr_gauge", JSON.stringify(payload));
+      if (syncCode) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => window.TBPCloudSync.push("okr", syncCode, payload), 300);
+      }
+    }
+
+    syncBtn.onclick = async () => {
+      const input = prompt(UI.p, syncCode || window.TBPCloudSync.genCode());
+      if (input === null) return;
+      syncCode = window.TBPCloudSync.setCode("okr", input);
+      updateSyncBadge();
+      if (syncCode) {
+        const remote = await window.TBPCloudSync.pull("okr", syncCode);
+        if (remote && typeof remote.pct === "number") {
+          localStorage.setItem("tbp_okr_gauge", JSON.stringify(remote));
+          drawOnly(remote.name, remote.pct);
+        } else {
+          await window.TBPCloudSync.push("okr", syncCode, { name: nameIn.value, pct: Number(slider.value) });
+        }
+      }
+    };
+
+    nameIn.oninput = saveLocalAndCloud; slider.oninput = saveLocalAndCloud;
+    document.getElementById("minus").onclick = () => { slider.value = Number(slider.value) - 5; saveLocalAndCloud(); };
+    document.getElementById("plus").onclick = () => { slider.value = Number(slider.value) + 5; saveLocalAndCloud(); };
+    updateSyncBadge(); drawOnly(saved.name, saved.pct);
+
+    if (syncCode) {
+      const pullLive = () => window.TBPCloudSync.pull("okr", syncCode).then(r => {
+        if (r && typeof r.pct === "number") { localStorage.setItem("tbp_okr_gauge", JSON.stringify(r)); drawOnly(r.name, r.pct); }
+      });
+      pullLive();
+      setInterval(pullLive, 20000);
+    }
   </script>
 </body>
 </html>

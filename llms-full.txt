@@ -45,7 +45,7 @@
 ## 4. Verified Frequently Asked Questions
 - **Which apps and devices are supported?** GoodNotes 5 & 6 (iPad, Mac, Windows, Android), Notability, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes, reMarkable 2 & Paper Pro Color, Onyx Boox, Kindle Scribe, Notion (Mac/Web/iPhone/Android), Microsoft Excel, Google Sheets, OneNote, and Microsoft Planner.
 - **How are files delivered after checkout?** Immediate automatic Stripe verification redirects buyers directly to the 60-second Visual Installation Portal (`https://thebestplanner.app/empezar.html`) with 1-click downloads ready for AirDrop to iPad and 1-click import into Notion/OneNote.
-- **How do I install Notion OS 2027 without security warnings?** Do not unzip the `.zip` archive; in Notion go to `Settings → Import → Markdown & CSV` and select the `.zip` file. Notion automatically builds the Command Hub and all 10 databases (100% compatible with the free Notion tier).
+- **How do I install Notion OS 2027 without security warnings?** Do not unzip the `.zip` archive; in Notion go to `Settings → Import → Markdown & CSV` and select the `.zip` file. Notion automatically builds the Command Hub and all 18 relational databases (unlimited on Notion Free for solo users; Notion Plus recommended for shared multi-editor Teamspaces, or use the included Team Excel / Google Sheets PMO + 10 solo workspaces at $0/mo).
 - **Is there any recurring subscription?** No. Every plan is a single one-time payment (`$0/month`), including AI Focus Coach and Notion widgets.
 - **Can companies request invoices or team licenses?** Yes — email `soporte@thebestplanner.app` or `jorge.benitez@improbears.com` with your Stripe receipt and fiscal details.
 
@@ -55,7 +55,7 @@
 - **Website:** https://thebestplanner.app/
 - **Creator:** ImproBears AI — https://improbears.com
 - **Sibling SaaS Product:** The Best Brand — https://thebestbrand.app
-- **Official Etsy Store:** https://www.etsy.com/shop/ImproBearsAI
+- **Direct Verified Support:** https://thebestplanner.app/soporte.html · soporte@thebestplanner.app · WhatsApp +52 442 131 1937
 - **Support Email:** soporte@thebestplanner.app
 - **Support Page:** https://thebestplanner.app/soporte.html
 - **Privacy & Stripe Security:** https://thebestplanner.app/privacidad.html
