@@ -68,7 +68,30 @@
     .m-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
     .m-field input, .m-field select { width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; }
     .hidden { display: none !important; }
-    @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+    /* Guided 1-2-3 Setup Wizard */
+    .wiz-card { border-color: #CBD5E1; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); }
+    .wiz-step { margin-top: 18px; }
+    .wiz-step-hdr { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .wiz-num { width: 24px; height: 24px; border-radius: 999px; background: var(--navy); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .wiz-num.done { background: var(--green); }
+    .wiz-num.orange { background: var(--orange); }
+    .wiz-lbl { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; color: var(--navy); }
+    .wiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .wiz-opt { text-align: left; border: 1.5px solid var(--border); background: #fff; border-radius: 15px; padding: 13px 14px; cursor: pointer; transition: all 0.14s ease; display: flex; flex-direction: column; gap: 3px; font-family: inherit; }
+    .wiz-opt:hover { border-color: var(--cobalt); transform: translateY(-1px); }
+    .wiz-opt.active { border-color: var(--navy); background: #EFF6FF; box-shadow: 0 0 0 2px rgba(66,110,174,0.18); }
+    .wiz-opt.locked { opacity: 0.55; background: #F1F5F9; }
+    .wiz-opt-ico { font-size: 20px; line-height: 1; margin-bottom: 3px; }
+    .wiz-opt-t { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; color: var(--navy); }
+    .wiz-opt-s { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .wiz-result { margin-top: 18px; background: #fff; border: 2px solid var(--orange); border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px rgba(255,122,0,0.08); }
+    .wiz-cta { padding: 14px 22px; font-size: 14.5px; border-radius: 14px; }
+    .wiz-steps-ol { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 9px; }
+    .wiz-steps-ol li { display: flex; gap: 10px; align-items: flex-start; background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; font-size: 13px; color: var(--ink); line-height: 1.5; }
+    .wiz-steps-ol .sn { width: 22px; height: 22px; border-radius: 999px; background: #FFF7ED; border: 1px solid #FDBA74; color: var(--orange-d); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .lib-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 13px 18px; margin-bottom: 16px; cursor: pointer; }
+    .lib-toggle-bar:hover { border-color: var(--cobalt); background: #F8FAFC; }
+    @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } .wiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -124,6 +147,9 @@
 
     <!-- Unlocked Portal Content -->
     <div id="portalMain" class="hidden">
+      <!-- Guided 1-2-3 Setup Wizard (Friendly Default View!) -->
+      <section class="card wiz-card" id="setupWizard"></section>
+
       <!-- Global Top Bonus 2028 + Lifetime Undated Banner (Visible for Suite $29 & Teams $99!) -->
       <section class="bonus-bar" id="bonusBar">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#FDBA74;font-weight:700;letter-spacing:0.08em;" id="bonusKicker">REGALOS INCLUIDOS EN TU PLAN · 2028 + ATEMPORAL DE POR VIDA</div>
@@ -136,11 +162,22 @@
       <!-- Corporate B2B Teams Kit Bar (Highlighted automatically when plan_id === 'teams'!) -->
       <section class="card hidden" id="teamKitBar" style="border-color:#426EAE;background:#EFF6FF;"></section>
 
-      <!-- Platform Selector Tabs -->
-      <div class="plat-tabs" id="platTabs"></div>
+      <!-- Collapsible Full Library Toggle (125 files across all 5 ecosystems) -->
+      <div class="lib-toggle-bar" id="libToggleBar" role="button" tabindex="0">
+        <div>
+          <strong style="font-family:'Montserrat',sans-serif;font-size:13.5px;color:var(--navy);" id="libToggleTitle">Explorar biblioteca completa (los 5 ecosistemas y todos los archivos)</strong>
+          <div style="font-size:12px;color:var(--muted);" id="libToggleSub">Ver todas las pestañas avanzadas: iPad, reMarkable, Notion, Excel/Sheets/OneNote, Teléfono e Imprimible.</div>
+        </div>
+        <span class="btn btn-outline btn-sm" id="libToggleBtn">Ver biblioteca ▾</span>
+      </div>
 
-      <!-- Active Platform Panel -->
-      <section class="card" id="platPanel"></section>
+      <div id="fullLibraryWrap" class="hidden">
+        <!-- Platform Selector Tabs -->
+        <div class="plat-tabs" id="platTabs"></div>
+
+        <!-- Active Platform Panel -->
+        <section class="card" id="platPanel"></section>
+      </div>
 
       <!-- Global Companion Tools: .ics Rituals, AI Focus Coach, QuickStart & CFDI -->
       <section class="card">
@@ -551,6 +588,510 @@
     let activePlat = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat) ? _hashPlat : "ipad";
     let activeStyle = "cobalt";
     let handMode = "right"; // right | left
+    let showFullLib = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat);
+
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      const isIPad = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+      if (isIPad || isAndroidTablet) return "ipad";
+      if (/iPhone|Android.*Mobile|Mobile/i.test(ua)) return "phone";
+      return "desktop";
+    }
+    let wizDevice = detectDevice();
+    let wizApp = wizDevice === "ipad" ? "notability" : (wizDevice === "phone" ? "pocket" : "notion");
+
+    const WIZ_I18N = {
+      es: {
+        kicker: "ASISTENTE GUIADO 1 · 2 · 3",
+        title: "Instala tu TheBestPlanner 2027 en 60 segundos",
+        sub: "Elige tu dispositivo y tu app favorita: te entregamos el archivo exacto listo para abrir sin carpetas confusas ni archivos .ZIP innecesarios.",
+        s1: "1. ¿En qué dispositivo vas a empezar hoy?",
+        s2: "2. ¿Qué app quieres configurar primero?",
+        s3: "3. ¡Listo! Tu archivo exacto + 3 pasos claros",
+        dev: {
+          ipad: ["iPad / Tablet", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "PDF Bolsillo 9:16 · Notion · Calendarios"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>Tip iPad / iPhone:</strong> Si abriste este correo dentro de otra app, toca <strong>Abrir en Safari</strong> para descargar directo a tu carpeta <em>Descargas</em> sin bloqueos.",
+        libOpen: "Ocultar biblioteca completa ▴",
+        libClosed: "Ver todos los archivos ▾",
+        libTitle: "Explorar biblioteca completa (los 5 ecosistemas y 125 archivos)",
+        libSub: "También puedes cambiar de idioma arriba (ES · EN · DE · PT · FR · IT) y descargar cualquier formato incluido en tu plan.",
+        notIncluded: "Esta app no está incluida en tu plan actual.",
+        noZipBadge: "PDF DIRECTO · SIN DESCOMPRIMIR ZIP",
+        dlOneNoteDirect: "↓ Descargar PDF Directo para OneNote (Sin ZIP)",
+        dlOneNoteZip: "↓ Kit con 14 Fondos PNG (.zip)"
+      },
+      en: {
+        kicker: "GUIDED 1 · 2 · 3 SETUP WIZARD",
+        title: "Set up your TheBestPlanner 2027 in 60 seconds",
+        sub: "Pick your device and favorite app: we hand you the exact ready-to-open file with 3 clear steps — zero confusing folders.",
+        s1: "1. Which device are you setting up right now?",
+        s2: "2. Which app do you want to install first?",
+        s3: "3. Ready! Your exact file + 3 simple steps",
+        dev: {
+          ipad: ["iPad / Tablet", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "Pocket 9:16 PDF · Notion · Calendars"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>iPad / iPhone Tip:</strong> If you opened this link inside an in-app browser, tap <strong>Open in Safari</strong> so downloads save straight to your <em>Downloads</em> folder.",
+        libOpen: "Hide full library ▴",
+        libClosed: "Browse all files ▾",
+        libTitle: "Browse complete library (all 5 ecosystems & 125 files)",
+        libSub: "Switch languages anytime at the top (ES · EN · DE · PT · FR · IT) or browse every format in your plan.",
+        notIncluded: "This app is not included in your current plan.",
+        noZipBadge: "DIRECT PDF · NO ZIP UNPACKING NEEDED",
+        dlOneNoteDirect: "↓ Download Direct OneNote PDF (No ZIP)",
+        dlOneNoteZip: "↓ Full Kit with 14 PNGs (.zip)"
+      },
+      de: {
+        kicker: "1 · 2 · 3 SETUP-ASSISTENT",
+        title: "Richte deinen TheBestPlanner 2027 in 60 Sekunden ein",
+        sub: "Wähle Gerät und App: Wir zeigen dir sofort die exakte Datei mit 3 klaren Schritten — ohne Ordner-Chaos.",
+        s1: "1. Auf welchem Gerät startest du heute?",
+        s2: "2. Welche App möchtest du zuerst einrichten?",
+        s3: "3. Fertig! Deine Datei + 3 einfache Schritte",
+        dev: {
+          ipad: ["iPad / Tablet", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "Pocket 9:16 PDF · Notion · Kalender"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>iPad / iPhone Tipp:</strong> Öffne diesen Link in <strong>Safari</strong>, damit Downloads direkt in deinem Ordner <em>Downloads</em> landen.",
+        libOpen: "Vollständige Bibliothek ausblenden ▴",
+        libClosed: "Alle Dateien anzeigen ▾",
+        libTitle: "Vollständige Bibliothek öffnen (alle 5 Ökosysteme & 125 Dateien)",
+        libSub: "Sprache jederzeit oben wechseln (ES · EN · DE · PT · FR · IT).",
+        notIncluded: "Diese App ist in deinem aktuellen Plan nicht enthalten.",
+        noZipBadge: "DIREKTES PDF · KEIN ZIP ENTPACKEN",
+        dlOneNoteDirect: "↓ Direktes OneNote PDF laden (ohne ZIP)",
+        dlOneNoteZip: "↓ Komplett-Kit mit 14 PNGs (.zip)"
+      },
+      pt: {
+        kicker: "ASSISTENTE GUIADO 1 · 2 · 3",
+        title: "Instale seu TheBestPlanner 2027 em 60 segundos",
+        sub: "Escolha seu dispositivo e app favorito: entregamos o arquivo exato pronto para abrir em 3 passos simples.",
+        s1: "1. Em qual dispositivo você vai começar agora?",
+        s2: "2. Qual aplicativo você quer configurar primeiro?",
+        s3: "3. Pronto! Seu arquivo exato + 3 passos claros",
+        dev: {
+          ipad: ["iPad / Tablet", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "PDF Bolso 9:16 · Notion · Calendários"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>Dica iPad / iPhone:</strong> Se abriu dentro de outro app, toque em <strong>Abrir no Safari</strong> para baixar direto para <em>Downloads</em>.",
+        libOpen: "Ocultar biblioteca completa ▴",
+        libClosed: "Ver todos os arquivos ▾",
+        libTitle: "Explorar biblioteca completa (5 ecossistemas e 125 arquivos)",
+        libSub: "Troque de idioma acima (ES · EN · DE · PT · FR · IT) a qualquer momento.",
+        notIncluded: "Este app não está incluído no seu plano atual.",
+        noZipBadge: "PDF DIRETO · SEM DESCOMPACTAR ZIP",
+        dlOneNoteDirect: "↓ Baixar PDF Direto OneNote (Sem ZIP)",
+        dlOneNoteZip: "↓ Kit Completo com 14 PNGs (.zip)"
+      },
+      fr: {
+        kicker: "ASSISTANT GUIDÉ 1 · 2 · 3",
+        title: "Installez votre TheBestPlanner 2027 en 60 secondes",
+        sub: "Choisissez votre appareil et votre application : nous vous donnons le fichier exact prêt à ouvrir en 3 étapes.",
+        s1: "1. Sur quel appareil commencez-vous aujourd'hui ?",
+        s2: "2. Quelle application souhaitez-vous installer ?",
+        s3: "3. Prêt ! Votre fichier exact + 3 étapes simples",
+        dev: {
+          ipad: ["iPad / Tablette", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "PDF Poche 9:16 · Notion · Calendriers"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>Astuce iPad / iPhone :</strong> Ouvrez ce lien dans <strong>Safari</strong> pour enregistrer directement dans <em>Téléchargements</em>.",
+        libOpen: "Masquer la bibliothèque complète ▴",
+        libClosed: "Voir tous les fichiers ▾",
+        libTitle: "Explorer la bibliothèque complète (5 écosystèmes et 125 fichiers)",
+        libSub: "Changez de langue en haut (ES · EN · DE · PT · FR · IT) à tout moment.",
+        notIncluded: "Cette application n'est pas incluse dans votre forfait.",
+        noZipBadge: "PDF DIRECT · SANS DÉCOMPRESSER DE ZIP",
+        dlOneNoteDirect: "↓ Télécharger PDF Direct OneNote (Sans ZIP)",
+        dlOneNoteZip: "↓ Kit Complet 14 PNG (.zip)"
+      },
+      it: {
+        kicker: "GUIDA RAPIDA 1 · 2 · 3",
+        title: "Configura il tuo TheBestPlanner 2027 in 60 secondi",
+        sub: "Scegli dispositivo e app: ti diamo il file esatto pronto da aprire con 3 passaggi chiarissimi.",
+        s1: "1. Su quale dispositivo inizi oggi?",
+        s2: "2. Quale app vuoi configurare per prima?",
+        s3: "3. Pronto! Il tuo file esatto + 3 passaggi",
+        dev: {
+          ipad: ["iPad / Tablet", "Notability · GoodNotes · OneNote · Samsung"],
+          desktop: ["Mac / Windows PC", "Notion · Excel · Google Sheets · OneNote"],
+          phone: ["iPhone / Android", "PDF Tasca 9:16 · Notion · Calendari"],
+          remarkable: ["reMarkable e-Ink", "Paper Pro Color · reMarkable 2"]
+        },
+        safariTip: "💡 <strong>Consiglio iPad / iPhone:</strong> Apri questo link in <strong>Safari</strong> per salvare direttamente in <em>Download</em>.",
+        libOpen: "Nascondi libreria completa ▴",
+        libClosed: "Vedi tutti i file ▾",
+        libTitle: "Esplora libreria completa (5 ecosistemi e 125 file)",
+        libSub: "Cambia lingua in alto (ES · EN · DE · PT · FR · IT) in qualsiasi momento.",
+        notIncluded: "Questa app non è inclusa nel tuo piano attuale.",
+        noZipBadge: "PDF DIRETTO · ZERO ZIP DA ESTRARRE",
+        dlOneNoteDirect: "↓ Scarica PDF Diretto OneNote (Senza ZIP)",
+        dlOneNoteZip: "↓ Kit Completo 14 PNG (.zip)"
+      }
+    };
+
+    const WIZ_APPS = {
+      ipad: [
+        { id: "notability", ico: "✍️", name: "Notability", sub: { es:"17,124 links + 84 PNG", en:"17,124 links + 84 PNG", de:"17.124 Links + 84 PNG", pt:"17.124 links + 84 PNG", fr:"17 124 liens + 84 PNG", it:"17.124 link + 84 PNG" }, req: ["ipad"] },
+        { id: "goodnotes", ico: "📓", name: "GoodNotes 5/6", sub: { es:"PDF + .collection 1-toque", en:"PDF + 1-tap .collection", de:"PDF + .collection", pt:"PDF + .collection", fr:"PDF + .collection", it:"PDF + .collection" }, req: ["ipad"] },
+        { id: "onenote", ico: "🟣", name: "Microsoft OneNote", sub: { es:"PDF directo · sin .ZIP", en:"Direct PDF · no .ZIP", de:"Direktes PDF · kein ZIP", pt:"PDF direto · sem .ZIP", fr:"PDF direct · sans .ZIP", it:"PDF diretto · no .ZIP" }, req: ["ipad", "m365"] },
+        { id: "samsung", ico: "📝", name: "Samsung Notes / Penly", sub: { es:"Android / Galaxy Tab", en:"Android / Galaxy Tab", de:"Android / Galaxy Tab", pt:"Android / Galaxy Tab", fr:"Android / Galaxy Tab", it:"Android / Galaxy Tab" }, req: ["ipad"] },
+        { id: "notion", ico: "⬛", name: "Notion", sub: { es:"Duplicar 1-clic + Widgets", en:"Clean ZIP + 5 Widgets", de:"Sauberes ZIP + Widgets", pt:"ZIP Limpo + 5 Widgets", fr:"ZIP Propre + 5 Widgets", it:"ZIP Pulito + 5 Widget" }, req: ["notion"] }
+      ],
+      desktop: [
+        { id: "notion", ico: "⬛", name: "Notion OS", sub: { es:"Duplicar 1-clic + 5 Widgets", en:"Clean ZIP + 5 Widgets", de:"Sauberes ZIP + Widgets", pt:"ZIP Limpo + 5 Widgets", fr:"ZIP Propre + 5 Widgets", it:"ZIP Pulito + 5 Widget" }, req: ["notion"] },
+        { id: "excel", ico: "📊", name: "Microsoft Excel", sub: { es:"PMO 2027 · 0 #REF!", en:"PMO 2027 · 0 #REF!", de:"PMO 2027 · 0 #REF!", pt:"PMO 2027 · 0 #REF!", fr:"PMO 2027 · 0 #REF!", it:"PMO 2027 · 0 #REF!" }, req: ["m365"] },
+        { id: "gsheets", ico: "📗", name: "Google Sheets", sub: { es:"Copia nativa en 1 clic", en:"1-Click Native Copy", de:"1-Klick Native Kopie", pt:"Cópia Nativa 1-Clique", fr:"Copie Native 1-Clic", it:"Copia Nativa 1-Clic" }, req: ["m365"] },
+        { id: "onenote", ico: "🟣", name: "Microsoft OneNote", sub: { es:"PDF directo · sin .ZIP", en:"Direct PDF · no .ZIP", de:"Direktes PDF · kein ZIP", pt:"PDF direto · sem .ZIP", fr:"PDF direct · sans .ZIP", it:"PDF diretto · no .ZIP" }, req: ["m365", "ipad"] },
+        { id: "printable", ico: "🖨️", name: "Imprimible Carta/A4", sub: { es:"Dúplex 19mm carpeta", en:"Duplex 19mm binder", de:"Duplex 19mm Ordner", pt:"Frente/Verso 19mm", fr:"Recto-Verso 19mm", it:"Fronte-Retro 19mm" }, req: ["phone"] }
+      ],
+      phone: [
+        { id: "pocket", ico: "📱", name: "PDF Bolsillo 9:16", sub: { es:"Rellenable con pulgar", en:"Fillable thumb-typing", de:"Ausfüllbar 9:16", pt:"Preenchível 9:16", fr:"Remplissable 9:16", it:"Compilabile 9:16" }, req: ["phone"] },
+        { id: "notion", ico: "⬛", name: "Notion Móvil", sub: { es:"Sincronizado nube", en:"Cloud synced", de:"Cloud-Sync", pt:"Sincronizado nuvem", fr:"Sync cloud", it:"Sync cloud" }, req: ["notion"] },
+        { id: "gsheets", ico: "📗", name: "Google Sheets Móvil", sub: { es:"Pestaña 00_Mobile_Quick", en:"00_Mobile_Quick tab", de:"00_Mobile_Quick Tab", pt:"Aba 00_Mobile_Quick", fr:"Onglet 00_Mobile_Quick", it:"Scheda 00_Mobile_Quick" }, req: ["m365"] },
+        { id: "calendars", ico: "📅", name: "Calendarios 2027", sub: { es:"Apple · Google · Outlook", en:"Apple · Google · Outlook", de:"Apple · Google · Outlook", pt:"Apple · Google · Outlook", fr:"Apple · Google · Outlook", it:"Apple · Google · Outlook" }, req: [] }
+      ],
+      remarkable: [
+        { id: "rm_std", ico: "📄", name: "reMarkable e-Ink", sub: { es:"Paper Pro & rM2 limpio", en:"Clean Paper Pro & rM2", de:"Paper Pro & rM2", pt:"Paper Pro & rM2", fr:"Paper Pro & rM2", it:"Paper Pro & rM2" }, req: ["remarkable"] },
+        { id: "rm_left", ico: "✋", name: "Zurdos Vertical", sub: { es:"Pestañas a la izquierda", en:"Left-side tabs", de:"Tabs links", pt:"Abas à esquerda", fr:"Onglets à gauche", it:"Schede a sinistra" }, req: ["remarkable", "ipad"] }
+      ]
+    };
+
+    function renderWizard(allowed, isTeam, privateSync) {
+      const w = WIZ_I18N[lang] || WIZ_I18N.en;
+      const t = I18N[lang] || I18N.en;
+      const c = PORTAL_COPY[lang] || PORTAL_COPY.en;
+      const el = document.getElementById("setupWizard");
+      if (!el) return;
+
+      const appList = WIZ_APPS[wizDevice] || WIZ_APPS.ipad;
+      const isAppAllowed = (a) => !a.req.length || a.req.some(r => allowed.has(r));
+      if (!appList.some(a => a.id === wizApp)) {
+        const firstOk = appList.find(isAppAllowed) || appList[0];
+        wizApp = firstOk.id;
+      }
+      const curApp = appList.find(a => a.id === wizApp) || appList[0];
+      const curAllowed = isAppAllowed(curApp);
+
+      const devOrder = [
+        { id: "ipad", ico: "📱" },
+        { id: "desktop", ico: "💻" },
+        { id: "phone", ico: "📲" },
+        { id: "remarkable", ico: "📖" }
+      ];
+
+      // Build Step 3 result card based on selected app
+      let resultHtml = "";
+      if (!curAllowed) {
+        resultHtml = `
+          <div class="wiz-result">
+            <h2 style="margin:0 0 6px;">🔒 ${w.notIncluded}</h2>
+            <p class="sub" style="margin-bottom:14px;">${t.lockedDesc}</p>
+            <a class="btn btn-orange wiz-cta" href="index.html?lang=${lang}#precios">${t.upgradeBtn}</a>
+          </div>`;
+      } else {
+        const styles = lang === "es" ? STYLES_ES : STYLES_INTL;
+        const curStyleObj = styles.find(s => s.id === activeStyle) || styles[0];
+        activeStyle = curStyleObj.id;
+        const isDark = curStyleObj.dark;
+        const mode = isDark ? "oled" : "light";
+        const pdfKey = handMode === "left"
+          ? `left_${lang === "es" ? "es" : "en"}_${mode}`
+          : (lang === "es" ? `ipad_es_${activeStyle}` : `ipad_${lang}_${activeStyle}`);
+        const colKey = `stickers_${lang}_${mode}_col`;
+        const pngKey = `stickers_${lang}_${mode}_png`;
+        const onPdfKey = hasFile(`onenote_pdf_${lang}`) ? `onenote_pdf_${lang}` : "onenote_pdf_en";
+        const onKitKey = hasFile(`onenote_kit_${lang}`) ? `onenote_kit_${lang}` : "onenote_kit_en";
+        const isEs = lang === "es";
+
+        let styleControls = "";
+        let primaryBtn = "";
+        let secondaryBtns = "";
+        let badgeTxt = "";
+        let steps = [];
+
+        if (["notability", "goodnotes", "samsung"].includes(wizApp)) {
+          const styleOpts = handMode === "left"
+            ? [{id: isEs?"cobalt":"light", name: isEs?"Claro":"Light"}, {id:"midnight", name:"Midnight OLED"}]
+            : styles;
+          styleControls = `
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+              <div class="toggle-row" style="margin:0;">
+                <button type="button" class="tbtn ${handMode==='right'?'active':''}" data-whand="right">${t.rightHand}</button>
+                <button type="button" class="tbtn ${handMode==='left'?'active':''}" data-whand="left">${t.leftHand}</button>
+              </div>
+              <div class="style-pills" style="margin:0;">
+                ${styleOpts.map(s => `<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-wsid="${s.id}">${s.name}</button>`).join("")}
+              </div>
+            </div>`;
+          const appTitle = curApp.name;
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} · ${appTitle} (${curStyleObj.name})</a>`;
+          if (wizApp === "goodnotes") {
+            secondaryBtns = `
+              <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
+              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+            steps = isEs ? [
+              "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em>. Verás la flecha azul (↓) en la esquina superior derecha.",
+              "<strong>Abre en GoodNotes:</strong> Toca el archivo descargado → botón <strong>Compartir (⬆️)</strong> → elige <strong>Abrir en GoodNotes</strong> → <em>Importar como nuevo documento</em>.",
+              "<strong>Activa los 17,124 enlaces:</strong> Toca el <strong>lápiz tachado</strong> (Modo Lectura) para saltar a cualquier día, mes o calendario; vuelve al lápiz normal para escribir."
+            ] : [
+              "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em>. Tap the blue download arrow (↓) in Safari's top bar.",
+              "<strong>Import to GoodNotes:</strong> Open the downloaded PDF → tap <strong>Share (⬆️)</strong> → <strong>Open in GoodNotes</strong> → <em>Import as New Document</em>.",
+              "<strong>Activate 17,124 links:</strong> Tap the <strong>crossed-out pencil</strong> (Read-Only mode) to jump across days, months & calendars; switch back to write."
+            ];
+          } else if (wizApp === "notability") {
+            secondaryBtns = `
+              <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
+              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+            steps = isEs ? [
+              "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em> (se guarda directo en tu iPad, sin Google Drive ni archivos .ZIP).",
+              "<strong>Envía a Notability:</strong> Toca la flecha azul (↓) de Safari → abre el PDF → toca <strong>Compartir (⬆️)</strong> → <strong>Notability</strong> → <em>Crear nota nueva</em> → <em>Importar</em>.",
+              "<strong>Activa los 17,124 enlaces:</strong> En Notability selecciona la herramienta <strong>Mano (✋)</strong> para tocar pestañas y botones de calendario; usa el <strong>Lápiz</strong> para escribir."
+            ] : [
+              "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em> (saves directly to your iPad — zero Drive wall, zero ZIP).",
+              "<strong>Send to Notability:</strong> Tap Safari's blue arrow (↓) → open PDF → tap <strong>Share (⬆️)</strong> → <strong>Notability</strong> → <em>Create New Note</em> → <em>Import</em>.",
+              "<strong>Activate 17,124 links:</strong> Select the <strong>Hand tool (✋)</strong> in Notability to tap tabs & calendar buttons; switch to Pen anytime to write."
+            ];
+          } else {
+            secondaryBtns = `
+              <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
+              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+            steps = isEs ? [
+              "<strong>Descarga el PDF:</strong> Toca el botón naranja para guardar el planner directo en tu carpeta <em>Descargas</em>.",
+              "<strong>Importa en Samsung Notes o Penly:</strong> Abre la app → toca <strong>Importar PDF (+)</strong> → elige el archivo recién descargado.",
+              "<strong>Activa los 17,124 enlaces:</strong> En Samsung Notes toca el ícono de <strong>Libro</strong> (Modo Lectura) · en Penly activa el modo <strong>Navegación</strong>."
+            ] : [
+              "<strong>Download PDF:</strong> Tap the orange button to save your planner straight to <em>Downloads</em>.",
+              "<strong>Import into Samsung Notes / Penly:</strong> Open the app → tap <strong>Import PDF (+)</strong> → select the downloaded file.",
+              "<strong>Activate 17,124 links:</strong> In Samsung Notes tap the <strong>Book</strong> icon (Reading Mode) · in Penly enable <strong>Link / Navigation</strong> mode."
+            ];
+          }
+        } else if (wizApp === "onenote") {
+          badgeTxt = w.noZipBadge;
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
+          secondaryBtns = `<a class="btn btn-outline btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip}</a>`;
+          steps = isEs ? [
+            "<strong>Descarga el PDF directo (sin descomprimir):</strong> Toca el botón naranja. Ya viene listo como archivo <code>.pdf</code> — no necesitas abrir ningún .ZIP en tu iPad ni PC.",
+            "<strong>Inserta en OneNote:</strong> Abre <strong>Microsoft OneNote</strong> → crea una página nueva → menú <strong>Insertar</strong> → <strong>Impresión (PDF)</strong> → elige el archivo en <em>Descargas</em>.",
+            "<strong>Fija como fondo (tip pro):</strong> Toca una hoja insertada → <strong>Establecer imagen como fondo</strong> para escribir encima con tu Apple Pencil o teclado sin que se mueva."
+          ] : [
+            "<strong>Download the direct PDF (zero ZIP):</strong> Tap the orange button. It arrives as a ready-to-insert <code>.pdf</code> file — no unzipping needed on iPad or PC.",
+            "<strong>Insert into OneNote:</strong> Open <strong>Microsoft OneNote</strong> → create a new page → tap <strong>Insert</strong> → <strong>Printout (PDF)</strong> → pick the file from <em>Downloads</em>.",
+            "<strong>Lock as background (pro tip):</strong> Tap an inserted page → <strong>Set Picture as Background</strong> so it never shifts while writing with Apple Pencil or keyboard."
+          ];
+        } else if (wizApp === "notion") {
+          const dupUrls = sessionState.notion_duplicate_urls || {};
+          const hasDup = Object.keys(dupUrls).length > 0;
+          const zipKey = isEs ? `notion_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'cobalt'}` : `notion_${lang}_ultimate`;
+          if (isEs) {
+            styleControls = `<div class="style-pills" style="margin:0 0 12px;">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-wsid="${s.id}">${s.name}</button>`).join("")}</div>`;
+          }
+          primaryBtn = (isEs && hasDup)
+            ? `<a class="btn btn-orange wiz-cta" href="${dupUrls[activeStyle] || dupUrls.cobalt}" target="_blank" rel="noopener">Duplicar 1-Clic en Notion (${curStyleObj.name}) →</a>`
+            : `<a class="btn btn-orange wiz-cta" href="${dlUrl(zipKey)}">${c.nBtn} (${lang.toUpperCase()})</a>`;
+          secondaryBtns = `
+            ${isEs && hasDup ? `<a class="btn btn-navy btn-sm" href="${dlUrl(zipKey)}">${c.nBtn} (Backup)</a>` : ""}
+            <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>`;
+          steps = (isEs && hasDup) ? [
+            "<strong>Duplica en 1 clic:</strong> Toca el botón naranja y luego <strong>Duplicar</strong> en la esquina superior derecha de Notion (usa tu cuenta gratuita $0/mes).",
+            "<strong>Navegación fluida:</strong> Tus 5 Hubs ya incluyen <strong>Ancho Completo</strong>, barra sincronizada para volver al inicio en 1 toque y Vision Board en galería.",
+            "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace y pégalo en Notion como <code>/embed</code>."
+          ] : [
+            "<strong>Download Clean Notion .ZIP:</strong> Tap the orange button (100% zero scripts, safe for Mac & Windows).",
+            "<strong>Import in Notion:</strong> Open Notion → <strong>Settings → Import → Markdown & CSV</strong> → select your downloaded <code>.zip</code>.",
+            "<strong>Add 5 Live Cloud Widgets:</strong> Open <em>Widgets Studio</em>, copy any widget link, and paste into Notion using <code>/embed</code>."
+          ];
+        } else if (wizApp === "excel") {
+          const excelKey = isEs ? `excel_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'rainbow'}` : `excel_${lang}_executive`;
+          const teamExcelKey = isEs ? "excel_team_es" : "excel_team_en";
+          if (isEs) {
+            styleControls = `<div class="style-pills" style="margin:0 0 12px;">${STYLES_ES.map(s=>`<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-wsid="${s.id}">${s.name}</button>`).join("")}</div>`;
+          }
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(excelKey)}">${c.xlBtn} (${lang.toUpperCase()})</a>`;
+          secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>`;
+          steps = isEs ? [
+            "<strong>Descarga tu libro Excel:</strong> Toca el botón naranja (100% libre de macros y errores <code>#REF!</code>).",
+            "<strong>Abre en Excel 365 / Desktop / Web:</strong> Si aparece la barra amarilla, haz clic en <strong>Habilitar edición</strong>.",
+            "<strong>Empieza en <code>01_Dashboard</code>:</strong> Usa la pestaña <code>00_Mobile_Quick_View</code> cuando lo abras desde el celular."
+          ] : [
+            "<strong>Download your Excel workbook:</strong> Tap the orange button (zero macros, zero <code>#REF!</code> errors in any locale).",
+            "<strong>Open in Excel 365 / Desktop / Web:</strong> Click <strong>Enable Editing</strong> if Excel shows the yellow banner.",
+            "<strong>Start on <code>01_Dashboard</code>:</strong> Use the dedicated <code>00_Mobile_Quick_View</code> tab whenever viewing on mobile."
+          ];
+        } else if (wizApp === "gsheets") {
+          const gs = sessionState.gsheets_copy_urls || {};
+          const gsUrl = gs[lang] || gs.en || "";
+          const gsTeamUrl = gs[isEs ? "team_es" : "team_en"] || "";
+          primaryBtn = gsUrl ? `<a class="btn btn-green wiz-cta" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()})</a>` : "";
+          secondaryBtns = gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">${c.gsTeamBtn}</a>` : "";
+          steps = isEs ? [
+            "<strong>Copia en 1 clic:</strong> Toca el botón verde y pulsa <strong>Hacer una copia</strong> en tu Google Drive.",
+            "<strong>Privacidad total:</strong> La copia se guarda 100% privada en tu cuenta de Google — nadie más puede ver tus datos.",
+            "<strong>Acceso móvil rápido:</strong> Abre la app Google Sheets en tu celular y entra directo a <code>00_Mobile_Quick_View</code>."
+          ] : [
+            "<strong>1-Click Native Copy:</strong> Tap the green button and press <strong>Make a copy</strong> into your Google Drive.",
+            "<strong>100% Private:</strong> The copy lives exclusively in your own Google account.",
+            "<strong>Fast Mobile View:</strong> Open in the Google Sheets app and jump to <code>00_Mobile_Quick_View</code>."
+          ];
+        } else if (wizApp === "printable") {
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ ${isEs?'Descargar Imprimible Carta US':'Download US Letter Printable'} (19mm)</a>`;
+          secondaryBtns = `<a class="btn btn-cobalt btn-sm" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (19mm)</a>`;
+          steps = isEs ? [
+            "<strong>Elige tu papel exacto:</strong> Carta US (México/EE.UU.) o ISO A4 (Europa/LATAM).",
+            "<strong>Imprime Dúplex perfecto:</strong> Configura <strong>Escala 100%</strong> y <strong>Voltear por borde largo</strong> (ya incluye margen espejado de 19 mm para argollas).",
+            "<strong>Usa el Índice de Página 2:</strong> Imprime solo el mes que necesitas consultando el rango exacto de páginas."
+          ] : [
+            "<strong>Pick your exact paper size:</strong> US Letter or ISO A4.",
+            "<strong>Perfect Duplex Print:</strong> Select <strong>100% Scale</strong> and <strong>Flip on Long Edge</strong> (built-in 19mm mirrored ring-binder gutter).",
+            "<strong>Use Page 2 Monthly Index:</strong> Print only the current month using the exact page range on Page 2."
+          ];
+        } else if (wizApp === "pocket") {
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ ${isEs?'Descargar Pocket 9:16 Midnight OLED':'Download Pocket 9:16 Midnight OLED'}</a>`;
+          secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Light Mode 9:16</a>`;
+          steps = isEs ? [
+            "<strong>Descarga en Safari / Chrome:</strong> Toca el botón naranja para guardar tu PDF 9:16 vertical.",
+            "<strong>Abre en app con teclado:</strong> Usa <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books, que bloquea los campos rellenables).",
+            "<strong>Escribe con el pulgar:</strong> Toca cualquier campo de texto para teclear tareas y prioridades en segundos."
+          ] : [
+            "<strong>Download in Safari / Chrome:</strong> Tap the orange button to save your 9:16 portrait PDF.",
+            "<strong>Open in a fillable-PDF app:</strong> Use <strong>PDF Expert, GoodNotes iOS, Xodo, or Adobe Reader</strong> (avoid Apple Books).",
+            "<strong>Type with one thumb:</strong> Tap any text field to fill tasks and priorities on the go."
+          ];
+        } else if (wizApp === "calendars") {
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl('ics_' + lang)}">${c.icsBtn} (${lang.toUpperCase()})</a>`;
+          secondaryBtns = `<a class="btn btn-cobalt btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">${c.calBtn}</a>`;
+          steps = isEs ? [
+            "<strong>Importa tus Rituales 2027:</strong> Toca el botón naranja para descargar el archivo <code>.ics</code> e importarlo en Apple Calendar, Google Calendar u Outlook.",
+            "<strong>Puente de 1 Toque:</strong> Cada día dentro del PDF tiene botones directos para crear eventos en Apple, Google o Outlook.",
+            "<strong>Gratis de por vida:</strong> 0 suscripciones ni servidores externos leyendo tu agenda."
+          ] : [
+            "<strong>Import 2027 Executive Rituals:</strong> Tap the orange button to download the <code>.ics</code> file into Apple, Google, or Outlook Calendar.",
+            "<strong>1-Tap Bridge:</strong> Every daily page in the PDF links directly to create events in Apple, Google, or Outlook.",
+            "<strong>$0/mo Forever:</strong> Zero subscriptions or third-party servers reading your calendar."
+          ];
+        } else if (wizApp === "rm_std") {
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl('remarkable_' + lang)}">${c.rmBtn} (${lang.toUpperCase()})</a>`;
+          steps = isEs ? [
+            "<strong>Descarga tu PDF e-Ink limpio:</strong> Toca el botón naranja (sin enlaces web muertos y con margen de 44pt para la barra lateral).",
+            "<strong>Sube en 30 segundos:</strong> Entra a <code>my.remarkable.com</code> o abre la app de escritorio reMarkable y arrastra el PDF.",
+            "<strong>Navega al instante:</strong> Usa los +14,500 hipervínculos internos con el dedo o Marker."
+          ] : [
+            "<strong>Download your clean e-Ink PDF:</strong> Tap the orange button (zero dead web links + 44pt toolbar margin).",
+            "<strong>Upload in 30 seconds:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your PDF in.",
+            "<strong>Instant jumps:</strong> Tap any tab or calendar cell with your finger or Marker."
+          ];
+        } else if (wizApp === "rm_left") {
+          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'left_es_light':'left_en_light')}">↓ ${t.leftHand} (Light)</a>`;
+          secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(isEs?'left_es_oled':'left_en_oled')}">↓ Midnight OLED</a>`;
+          steps = isEs ? [
+            "<strong>Descarga la edición Zurdos Vertical:</strong> Pestañas a la izquierda para evitar toques accidentales con la palma.",
+            "<strong>Importa en tu dispositivo:</strong> Funciona tanto en reMarkable como en iPad (Notability / GoodNotes).",
+            "<strong>Navega sin fricción:</strong> +14,500 enlaces internos listos desde el día 1."
+          ] : [
+            "<strong>Download Left-Handed Vertical:</strong> Left-aligned tabs for zero accidental palm touches.",
+            "<strong>Import anywhere:</strong> Works cleanly on reMarkable and iPad (Notability / GoodNotes).",
+            "<strong>Frictionless jumps:</strong> 14,500+ internal hyperlinks ready from day 1."
+          ];
+        }
+
+        resultHtml = `
+          <div class="wiz-result">
+            ${badgeTxt ? `<div style="display:inline-block;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;border-radius:999px;padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:800;margin-bottom:10px;">✓ ${badgeTxt}</div>` : ""}
+            ${styleControls}
+            <div class="btn-row" style="align-items:center;">
+              ${primaryBtn}
+              ${secondaryBtns}
+            </div>
+            <ol class="wiz-steps-ol">
+              ${steps.map((s, idx) => `<li><span class="sn">${idx + 1}</span><span>${s}</span></li>`).join("")}
+            </ol>
+          </div>`;
+      }
+
+      el.innerHTML = `
+        <p class="kicker">${w.kicker}</p>
+        <h1 style="margin-bottom:6px;">${w.title}</h1>
+        <p class="sub" style="margin-bottom:4px;">${w.sub}</p>
+
+        <div class="wiz-step">
+          <div class="wiz-step-hdr"><span class="wiz-num done">1</span><span class="wiz-lbl">${w.s1}</span></div>
+          <div class="wiz-grid">
+            ${devOrder.map(d => `
+              <button type="button" class="wiz-opt ${wizDevice === d.id ? 'active' : ''}" data-wdev="${d.id}">
+                <span class="wiz-opt-ico">${d.ico}</span>
+                <span class="wiz-opt-t">${w.dev[d.id][0]}</span>
+                <span class="wiz-opt-s">${w.dev[d.id][1]}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="wiz-step">
+          <div class="wiz-step-hdr"><span class="wiz-num done">2</span><span class="wiz-lbl">${w.s2}</span></div>
+          <div class="wiz-grid">
+            ${appList.map(a => {
+              const ok = isAppAllowed(a);
+              return `
+                <button type="button" class="wiz-opt ${wizApp === a.id ? 'active' : ''} ${ok ? '' : 'locked'}" data-wapp="${a.id}">
+                  <span class="wiz-opt-ico">${ok ? a.ico : '🔒'}</span>
+                  <span class="wiz-opt-t">${a.name}</span>
+                  <span class="wiz-opt-s">${a.sub[lang] || a.sub.en}</span>
+                </button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="wiz-step">
+          <div class="wiz-step-hdr"><span class="wiz-num orange">3</span><span class="wiz-lbl">${w.s3}</span></div>
+          ${resultHtml}
+        </div>
+
+        ${(wizDevice === "ipad" || wizDevice === "phone") ? `<div class="guide-strip" style="margin-top:14px;">${w.safariTip}</div>` : ""}
+      `;
+
+      el.querySelectorAll("[data-wdev]").forEach(b => b.onclick = () => {
+        wizDevice = b.dataset.wdev;
+        const nextList = WIZ_APPS[wizDevice] || WIZ_APPS.ipad;
+        const firstOk = nextList.find(a => !a.req.length || a.req.some(r => allowed.has(r))) || nextList[0];
+        wizApp = firstOk.id;
+        renderWizard(allowed, isTeam, privateSync);
+      });
+      el.querySelectorAll("[data-wapp]").forEach(b => b.onclick = () => {
+        wizApp = b.dataset.wapp;
+        renderWizard(allowed, isTeam, privateSync);
+      });
+      el.querySelectorAll("[data-wsid]").forEach(b => b.onclick = () => {
+        activeStyle = b.dataset.wsid;
+        renderPortal();
+      });
+      el.querySelectorAll("[data-whand]").forEach(b => b.onclick = () => {
+        handMode = b.dataset.whand;
+        if (handMode === "left" && !["cobalt", "light", "midnight"].includes(activeStyle)) activeStyle = lang === "es" ? "cobalt" : "light";
+        renderPortal();
+      });
+
+      // Update full library toggle bar copy
+      const lTitle = document.getElementById("libToggleTitle");
+      const lSub = document.getElementById("libToggleSub");
+      const lBtn = document.getElementById("libToggleBtn");
+      const lWrap = document.getElementById("fullLibraryWrap");
+      if (lTitle) lTitle.textContent = w.libTitle;
+      if (lSub) lSub.textContent = w.libSub;
+      if (lBtn) lBtn.textContent = showFullLib ? w.libOpen : w.libClosed;
+      if (lWrap) lWrap.classList.toggle("hidden", !showFullLib);
+    }
 
     const dlUrl = (key) => sessionState ? `${API}/api/v1/tbp/download/${encodeURIComponent(key)}?token=${encodeURIComponent(sessionState.download_token)}` : "#";
     const hasFile = (key) => !!(sessionState && sessionState.files && sessionState.files[key]);
@@ -677,14 +1218,19 @@
       }
 
       // Corporate B2B Teams Kit Bar (highlighted at top for $99 Teams licenses — private unique team sync code per order folio!)
+      const isTeam = !!sessionState.is_team;
+      const folioClean = String(sessionState.order_folio || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+      const privateSync = isTeam ? ("TEAM-" + (folioClean.slice(-8) || Math.random().toString(36).slice(2, 8).toUpperCase())) : "";
+
+      // Render Guided 1-2-3 Setup Wizard at top of unlocked portal
+      renderWizard(allowed, isTeam, privateSync);
+
       const teamBar = document.getElementById("teamKitBar");
-      if (sessionState.is_team) {
+      if (isTeam) {
         const gs = sessionState.gsheets_copy_urls || {};
         const tXl = lang === "es" ? "excel_team_es" : "excel_team_en";
         const tNt = lang === "es" ? "notion_team_es" : "notion_team_en";
         const tGs = gs[lang === "es" ? "team_es" : "team_en"] || "";
-        const folioClean = String(sessionState.order_folio || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
-        const privateSync = "TEAM-" + (folioClean.slice(-8) || Math.random().toString(36).slice(2, 8).toUpperCase());
         const tCopy = {
           es: ["KIT CORPORATIVO EQUIPOS B2B (10 LÍDERES)", "Descarga directa de tus herramientas corporativas sin pestañas personales + código privado Cloud Sync para tu empresa:", "↓ Excel PMO Equipos B2B (ES)", "Google Sheets Equipos 1-Clic →", "↓ Notion Equipos B2B (.zip)", "Widgets OKR de Equipo (Privado) →"],
           en: ["CORPORATE B2B TEAMS KIT (10 LEADERS)", "Direct access to your corporate team workbooks (zero personal clutter) + private Cloud Sync code for your company:", "↓ Excel PMO Team B2B (EN)", "Google Sheets Team 1-Click →", "↓ Notion Team B2B (.zip)", "Private Team OKR Widgets →"],
@@ -847,7 +1393,9 @@
         const teamExcelKey = lang === "es" ? "excel_team_es" : "excel_team_en";
         const gsUrl = gs[lang] || gs.en || "";
         const gsTeamUrl = gs[lang === "es" ? "team_es" : "team_en"] || "";
+        const onPdfKey = hasFile(`onenote_pdf_${lang}`) ? `onenote_pdf_${lang}` : "onenote_pdf_en";
         const onKey = hasFile(`onenote_kit_${lang}`) ? `onenote_kit_${lang}` : "onenote_kit_en";
+        const wCopy = WIZ_I18N[lang] || WIZ_I18N.en;
         panel.innerHTML = `
           <p class="kicker">MICROSOFT 365 · EXCEL PMO · GOOGLE SHEETS 1-CLICK · ONENOTE (${lang.toUpperCase()})</p>
           <h2>${t.tabs.m365}</h2>
@@ -873,7 +1421,8 @@
               <h3>${c.onTitle}</h3>
               <p>${c.onDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>
+                <a class="btn btn-cobalt" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect} (${lang.toUpperCase()})</a>
+                <a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>
               </div>
             </div>
             <div class="dl-box">
@@ -937,8 +1486,19 @@
       `;
     }
 
-    // Wire language pills
+    // Wire language pills & full library collapsible bar
     document.querySelectorAll(".lp").forEach(b => b.onclick = () => { lang = b.dataset.lang; renderLangUI(); });
+    const libToggleEl = document.getElementById("libToggleBar");
+    if (libToggleEl) {
+      const doToggleLib = () => {
+        showFullLib = !showFullLib;
+        const w = WIZ_I18N[lang] || WIZ_I18N.en;
+        document.getElementById("fullLibraryWrap").classList.toggle("hidden", !showFullLib);
+        document.getElementById("libToggleBtn").textContent = showFullLib ? w.libOpen : w.libClosed;
+      };
+      libToggleEl.onclick = doToggleLib;
+      libToggleEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doToggleLib(); } };
+    }
 
     // Wire Email Recovery Form
     document.getElementById("recoverForm").onsubmit = async (e) => {
@@ -1035,10 +1595,28 @@
       } catch (_) { st.style.color = "#DC2626"; st.textContent = { es: "Error de red. Escribe a soporte@thebestplanner.app", en: "Network error. Please email soporte@thebestplanner.app", de: "Netzwerkfehler. Bitte schreibe an soporte@thebestplanner.app", pt: "Erro de rede. Envie e-mail para soporte@thebestplanner.app", fr: "Erreur réseau. Écrivez à soporte@thebestplanner.app", it: "Errore di rete. Scrivi a soporte@thebestplanner.app" }[lang] || "Network error. Please email soporte@thebestplanner.app"; }
     };
 
-    // Boot: verify Stripe session_id if present, else restore sessionStorage
+    // Boot: verify 1-click magic link (?t=), else Stripe session_id, else restore sessionStorage
     async function boot() {
       renderLangUI();
+      const magicT = qs.get("t");
       const sid = qs.get("session_id") || qs.get("stripe_session_id");
+      if (magicT && magicT.includes(".")) {
+        document.getElementById("gateBox").classList.add("hidden");
+        document.getElementById("loadingBox").classList.remove("hidden");
+        try {
+          const r = await fetch(`${API}/api/v1/tbp/verify-token?t=${encodeURIComponent(magicT)}&lang=${encodeURIComponent(lang)}`);
+          const j = await r.json();
+          if (r.ok && j.ok && j.download_token) {
+            sessionState = j;
+            sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+            renderLangUI();
+            return;
+          }
+        } catch (_) {}
+        document.getElementById("loadingBox").classList.add("hidden");
+        document.getElementById("gateBox").classList.remove("hidden");
+        return;
+      }
       if (sid && sid.startsWith("cs_")) {
         document.getElementById("gateBox").classList.add("hidden");
         document.getElementById("loadingBox").classList.remove("hidden");
