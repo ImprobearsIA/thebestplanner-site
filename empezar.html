@@ -1600,7 +1600,7 @@
       renderLangUI();
       const magicT = qs.get("t");
       const sid = qs.get("session_id") || qs.get("stripe_session_id");
-      if (magicT && magicT.includes(".")) {
+      if (magicT && magicT.length > 20) {
         document.getElementById("gateBox").classList.add("hidden");
         document.getElementById("loadingBox").classList.remove("hidden");
         try {
