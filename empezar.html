@@ -91,6 +91,12 @@
     .wiz-steps-ol .sn { width: 22px; height: 22px; border-radius: 999px; background: #FFF7ED; border: 1px solid #FDBA74; color: var(--orange-d); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .lib-toggle-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border: 1.5px dashed #CBD5E1; border-radius: 16px; padding: 13px 18px; margin-bottom: 16px; cursor: pointer; }
     .lib-toggle-bar:hover { border-color: var(--cobalt); background: #F8FAFC; }
+    .wiz-lang-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 14px; padding: 9px 13px; margin-bottom: 16px; }
+    .wiz-lang-lbl { font-size: 12px; font-weight: 800; color: var(--navy); display: inline-flex; align-items: center; gap: 6px; }
+    .wiz-lang-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .wlp { border: 1px solid #CBD5E1; background: #fff; color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .wlp:hover { border-color: var(--cobalt); color: var(--navy); }
+    .wlp.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } .wiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
@@ -581,7 +587,7 @@
     ];
 
     const qs = new URLSearchParams(location.search);
-    let lang = (qs.get("lang") || navigator.language || "es").slice(0, 2).toLowerCase();
+    let lang = (qs.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
     if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
     let sessionState = null;
     const _hashPlat = (location.hash || "").replace(/^#panel-/, "").toLowerCase();
@@ -755,19 +761,433 @@
         { id: "excel", ico: "📊", name: "Microsoft Excel", sub: { es:"PMO 2027 · 0 #REF!", en:"PMO 2027 · 0 #REF!", de:"PMO 2027 · 0 #REF!", pt:"PMO 2027 · 0 #REF!", fr:"PMO 2027 · 0 #REF!", it:"PMO 2027 · 0 #REF!" }, req: ["m365"] },
         { id: "gsheets", ico: "📗", name: "Google Sheets", sub: { es:"Copia nativa en 1 clic", en:"1-Click Native Copy", de:"1-Klick Native Kopie", pt:"Cópia Nativa 1-Clique", fr:"Copie Native 1-Clic", it:"Copia Nativa 1-Clic" }, req: ["m365"] },
         { id: "onenote", ico: "🟣", name: "Microsoft OneNote", sub: { es:"PDF directo · sin .ZIP", en:"Direct PDF · no .ZIP", de:"Direktes PDF · kein ZIP", pt:"PDF direto · sem .ZIP", fr:"PDF direct · sans .ZIP", it:"PDF diretto · no .ZIP" }, req: ["m365", "ipad"] },
-        { id: "printable", ico: "🖨️", name: "Imprimible Carta/A4", sub: { es:"Dúplex 19mm carpeta", en:"Duplex 19mm binder", de:"Duplex 19mm Ordner", pt:"Frente/Verso 19mm", fr:"Recto-Verso 19mm", it:"Fronte-Retro 19mm" }, req: ["phone"] }
+        { id: "printable", ico: "🖨️", name: { es:"Imprimible Carta/A4", en:"Printable Letter/A4", de:"Druckversion Letter/A4", pt:"Imprimível Carta/A4", fr:"Imprimable Letter/A4", it:"Stampabile Letter/A4" }, sub: { es:"Dúplex 19mm carpeta", en:"Duplex 19mm binder", de:"Duplex 19mm Ordner", pt:"Frente/Verso 19mm", fr:"Recto-Verso 19mm", it:"Fronte-Retro 19mm" }, req: ["phone"] }
       ],
       phone: [
-        { id: "pocket", ico: "📱", name: "PDF Bolsillo 9:16", sub: { es:"Rellenable con pulgar", en:"Fillable thumb-typing", de:"Ausfüllbar 9:16", pt:"Preenchível 9:16", fr:"Remplissable 9:16", it:"Compilabile 9:16" }, req: ["phone"] },
-        { id: "notion", ico: "⬛", name: "Notion Móvil", sub: { es:"Sincronizado nube", en:"Cloud synced", de:"Cloud-Sync", pt:"Sincronizado nuvem", fr:"Sync cloud", it:"Sync cloud" }, req: ["notion"] },
-        { id: "gsheets", ico: "📗", name: "Google Sheets Móvil", sub: { es:"Pestaña 00_Mobile_Quick", en:"00_Mobile_Quick tab", de:"00_Mobile_Quick Tab", pt:"Aba 00_Mobile_Quick", fr:"Onglet 00_Mobile_Quick", it:"Scheda 00_Mobile_Quick" }, req: ["m365"] },
-        { id: "calendars", ico: "📅", name: "Calendarios 2027", sub: { es:"Apple · Google · Outlook", en:"Apple · Google · Outlook", de:"Apple · Google · Outlook", pt:"Apple · Google · Outlook", fr:"Apple · Google · Outlook", it:"Apple · Google · Outlook" }, req: [] }
+        { id: "pocket", ico: "📱", name: { es:"PDF Bolsillo 9:16", en:"Pocket 9:16 PDF", de:"Pocket 9:16 PDF", pt:"PDF Bolso 9:16", fr:"PDF Poche 9:16", it:"PDF Tasca 9:16" }, sub: { es:"Rellenable con pulgar", en:"Fillable thumb-typing", de:"Ausfüllbar 9:16", pt:"Preenchível 9:16", fr:"Remplissable 9:16", it:"Compilabile 9:16" }, req: ["phone"] },
+        { id: "notion", ico: "⬛", name: { es:"Notion Móvil", en:"Notion Mobile", de:"Notion Mobil", pt:"Notion Móvel", fr:"Notion Mobile", it:"Notion Mobile" }, sub: { es:"Sincronizado nube", en:"Cloud synced", de:"Cloud-Sync", pt:"Sincronizado nuvem", fr:"Sync cloud", it:"Sync cloud" }, req: ["notion"] },
+        { id: "gsheets", ico: "📗", name: { es:"Google Sheets Móvil", en:"Google Sheets Mobile", de:"Google Sheets Mobil", pt:"Google Sheets Móvel", fr:"Google Sheets Mobile", it:"Google Sheets Mobile" }, sub: { es:"Pestaña 00_Mobile_Quick", en:"00_Mobile_Quick tab", de:"00_Mobile_Quick Tab", pt:"Aba 00_Mobile_Quick", fr:"Onglet 00_Mobile_Quick", it:"Scheda 00_Mobile_Quick" }, req: ["m365"] },
+        { id: "calendars", ico: "📅", name: { es:"Calendarios 2027", en:"2027 Calendars", de:"Kalender 2027", pt:"Calendários 2027", fr:"Calendriers 2027", it:"Calendari 2027" }, sub: { es:"Apple · Google · Outlook", en:"Apple · Google · Outlook", de:"Apple · Google · Outlook", pt:"Apple · Google · Outlook", fr:"Apple · Google · Outlook", it:"Apple · Google · Outlook" }, req: [] }
       ],
       remarkable: [
         { id: "rm_std", ico: "📄", name: "reMarkable e-Ink", sub: { es:"Paper Pro & rM2 limpio", en:"Clean Paper Pro & rM2", de:"Paper Pro & rM2", pt:"Paper Pro & rM2", fr:"Paper Pro & rM2", it:"Paper Pro & rM2" }, req: ["remarkable"] },
-        { id: "rm_left", ico: "✋", name: "Zurdos Vertical", sub: { es:"Pestañas a la izquierda", en:"Left-side tabs", de:"Tabs links", pt:"Abas à esquerda", fr:"Onglets à gauche", it:"Schede a sinistra" }, req: ["remarkable", "ipad"] }
+        { id: "rm_left", ico: "✋", name: { es:"Zurdos Vertical", en:"Left-Handed Vertical", de:"Linkshänder Vertikal", pt:"Canhotos Vertical", fr:"Gauchers Vertical", it:"Mancini Verticale" }, sub: { es:"Pestañas a la izquierda", en:"Left-side tabs", de:"Tabs links", pt:"Abas à esquerda", fr:"Onglets à gauche", it:"Schede a sinistra" }, req: ["remarkable", "ipad"] }
       ]
     };
+
+    const WIZ_LANG_OPTS = [
+      { id: "en", label: "English" },
+      { id: "es", label: "Español" },
+      { id: "de", label: "Deutsch" },
+      { id: "pt", label: "Português" },
+      { id: "fr", label: "Français" },
+      { id: "it", label: "Italiano" }
+    ];
+
+    const WIZ_LANG_BAR_LBL = {
+      en: "Instructions & Downloads Language:",
+      es: "Idioma de instrucciones y archivos:",
+      de: "Sprache für Anleitung & Downloads:",
+      pt: "Idioma das instruções e arquivos:",
+      fr: "Langue des instructions et fichiers :",
+      it: "Lingua istruzioni e file:"
+    };
+
+    const WIZ_STEPS = {
+      goodnotes: {
+        es: [
+          "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em>. Verás la flecha azul (↓) en la esquina superior derecha.",
+          "<strong>Abre en GoodNotes:</strong> Toca el archivo descargado → botón <strong>Compartir (⬆️)</strong> → elige <strong>Abrir en GoodNotes</strong> → <em>Importar como nuevo documento</em>.",
+          "<strong>Activa los 17,124 enlaces:</strong> Toca el <strong>lápiz tachado</strong> (Modo Lectura) para saltar a cualquier día, mes o calendario; vuelve al lápiz normal para escribir."
+        ],
+        en: [
+          "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em>. Tap the blue download arrow (↓) in Safari's top bar.",
+          "<strong>Import to GoodNotes:</strong> Open the downloaded PDF → tap <strong>Share (⬆️)</strong> → <strong>Open in GoodNotes</strong> → <em>Import as New Document</em>.",
+          "<strong>Activate 17,124 links:</strong> Tap the <strong>crossed-out pencil</strong> (Read-Only mode) to jump across days, months & calendars; switch back to write."
+        ],
+        de: [
+          "<strong>In Safari laden:</strong> Tippe auf den orangen Button und bestätige <em>Laden</em>. Tippe oben rechts auf den blauen Pfeil (↓).",
+          "<strong>In GoodNotes öffnen:</strong> Öffne das geladene PDF → <strong>Teilen (⬆️)</strong> → <strong>In GoodNotes öffnen</strong> → <em>Als neues Dokument importieren</em>.",
+          "<strong>17.124 Links aktivieren:</strong> Tippe auf den <strong>durchgestrichenen Stift</strong> (Lesemodus) zum Navigieren; wechsle zurück zum Schreiben."
+        ],
+        pt: [
+          "<strong>Baixe no Safari:</strong> Toque no botão laranja e confirme <em>Baixar</em>. Toque na seta azul (↓) no topo do Safari.",
+          "<strong>Abra no GoodNotes:</strong> Abra o PDF baixado → toque em <strong>Compartilhar (⬆️)</strong> → <strong>Abrir no GoodNotes</strong> → <em>Importar como novo documento</em>.",
+          "<strong>Ative os 17.124 links:</strong> Toque no <strong>lápis riscado</strong> (Modo Leitura) para navegar entre dias, meses e calendários; volte à caneta para escrever."
+        ],
+        fr: [
+          "<strong>Téléchargez dans Safari :</strong> Touchez le bouton orange et confirmez <em>Télécharger</em>, puis touchez la flèche bleue (↓) en haut.",
+          "<strong>Importez dans GoodNotes :</strong> Ouvrez le PDF → touchez <strong>Partager (⬆️)</strong> → <strong>Ouvrir dans GoodNotes</strong> → <em>Importer comme nouveau document</em>.",
+          "<strong>Activez les 17 124 liens :</strong> Touchez le <strong>crayon barré</strong> (Mode Lecture) pour naviguer entre les jours et onglets ; revenez au stylo pour écrire."
+        ],
+        it: [
+          "<strong>Scarica in Safari:</strong> Tocca il pulsante arancione e conferma <em>Scarica</em>, poi tocca la freccia blu (↓) in alto a destra.",
+          "<strong>Importa in GoodNotes:</strong> Apri il PDF → tocca <strong>Condividi (⬆️)</strong> → <strong>Apri in GoodNotes</strong> → <em>Importa come nuovo documento</em>.",
+          "<strong>Attiva i 17.124 link:</strong> Tocca la <strong>matita barrata</strong> (Modalità Lettura) per saltare tra giorni e mesi; torna alla penna per scrivere."
+        ]
+      },
+      notability: {
+        es: [
+          "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em> (se guarda directo en tu iPad, sin Google Drive ni archivos .ZIP).",
+          "<strong>Envía a Notability:</strong> Toca la flecha azul (↓) de Safari → abre el PDF → toca <strong>Compartir (⬆️)</strong> → <strong>Notability</strong> → <em>Crear nota nueva</em> → <em>Importar</em>.",
+          "<strong>Activa los 17,124 enlaces:</strong> En Notability selecciona la herramienta <strong>Mano (✋)</strong> para tocar pestañas y botones de calendario; usa el <strong>Lápiz</strong> para escribir."
+        ],
+        en: [
+          "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em> (saves directly to your iPad — zero Drive wall, zero ZIP).",
+          "<strong>Send to Notability:</strong> Tap Safari's blue arrow (↓) → open PDF → tap <strong>Share (⬆️)</strong> → <strong>Notability</strong> → <em>Create New Note</em> → <em>Import</em>.",
+          "<strong>Activate 17,124 links:</strong> Select the <strong>Hand tool (✋)</strong> in Notability to tap tabs & calendar buttons; switch to Pen anytime to write."
+        ],
+        de: [
+          "<strong>In Safari laden:</strong> Tippe auf den orangen Button und bestätige <em>Laden</em> (direkt aufs iPad — kein Google Drive, kein ZIP).",
+          "<strong>An Notability senden:</strong> Tippe auf den blauen Pfeil (↓) → PDF öffnen → <strong>Teilen (⬆️)</strong> → <strong>Notability</strong> → <em>Neue Notiz erstellen</em> → <em>Importieren</em>.",
+          "<strong>17.124 Links aktivieren:</strong> Wähle das <strong>Hand-Werkzeug (✋)</strong> in Notability für alle Tabs & Kalender-Buttons; nutze den Stift zum Schreiben."
+        ],
+        pt: [
+          "<strong>Baixe no Safari:</strong> Toque no botão laranja e confirme <em>Baixar</em> (salva direto no iPad — sem Google Drive e sem ZIP).",
+          "<strong>Envie ao Notability:</strong> Toque na seta azul (↓) → abra o PDF → toque em <strong>Compartilhar (⬆️)</strong> → <strong>Notability</strong> → <em>Criar nova nota</em> → <em>Importar</em>.",
+          "<strong>Ative os 17.124 links:</strong> Selecione a ferramenta <strong>Mão (✋)</strong> no Notability para tocar nas abas e botões; use a Caneta para escrever."
+        ],
+        fr: [
+          "<strong>Téléchargez dans Safari :</strong> Touchez le bouton orange et confirmez <em>Télécharger</em> (directement sur iPad — sans Drive ni ZIP).",
+          "<strong>Envoyez vers Notability :</strong> Touchez la flèche bleue (↓) → ouvrez le PDF → <strong>Partager (⬆️)</strong> → <strong>Notability</strong> → <em>Créer une nouvelle note</em> → <em>Importer</em>.",
+          "<strong>Activez les 17 124 liens :</strong> Choisissez l'outil <strong>Main (✋)</strong> dans Notability pour naviguer ; repassez au stylo pour écrire."
+        ],
+        it: [
+          "<strong>Scarica in Safari:</strong> Tocca il pulsante arancione e conferma <em>Scarica</em> (diretto su iPad — niente Google Drive né ZIP).",
+          "<strong>Invia a Notability:</strong> Tocca la freccia blu (↓) → apri il PDF → <strong>Condividi (⬆️)</strong> → <strong>Notability</strong> → <em>Crea nuova nota</em> → <em>Importa</em>.",
+          "<strong>Attiva i 17.124 link:</strong> Seleziona lo strumento <strong>Mano (✋)</strong> in Notability per toccare schede e calendario; usa la penna per scrivere."
+        ]
+      },
+      samsung: {
+        es: [
+          "<strong>Descarga el PDF:</strong> Toca el botón naranja para guardar el planner directo en tu carpeta <em>Descargas</em>.",
+          "<strong>Importa en Samsung Notes o Penly:</strong> Abre la app → toca <strong>Importar PDF (+)</strong> → elige el archivo recién descargado.",
+          "<strong>Activa los 17,124 enlaces:</strong> En Samsung Notes toca el ícono de <strong>Libro</strong> (Modo Lectura) · en Penly activa el modo <strong>Navegación</strong>."
+        ],
+        en: [
+          "<strong>Download PDF:</strong> Tap the orange button to save your planner straight to <em>Downloads</em>.",
+          "<strong>Import into Samsung Notes / Penly:</strong> Open the app → tap <strong>Import PDF (+)</strong> → select the downloaded file.",
+          "<strong>Activate 17,124 links:</strong> In Samsung Notes tap the <strong>Book</strong> icon (Reading Mode) · in Penly enable <strong>Link / Navigation</strong> mode."
+        ],
+        de: [
+          "<strong>PDF laden:</strong> Tippe auf den orangen Button, um den Planer direkt in <em>Downloads</em> zu speichern.",
+          "<strong>In Samsung Notes / Penly öffnen:</strong> App öffnen → <strong>PDF importieren (+)</strong> → geladene Datei wählen.",
+          "<strong>17.124 Links aktivieren:</strong> In Samsung Notes das <strong>Buch-Symbol</strong> (Lesemodus) antippen · in Penly den <strong>Link-Modus</strong> aktivieren."
+        ],
+        pt: [
+          "<strong>Baixe o PDF:</strong> Toque no botão laranja para salvar direto na pasta <em>Downloads</em>.",
+          "<strong>Importe no Samsung Notes / Penly:</strong> Abra o app → toque em <strong>Importar PDF (+)</strong> → selecione o arquivo baixado.",
+          "<strong>Ative os 17.124 links:</strong> No Samsung Notes toque no ícone <strong>Livro</strong> (Modo Leitura) · no Penly ative o modo <strong>Navegação</strong>."
+        ],
+        fr: [
+          "<strong>Téléchargez le PDF :</strong> Touchez le bouton orange pour enregistrer directement dans <em>Téléchargements</em>.",
+          "<strong>Importez dans Samsung Notes / Penly :</strong> Ouvrez l'app → touchez <strong>Importer PDF (+)</strong> → choisissez le fichier.",
+          "<strong>Activez les 17 124 liens :</strong> Dans Samsung Notes touchez l'icône <strong>Livre</strong> · dans Penly activez le mode <strong>Navigation</strong>."
+        ],
+        it: [
+          "<strong>Scarica il PDF:</strong> Tocca il pulsante arancione per salvare direttamente nella cartella <em>Download</em>.",
+          "<strong>Importa in Samsung Notes / Penly:</strong> Apri l'app → tocca <strong>Importa PDF (+)</strong> → scegli il file scaricato.",
+          "<strong>Attiva i 17.124 link:</strong> In Samsung Notes tocca l'icona <strong>Libro</strong> (Modalità Lettura) · in Penly attiva la modalità <strong>Link</strong>."
+        ]
+      },
+      onenote: {
+        es: [
+          "<strong>Descarga el PDF directo (sin descomprimir):</strong> Toca el botón naranja. Ya viene listo como archivo <code>.pdf</code> — no necesitas abrir ningún .ZIP en tu iPad ni PC.",
+          "<strong>Inserta en OneNote:</strong> Abre <strong>Microsoft OneNote</strong> → crea una página nueva → menú <strong>Insertar</strong> → <strong>Impresión (PDF)</strong> → elige el archivo en <em>Descargas</em>.",
+          "<strong>Fija como fondo (tip pro):</strong> Toca una hoja insertada → <strong>Establecer imagen como fondo</strong> para escribir encima con tu Apple Pencil o teclado sin que se mueva."
+        ],
+        en: [
+          "<strong>Download the direct PDF (zero ZIP):</strong> Tap the orange button. It arrives as a ready-to-insert <code>.pdf</code> file — no unzipping needed on iPad or PC.",
+          "<strong>Insert into OneNote:</strong> Open <strong>Microsoft OneNote</strong> → create a new page → tap <strong>Insert</strong> → <strong>Printout (PDF)</strong> → pick the file from <em>Downloads</em>.",
+          "<strong>Lock as background (pro tip):</strong> Tap an inserted page → <strong>Set Picture as Background</strong> so it never shifts while writing with Apple Pencil or keyboard."
+        ],
+        de: [
+          "<strong>Direktes PDF laden (ohne ZIP):</strong> Tippe auf den orangen Button. Die Datei kommt direkt als fertiges <code>.pdf</code> — kein Entpacken nötig.",
+          "<strong>In OneNote einfügen:</strong> Öffne <strong>Microsoft OneNote</strong> → neue Seite → <strong>Einfügen</strong> → <strong>Ausdruck (PDF)</strong> → Datei aus <em>Downloads</em> wählen.",
+          "<strong>Als Hintergrund fixieren:</strong> Tippe auf eine eingefügte Seite → <strong>Bild als Hintergrund festlegen</strong>, damit beim Schreiben nichts verrutscht."
+        ],
+        pt: [
+          "<strong>Baixe o PDF direto (sem ZIP):</strong> Toque no botão laranja. Já chega como arquivo <code>.pdf</code> pronto — sem precisar descompactar ZIP.",
+          "<strong>Insira no OneNote:</strong> Abra o <strong>Microsoft OneNote</strong> → nova página → <strong>Inserir</strong> → <strong>Impressão (PDF)</strong> → escolha o arquivo em <em>Downloads</em>.",
+          "<strong>Fixe como fundo (dica pro):</strong> Toque na folha inserida → <strong>Definir imagem como tela de fundo</strong> para escrever por cima sem mover a página."
+        ],
+        fr: [
+          "<strong>Téléchargez le PDF direct (sans ZIP) :</strong> Touchez le bouton orange. Vous recevez directement le <code>.pdf</code> prêt à insérer, sans rien décompresser.",
+          "<strong>Insérez dans OneNote :</strong> Ouvrez <strong>Microsoft OneNote</strong> → nouvelle page → <strong>Insérer</strong> → <strong>Impression (PDF)</strong> → sélectionnez le fichier.",
+          "<strong>Verrouillez en arrière-plan :</strong> Touchez la page insérée → <strong>Définir l'image comme arrière-plan</strong> pour écrire dessus librement."
+        ],
+        it: [
+          "<strong>Scarica il PDF diretto (zero ZIP):</strong> Tocca il pulsante arancione. Arriva già pronto come file <code>.pdf</code> — nessuna estrazione richiesta.",
+          "<strong>Inserisci in OneNote:</strong> Apri <strong>Microsoft OneNote</strong> → nuova pagina → <strong>Inserisci</strong> → <strong>Stampa (PDF)</strong> → scegli il file in <em>Download</em>.",
+          "<strong>Blocca come sfondo:</strong> Tocca una pagina inserita → <strong>Imposta immagine come sfondo</strong> per scrivere sopra con Apple Pencil o tastiera."
+        ]
+      },
+      notion_dup: {
+        es: [
+          "<strong>Duplica en 1 clic:</strong> Toca el botón naranja y luego <strong>Duplicar</strong> en la esquina superior derecha de Notion (usa tu cuenta gratuita $0/mes).",
+          "<strong>Navegación fluida:</strong> Tus 5 Hubs ya incluyen <strong>Ancho Completo</strong>, barra sincronizada para volver al inicio en 1 toque y Vision Board en galería.",
+          "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace y pégalo en Notion como <code>/embed</code>."
+        ]
+      },
+      notion_zip: {
+        es: [
+          "<strong>Descarga el .ZIP limpio:</strong> Toca el botón naranja (100% libre de scripts, seguro para Mac y Windows).",
+          "<strong>Importa en Notion:</strong> Abre Notion → <strong>Configuración → Importar → Markdown & CSV</strong> → sube tu archivo <code>.zip</code>.",
+          "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace y pégalo en Notion como <code>/embed</code>."
+        ],
+        en: [
+          "<strong>Download Clean Notion .ZIP:</strong> Tap the orange button (100% zero scripts, safe for Mac & Windows).",
+          "<strong>Import in Notion:</strong> Open Notion → <strong>Settings → Import → Markdown & CSV</strong> → select your downloaded <code>.zip</code>.",
+          "<strong>Add 5 Live Cloud Widgets:</strong> Open <em>Widgets Studio</em>, copy any widget link, and paste into Notion using <code>/embed</code>."
+        ],
+        de: [
+          "<strong>Sauberes Notion .ZIP laden:</strong> Tippe auf den orangen Button (100% ohne Skripte, sicher für Mac & Windows).",
+          "<strong>In Notion importieren:</strong> Notion öffnen → <strong>Einstellungen → Importieren → Markdown & CSV</strong> → <code>.zip</code> wählen.",
+          "<strong>5 Live-Widgets einbinden:</strong> Öffne das <em>Widgets Studio</em>, kopiere den Link und füge ihn per <code>/embed</code> ein."
+        ],
+        pt: [
+          "<strong>Baixe o .ZIP limpo:</strong> Toque no botão laranja (100% sem scripts, seguro para Mac e Windows).",
+          "<strong>Importe no Notion:</strong> Abra o Notion → <strong>Configurações → Importar → Markdown & CSV</strong> → selecione o <code>.zip</code>.",
+          "<strong>Adicione 5 Widgets ao vivo:</strong> Abra o <em>Estúdio de Widgets</em>, copie o link e cole no Notion com <code>/embed</code>."
+        ],
+        fr: [
+          "<strong>Téléchargez le .ZIP propre :</strong> Touchez le bouton orange (100% sans scripts, sûr sur Mac et Windows).",
+          "<strong>Importez dans Notion :</strong> Ouvrez Notion → <strong>Paramètres → Importer → Markdown & CSV</strong> → importez le <code>.zip</code>.",
+          "<strong>Ajoutez 5 Widgets en direct :</strong> Ouvrez le <em>Studio Widgets</em>, copiez le lien et collez-le via <code>/embed</code>."
+        ],
+        it: [
+          "<strong>Scarica lo .ZIP pulito:</strong> Tocca il pulsante arancione (100% senza script, sicuro su Mac e Windows).",
+          "<strong>Importa in Notion:</strong> Apri Notion → <strong>Impostazioni → Importa → Markdown & CSV</strong> → carica lo <code>.zip</code>.",
+          "<strong>Aggiungi 5 Widget live:</strong> Apri lo <em>Studio Widget</em>, copia il link e incollalo in Notion con <code>/embed</code>."
+        ]
+      },
+      excel: {
+        es: [
+          "<strong>Descarga tu libro Excel:</strong> Toca el botón naranja (100% libre de macros y errores <code>#REF!</code>).",
+          "<strong>Abre en Excel 365 / Desktop / Web:</strong> Si aparece la barra amarilla, haz clic en <strong>Habilitar edición</strong>.",
+          "<strong>Empieza en <code>01_Dashboard</code>:</strong> Usa la pestaña <code>00_Mobile_Quick_View</code> cuando lo abras desde el celular."
+        ],
+        en: [
+          "<strong>Download your Excel workbook:</strong> Tap the orange button (zero macros, zero <code>#REF!</code> errors in any locale).",
+          "<strong>Open in Excel 365 / Desktop / Web:</strong> Click <strong>Enable Editing</strong> if Excel shows the yellow banner.",
+          "<strong>Start on <code>01_Dashboard</code>:</strong> Use the dedicated <code>00_Mobile_Quick_View</code> tab whenever viewing on mobile."
+        ],
+        de: [
+          "<strong>Excel-Datei laden:</strong> Tippe auf den orangen Button (keine Makros, 0 <code>#REF!</code>-Fehler in jeder Sprache).",
+          "<strong>In Excel 365 / Desktop öffnen:</strong> Klicke oben auf <strong>Bearbeitung aktivieren</strong>, falls die gelbe Leiste erscheint.",
+          "<strong>Starte im <code>01_Dashboard</code>:</strong> Nutze unterwegs den Tab <code>00_Mobile_Quick_View</code> auf dem Smartphone."
+        ],
+        pt: [
+          "<strong>Baixe sua planilha Excel:</strong> Toque no botão laranja (sem macros e 0 erros <code>#REF!</code>).",
+          "<strong>Abra no Excel 365 / Desktop / Web:</strong> Clique em <strong>Habilitar Edição</strong> se aparecer a barra amarela.",
+          "<strong>Comece em <code>01_Dashboard</code>:</strong> Use a aba <code>00_Mobile_Quick_View</code> ao abrir no celular."
+        ],
+        fr: [
+          "<strong>Téléchargez votre classeur Excel :</strong> Touchez le bouton orange (zéro macro, zéro erreur <code>#REF!</code>).",
+          "<strong>Ouvrez dans Excel 365 / Bureau :</strong> Cliquez sur <strong>Activer la modification</strong> si la barre jaune apparaît.",
+          "<strong>Commencez sur <code>01_Dashboard</code> :</strong> Utilisez l'onglet <code>00_Mobile_Quick_View</code> sur mobile."
+        ],
+        it: [
+          "<strong>Scarica il file Excel:</strong> Tocca il pulsante arancione (zero macro, zero errori <code>#REF!</code>).",
+          "<strong>Apri in Excel 365 / Desktop / Web:</strong> Clicca <strong>Abilita modifica</strong> se appare la barra gialla.",
+          "<strong>Inizia da <code>01_Dashboard</code>:</strong> Usa la scheda <code>00_Mobile_Quick_View</code> quando lo apri da telefono."
+        ]
+      },
+      gsheets: {
+        es: [
+          "<strong>Copia en 1 clic:</strong> Toca el botón verde y pulsa <strong>Hacer una copia</strong> en tu Google Drive.",
+          "<strong>Privacidad total:</strong> La copia se guarda 100% privada en tu cuenta de Google — nadie más puede ver tus datos.",
+          "<strong>Acceso móvil rápido:</strong> Abre la app Google Sheets en tu celular y entra directo a <code>00_Mobile_Quick_View</code>."
+        ],
+        en: [
+          "<strong>1-Click Native Copy:</strong> Tap the green button and press <strong>Make a copy</strong> into your Google Drive.",
+          "<strong>100% Private:</strong> The copy lives exclusively in your own Google account.",
+          "<strong>Fast Mobile View:</strong> Open in the Google Sheets app and jump to <code>00_Mobile_Quick_View</code>."
+        ],
+        de: [
+          "<strong>1-Klick-Kopie:</strong> Tippe auf den grünen Button und klicke auf <strong>Kopie erstellen</strong> in deinem Google Drive.",
+          "<strong>100% Privat:</strong> Deine Kopie bleibt ausschließlich in deinem eigenen Google-Konto.",
+          "<strong>Schnelle Mobilansicht:</strong> Öffne die Google Sheets App und wechsle zu <code>00_Mobile_Quick_View</code>."
+        ],
+        pt: [
+          "<strong>Cópia em 1 clique:</strong> Toque no botão verde e clique em <strong>Fazer uma cópia</strong> no seu Google Drive.",
+          "<strong>100% Privado:</strong> A cópia fica exclusiva na sua própria conta Google.",
+          "<strong>Acesso rápido no celular:</strong> Abra no app Google Sheets e acesse <code>00_Mobile_Quick_View</code>."
+        ],
+        fr: [
+          "<strong>Copie en 1 clic :</strong> Touchez le bouton vert puis cliquez sur <strong>Créer une copie</strong> dans votre Google Drive.",
+          "<strong>100% Privé :</strong> La copie appartient exclusivement à votre compte Google.",
+          "<strong>Vue mobile rapide :</strong> Ouvrez l'app Google Sheets et accédez à <code>00_Mobile_Quick_View</code>."
+        ],
+        it: [
+          "<strong>Copia in 1 clic:</strong> Tocca il pulsante verde e premi <strong>Crea una copia</strong> nel tuo Google Drive.",
+          "<strong>100% Privato:</strong> La copia risiede esclusivamente nel tuo account Google.",
+          "<strong>Vista mobile rapida:</strong> Apri l'app Google Sheets e vai subito su <code>00_Mobile_Quick_View</code>."
+        ]
+      },
+      printable: {
+        es: [
+          "<strong>Elige tu papel exacto:</strong> Carta US (México/EE.UU.) o ISO A4 (Europa/LATAM).",
+          "<strong>Imprime Dúplex perfecto:</strong> Configura <strong>Escala 100%</strong> y <strong>Voltear por borde largo</strong> (ya incluye margen espejado de 19 mm para argollas).",
+          "<strong>Usa el Índice de Página 2:</strong> Imprime solo el mes que necesitas consultando el rango exacto de páginas."
+        ],
+        en: [
+          "<strong>Pick your exact paper size:</strong> US Letter or ISO A4.",
+          "<strong>Perfect Duplex Print:</strong> Select <strong>100% Scale</strong> and <strong>Flip on Long Edge</strong> (built-in 19mm mirrored ring-binder gutter).",
+          "<strong>Use Page 2 Monthly Index:</strong> Print only the current month using the exact page range on Page 2."
+        ],
+        de: [
+          "<strong>Papierformat wählen:</strong> US Letter oder ISO A4.",
+          "<strong>Perfekter Duplex-Druck:</strong> Wähle <strong>100% Skalierung</strong> und <strong>Lange Kante spiegeln</strong> (mit 19mm Bundsteg für Ringordner).",
+          "<strong>Seitenindex auf Seite 2:</strong> Drucke bei Bedarf nur den aktuellen Monat anhand der genauen Seitenzahlen."
+        ],
+        pt: [
+          "<strong>Escolha o papel exato:</strong> Carta US ou ISO A4.",
+          "<strong>Impressão Frente e Verso perfeita:</strong> Configure <strong>Escala 100%</strong> e <strong>Virar pela borda longa</strong> (margem espelhada 19mm).",
+          "<strong>Use o Índice da Página 2:</strong> Imprima apenas o mês atual usando o intervalo exato de páginas."
+        ],
+        fr: [
+          "<strong>Choisissez votre format :</strong> US Letter ou ISO A4.",
+          "<strong>Impression Recto-Verso parfaite :</strong> Réglez <strong>Échelle 100%</strong> et <strong>Retourner sur le bord long</strong> (marge miroir 19mm).",
+          "<strong>Index mensuel en Page 2 :</strong> Imprimez uniquement le mois souhaité grâce aux numéros de pages."
+        ],
+        it: [
+          "<strong>Scegli il formato esatto:</strong> US Letter o ISO A4.",
+          "<strong>Stampa Fronte-Retro perfetta:</strong> Imposta <strong>Scala 100%</strong> e <strong>Capovolgi sul lato lungo</strong> (margine specchiato 19mm).",
+          "<strong>Indice Mensile a Pagina 2:</strong> Stampa solo il mese corrente usando l'intervallo pagine esatto."
+        ]
+      },
+      pocket: {
+        es: [
+          "<strong>Descarga en Safari / Chrome:</strong> Toca el botón naranja para guardar tu PDF 9:16 vertical.",
+          "<strong>Abre en app con teclado:</strong> Usa <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books, que bloquea los campos rellenables).",
+          "<strong>Escribe con el pulgar:</strong> Toca cualquier campo de texto para teclear tareas y prioridades en segundos."
+        ],
+        en: [
+          "<strong>Download in Safari / Chrome:</strong> Tap the orange button to save your 9:16 portrait PDF.",
+          "<strong>Open in a fillable-PDF app:</strong> Use <strong>PDF Expert, GoodNotes iOS, Xodo, or Adobe Reader</strong> (avoid Apple Books).",
+          "<strong>Type with one thumb:</strong> Tap any text field to fill tasks and priorities on the go."
+        ],
+        de: [
+          "<strong>In Safari / Chrome laden:</strong> Tippe auf den orangen Button für dein 9:16 Hochformat-PDF.",
+          "<strong>In PDF-App mit Tastatur öffnen:</strong> Nutze <strong>PDF Expert, GoodNotes iOS, Xodo oder Adobe Reader</strong> (nicht Apple Books).",
+          "<strong>Mit dem Daumen tippen:</strong> Tippe in jedes Textfeld, um Aufgaben sofort einzutragen."
+        ],
+        pt: [
+          "<strong>Baixe no Safari / Chrome:</strong> Toque no botão laranja para salvar seu PDF vertical 9:16.",
+          "<strong>Abra em app compatível:</strong> Use <strong>PDF Expert, GoodNotes iOS, Xodo ou Adobe Reader</strong> (evite Apple Books).",
+          "<strong>Digite com o polegar:</strong> Toque em qualquer campo de texto para anotar tarefas em segundos."
+        ],
+        fr: [
+          "<strong>Téléchargez dans Safari / Chrome :</strong> Touchez le bouton orange pour enregistrer votre PDF 9:16.",
+          "<strong>Ouvrez dans une app PDF éditable :</strong> Utilisez <strong>PDF Expert, GoodNotes iOS, Xodo ou Adobe Reader</strong> (évitez Apple Books).",
+          "<strong>Saisissez au pouce :</strong> Touchez n'importe quel champ pour noter vos priorités en quelques secondes."
+        ],
+        it: [
+          "<strong>Scarica in Safari / Chrome:</strong> Tocca il pulsante arancione per salvare il PDF verticale 9:16.",
+          "<strong>Apri in un'app PDF compilabile:</strong> Usa <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books).",
+          "<strong>Scrivi col pollice:</strong> Tocca qualsiasi campo per annotare priorità e attività in un attimo."
+        ]
+      },
+      calendars: {
+        es: [
+          "<strong>Importa tus Rituales 2027:</strong> Toca el botón naranja para descargar el archivo <code>.ics</code> e importarlo en Apple Calendar, Google Calendar u Outlook.",
+          "<strong>Puente de 1 Toque:</strong> Cada día dentro del PDF tiene botones directos para crear eventos en Apple, Google o Outlook.",
+          "<strong>Gratis de por vida:</strong> 0 suscripciones ni servidores externos leyendo tu agenda."
+        ],
+        en: [
+          "<strong>Import 2027 Executive Rituals:</strong> Tap the orange button to download the <code>.ics</code> file into Apple, Google, or Outlook Calendar.",
+          "<strong>1-Tap Bridge:</strong> Every daily page in the PDF links directly to create events in Apple, Google, or Outlook.",
+          "<strong>$0/mo Forever:</strong> Zero subscriptions or third-party servers reading your calendar."
+        ],
+        de: [
+          "<strong>Rituale 2027 importieren:</strong> Tippe auf den orangen Button für die <code>.ics</code>-Datei für Apple, Google oder Outlook Kalender.",
+          "<strong>1-Klick-Kalenderbrücke:</strong> Jede Tagesseite im PDF enthält Direkt-Buttons zum Anlegen von Terminen.",
+          "<strong>Dauerhaft 0 €/Mo:</strong> Keine Abos und keine fremden Server mit Zugriff auf deinen Kalender."
+        ],
+        pt: [
+          "<strong>Importe seus Rituais 2027:</strong> Toque no botão laranja para baixar o arquivo <code>.ics</code> no Apple, Google ou Outlook.",
+          "<strong>Ponte de 1 Toque:</strong> Cada página diária do PDF traz botões diretos para criar eventos.",
+          "<strong>Grátis para sempre:</strong> Zero assinaturas ou servidores externos lendo sua agenda."
+        ],
+        fr: [
+          "<strong>Importez vos Rituels 2027 :</strong> Touchez le bouton orange pour charger le fichier <code>.ics</code> dans Apple, Google ou Outlook.",
+          "<strong>Pont 1-Clic :</strong> Chaque page quotidienne du PDF inclut des boutons directs pour créer vos événements.",
+          "<strong>0 €/mois à vie :</strong> Aucun abonnement ni serveur externe lisant votre agenda."
+        ],
+        it: [
+          "<strong>Importa i Rituali 2027:</strong> Tocca il pulsante arancione per scaricare il file <code>.ics</code> su Apple, Google o Outlook.",
+          "<strong>Ponte 1-Tocco:</strong> Ogni pagina giornaliera del PDF offre pulsanti diretti per creare eventi.",
+          "<strong>0 €/mese per sempre:</strong> Nessun abbonamento né server esterni sul tuo calendario."
+        ]
+      },
+      rm_std: {
+        es: [
+          "<strong>Descarga tu PDF e-Ink limpio:</strong> Toca el botón naranja (sin enlaces web muertos y con margen de 44pt para la barra lateral).",
+          "<strong>Sube en 30 segundos:</strong> Entra a <code>my.remarkable.com</code> o abre la app de escritorio reMarkable y arrastra el PDF.",
+          "<strong>Navega al instante:</strong> Usa los +14,500 hipervínculos internos con el dedo o Marker."
+        ],
+        en: [
+          "<strong>Download your clean e-Ink PDF:</strong> Tap the orange button (zero dead web links + 44pt toolbar margin).",
+          "<strong>Upload in 30 seconds:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your PDF in.",
+          "<strong>Instant jumps:</strong> Tap any tab or calendar cell with your finger or Marker."
+        ],
+        de: [
+          "<strong>Sauberes e-Ink PDF laden:</strong> Tippe auf den orangen Button (ohne tote Weblinks + 44pt Rand für die Werkzeugleiste).",
+          "<strong>In 30 Sek. hochladen:</strong> Öffne <code>my.remarkable.com</code> oder die reMarkable App und ziehe das PDF hinein.",
+          "<strong>Sofort navigieren:</strong> Tippe mit Finger oder Marker auf jeden Tab und jedes Datum."
+        ],
+        pt: [
+          "<strong>Baixe seu PDF e-Ink limpo:</strong> Toque no botão laranja (0 links web quebrados + margem de 44pt).",
+          "<strong>Envie em 30 segundos:</strong> Abra <code>my.remarkable.com</code> ou o app reMarkable e arraste o PDF.",
+          "<strong>Navegue na hora:</strong> Toque em qualquer aba ou data com o dedo ou Marker."
+        ],
+        fr: [
+          "<strong>Téléchargez votre PDF e-Ink épuré :</strong> Touchez le bouton orange (0 lien mort + marge 44pt barre d'outils).",
+          "<strong>Importez en 30 secondes :</strong> Ouvrez <code>my.remarkable.com</code> ou l'app reMarkable et glissez le PDF.",
+          "<strong>Navigation instantanée :</strong> Touchez n'importe quel onglet ou date au doigt ou au Marker."
+        ],
+        it: [
+          "<strong>Scarica il PDF e-Ink pulito:</strong> Tocca il pulsante arancione (zero link morti + margine 44pt per la barra).",
+          "<strong>Carica in 30 secondi:</strong> Apri <code>my.remarkable.com</code> o l'app reMarkable e trascina il PDF.",
+          "<strong>Navigazione istantanea:</strong> Tocca qualsiasi scheda o data con il dito o il Marker."
+        ]
+      },
+      rm_left: {
+        es: [
+          "<strong>Descarga la edición Zurdos Vertical:</strong> Pestañas a la izquierda para evitar toques accidentales con la palma.",
+          "<strong>Importa en tu dispositivo:</strong> Funciona tanto en reMarkable como en iPad (Notability / GoodNotes).",
+          "<strong>Navega sin fricción:</strong> +14,500 enlaces internos listos desde el día 1."
+        ],
+        en: [
+          "<strong>Download Left-Handed Vertical:</strong> Left-aligned tabs for zero accidental palm touches.",
+          "<strong>Import anywhere:</strong> Works cleanly on reMarkable and iPad (Notability / GoodNotes).",
+          "<strong>Frictionless jumps:</strong> 14,500+ internal hyperlinks ready from day 1."
+        ],
+        de: [
+          "<strong>Linkshänder-Edition laden:</strong> Linksseitige Tabs verhindern versehentliche Handballen-Berührungen.",
+          "<strong>Überall nutzbar:</strong> Funktioniert perfekt auf reMarkable und iPad (Notability / GoodNotes).",
+          "<strong>Schnelle Sprünge:</strong> Über 14.500 interne Hyperlinks sofort einsatzbereit."
+        ],
+        pt: [
+          "<strong>Baixe a edição Canhotos Vertical:</strong> Abas à esquerda para zero toques acidentais com a palma.",
+          "<strong>Importe onde quiser:</strong> Funciona no reMarkable e no iPad (Notability / GoodNotes).",
+          "<strong>Navegação fluida:</strong> Mais de 14.500 links internos prontos desde o dia 1."
+        ],
+        fr: [
+          "<strong>Téléchargez l'édition Gauchers :</strong> Onglets à gauche pour zéro appui accidentel de la paume.",
+          "<strong>Importez partout :</strong> Compatible reMarkable et iPad (Notability / GoodNotes).",
+          "<strong>Navigation fluide :</strong> Plus de 14 500 liens internes prêts dès le 1er jour."
+        ],
+        it: [
+          "<strong>Scarica l'edizione Mancini:</strong> Schede a sinistra per zero tocchi involontari del palmo.",
+          "<strong>Importa ovunque:</strong> Perfetto su reMarkable e iPad (Notability / GoodNotes).",
+          "<strong>Navigazione fluida:</strong> Oltre 14.500 collegamenti interni pronti subito."
+        ]
+      }
+    };
+    const getWizSteps = (k) => (WIZ_STEPS[k] && (WIZ_STEPS[k][lang] || WIZ_STEPS[k].en)) || [];
+    const getAppName = (a) => typeof a.name === "string" ? a.name : (a.name[lang] || a.name.en);
 
     function renderWizard(allowed, isTeam, privateSync) {
       const w = WIZ_I18N[lang] || WIZ_I18N.en;
@@ -836,61 +1256,29 @@
                 ${styleOpts.map(s => `<button type="button" class="spill ${s.id===activeStyle?'active':''}" data-wsid="${s.id}">${s.name}</button>`).join("")}
               </div>
             </div>`;
-          const appTitle = curApp.name;
+          const appTitle = getAppName(curApp);
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} · ${appTitle} (${curStyleObj.name})</a>`;
           if (wizApp === "goodnotes") {
             secondaryBtns = `
               <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
               <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
-            steps = isEs ? [
-              "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em>. Verás la flecha azul (↓) en la esquina superior derecha.",
-              "<strong>Abre en GoodNotes:</strong> Toca el archivo descargado → botón <strong>Compartir (⬆️)</strong> → elige <strong>Abrir en GoodNotes</strong> → <em>Importar como nuevo documento</em>.",
-              "<strong>Activa los 17,124 enlaces:</strong> Toca el <strong>lápiz tachado</strong> (Modo Lectura) para saltar a cualquier día, mes o calendario; vuelve al lápiz normal para escribir."
-            ] : [
-              "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em>. Tap the blue download arrow (↓) in Safari's top bar.",
-              "<strong>Import to GoodNotes:</strong> Open the downloaded PDF → tap <strong>Share (⬆️)</strong> → <strong>Open in GoodNotes</strong> → <em>Import as New Document</em>.",
-              "<strong>Activate 17,124 links:</strong> Tap the <strong>crossed-out pencil</strong> (Read-Only mode) to jump across days, months & calendars; switch back to write."
-            ];
+            steps = getWizSteps("goodnotes");
           } else if (wizApp === "notability") {
             secondaryBtns = `
               <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
               <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
-            steps = isEs ? [
-              "<strong>Descarga en Safari:</strong> Toca el botón naranja y confirma <em>Descargar</em> (se guarda directo en tu iPad, sin Google Drive ni archivos .ZIP).",
-              "<strong>Envía a Notability:</strong> Toca la flecha azul (↓) de Safari → abre el PDF → toca <strong>Compartir (⬆️)</strong> → <strong>Notability</strong> → <em>Crear nota nueva</em> → <em>Importar</em>.",
-              "<strong>Activa los 17,124 enlaces:</strong> En Notability selecciona la herramienta <strong>Mano (✋)</strong> para tocar pestañas y botones de calendario; usa el <strong>Lápiz</strong> para escribir."
-            ] : [
-              "<strong>Download in Safari:</strong> Tap the orange button and confirm <em>Download</em> (saves directly to your iPad — zero Drive wall, zero ZIP).",
-              "<strong>Send to Notability:</strong> Tap Safari's blue arrow (↓) → open PDF → tap <strong>Share (⬆️)</strong> → <strong>Notability</strong> → <em>Create New Note</em> → <em>Import</em>.",
-              "<strong>Activate 17,124 links:</strong> Select the <strong>Hand tool (✋)</strong> in Notability to tap tabs & calendar buttons; switch to Pen anytime to write."
-            ];
+            steps = getWizSteps("notability");
           } else {
             secondaryBtns = `
               <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
               <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
-            steps = isEs ? [
-              "<strong>Descarga el PDF:</strong> Toca el botón naranja para guardar el planner directo en tu carpeta <em>Descargas</em>.",
-              "<strong>Importa en Samsung Notes o Penly:</strong> Abre la app → toca <strong>Importar PDF (+)</strong> → elige el archivo recién descargado.",
-              "<strong>Activa los 17,124 enlaces:</strong> En Samsung Notes toca el ícono de <strong>Libro</strong> (Modo Lectura) · en Penly activa el modo <strong>Navegación</strong>."
-            ] : [
-              "<strong>Download PDF:</strong> Tap the orange button to save your planner straight to <em>Downloads</em>.",
-              "<strong>Import into Samsung Notes / Penly:</strong> Open the app → tap <strong>Import PDF (+)</strong> → select the downloaded file.",
-              "<strong>Activate 17,124 links:</strong> In Samsung Notes tap the <strong>Book</strong> icon (Reading Mode) · in Penly enable <strong>Link / Navigation</strong> mode."
-            ];
+            steps = getWizSteps("samsung");
           }
         } else if (wizApp === "onenote") {
           badgeTxt = w.noZipBadge;
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
           secondaryBtns = `<a class="btn btn-outline btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip}</a>`;
-          steps = isEs ? [
-            "<strong>Descarga el PDF directo (sin descomprimir):</strong> Toca el botón naranja. Ya viene listo como archivo <code>.pdf</code> — no necesitas abrir ningún .ZIP en tu iPad ni PC.",
-            "<strong>Inserta en OneNote:</strong> Abre <strong>Microsoft OneNote</strong> → crea una página nueva → menú <strong>Insertar</strong> → <strong>Impresión (PDF)</strong> → elige el archivo en <em>Descargas</em>.",
-            "<strong>Fija como fondo (tip pro):</strong> Toca una hoja insertada → <strong>Establecer imagen como fondo</strong> para escribir encima con tu Apple Pencil o teclado sin que se mueva."
-          ] : [
-            "<strong>Download the direct PDF (zero ZIP):</strong> Tap the orange button. It arrives as a ready-to-insert <code>.pdf</code> file — no unzipping needed on iPad or PC.",
-            "<strong>Insert into OneNote:</strong> Open <strong>Microsoft OneNote</strong> → create a new page → tap <strong>Insert</strong> → <strong>Printout (PDF)</strong> → pick the file from <em>Downloads</em>.",
-            "<strong>Lock as background (pro tip):</strong> Tap an inserted page → <strong>Set Picture as Background</strong> so it never shifts while writing with Apple Pencil or keyboard."
-          ];
+          steps = getWizSteps("onenote");
         } else if (wizApp === "notion") {
           const dupUrls = sessionState.notion_duplicate_urls || {};
           const hasDup = Object.keys(dupUrls).length > 0;
@@ -904,15 +1292,7 @@
           secondaryBtns = `
             ${isEs && hasDup ? `<a class="btn btn-navy btn-sm" href="${dlUrl(zipKey)}">${c.nBtn} (Backup)</a>` : ""}
             <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>`;
-          steps = (isEs && hasDup) ? [
-            "<strong>Duplica en 1 clic:</strong> Toca el botón naranja y luego <strong>Duplicar</strong> en la esquina superior derecha de Notion (usa tu cuenta gratuita $0/mes).",
-            "<strong>Navegación fluida:</strong> Tus 5 Hubs ya incluyen <strong>Ancho Completo</strong>, barra sincronizada para volver al inicio en 1 toque y Vision Board en galería.",
-            "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace y pégalo en Notion como <code>/embed</code>."
-          ] : [
-            "<strong>Download Clean Notion .ZIP:</strong> Tap the orange button (100% zero scripts, safe for Mac & Windows).",
-            "<strong>Import in Notion:</strong> Open Notion → <strong>Settings → Import → Markdown & CSV</strong> → select your downloaded <code>.zip</code>.",
-            "<strong>Add 5 Live Cloud Widgets:</strong> Open <em>Widgets Studio</em>, copy any widget link, and paste into Notion using <code>/embed</code>."
-          ];
+          steps = (isEs && hasDup) ? getWizSteps("notion_dup") : getWizSteps("notion_zip");
         } else if (wizApp === "excel") {
           const excelKey = isEs ? `excel_es_${STYLES_ES.some(s=>s.id===activeStyle)?activeStyle:'rainbow'}` : `excel_${lang}_executive`;
           const teamExcelKey = isEs ? "excel_team_es" : "excel_team_en";
@@ -921,89 +1301,33 @@
           }
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(excelKey)}">${c.xlBtn} (${lang.toUpperCase()})</a>`;
           secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>`;
-          steps = isEs ? [
-            "<strong>Descarga tu libro Excel:</strong> Toca el botón naranja (100% libre de macros y errores <code>#REF!</code>).",
-            "<strong>Abre en Excel 365 / Desktop / Web:</strong> Si aparece la barra amarilla, haz clic en <strong>Habilitar edición</strong>.",
-            "<strong>Empieza en <code>01_Dashboard</code>:</strong> Usa la pestaña <code>00_Mobile_Quick_View</code> cuando lo abras desde el celular."
-          ] : [
-            "<strong>Download your Excel workbook:</strong> Tap the orange button (zero macros, zero <code>#REF!</code> errors in any locale).",
-            "<strong>Open in Excel 365 / Desktop / Web:</strong> Click <strong>Enable Editing</strong> if Excel shows the yellow banner.",
-            "<strong>Start on <code>01_Dashboard</code>:</strong> Use the dedicated <code>00_Mobile_Quick_View</code> tab whenever viewing on mobile."
-          ];
+          steps = getWizSteps("excel");
         } else if (wizApp === "gsheets") {
           const gs = sessionState.gsheets_copy_urls || {};
           const gsUrl = gs[lang] || gs.en || "";
           const gsTeamUrl = gs[isEs ? "team_es" : "team_en"] || "";
           primaryBtn = gsUrl ? `<a class="btn btn-green wiz-cta" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()})</a>` : "";
           secondaryBtns = gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">${c.gsTeamBtn}</a>` : "";
-          steps = isEs ? [
-            "<strong>Copia en 1 clic:</strong> Toca el botón verde y pulsa <strong>Hacer una copia</strong> en tu Google Drive.",
-            "<strong>Privacidad total:</strong> La copia se guarda 100% privada en tu cuenta de Google — nadie más puede ver tus datos.",
-            "<strong>Acceso móvil rápido:</strong> Abre la app Google Sheets en tu celular y entra directo a <code>00_Mobile_Quick_View</code>."
-          ] : [
-            "<strong>1-Click Native Copy:</strong> Tap the green button and press <strong>Make a copy</strong> into your Google Drive.",
-            "<strong>100% Private:</strong> The copy lives exclusively in your own Google account.",
-            "<strong>Fast Mobile View:</strong> Open in the Google Sheets app and jump to <code>00_Mobile_Quick_View</code>."
-          ];
+          steps = getWizSteps("gsheets");
         } else if (wizApp === "printable") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'print_es_letter':'print_en_letter')}">↓ ${isEs?'Descargar Imprimible Carta US':'Download US Letter Printable'} (19mm)</a>`;
           secondaryBtns = `<a class="btn btn-cobalt btn-sm" href="${dlUrl(isEs?'print_es_a4':'print_en_a4')}">↓ ISO A4 (19mm)</a>`;
-          steps = isEs ? [
-            "<strong>Elige tu papel exacto:</strong> Carta US (México/EE.UU.) o ISO A4 (Europa/LATAM).",
-            "<strong>Imprime Dúplex perfecto:</strong> Configura <strong>Escala 100%</strong> y <strong>Voltear por borde largo</strong> (ya incluye margen espejado de 19 mm para argollas).",
-            "<strong>Usa el Índice de Página 2:</strong> Imprime solo el mes que necesitas consultando el rango exacto de páginas."
-          ] : [
-            "<strong>Pick your exact paper size:</strong> US Letter or ISO A4.",
-            "<strong>Perfect Duplex Print:</strong> Select <strong>100% Scale</strong> and <strong>Flip on Long Edge</strong> (built-in 19mm mirrored ring-binder gutter).",
-            "<strong>Use Page 2 Monthly Index:</strong> Print only the current month using the exact page range on Page 2."
-          ];
+          steps = getWizSteps("printable");
         } else if (wizApp === "pocket") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'phone_es_oled':'phone_en_oled')}">↓ ${isEs?'Descargar Pocket 9:16 Midnight OLED':'Download Pocket 9:16 Midnight OLED'}</a>`;
           secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(isEs?'phone_es_light':'phone_en_light')}">↓ Light Mode 9:16</a>`;
-          steps = isEs ? [
-            "<strong>Descarga en Safari / Chrome:</strong> Toca el botón naranja para guardar tu PDF 9:16 vertical.",
-            "<strong>Abre en app con teclado:</strong> Usa <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books, que bloquea los campos rellenables).",
-            "<strong>Escribe con el pulgar:</strong> Toca cualquier campo de texto para teclear tareas y prioridades en segundos."
-          ] : [
-            "<strong>Download in Safari / Chrome:</strong> Tap the orange button to save your 9:16 portrait PDF.",
-            "<strong>Open in a fillable-PDF app:</strong> Use <strong>PDF Expert, GoodNotes iOS, Xodo, or Adobe Reader</strong> (avoid Apple Books).",
-            "<strong>Type with one thumb:</strong> Tap any text field to fill tasks and priorities on the go."
-          ];
+          steps = getWizSteps("pocket");
         } else if (wizApp === "calendars") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl('ics_' + lang)}">${c.icsBtn} (${lang.toUpperCase()})</a>`;
           secondaryBtns = `<a class="btn btn-cobalt btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">${c.calBtn}</a>`;
-          steps = isEs ? [
-            "<strong>Importa tus Rituales 2027:</strong> Toca el botón naranja para descargar el archivo <code>.ics</code> e importarlo en Apple Calendar, Google Calendar u Outlook.",
-            "<strong>Puente de 1 Toque:</strong> Cada día dentro del PDF tiene botones directos para crear eventos en Apple, Google o Outlook.",
-            "<strong>Gratis de por vida:</strong> 0 suscripciones ni servidores externos leyendo tu agenda."
-          ] : [
-            "<strong>Import 2027 Executive Rituals:</strong> Tap the orange button to download the <code>.ics</code> file into Apple, Google, or Outlook Calendar.",
-            "<strong>1-Tap Bridge:</strong> Every daily page in the PDF links directly to create events in Apple, Google, or Outlook.",
-            "<strong>$0/mo Forever:</strong> Zero subscriptions or third-party servers reading your calendar."
-          ];
+          steps = getWizSteps("calendars");
         } else if (wizApp === "rm_std") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl('remarkable_' + lang)}">${c.rmBtn} (${lang.toUpperCase()})</a>`;
-          steps = isEs ? [
-            "<strong>Descarga tu PDF e-Ink limpio:</strong> Toca el botón naranja (sin enlaces web muertos y con margen de 44pt para la barra lateral).",
-            "<strong>Sube en 30 segundos:</strong> Entra a <code>my.remarkable.com</code> o abre la app de escritorio reMarkable y arrastra el PDF.",
-            "<strong>Navega al instante:</strong> Usa los +14,500 hipervínculos internos con el dedo o Marker."
-          ] : [
-            "<strong>Download your clean e-Ink PDF:</strong> Tap the orange button (zero dead web links + 44pt toolbar margin).",
-            "<strong>Upload in 30 seconds:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your PDF in.",
-            "<strong>Instant jumps:</strong> Tap any tab or calendar cell with your finger or Marker."
-          ];
+          steps = getWizSteps("rm_std");
         } else if (wizApp === "rm_left") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(isEs?'left_es_light':'left_en_light')}">↓ ${t.leftHand} (Light)</a>`;
           secondaryBtns = `<a class="btn btn-navy btn-sm" href="${dlUrl(isEs?'left_es_oled':'left_en_oled')}">↓ Midnight OLED</a>`;
-          steps = isEs ? [
-            "<strong>Descarga la edición Zurdos Vertical:</strong> Pestañas a la izquierda para evitar toques accidentales con la palma.",
-            "<strong>Importa en tu dispositivo:</strong> Funciona tanto en reMarkable como en iPad (Notability / GoodNotes).",
-            "<strong>Navega sin fricción:</strong> +14,500 enlaces internos listos desde el día 1."
-          ] : [
-            "<strong>Download Left-Handed Vertical:</strong> Left-aligned tabs for zero accidental palm touches.",
-            "<strong>Import anywhere:</strong> Works cleanly on reMarkable and iPad (Notability / GoodNotes).",
-            "<strong>Frictionless jumps:</strong> 14,500+ internal hyperlinks ready from day 1."
-          ];
+          steps = getWizSteps("rm_left");
         }
 
         resultHtml = `
@@ -1021,6 +1345,12 @@
       }
 
       el.innerHTML = `
+        <div class="wiz-lang-bar">
+          <span class="wiz-lang-lbl">🌐 ${WIZ_LANG_BAR_LBL[lang] || WIZ_LANG_BAR_LBL.en}</span>
+          <div class="wiz-lang-pills">
+            ${WIZ_LANG_OPTS.map(o => `<button type="button" class="wlp ${o.id === lang ? 'active' : ''}" data-wlang="${o.id}">${o.label}</button>`).join("")}
+          </div>
+        </div>
         <p class="kicker">${w.kicker}</p>
         <h1 style="margin-bottom:6px;">${w.title}</h1>
         <p class="sub" style="margin-bottom:4px;">${w.sub}</p>
@@ -1046,7 +1376,7 @@
               return `
                 <button type="button" class="wiz-opt ${wizApp === a.id ? 'active' : ''} ${ok ? '' : 'locked'}" data-wapp="${a.id}">
                   <span class="wiz-opt-ico">${ok ? a.ico : '🔒'}</span>
-                  <span class="wiz-opt-t">${a.name}</span>
+                  <span class="wiz-opt-t">${getAppName(a)}</span>
                   <span class="wiz-opt-s">${a.sub[lang] || a.sub.en}</span>
                 </button>`;
             }).join("")}
@@ -1060,6 +1390,16 @@
 
         ${(wizDevice === "ipad" || wizDevice === "phone") ? `<div class="guide-strip" style="margin-top:14px;">${w.safariTip}</div>` : ""}
       `;
+
+      el.querySelectorAll("[data-wlang]").forEach(b => b.onclick = () => {
+        lang = b.dataset.wlang;
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", lang);
+          history.replaceState(null, "", u.toString());
+        } catch (_) {}
+        renderLangUI();
+      });
 
       el.querySelectorAll("[data-wdev]").forEach(b => b.onclick = () => {
         wizDevice = b.dataset.wdev;
