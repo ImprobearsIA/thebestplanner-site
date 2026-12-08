@@ -1,0 +1,10 @@
+{
+  "name": "thebestplanner-edge-agent",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "account_id": "4f45a19d6b869347c829033e2847d568",
+  "routes": [
+    { "pattern": "thebestplanner.app/*", "zone_name": "thebestplanner.app" },
+    { "pattern": "www.thebestplanner.app/*", "zone_name": "thebestplanner.app" }
+  ]
+}
