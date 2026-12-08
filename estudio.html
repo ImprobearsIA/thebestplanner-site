@@ -120,10 +120,10 @@
 </head>
 <body>
   <header>
-    <div class="logo">THEBESTPLANNER <span>STUDIO 2027</span> · Motor de Fabricación Personalizada</div>
+    <div class="logo">THEBESTPLANNER <span>STUDIO 2027</span> · Configurador Visual de tu Agenda</div>
     <div class="hdr-badges">
-      <span class="hdr-pill">Mismo precio que uno genérico · $29.90 USD</span>
-      <button class="hdr-pill cta" onclick="exportSpec()">Exportar Config JSON</button>
+      <span class="hdr-pill">Pago único desde $14 USD · Suite Completa $29 USD</span>
+      <a class="hdr-pill cta" href="index.html#precios" style="text-decoration:none;">Ver Planes y Comprar →</a>
     </div>
   </header>
 
@@ -219,8 +219,8 @@
       <div class="stage-top">
         <div class="view-tabs">
           <button class="vtab active" onclick="setView('cover', this)">Portada 2027</button>
-          <button class="vtab" onclick="setView('daily', this)">Hoja Diaria Key 3</button>
-          <button class="vtab" onclick="setView('month', this)">Vista Mensual Ene 2027</button>
+          <button class="vtab" onclick="setView('daily', this)">Hoja del Día (Cómo se usa)</button>
+          <button class="vtab" onclick="setView('month', this)">Calendario Enero 2027</button>
         </div>
         <div id="liveSummary" style="font-size:12px;font-weight:700;color:var(--muted);"></div>
       </div>
@@ -231,12 +231,12 @@
 
       <div class="cta-panel">
         <div class="cta-price">
-          <strong id="priceTag">$29.90 USD</strong>
-          <small id="priceSub">Fabricación personalizada instantánea · Pago único · 0 suscripciones (vs. $129–$299 USD competencia)</small>
+          <strong id="priceTag">$29 USD</strong>
+          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 · Pago único · Sin mensualidades</small>
         </div>
         <div class="cta-btns">
-          <button class="btn-sec" onclick="exportSpec('sample7')">Generar Muestra 7 Días Gratis</button>
-          <button class="btn-main" onclick="exportSpec('order')">Fabricar mi Planner 2027 →</button>
+          <button class="btn-sec" onclick="downloadFreeSample()">Descargar Muestra Gratis (PDF)</button>
+          <button class="btn-main" onclick="proceedToCheckout()">Guardar Estilo y Comprar →</button>
         </div>
       </div>
     </div>
@@ -394,13 +394,13 @@
       const dev = document.getElementById("selDevice").value;
       const start = document.getElementById("selStart").value;
 
-      // Update pricing tag cleanly
-      document.getElementById("priceTag").textContent = dev === "suite" ? "$69.90 USD" : "$29.90 USD";
+      // Sync pricing with index.html & live Stripe Checkout
+      document.getElementById("priceTag").textContent = dev === "suite" ? "$29 USD" : "$14 USD";
       document.getElementById("priceSub").textContent = dev === "suite"
-        ? "Suite Ultimate All-in-One (+ 2028 Gratis + 3 regeneraciones Studio) · $1,299 MXN"
-        : "Planner 2027 Personalizado a tu Medida · Pago único · $549 MXN";
+        ? "Suite Todo Incluido 2027 + Año 2028 Gratis + Atemporal · Pago único (~$580 MXN)"
+        : "Edición Individual 2027 para tu dispositivo · Pago único (~$280 MXN) · Sin suscripciones";
       document.getElementById("liveSummary").textContent =
-        `${dark ? 'Midnight OLED' : 'Light'} · ${lg ? 'Letra Grande +30%' : 'Estándar'} · ${start === 'monday' ? 'Inicio Lunes' : 'Inicio Domingo'}`;
+        `${dark ? 'Modo Oscuro OLED' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Letra Estándar'} · ${start === 'monday' ? 'Inicia Lunes' : 'Inicia Domingo'}`;
 
       const cv = document.getElementById("previewCanvas");
       cv.style.background = bg;
@@ -426,7 +426,7 @@
               ${quote ? `<div style="margin-top:20px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${12*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
             </div>
             <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:${10.5*scale}px;font-weight:700;color:${muted};border-top:1px solid ${border};padding-top:12px;">
-              <span>PERSONAL · BUSINESS · EXECUTIVE · 15 eTILES</span>
+              <span>VIDA · TRABAJO · METAS · FINANZAS · FÁCIL DE USAR</span>
               <span style="color:${a};">${start === 'monday' ? 'INICIO LUNES' : 'INICIO DOMINGO'}</span>
             </div>
           </div>`;
@@ -439,31 +439,35 @@
                 <div style="width:5px;height:30px;border-radius:3px;background:${a};"></div>
                 <div>
                   <div style="font-size:${18*scale}px;font-weight:800;color:${ink};">VIERNES, 01 DE ENERO 2027</div>
-                  <div style="font-size:${9.5*scale}px;font-weight:700;color:${muted};">DÍA 001/365 · Q1 · SEMANA 01 · ${owner.toUpperCase()}</div>
+                  <div style="font-size:${9.5*scale}px;font-weight:700;color:${muted};">DÍA 1 DE 365 · TRIMESTRE 1 · SEMANA 1 · ${owner.toUpperCase()}</div>
                 </div>
               </div>
-              <span style="font-size:${9.5*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 10px;border-radius:6px;">${lg ? 'LETRA GRANDE +30%' : 'DAILY KEY 3'}</span>
+              <span style="font-size:${9.5*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 10px;border-radius:6px;">${lg ? 'LETRA GRANDE +30%' : 'HOJA DEL DÍA'}</span>
             </div>
             ${quote ? `<div style="background:${surf};border:1px solid ${border};border-left:4px solid ${a};padding:7px 12px;border-radius:8px;font-size:${11*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
             <div style="flex:1;display:grid;grid-template-columns:1.1fr 0.9fr 1fr;gap:12px;min-height:0;">
               <div style="display:flex;flex-direction:column;gap:10px;">
                 <div style="background:${surf};border:1.8px solid ${a};border-radius:10px;padding:10px 12px;">
-                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">DAILY KEY 3 · PRIORIDADES</div>
-                  ${[1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?6:4}px 0;border-bottom:1px solid ${border};"><span style="width:${18*scale}px;height:${18*scale}px;border-radius:5px;background:${a};color:#FFF;font-size:${9.5*scale}px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">0${i}</span></div>`).join('')}
+                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">1. TUS 3 PRIORIDADES DE HOY</div>
+                  <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Escribe lo único que sí o sí debe quedar listo hoy:</div>
+                  ${[1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?5:3.5}px 0;border-bottom:1px solid ${border};"><span style="width:${18*scale}px;height:${18*scale}px;border-radius:5px;background:${a};color:#FFF;font-size:${9.5*scale}px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">0${i}</span></div>`).join('')}
                 </div>
                 <div style="flex:1;background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;">
-                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">TAREAS DEL DÍA</div>
-                  ${Array.from({length: lg?4:6}).map(()=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?6:4}px 0;border-bottom:1px solid ${border};"><span style="width:${12*scale}px;height:${12*scale}px;border:1.6px solid ${muted};border-radius:3px;"></span></div>`).join('')}
+                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">2. PENDIENTES Y TAREAS RÁPIDAS</div>
+                  <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Marca cada casilla al terminar (llamadas, correos, pagos):</div>
+                  ${Array.from({length: lg?4:5}).map(()=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?5:3.5}px 0;border-bottom:1px solid ${border};"><span style="width:${12*scale}px;height:${12*scale}px;border:1.6px solid ${muted};border-radius:3px;"></span></div>`).join('')}
                 </div>
               </div>
               <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;">
-                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">BLOQUES DE TIEMPO</div>
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">3. AGENDA POR HORAS</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Anota citas, juntas o bloques de trabajo:</div>
                 ${hrs.map(h=>`<div style="flex:1;display:flex;align-items:center;border-bottom:1px solid ${border};font-size:${9.5*scale}px;font-weight:800;color:${muted};">${h}</div>`).join('')}
               </div>
-              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">LIENZO LIBRE Y NOTAS</div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">4. ESPACIO LIBRE PARA NOTAS E IDEAS</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};">Úsalo para apuntes de juntas, bocetos o descargar tu mente:</div>
                 <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px, transparent 1px);background-size:${lg?18:14}px ${lg?18:14}px;opacity:.55;"></div>
-                <div style="font-size:${9.5*scale}px;font-weight:800;color:${a};">CIERRE · 1 LOGRO + AGUA + ENERGÍA</div>
+                <div style="font-size:${9*scale}px;font-weight:800;color:${a};">CIERRE DEL DÍA · ¿QUÉ SALIÓ BIEN? + AGUA + ENERGÍA</div>
               </div>
             </div>
           </div>`;
@@ -492,8 +496,8 @@
       }
     }
 
-    function exportSpec(action = "json") {
-      const cfg = {
+    function collectStudioConfig() {
+      return {
         owner_name: document.getElementById("inOwner").value,
         organization: document.getElementById("inOrg").value,
         primary_hex: state.primary,
@@ -506,20 +510,37 @@
         device: document.getElementById("selDevice").value,
         language: document.getElementById("selLang").value,
         week_start: document.getElementById("selStart").value,
-        has_custom_image: Boolean(state.customImg),
-        mode: action === "sample7" ? "sample7" : "full2027"
+        has_custom_image: Boolean(state.customImg)
       };
-      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `thebestplanner_2027_studio_${cfg.mode}.json`;
-      a.click();
+    }
+
+    function showToast(msg) {
       const t = document.getElementById("toast");
-      t.textContent = action === "sample7"
-        ? "Configuración de Muestra 7 Días exportada — lista para el motor PDF/OneNote Studio."
-        : "Configuración de Planner Personalizado exportada (JSON listo para Railway Studio Engine).";
+      t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 3600);
+      setTimeout(() => t.style.display = "none", 4000);
+    }
+
+    function downloadFreeSample() {
+      const cfg = collectStudioConfig();
+      try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
+      const url = cfg.language === "en"
+        ? "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+        : "downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Descargando tu Muestra Gratis en PDF para probar en tu tablet o computadora.");
+    }
+
+    function proceedToCheckout() {
+      const cfg = collectStudioConfig();
+      try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
+      showToast("Estilo guardado. Abriendo opciones de compra segura...");
+      setTimeout(() => { window.location.href = "index.html#precios"; }, 450);
     }
 
     renderPresets();
