@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TheBestPlanner Studio 2027 · Fabrica tu Planner Personalizado en Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB; --surface: #FFFFFF; --surface2: #F1F5F9;
+      --ink: #0D2540; --ink2: #334155; --muted: #64748B;
+      --orange: #FF7A00; --border: #DCE3EC; --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: #0D2540; color: #FFF; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 50;
+    }
+    .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .logo span { color: var(--orange); }
+    .hdr-badges { display: flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; }
+    .hdr-pill { background: rgba(255,255,255,.1); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); }
+    .hdr-pill.cta { background: var(--orange); border-color: var(--orange); color: #FFF; cursor: pointer; }
+    .shell {
+      max-width: 1380px; margin: 22px auto 60px; padding: 0 20px;
+      display: grid; grid-template-columns: 430px 1fr; gap: 24px; align-items: start;
+    }
+    .controls {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; box-shadow: 0 12px 36px rgba(13,37,64,.06);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .ctrl-block { display: flex; flex-direction: column; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .ctrl-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .ctrl-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .ctrl-label span.badge { color: var(--orange); font-size: 10.5px; }
+    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .swatch-btn {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 6px; background: var(--surface);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; color: var(--ink2); transition: .15s;
+    }
+    .swatch-btn.active { border-color: var(--orange); background: #FFF7ED; box-shadow: 0 0 0 2px rgba(255,122,0,.18); }
+    .swatch-dots { display: flex; gap: 3px; }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .seg-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink2);
+      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .seg-btn.active { background: #0D2540; color: #FFF; border-color: #0D2540; }
+    .seg-btn.accent-active.active { background: var(--orange); border-color: var(--orange); }
+    input[type="text"], select {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px;
+      font-family: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+    }
+    .color-pick {
+      display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--border);
+      border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    }
+    .color-pick input[type="color"] { width: 26px; height: 26px; border: none; background: none; cursor: pointer; }
+    .upload-box {
+      border: 1.5px dashed var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--surface2); font-size: 12px; color: var(--ink2); display: flex; flex-direction: column; gap: 6px;
+    }
+    .legal-note { font-size: 10.5px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; line-height: 1.35; }
+    .stage-wrap {
+      position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .stage-top {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .view-tabs { display: flex; gap: 6px; }
+    .vtab {
+      padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--ink2); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .vtab.active { background: #0D2540; color: #FFF; border-color: #0D2540; }
+    .device-frame {
+      background: #0F172A; border-radius: 22px; padding: 14px;
+      box-shadow: 0 28px 70px -18px rgba(13,37,64,.35);
+      border: 2px solid #1E293B;
+    }
+    .canvas {
+      width: 100%; aspect-ratio: 1440 / 940; border-radius: 12px; overflow: hidden;
+      position: relative; transition: background .25s ease, color .25s ease;
+    }
+    .cta-panel {
+      background: #0D2540; color: #FFF; border-radius: 16px; padding: 18px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .cta-price strong { font-size: 26px; font-weight: 800; color: var(--orange); }
+    .cta-price small { display: block; font-size: 12px; color: #CBD5E1; }
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-main {
+      background: var(--orange); color: #FFF; border: none; border-radius: 11px;
+      padding: 12px 20px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sec {
+      background: rgba(255,255,255,.12); color: #FFF; border: 1px solid rgba(255,255,255,.25);
+      border-radius: 11px; padding: 12px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0D2540; color: #FFF;
+      padding: 12px 18px; border-radius: 10px; border-left: 4px solid var(--orange);
+      font-size: 13px; font-weight: 600; display: none; z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    }
+    @media (max-width: 1020px) { .shell { grid-template-columns: 1fr; } .stage-wrap { position: static; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">THEBESTPLANNER <span>STUDIO 2027</span> · Motor de Fabricación Personalizada</div>
+    <div class="hdr-badges">
+      <span class="hdr-pill">Mismo precio que uno genérico · $29.90 USD</span>
+      <button class="hdr-pill cta" onclick="exportSpec()">Exportar Config JSON</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT PANEL: INTERACTIVE CONTROLS -->
+    <div class="controls">
+      <div class="ctrl-block">
+        <div class="ctrl-label">1. Paleta de Colores y Modo <span class="badge">Color Hex libre</span></div>
+        <div class="preset-row" id="palettePresets"></div>
+        <div class="row-2">
+          <label class="color-pick"><input type="color" id="pkPrimary" value="#0D2540" oninput="onHexChange()" /> Primario</label>
+          <label class="color-pick"><input type="color" id="pkAccent" value="#FF7A00" oninput="onHexChange()" /> Acento</label>
+        </div>
+        <div class="row-2">
+          <button class="seg-btn active" id="modeLight" onclick="setMode('light')">Modo Claro</button>
+          <button class="seg-btn" id="modeOled" onclick="setMode('oled')">True Midnight OLED</button>
+        </div>
+      </div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-label">2. Tipografía y Tamaño de Letra <span class="badge">Alta Legibilidad</span></div>
+        <div class="row-3">
+          <button class="seg-btn active" id="fSans" onclick="setFont('sans')">Suiza Sans</button>
+          <button class="seg-btn" id="fSerif" onclick="setFont('serif')">Editorial Serif</button>
+          <button class="seg-btn" id="fRound" onclick="setFont('round')">Amigable</button>
+        </div>
+        <div class="row-2">
+          <button class="seg-btn active" id="szStd" onclick="setSize('standard')">Letra Estándar</button>
+          <button class="seg-btn accent-active" id="szLarge" onclick="setSize('large')">Letra Grande (+30%)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-label">3. Temática Visual, Empresa o Pasión <span class="badge">Logo / Foto</span></div>
+        <div class="row-3">
+          <button class="seg-btn active" data-motif="swiss" onclick="setMotif('swiss', this)">Suizo Pro</button>
+          <button class="seg-btn" data-motif="floral" onclick="setMotif('floral', this)">Flores / Botánica</button>
+          <button class="seg-btn" data-motif="sport" onclick="setMotif('sport', this)">Tu Equipo</button>
+          <button class="seg-btn" data-motif="arch" onclick="setMotif('arch', this)">Arquitectura</button>
+          <button class="seg-btn" data-motif="nature" onclick="setMotif('nature', this)">Naturaleza</button>
+          <button class="seg-btn" data-motif="corp" onclick="setMotif('corp', this)">Corporativo</button>
+        </div>
+        <input type="text" id="inOwner" value="Jorge Benítez" placeholder="Nombre en portada (ej. Jorge Benítez)" oninput="render()" />
+        <input type="text" id="inOrg" value="ImproBears · Edición Ejecutiva" placeholder="Empresa, equipo o subtítulo (opcional)" oninput="render()" />
+        <div class="upload-box">
+          <strong>Sube tu logo empresarial o imagen personal de portada:</strong>
+          <input type="file" id="inImg" accept="image/*" onchange="handleUpload(event)" />
+          <label class="legal-note">
+            <input type="checkbox" id="chkRights" checked />
+            <span>Confirmo que esta imagen es para mi uso personal/corporativo y tengo derechos sobre ella.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-label">4. Curaduría de 365 Frases Diarias</div>
+        <select id="selQuotes" onchange="render()">
+          <option value="executive">Liderazgo Ejecutivo y Estrategia (365 frases)</option>
+          <option value="stoic">Estoicismo Clásico · Marco Aurelio / Séneca (365)</option>
+          <option value="business">Emprendimiento, Ventas y Finanzas (365)</option>
+          <option value="wellness">Bienestar, Calma y Mindfulness (365)</option>
+          <option value="faith">Fe, Propósito y Gratitud Diaria (365)</option>
+          <option value="sport">Alto Rendimiento y Mentalidad Deportiva (365)</option>
+          <option value="none">Minimalista · Sin frases (más espacio libre)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-label">5. Dispositivo, Idioma y Semana</div>
+        <select id="selDevice" onchange="render()">
+          <option value="suite">Suite All-in-One (iPad + OneNote Loop + E-Ink + Notion)</option>
+          <option value="onenote">Microsoft OneNote Ultimate + Loop/Planner (521 págs)</option>
+          <option value="ipad">iPad · GoodNotes 6 / Notability / Noteshelf (486 págs)</option>
+          <option value="eink">E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe / Viwoods</option>
+          <option value="samsung">Android · Samsung Notes / Penly / Onyx Boox</option>
+        </select>
+        <div class="row-2">
+          <select id="selLang" onchange="render()">
+            <option value="es">Español (ES)</option><option value="en">English (EN)</option>
+            <option value="de">Deutsch (DE)</option><option value="pt">Português (PT)</option>
+            <option value="fr">Français (FR)</option><option value="it">Italiano (IT)</option>
+          </select>
+          <select id="selStart" onchange="render()">
+            <option value="monday">Semana inicia Lunes</option>
+            <option value="sunday">Semana inicia Domingo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT STAGE: REAL-TIME LIVE PREVIEW -->
+    <div class="stage-wrap">
+      <div class="stage-top">
+        <div class="view-tabs">
+          <button class="vtab active" onclick="setView('cover', this)">Portada 2027</button>
+          <button class="vtab" onclick="setView('daily', this)">Hoja Diaria Key 3</button>
+          <button class="vtab" onclick="setView('month', this)">Vista Mensual Ene 2027</button>
+        </div>
+        <div id="liveSummary" style="font-size:12px;font-weight:700;color:var(--muted);"></div>
+      </div>
+
+      <div class="device-frame">
+        <div class="canvas" id="previewCanvas"></div>
+      </div>
+
+      <div class="cta-panel">
+        <div class="cta-price">
+          <strong id="priceTag">$29.90 USD</strong>
+          <small id="priceSub">Fabricación personalizada instantánea · Pago único · 0 suscripciones (vs. $129–$299 USD competencia)</small>
+        </div>
+        <div class="cta-btns">
+          <button class="btn-sec" onclick="exportSpec('sample7')">Generar Muestra 7 Días Gratis</button>
+          <button class="btn-main" onclick="exportSpec('order')">Fabricar mi Planner 2027 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRESETS = [
+      { id: "cobalt", n: "Cobalto", p: "#0D2540", a: "#FF7A00", m: "light" },
+      { id: "oled", n: "OLED Pro", p: "#38BDF8", a: "#FF9B26", m: "oled" },
+      { id: "sage", n: "Salvia", p: "#1E4D3B", a: "#C58940", m: "light" },
+      { id: "terra", n: "Terracota", p: "#5C2C22", a: "#D96B43", m: "light" },
+      { id: "burgundy", n: "Borgoña", p: "#4C1D3D", a: "#D4AF37", m: "light" },
+      { id: "emerald", n: "Finanzas", p: "#064E3B", a: "#10B981", m: "light" },
+      { id: "club_red", n: "Club Rojo", p: "#991B1B", a: "#F59E0B", m: "light" },
+      { id: "club_blue", n: "Club Azul", p: "#1E3A8A", a: "#38BDF8", m: "oled" }
+    ];
+
+    const QUOTES = {
+      executive: "Enfócate en tus 3 prioridades innegociables; todo lo demás puede esperar.",
+      stoic: "No es que tengamos poco tiempo, sino que perdemos mucho. — Séneca",
+      business: "Lo que no se mide ni se agenda con dueño y fecha no produce flujo de caja.",
+      wellness: "Respira antes de acelerar: la claridad nace de una mente serena y ordenada.",
+      faith: "Pon tus manos en el trabajo de hoy con gratitud y confía en el fruto del mañana.",
+      sport: "Los campeonatos se ganan en la disciplina silenciosa de los entrenamientos diarios.",
+      none: ""
+    };
+
+    const state = {
+      primary: "#0D2540", accent: "#FF7A00", mode: "light",
+      font: "sans", size: "standard", motif: "swiss",
+      view: "cover", customImg: ""
+    };
+
+    function fontStack() {
+      if (state.font === "serif") return "'Playfair Display', Georgia, serif";
+      if (state.font === "round") return "'Quicksand', 'Plus Jakarta Sans', sans-serif";
+      return "'Plus Jakarta Sans', -apple-system, sans-serif";
+    }
+
+    function renderPresets() {
+      document.getElementById("palettePresets").innerHTML = PRESETS.map(pr => `
+        <button class="swatch-btn ${state.primary.toLowerCase()===pr.p.toLowerCase() && state.mode===pr.m ? 'active':''}"
+                onclick="applyPreset('${pr.p}','${pr.a}','${pr.m}')">
+          <div class="swatch-dots">
+            <span class="swatch-dot" style="background:${pr.p};"></span>
+            <span class="swatch-dot" style="background:${pr.a};"></span>
+          </div>
+          <span>${pr.n}</span>
+        </button>`).join("");
+    }
+
+    function applyPreset(p, a, m) {
+      state.primary = p; state.accent = a; state.mode = m;
+      document.getElementById("pkPrimary").value = p;
+      document.getElementById("pkAccent").value = a;
+      updateModeBtns(); renderPresets(); render();
+    }
+    function onHexChange() {
+      state.primary = document.getElementById("pkPrimary").value;
+      state.accent = document.getElementById("pkAccent").value;
+      renderPresets(); render();
+    }
+    function setMode(m) { state.mode = m; updateModeBtns(); renderPresets(); render(); }
+    function updateModeBtns() {
+      document.getElementById("modeLight").classList.toggle("active", state.mode === "light");
+      document.getElementById("modeOled").classList.toggle("active", state.mode === "oled");
+    }
+    function setFont(f) {
+      state.font = f;
+      ["fSans","fSerif","fRound"].forEach(id => document.getElementById(id).classList.remove("active"));
+      document.getElementById(f==="sans"?"fSans":f==="serif"?"fSerif":"fRound").classList.add("active");
+      render();
+    }
+    function setSize(s) {
+      state.size = s;
+      document.getElementById("szStd").classList.toggle("active", s === "standard");
+      document.getElementById("szLarge").classList.toggle("active", s === "large");
+      render();
+    }
+    function setMotif(mt, btn) {
+      state.motif = mt;
+      document.querySelectorAll("[data-motif]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    function setView(v, btn) {
+      state.view = v;
+      document.querySelectorAll(".vtab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    function handleUpload(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { state.customImg = r.result; render(); };
+      r.readAsDataURL(f);
+    }
+
+    function motifSvg(p, a, dark) {
+      const op = dark ? "0.22" : "0.14";
+      if (state.motif === "floral") {
+        return `<svg viewBox="0 0 400 400" style="position:absolute;right:-30px;bottom:-30px;width:48%;opacity:.9;pointer-events:none;">
+          <g fill="none" stroke="${a}" stroke-width="2.2" opacity="0.65">
+            <path d="M220 390 C230 280, 290 210, 360 120" />
+            <path d="M255 310 C210 270, 190 210, 225 170 C260 205, 275 260, 255 310Z" fill="${a}" fill-opacity="0.16"/>
+            <path d="M295 235 C345 215, 375 180, 365 135 C320 155, 295 195, 295 235Z" fill="${p}" fill-opacity="0.18"/>
+            <circle cx="355" cy="120" r="32" fill="${a}" fill-opacity="0.15" stroke="${a}" />
+            <circle cx="355" cy="120" r="14" fill="${p}" fill-opacity="0.35" />
+            <circle cx="290" cy="165" r="22" fill="${p}" fill-opacity="0.14" stroke="${p}" />
+          </g>
+        </svg>`;
+      }
+      if (state.motif === "sport") {
+        return `<svg viewBox="0 0 800 520" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+          <polygon points="540,0 645,0 475,520 370,520" fill="${p}" opacity="${op}" />
+          <polygon points="665,0 715,0 545,520 495,520" fill="${a}" opacity="0.55" />
+          <polygon points="730,0 760,0 590,520 560,520" fill="${p}" opacity="0.28" />
+        </svg>`;
+      }
+      if (state.motif === "nature") {
+        return `<svg viewBox="0 0 800 300" style="position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;">
+          <path d="M0 240 Q180 120 360 200 T800 160 L800 300 L0 300 Z" fill="${p}" opacity="${op}" />
+          <path d="M0 265 Q240 190 500 245 T800 215 L800 300 L0 300 Z" fill="${a}" opacity="0.22" />
+        </svg>`;
+      }
+      if (state.motif === "arch") {
+        return `<svg viewBox="0 0 500 500" style="position:absolute;right:24px;top:24px;bottom:24px;height:90%;pointer-events:none;">
+          <rect x="60" y="30" width="380" height="440" rx="190" fill="none" stroke="${a}" stroke-width="2" opacity="0.45"/>
+          <rect x="110" y="75" width="280" height="350" rx="140" fill="none" stroke="${p}" stroke-width="1.5" opacity="0.25"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 500 500" style="position:absolute;right:0;top:0;height:100%;pointer-events:none;">
+        <line x1="280" y1="0" x2="280" y2="500" stroke="${a}" stroke-width="2" opacity="0.3"/>
+        <circle cx="380" cy="140" r="95" fill="${p}" opacity="0.09"/>
+      </svg>`;
+    }
+
+    function render() {
+      const dark = state.mode === "oled";
+      const bg = dark ? "#080D18" : "#FFFFFF";
+      const surf = dark ? "#0F172A" : "#F8FAFC";
+      const ink = dark ? "#F8FAFC" : "#0D2540";
+      const muted = dark ? "#94A3B8" : "#64748B";
+      const border = dark ? "#24344F" : "#DCE3EC";
+      const p = state.primary, a = state.accent;
+      const lg = state.size === "large";
+      const scale = lg ? 1.24 : 1.0;
+      const owner = document.getElementById("inOwner").value || "Tu Nombre";
+      const org = document.getElementById("inOrg").value || "Edición 2027";
+      const qKey = document.getElementById("selQuotes").value;
+      const quote = QUOTES[qKey];
+      const dev = document.getElementById("selDevice").value;
+      const start = document.getElementById("selStart").value;
+
+      // Update pricing tag cleanly
+      document.getElementById("priceTag").textContent = dev === "suite" ? "$69.90 USD" : "$29.90 USD";
+      document.getElementById("priceSub").textContent = dev === "suite"
+        ? "Suite Ultimate All-in-One (+ 2028 Gratis + 3 regeneraciones Studio) · $1,299 MXN"
+        : "Planner 2027 Personalizado a tu Medida · Pago único · $549 MXN";
+      document.getElementById("liveSummary").textContent =
+        `${dark ? 'Midnight OLED' : 'Light'} · ${lg ? 'Letra Grande +30%' : 'Estándar'} · ${start === 'monday' ? 'Inicio Lunes' : 'Inicio Domingo'}`;
+
+      const cv = document.getElementById("previewCanvas");
+      cv.style.background = bg;
+      cv.style.color = ink;
+      cv.style.fontFamily = fontStack();
+
+      if (state.view === "cover") {
+        const imgHtml = state.customImg
+          ? `<img src="${state.customImg}" style="max-height:110px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
+          : `<div style="width:52px;height:6px;background:${a};border-radius:3px;margin-bottom:16px;"></div>`;
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:54px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};">
+            ${motifSvg(p, a, dark)}
+            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:${11*scale}px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${a};">THEBESTPLANNER · STUDIO EDITION</span>
+              <span style="font-size:${10*scale}px;font-weight:800;padding:5px 12px;border-radius:999px;background:${p};color:#FFF;">${lg ? 'ALTA LEGIBILIDAD +30%' : '2027 COMPLETE'}</span>
+            </div>
+            <div style="position:relative;z-index:2;max-width:68%;">
+              ${imgHtml}
+              <div style="font-size:${72*Math.min(scale,1.12)}px;font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:${dark ? '#FFF' : p};">2027</div>
+              <div style="font-size:${26*scale}px;font-weight:800;margin-top:12px;color:${ink};">${owner}</div>
+              <div style="font-size:${14*scale}px;font-weight:600;color:${muted};margin-top:4px;">${org}</div>
+              ${quote ? `<div style="margin-top:20px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${12*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
+            </div>
+            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:${10.5*scale}px;font-weight:700;color:${muted};border-top:1px solid ${border};padding-top:12px;">
+              <span>PERSONAL · BUSINESS · EXECUTIVE · 15 eTILES</span>
+              <span style="color:${a};">${start === 'monday' ? 'INICIO LUNES' : 'INICIO DOMINGO'}</span>
+            </div>
+          </div>`;
+      } else if (state.view === "daily") {
+        const hrs = lg ? ["07:00","09:00","11:00","13:00","15:00","17:00","19:00"] : ["06:00","08:00","10:00","12:00","14:00","16:00","18:00","20:00"];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:22px 26px;display:flex;flex-direction:column;gap:12px;background:${bg};">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid ${border};padding-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:5px;height:30px;border-radius:3px;background:${a};"></div>
+                <div>
+                  <div style="font-size:${18*scale}px;font-weight:800;color:${ink};">VIERNES, 01 DE ENERO 2027</div>
+                  <div style="font-size:${9.5*scale}px;font-weight:700;color:${muted};">DÍA 001/365 · Q1 · SEMANA 01 · ${owner.toUpperCase()}</div>
+                </div>
+              </div>
+              <span style="font-size:${9.5*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 10px;border-radius:6px;">${lg ? 'LETRA GRANDE +30%' : 'DAILY KEY 3'}</span>
+            </div>
+            ${quote ? `<div style="background:${surf};border:1px solid ${border};border-left:4px solid ${a};padding:7px 12px;border-radius:8px;font-size:${11*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
+            <div style="flex:1;display:grid;grid-template-columns:1.1fr 0.9fr 1fr;gap:12px;min-height:0;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="background:${surf};border:1.8px solid ${a};border-radius:10px;padding:10px 12px;">
+                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">DAILY KEY 3 · PRIORIDADES</div>
+                  ${[1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?6:4}px 0;border-bottom:1px solid ${border};"><span style="width:${18*scale}px;height:${18*scale}px;border-radius:5px;background:${a};color:#FFF;font-size:${9.5*scale}px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">0${i}</span></div>`).join('')}
+                </div>
+                <div style="flex:1;background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;">
+                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">TAREAS DEL DÍA</div>
+                  ${Array.from({length: lg?4:6}).map(()=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?6:4}px 0;border-bottom:1px solid ${border};"><span style="width:${12*scale}px;height:${12*scale}px;border:1.6px solid ${muted};border-radius:3px;"></span></div>`).join('')}
+                </div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:6px;">BLOQUES DE TIEMPO</div>
+                ${hrs.map(h=>`<div style="flex:1;display:flex;align-items:center;border-bottom:1px solid ${border};font-size:${9.5*scale}px;font-weight:800;color:${muted};">${h}</div>`).join('')}
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">LIENZO LIBRE Y NOTAS</div>
+                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px, transparent 1px);background-size:${lg?18:14}px ${lg?18:14}px;opacity:.55;"></div>
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${a};">CIERRE · 1 LOGRO + AGUA + ENERGÍA</div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const hdrs = start === "monday" ? ["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"] : ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+        const offset = start === "monday" ? 4 : 5; // Jan 1, 2027 is Friday!
+        const cells = [];
+        for (let i = 0; i < 35; i++) {
+          const d = i - offset + 1;
+          const valid = d >= 1 && d <= 31;
+          cells.push(`<div style="border:1px solid ${border};padding:6px;background:${valid ? bg : surf};font-size:${12*scale}px;font-weight:800;color:${valid ? ink : 'transparent'};">${valid ? String(d).padStart(2,'0') : '0'}</div>`);
+        }
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:22px 26px;display:flex;flex-direction:column;gap:10px;background:${bg};">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid ${border};padding-bottom:8px;">
+              <div style="font-size:${20*scale}px;font-weight:800;color:${ink};">ENERO · 2027</div>
+              <span style="font-size:${10*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 12px;border-radius:6px;">${org}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0;">
+              ${hdrs.map(h=>`<div style="background:${p};color:#FFF;text-align:center;font-size:${10*scale}px;font-weight:800;padding:6px;">${h}</div>`).join('')}
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);">
+              ${cells.join('')}
+            </div>
+          </div>`;
+      }
+    }
+
+    function exportSpec(action = "json") {
+      const cfg = {
+        owner_name: document.getElementById("inOwner").value,
+        organization: document.getElementById("inOrg").value,
+        primary_hex: state.primary,
+        accent_hex: state.accent,
+        theme: state.mode,
+        font_family: state.font,
+        font_size: state.size,
+        motif: state.motif,
+        quotes_pack: document.getElementById("selQuotes").value,
+        device: document.getElementById("selDevice").value,
+        language: document.getElementById("selLang").value,
+        week_start: document.getElementById("selStart").value,
+        has_custom_image: Boolean(state.customImg),
+        mode: action === "sample7" ? "sample7" : "full2027"
+      };
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `thebestplanner_2027_studio_${cfg.mode}.json`;
+      a.click();
+      const t = document.getElementById("toast");
+      t.textContent = action === "sample7"
+        ? "Configuración de Muestra 7 Días exportada — lista para el motor PDF/OneNote Studio."
+        : "Configuración de Planner Personalizado exportada (JSON listo para Railway Studio Engine).";
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3600);
+    }
+
+    renderPresets();
+    render();
+  </script>
+</body>
+</html>

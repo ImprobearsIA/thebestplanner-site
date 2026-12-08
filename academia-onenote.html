@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academia OneNote 2027 · TheBestPlanner Ultimate Edition</title>
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --surface2: #F1F5F9;
+      --ink: #0E1E36; --ink2: #334155; --muted: #64748B;
+      --accent: #FF8A00; --accent-hover: #E07800; --navy: #0E1E36;
+      --teal: #0D9488; --border: #DCE3EC; --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--navy); color: #FFF; padding: 18px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 40; border-bottom: 3px solid var(--accent);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; }
+    .brand span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #FFF;
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: .18s ease;
+    }
+    .pill-btn:hover, .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 36px 24px 80px; }
+    .hero {
+      background: linear-gradient(135deg, #0E1E36 0%, #162E52 60%, #1E3A5F 100%);
+      color: #FFF; border-radius: 22px; padding: 42px 44px;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center;
+      box-shadow: 0 24px 60px rgba(14,30,54,.16);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); background: rgba(255,138,0,.14);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 36px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 14px; }
+    .hero p { font-size: 15.5px; color: #CBD5E1; margin-bottom: 22px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; }
+    .stat strong { display: block; font-size: 20px; font-weight: 800; color: #FFF; }
+    .stat small { font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: .05em; }
+    .preview-frame {
+      background: #080D18; border-radius: 14px; padding: 10px;
+      border: 1px solid rgba(255,255,255,.18); box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+    .preview-frame img { width: 100%; border-radius: 8px; display: block; }
+    .preview-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
+    .preview-bar span { font-size: 11px; color: #94A3B8; font-weight: 600; }
+    section { margin-top: 52px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; gap: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink2); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; box-shadow: 0 4px 18px rgba(14,30,54,.04);
+    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-box { background: var(--surface2); border-radius: 12px; padding: 18px; border: 1px solid var(--border); }
+    .step-num {
+      display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: var(--accent);
+      color: #FFF; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .step-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .step-box p { font-size: 13.5px; color: var(--ink2); }
+    .explorer { display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; }
+    .tree { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; max-height: 600px; overflow-y: auto; }
+    .tree-group { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 12px 6px 6px; }
+    .tree-item {
+      width: 100%; text-align: left; border: none; background: transparent; padding: 8px 10px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tree-item:hover { background: var(--surface2); }
+    .tree-item.active { background: var(--navy); color: #FFF; }
+    .tree-badge { font-size: 10px; opacity: .75; font-weight: 700; }
+    .stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .stage img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .stage-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .tiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tile-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .tile-card img { width: 100%; height: 190px; object-fit: contain; background: var(--surface2); border-radius: 8px; }
+    .tile-card h4 { font-size: 13.5px; font-weight: 800; margin-top: 10px; }
+    .tile-card p { font-size: 12px; color: var(--muted); }
+    .modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .module-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .mod-tag { font-size: 10.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .07em; }
+    .module-card h3 { font-size: 17px; font-weight: 800; }
+    .module-card ul { padding-left: 18px; font-size: 13.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }
+    table.cmp { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    table.cmp th, table.cmp td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13.5px; }
+    table.cmp th { background: var(--navy); color: #FFF; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    table.cmp td.win { background: #FFF7ED; font-weight: 700; color: var(--ink); }
+    .callout {
+      margin-top: 16px; padding: 14px 18px; border-radius: 10px; background: #EFF6FF;
+      border-left: 4px solid #1D4ED8; font-size: 13.5px; color: #1E3A5F;
+    }
+    @media (max-width: 900px) {
+      .hero, .explorer, .steps-grid, .tiles-grid, .modules-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">THEBESTPLANNER <span>2027</span> · Academia OneNote Ultimate</div>
+    <div class="nav-actions">
+      <button class="pill-btn active" id="btnLight" onclick="setTheme('light')">Light Cobalt</button>
+      <button class="pill-btn" id="btnOled" onclick="setTheme('oled')">Midnight OLED</button>
+      <button class="pill-btn active" id="btnStd" onclick="setSize('standard')">Letra Estándar</button>
+      <button class="pill-btn" id="btnLarge" onclick="setSize('large')">Letra Grande +30%</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Edición All-In-One V2 · Personal + Business + Executive + Loop/Planner + 15 eTiles</div>
+        <h1>Tu Sistema Operativo Completo 2027 dentro de Microsoft OneNote</h1>
+        <p>
+          4 Grupos Trimestrales (Q1–Q4), 23 Secciones Reales, <strong>365 hojas diarias individuales</strong> con barra superior de hipervínculos nativos, <strong>Puente Microsoft Loop + Planner + Outlook To-Do</strong>, <strong>Letra Estándar y Letra Grande (+30%)</strong>, Modo Sin Culpa (TDAH) y <strong>15 eTiles modulares arrastrables</strong>.
+        </p>
+        <div class="hero-stats">
+          <div class="stat"><strong>521</strong><small>Páginas reales</small></div>
+          <div class="stat"><strong>365</strong><small>Hojas diarias</small></div>
+          <div class="stat"><strong>20,000+</strong><small>Enlaces nativos</small></div>
+          <div class="stat"><strong>15</strong><small>eTiles pro</small></div>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <img id="heroImg" src="assets/onenote/assets_light/DIA_01_Enero.png" alt="Hoja Diaria TheBestPlanner 2027 OneNote Ultimate" />
+        <div class="preview-bar">
+          <span id="heroCaption">Vista real: Hoja Diaria · Enero 2027 (Light Cobalt)</span>
+          <button class="pill-btn" onclick="toggleTheme()">Alternar Light / OLED</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: DEVICE SETUP GUIDES -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>1. Guía de Instalación y Configuración por Dispositivo</h2>
+          <p>Elige tu equipo para sincronizar tu bloc en OneDrive y usarlo al instante en todos tus dispositivos.</p>
+        </div>
+      </div>
+      <div class="tabs" id="deviceTabs">
+        <button class="tab-btn active" onclick="showDevice('mac', this)">Mac (macOS)</button>
+        <button class="tab-btn" onclick="showDevice('win', this)">Windows 10 / 11</button>
+        <button class="tab-btn" onclick="showDevice('ipad', this)">iPad + Apple Pencil</button>
+        <button class="tab-btn" onclick="showDevice('m365', this)">Microsoft 365 Corporativo</button>
+      </div>
+      <div class="card" id="deviceContent"></div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NOTEBOOK EXPLORER -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>2. Recorrido Interactivo del Bloc (Todas las Hojas Especiales)</h2>
+          <p>Haz clic en cualquier sección o página para inspeccionar el diseño suizo-editorial real en Light Cobalt o Midnight OLED.</p>
+        </div>
+      </div>
+      <div class="explorer">
+        <div class="tree" id="notebookTree"></div>
+        <div class="stage">
+          <div class="stage-meta">
+            <div>
+              <strong id="stageTitle" style="font-size:17px;">01 · Command Hub 2027</strong>
+              <div id="stageDesc" style="font-size:13px;color:var(--muted);">Centro de mando anual con mapa del bloc y ruta diaria Key 3.</div>
+            </div>
+            <button class="tab-btn" onclick="toggleTheme()" id="stageThemeBtn">Cambiar a Midnight OLED</button>
+          </div>
+          <img id="stageImg" src="assets/onenote/assets_light/00_Inicio_Command_Hub.png" alt="Preview de página" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 12 MODULAR DRAGGABLE eTILES -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>3. Galería de los 12 eTiles Modulares Arrastrables (Incluidos)</h2>
+          <p>A diferencia de otros sistemas que los cobran como paquetes separados, los 12 eTiles ya vienen listos en <strong>05 · Tiles y Plantillas</strong> para copiar y pegar sobre el lienzo infinito de cualquier día.</p>
+        </div>
+      </div>
+      <div class="tiles-grid" id="tilesGrid"></div>
+    </section>
+
+    <!-- SECTION 4: 6 ACADEMY METHODOLOGY MODULES -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>4. Academia de Metodología · 6 Lecciones Prácticas</h2>
+          <p>Domina el sistema completo en menos de 45 minutos y conviértelo en tu rutina anual inquebrantable.</p>
+        </div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="mod-tag">Módulo 01 · 6 min · Fundamentos</div>
+          <h3>Arquitectura en Grupos Q1–Q4 y Navegación Instantánea</h3>
+          <ul>
+            <li>Por qué los 12 meses viven dentro de 4 Grupos Trimestrales (cero saturación visual).</li>
+            <li>Cómo usar la barra superior de hipervínculos (`Año · Q# · Vista · Plan · Hábitos · Presupuesto · 01..31`) en Mac, Windows y iPad.</li>
+            <li>Regla de oro: nunca renombres las pestañas raíz ni mensuales para mantener intactos los 18,500+ enlaces.</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="mod-tag">Módulo 02 · 8 min · Ejecución Diaria</div>
+          <h3>El Ritual Diario Key 3 en 15 Minutos</h3>
+          <ul>
+            <li><strong>Pre-vuelo Mañana (3 min):</strong> Define tu Propósito y tus 3 Prioridades Innegociables antes de abrir correo.</li>
+            <li><strong>Bloques de 30 min (06:00–21:30):</strong> Bloquea primero tu Deep Work y haz clic en `+ Outlook` / `+ Google Calendar`.</li>
+            <li><strong>Cierre Nocturno (5 min):</strong> Registra 1 logro, 8 vasos de agua, nivel de energía/foco y migra pendientes a Mañana.</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="mod-tag">Módulo 03 · 10 min · Ritmo Semanal</div>
+          <h3>Revisión Semanal + Matriz Eisenhower + Semana Ideal</h3>
+          <ul>
+            <li>Cada domingo (15 min), abre <em>Semana ##</em>: celebra 3 logros, limpia ladrones de foco y vacía pendientes en el Planning Board.</li>
+            <li>Clasifica todo en la Matriz Eisenhower (Crucial/Hacer Ya vs. Estratégico/Agendar vs. Delegar vs. Eliminar).</li>
+            <li>Compara tu agenda contra tu <em>Semana Ideal</em> para proteger tiempo de salud, familia y dirección.</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="mod-tag">Módulo 04 · 8 min · Estrategia 90 Días</div>
+          <h3>Sprint 12 Semanas (Q1–Q4) y Desglose de Obstáculos</h3>
+          <ul>
+            <li>Aterriza tu <em>Arquitecto Anual</em> y <em>OKRs 2027</em> en máximo 3 Absolutos por trimestre con el Gantt de 12 Semanas.</li>
+            <li>Cuando un proyecto se atore, abre <em>Desglose de Obstáculos (Boulder Breakdown)</em> para dividirlo en pasos con dueño y fecha.</li>
+            <li>Al cerrar el trimestre, usa la sección <em>Cerrar Puertas</em> para soltar proyectos sin ROI.</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="mod-tag">Módulo 05 · 6 min · Lienzo Infinito</div>
+          <h3>Personalización con los 12 eTiles Modulares</h3>
+          <ul>
+            <li>Días de juntas intensivas: pega <em>eTile Minuta Rápida</em> y <em>Llamadas/Delegaciones</em> a la derecha del día.</li>
+            <li>Días de foco profundo: pega <em>eTile Deep Work (4×50 min)</em> y <em>Matriz Eisenhower</em>.</li>
+            <li>Días de bienestar: usa el <em>eTile Nutrición, Hidratación y Ejercicio</em> ya incluido junto a tu hoja diaria.</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="mod-tag">Módulo 06 · 7 min · Ecosistema Microsoft 365 &amp; AI</div>
+          <h3>Outlook To-Do, Calendario y Microsoft Copilot</h3>
+          <ul>
+            <li>Todas las prioridades Key 3 y tareas del panel lateral llevan etiquetas nativas <strong>Outlook To-Do (`Cmd+1` / `Ctrl+1`)</strong>.</li>
+            <li>Usa <em>Buscar etiquetas</em> en OneNote para ver en 1 vista todas las tareas abiertas de toda tu semana o trimestre.</li>
+            <li>Usa los 3 prompts ejecutivos de <em>06 · Bóveda de Prompts AI</em> con Microsoft Copilot o el AI Focus Coach ($0/mes).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BENCHMARK COMPARISON -->
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>5. Por Qué Esta Edición Supera a los Planners Tradicionales de OneNote</h2>
+          <p>Ingeniería diseñada en 2027: sin upsells fragmentados, sin archivos inflados de 90 MB ni diseño anticuado.</p>
+        </div>
+      </div>
+      <table class="cmp">
+        <thead>
+          <tr><th>Característica</th><th>Planners Legado de OneNote (ej. Key2Success)</th><th>TheBestPlanner 2027 · OneNote Ultimate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Niveles incluidos</strong></td><td>Personal ($45), Business ($65), Executive ($75), Complete ($150+) por separado</td><td class="win">Personal + Business + Executive + Board Prep + CRM + Cashflow ALL-IN-ONE</td></tr>
+          <tr><td><strong>Temas Visuales</strong></td><td>Solo fondo blanco, tipografía serif estilo 2016</td><td class="win">Diseño Suizo-Editorial 2027 · Light Cobalt + True Midnight OLED incluidos</td></tr>
+          <tr><td><strong>Idiomas</strong></td><td>Solo Inglés</td><td class="win">Español Nativo + Inglés (calendario 2027 exacto)</td></tr>
+          <tr><td><strong>Hipervínculos Internos</strong></td><td>0 enlaces en Planning, Goals, Q1–Q4, Templates y Notes</td><td class="win">20,069+ enlaces en el 100% de las páginas (incluye Estrategia, Metas, Q1–Q4 y 365 días)</td></tr>
+          <tr><td><strong>Teclado + Apple Pencil</strong></td><td>Solo imagen plana (difícil escribir con teclado o buscar con Ctrl+F)</td><td class="win">Híbrido Nativo + Retina: Apple Pencil en el spread + Panel lateral editable con Outlook To-Do y búsqueda total</td></tr>
+          <tr><td><strong>eTiles Modulares</strong></td><td>3 básicos incluidos; packs extra de pago</td><td class="win">15 eTiles Pro arrastrables (incl. Mi Rol, Dopamina y Loop) en Light, OLED y Letra Grande (+30%)</td></tr>
+          <tr><td><strong>Integración Calendario e IA</strong></td><td>Sin links directos a calendarios ni prompts Copilot</td><td class="win">Botones 1-clic Outlook &amp; Google Calendar pre-fechados a cada día de 2027 + Bóveda Copilot/AI</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    let currentTheme = "light";
+    let currentSize = "standard";
+    let currentAsset = "00_Inicio_Command_Hub";
+
+    const DEVICES = {
+      mac: {
+        tip: "Importante en macOS (2026): Microsoft retiró la vieja web exportimport; ahora abres tu plantilla directo desde OneDrive o con el Instalador Cloud en 1 clic, y sincroniza automático en Mac, iPad y iPhone.",
+        steps: [
+          { t: "Agrega el bloc a tu cuenta OneDrive", d: "Desde tu PDF de Bienvenida abre el <strong>Enlace Maestro de Plantilla OneDrive</strong> (clic en <em>Abrir en OneNote</em> → duplica/copia a tu bloc personal) o ejecuta el <strong>Instalador Cloud 1-Clic</strong> incluido." },
+          { t: "Abre en OneNote para Mac", d: "Abre <strong>Microsoft OneNote</strong> → menú <strong>Archivo → Abrir bloc de notas</strong> → elige <strong>TheBestPlanner 2027 · Ultimate</strong> y espera 60 segundos a que sincronice los 521 spreads." },
+          { t: "Optimiza tu experiencia", d: "Usa <strong>Cmd+1</strong> para tareas Outlook To-Do, <strong>Cmd+[</strong> para volver a la página anterior y evita renombrar las secciones para conservar los 20,069 hipervínculos." }
+        ]
+      },
+      win: {
+        tip: "En Windows puedes instalar en 10 segundos con el Paquete oficial de OneNote (.onepkg) y sincronizarlo a tu OneDrive para verlo también en iPad y celular.",
+        steps: [
+          { t: "Abre el paquete .onepkg (o enlace OneDrive)", d: "Haz doble clic en <code>TheBestPlanner_2027_Ultimate.onepkg</code> en tu PC; OneNote Desktop lo descomprime automáticamente con sus 4 Grupos Q1–Q4 y 23 secciones." },
+          { t: "Guárdalo en tu OneDrive", d: "En la ventana de creación elige tu ruta de <strong>OneDrive Personal o M365</strong> para sincronizar en tiempo real con iPad, Mac y celular." },
+          { t: "Sincroniza con Outlook Tasks y Loop", d: "Haz clic en cualquier tarea del panel lateral y presiona <strong>Ctrl+Shift+1</strong> para enviarla directo como tarea programada de Outlook / Microsoft To Do." }
+        ]
+      },
+      ipad: {
+        tip: "La mejor experiencia con Apple Pencil: los spreads Retina 2x lucen nítidos al 200% de zoom, disponibles en Light Cobalt, Midnight OLED y Letra Grande (+30% WCAG AAA).",
+        steps: [
+          { t: "Primero agrega el bloc a tu OneDrive", d: "Abre tu Enlace Maestro o instala una sola vez desde Mac/Windows/Cloud en tu cuenta Microsoft; aparecerá automáticamente en tu iPad." },
+          { t: "Abre y expande Q1–Q4", d: "En OneNote iPad toca <strong>Más blocs de notas</strong> → elige <strong>TheBestPlanner 2027 · Ultimate</strong>. Toca el grupo <strong>Q1 · Ene–Mar 2027</strong> para abrir tus meses y subpáginas diarias." },
+          { t: "Escribe con Apple Pencil + toca enlaces", d: "En la pestaña <strong>Dibujar</strong> escribe libremente sobre el spread o arrastra eTiles; toca el icono <strong>Texto / Mano</strong> para navegar con los 20,069 enlaces." }
+        ]
+      },
+      m365: {
+        tip: "Para cuentas empresariales Microsoft 365 (Work / School), incluimos el Instalador Cloud directo vía Microsoft Graph compatible con Copilot y Microsoft Loop.",
+        steps: [
+          { t: "Ejecuta el Instalador Oficial", d: "Corre <code>python3 build_onenote_ultimate.py --theme light</code> (o <code>--theme oled --size large</code>) con tu sesión de Microsoft Graph." },
+          { t: "Construcción automática con Checkpoint", d: "El instalador crea los 4 Grupos Q1–Q4, las 23 secciones, 365 hojas diarias indentadas y cablea los 20,069 hipervínculos nativos en tu cuenta M365." },
+          { t: "Listo con Microsoft Copilot + Loop", d: "Abre el bloc en OneNote de tu empresa, conecta tus 5 Hubs Loop en <code>04 · Suite Ejecutiva</code> y usa Copilot sobre tus Minutas y Daily Key 3." }
+        ]
+      }
+    };
+
+    const TREE = [
+      { group: "00 · Inicio y Academia", items: [
+        { k: "00_Inicio_Command_Hub", n: "01 · Command Hub 2027", b: "Hub", d: "Centro de mando anual con arquitectura del bloc y ruta diaria de 4 pasos." }
+      ]},
+      { group: "01 · Año 2027 y Visión", items: [
+        { k: "01_Calendario_Anual_2027", n: "01 · Calendario Anual 2027", b: "365d", d: "12 meses reales de 2027 (1 Ene = Viernes) + Fechas Clave + Horizonte 2028." },
+        { k: "02_Tablero_Vision_2027", n: "02 · Tablero de Visión", b: "4 Pilares", d: "Declaración de visión, 4 pilares y 12 bloques mensuales para imágenes e ink." },
+        { k: "03_Plan_3_a_5_Anos", n: "03 · Plan Maestro 3–5 Años", b: "10Y", d: "Horizonte 1, 3 y 5 años conectado a tu Estrella Norte a 10 años." },
+        { k: "04_Lista_de_Vida_Bucket_List", n: "04 · Lista de Vida (Bucket List)", b: "12 Cajas", d: "12 dimensiones de vida + Planning Board punteado + Top 6 experiencias 2027." }
+      ]},
+      { group: "02 · Estrategia y Sistemas", items: [
+        { k: "05_Arquitecto_Anual_2027", n: "01 · Arquitecto Anual 2027", b: "Builder+", d: "Valores, signos vitales, obstáculos, absolutos, rutinas y metas 1–3 años." },
+        { k: "06_Progreso_Anual_Q1_Q4", n: "02 · Progreso Anual Q1–Q4", b: "4Q", d: "Tablero panorámico de avance trimestral para metas, obstáculos y ajustes." },
+        { k: "07_Semana_Ideal_y_Rituales", n: "03 · Semana Ideal y Rituales", b: "L–D", d: "Pre-vuelo mañana/noche, inversión de atención en 4 pilares y bloques L–D." },
+        { k: "08_Desglose_Obstaculos_Boulder", n: "04 · Desglose de Obstáculos", b: "Boulder", d: "Convierte bloqueos críticos en planes con responsables, fechas y recompensa." },
+        { k: "09_Fortalezas_y_Adaptacion", n: "05 · Fortalezas y Adaptación", b: "Energía", d: "Zona de genialidad, dadores/drenadores de energía y protocolo ante crisis." },
+        { k: "10_Reinicio_Sin_Culpa_BrainDump", n: "06 · Reinicio Hoy sin Culpa", b: "Reset", d: "Vaciado mental en 10 minutos + filtro Hacer / Agendar / Delegar / Eliminar." },
+        { k: "14_TDAH_Dopamina_y_DivCon", n: "07 · Modo Sin Culpa / TDAH", b: "Dopamina", d: "Plan B días caóticos, Menú de Dopamina y Dividir & Conquistar en pasos de 2 min." }
+      ]},
+      { group: "03 · Metas (4 Pilares)", items: [
+        { k: "12_OKRs_Anuales_2027", n: "01 · OKRs Anuales 2027", b: "12 KRs", d: "4 Objetivos Anuales × 3 Resultados Clave medibles con seguimiento Q1–Q4." },
+        { k: "11_Metas_4_Pilares_Blueprint", n: "02 · Metas por Pilar (×4)", b: "4 Hojas", d: "Fichas dobles para Personal, Negocio, Salud y Relaciones con pasos clave." }
+      ]},
+      { group: "04 · Suite Ejecutiva (Incluida)", items: [
+        { k: "BIZ_01_Proyecto_Gantt12S", n: "01 · Proyecto Gantt 12S (×3)", b: "PMO", d: "Boceto punteado, Planning Board, Gantt de 12 semanas y asignaciones." },
+        { k: "BIZ_02_Minuta_Junta_AI", n: "04 · Minuta de Junta AI", b: "Copilot", d: "Agenda, decisiones, compromisos con dueño/fecha y bloque puente Copilot." },
+        { k: "BIZ_03_CRM_Pipeline_2027", n: "05 · CRM y Pipeline 2027", b: "Ventas", d: "KPIs comerciales + tabla de 18 oportunidades con etapa, valor y seguimiento." },
+        { k: "BIZ_04_Cashflow_Anual_2027", n: "06 · Cashflow y P&L 2027", b: "CFO", d: "12 meses de ingresos, costos, impuestos, utilidad neta, margen % y reserva." },
+        { k: "BIZ_05_Diario_Decisiones_90D", n: "07 · Diario de Decisiones 90D", b: "90D", d: "Documenta hipótesis y alternativas antes de decidir y audita a 90 días." },
+        { k: "BIZ_06_FODA_y_Delegacion", n: "08 · FODA y Delegación", b: "Escala", d: "Diagnóstico FODA + Radar Solo Yo / Delegar / Automatizar / Eliminar." },
+        { k: "BIZ_07_Board_Prep_Consejo", n: "09 · Board Prep / Consejo", b: "C-Suite", d: "6 KPIs, Top 3 victorias, riesgos, solicitudes estratégicas y decisiones." },
+        { k: "BIZ_08_Plan_Comunicacion_Contenido", n: "10 · Plan Comunicación y Contenido", b: "Marca", d: "Calendario editorial, pilares de contenido, campañas y KPIs de conversión." },
+        { k: "BIZ_09_Libro_Citas_Clientes", n: "11 · Libro de Citas (Appointments)", b: "Servicios", d: "Agenda de consultorías/servicios, tarifas, confirmaciones y seguimiento." },
+        { k: "BIZ_10_Desarrollo_Equipo_Liderazgo", n: "12 · Desarrollo de Equipo y 1-a-1", b: "Equipo", d: "Fortalezas, plan 90D, bitácora 1-a-1 y nivel de delegación." },
+        { k: "BIZ_11_Hub_Loop_Planner_M365", n: "13 · Hub Microsoft Loop + Planner", b: "EXCLUSIVO", d: "5 Hubs Loop Maestros sincronizados con Planner y Microsoft To Do sin saturar tu cuenta." }
+      ]},
+      { group: "Q1–Q4 · Grupos Trimestrales y Meses", items: [
+        { k: "Q1_Plan_12_Semanas", n: "Q1 · Plan Trimestral (Gantt 12S)", b: "×4 Q", d: "Success Stretch, Enfoque→Avance→Rutina, Absolutos y Gantt 12 Semanas." },
+        { k: "Q1_Revision_Trimestral", n: "Q1 · Revisión y Cierre Q1", b: "×4 Q", d: "Reflexión punteada, Top 3 Logros, Cerrar Puertas y puntaje 1–10." },
+        { k: "MES_01_Vista_Enero", n: "01 · Vista Mensual (×12 Meses)", b: "×12", d: "Cuadrícula mensual 2027 exacta + Prioridades + Fechas importantes." },
+        { k: "MES_01_Plan_Enero", n: "01 · Plan Mensual (×12 Meses)", b: "×12", d: "Planning Board, Finanzas Meta/Real, Proyectos, Metas y Línea 5 Semanas." },
+        { k: "MES_Habitos_Mensuales", n: "Hábitos Mensuales (×12)", b: "×12", d: "Hábitos a construir/romper + 5 matrices semanales L–D." },
+        { k: "MES_Presupuesto_Mensual", n: "Presupuesto Mensual (×12)", b: "×12", d: "Ingresos, gastos fijos, variables diarios y saldos de cuentas/tarjetas." },
+        { k: "SEM_Plan_Semanal_Eisenhower", n: "Plan Semanal Eisenhower (×53)", b: "×53", d: "Revisión semanal + Matriz Eisenhower 4 cuadrantes + Lo Más Importante." },
+        { k: "DIA_01_Enero", n: "Hoja Diaria Individual (×365)", b: "×365", d: "1 hoja por cada día de 2027: Key 3, Bloques 30 min, Mini-Cal, Notas, Agua/Energía." }
+      ]},
+      { group: "06 · Notas y Segundo Cerebro", items: [
+        { k: "13_Notas_Cornell", n: "01 · Notas Cornell Pro", b: "Notas", d: "Índice de palabras clave, lienzo punteado y resumen con acciones." }
+      ]}
+    ];
+
+    const TILES = [
+      { f: "Tile_01_Horario_MediaHora", t: "01 · Horario Extendido 05:00–22:00", d: "Intervalos de 30 minutos para jornadas intensivas." },
+      { f: "Tile_02_Nutricion_Agua_Ejercicio", t: "02 · Nutrición, Agua y Ejercicio", d: "Comidas, 8 vasos de hidratación, entrenamiento y sueño." },
+      { f: "Tile_03_Oportunidades_y_Manana", t: "03 · Oportunidades y Mañana", d: "Captura oportunidades del día y prepara tu mañana." },
+      { f: "Tile_04_Matriz_Eisenhower", t: "04 · Matriz Eisenhower Rápida", d: "Desempata prioridades en 60 segundos." },
+      { f: "Tile_05_Minuta_Rapida_Junta", t: "05 · Captura Rápida de Junta", d: "Acuerdos, responsables y fechas sin salir de tu hoja diaria." },
+      { f: "Tile_06_Deep_Work_Pomodoro", t: "06 · Deep Work (4×50 min)", d: "4 bloques de foco profundo + estacionamiento de distracciones." },
+      { f: "Tile_07_Llamadas_y_Delegaciones", t: "07 · Llamadas y Delegaciones", d: "Control rápido de contactos, canal y seguimiento." },
+      { f: "Tile_08_Gastos_Rapidos_Dia", t: "08 · Gastos Rápidos del Día", d: "Captura inmediata de gastos variables y método de pago." },
+      { f: "Tile_09_Cierre_Nocturno_Gratitud", t: "09 · Cierre Nocturno y Gratitud", d: "3 victorias, 1 lección, gratitud y prioridad #1 de mañana." },
+      { f: "Tile_10_Prompt_Copilot_AI", t: "10 · Puente Copilot / AI Coach", d: "3 prompts listos para convertir notas en plan y tareas." },
+      { f: "Tile_11_Notas_Rayadas", t: "11 · Notas Ejecutivas Rayadas", d: "Bloque rayado limpio para expandir cualquier hoja." },
+      { f: "Tile_12_Cuadricula_Punteada", t: "12 · Cuadrícula Punteada", d: "Lienzo de precisión para bocetos y mapas mentales." },
+      { f: "Tile_13_Mi_Rol_Habitos_Retos", t: "13 · Mi Rol (My Role Check-In)", d: "Identidad diaria, hábitos ancla, reto principal y crecimiento." },
+      { f: "Tile_14_Menu_Dopamina_Reset", t: "14 · Menú Dopamina y Arranque 2 min", d: "Recarga rápida 5 min + micro-paso de 2 min anti-bloqueo." },
+      { f: "Tile_15_Loop_Task_List_Bridge", t: "15 · Puente Loop → Planner / To Do", d: "Lista lista para sincronizar tareas con Microsoft Loop y Planner." }
+    ];
+
+    function renderTree() {
+      const el = document.getElementById("notebookTree");
+      el.innerHTML = TREE.map(g => `
+        <div class="tree-group">${g.group}</div>
+        ${g.items.map(it => `
+          <button class="tree-item ${it.k === currentAsset ? 'active' : ''}" onclick="selectAsset('${it.k}', '${it.n.replace(/'/g,"\\'")}', '${it.d.replace(/'/g,"\\'")}')">
+            <span>${it.n}</span><span class="tree-badge">${it.b}</span>
+          </button>`).join("")}
+      `).join("");
+    }
+
+    function selectAsset(k, n, d) {
+      currentAsset = k;
+      document.getElementById("stageTitle").textContent = n;
+      document.getElementById("stageDesc").textContent = d;
+      updateImages();
+      renderTree();
+    }
+
+    function folderSuffix() { return currentSize === "large" ? "_large" : ""; }
+
+    function renderTiles() {
+      const el = document.getElementById("tilesGrid");
+      const suf = folderSuffix();
+      el.innerHTML = TILES.map(t => `
+        <div class="tile-card">
+          <img src="assets/onenote/tiles_${currentTheme}${suf}/${t.f}.png" alt="${t.t}" />
+          <h4>${t.t}</h4>
+          <p>${t.d}</p>
+        </div>
+      `).join("");
+    }
+
+    function showDevice(id, btn) {
+      document.querySelectorAll("#deviceTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const d = DEVICES[id];
+      document.getElementById("deviceContent").innerHTML = `
+        <div class="steps-grid">
+          ${d.steps.map((s, i) => `
+            <div class="step-box">
+              <div class="step-num">${i+1}</div>
+              <h3>${s.t}</h3>
+              <p>${s.d}</p>
+            </div>`).join("")}
+        </div>
+        <div class="callout"><strong>Consejo Pro:</strong> ${d.tip}</div>
+      `;
+    }
+
+    function updateImages() {
+      const suf = folderSuffix();
+      const label = (currentTheme === "light" ? "Light Cobalt" : "True Midnight OLED") + (currentSize === "large" ? " · Letra Grande +30%" : "");
+      document.getElementById("heroImg").src = `assets/onenote/assets_${currentTheme}${suf}/DIA_01_Enero.png`;
+      document.getElementById("heroCaption").textContent = `Vista real: Hoja Diaria · Enero 2027 (${label})`;
+      document.getElementById("stageImg").src = `assets/onenote/assets_${currentTheme}${suf}/${currentAsset}.png`;
+      document.getElementById("stageThemeBtn").textContent = currentTheme === "light" ? "Cambiar a Midnight OLED" : "Cambiar a Light Cobalt";
+      document.getElementById("btnLight").classList.toggle("active", currentTheme === "light");
+      document.getElementById("btnOled").classList.toggle("active", currentTheme === "oled");
+      document.getElementById("btnStd").classList.toggle("active", currentSize === "standard");
+      document.getElementById("btnLarge").classList.toggle("active", currentSize === "large");
+      renderTiles();
+    }
+
+    function setTheme(t) { currentTheme = t; updateImages(); }
+    function setSize(s) { currentSize = s; updateImages(); }
+    function toggleTheme() { setTheme(currentTheme === "light" ? "oled" : "light"); }
+
+    renderTree();
+    showDevice("mac", document.querySelector("#deviceTabs .tab-btn"));
+    updateImages();
+  </script>
+</body>
+</html>
