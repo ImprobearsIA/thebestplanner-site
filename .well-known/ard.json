@@ -31,7 +31,7 @@
       "displayName": "TheBestPlanner 2027 — Complete Technical Specification",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://thebestplanner.app/llms-full.txt",
-      "description": "Complete multi-platform reference covering all 5 formats (iPad, Left-Handed, reMarkable Paper Pro, Phone, Printable), 84 GoodNotes stickers, 16 luxury covers, 5 Notion widgets, pricing tiers ($14–$99 USD one-time), and setup guide.",
+      "description": "Complete multi-platform V2 reference covering all 5 ecosystems (iPad/Noteful 50 PDFs + 390 Stickers, 7 E-Ink Devices incl. Paper Pro Move & Supernote, Notion 1-Click EN+ES <250 blocks, 22-Tab Excel/Sheets + 4 OneNote Editions, Fillable Phone + Duplex Large Print), pricing tiers ($17–$99 USD one-time), and setup guide.",
       "representativeQueries": [
         "TheBestPlanner 2027 pricing tiers compatibility and installation steps for iPad and Notion",
         "compare TheBestPlanner Individual Pack of 3 Suite 2027 2028 and Team License pricing"

@@ -122,7 +122,7 @@
   <header>
     <div class="logo">THEBESTPLANNER <span>STUDIO 2027</span> · Configurador Visual de tu Agenda</div>
     <div class="hdr-badges">
-      <span class="hdr-pill">Pago único desde $14 USD · Suite Completa $29 USD</span>
+      <span class="hdr-pill">Pago único desde $17 USD · Suite Completa $39 USD</span>
       <a class="hdr-pill cta" href="index.html#precios" style="text-decoration:none;">Ver Planes y Comprar →</a>
     </div>
   </header>
@@ -231,8 +231,8 @@
 
       <div class="cta-panel">
         <div class="cta-price">
-          <strong id="priceTag">$29 USD</strong>
-          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 · Pago único · Sin mensualidades</small>
+          <strong id="priceTag">$39 USD</strong>
+          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis · Pago único · Sin mensualidades</small>
         </div>
         <div class="cta-btns">
           <button class="btn-sec" onclick="downloadFreeSample()">Descargar Muestra Gratis (PDF)</button>
@@ -395,10 +395,10 @@
       const start = document.getElementById("selStart").value;
 
       // Sync pricing with index.html & live Stripe Checkout
-      document.getElementById("priceTag").textContent = dev === "suite" ? "$29 USD" : "$14 USD";
+      document.getElementById("priceTag").textContent = dev === "suite" ? "$39 USD" : "$17 USD";
       document.getElementById("priceSub").textContent = dev === "suite"
-        ? "Suite Todo Incluido 2027 + Año 2028 Gratis + Atemporal · Pago único (~$580 MXN)"
-        : "Edición Individual 2027 para tu dispositivo · Pago único (~$280 MXN) · Sin suscripciones";
+        ? "Suite Todo Incluido 2027 + Año 2028 Completo Gratis + Atemporal · Pago único (~$780 MXN)"
+        : "Edición Individual 2027 V2 para tu dispositivo · Pago único (~$340 MXN) · Sin suscripciones";
       document.getElementById("liveSummary").textContent =
         `${dark ? 'Modo Oscuro OLED' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Letra Estándar'} · ${start === 'monday' ? 'Inicia Lunes' : 'Inicia Domingo'}`;
 

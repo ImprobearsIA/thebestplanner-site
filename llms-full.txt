@@ -1,7 +1,7 @@
 # TheBestPlanner 2027 — Extended Technical & Product Reference (llms-full.txt)
 
 ## 1. Executive Summary
-**TheBestPlanner 2027** (`https://thebestplanner.app`) is an all-in-one executive digital planning and productivity system built by **ImproBears AI** (`https://improbears.com`, part of the *Suite The Best* ecosystem alongside **The Best Brand** `https://thebestbrand.app`). Unlike bloated 25–60 MB PDF planners or recurring subscription productivity apps, TheBestPlanner 2027 delivers a vector-engineered **486-page hyperlinked planner (~4.77 MB)** with **17,124 live internal & calendar hyperlinks**, **7 visual design styles**, **Light & true OLED Dark Mode**, **6 native languages**, **Notion OS Ultimate**, **Microsoft 365 templates**, and an integrated **AI Focus Coach** — all under a **one-time payment ($14–$29 USD personal, $99 USD for 10-person teams)**.
+**TheBestPlanner 2027 (V2)** (`https://thebestplanner.app`) is an all-in-one plain-language digital planning and productivity ecosystem built by **ImproBears AI** (`https://improbears.com`, part of the *Suite The Best* ecosystem alongside **The Best Brand** `https://thebestbrand.app`). Unlike bloated 25–60 MB PDF planners or recurring subscription productivity apps, TheBestPlanner 2027 V2 delivers **118+ cross-platform deliverables** — including **50 vector iPad/Noteful PDFs** (Portrait, Landscape, Left-Handed, Large Print +30%, iPad Mini + **390+ anti-aliased stickers** & 32 covers), **7 dedicated E-Ink device editions** (reMarkable Paper Pro Color, Paper Pro Move 7.3", reMarkable 2, Supernote Manta & Nomad, Kindle Scribe / Boox / Viwoods), **1-Click Notion Life & Work OS V2 (EN + ES, <250 blocks)**, **22-tab Excel & Google Sheets OS (6,119 universal formulas, 15 currencies, 0 macros)**, **Microsoft OneNote Ultimate (4 editions)**, Fillable Phone 9:16 + Duplex Printable (Standard & Large Print), and an integrated **AI Focus Coach** — all under a **one-time payment ($17–$39 USD personal, $99 USD for 10-person teams)**.
 
 ---
 
@@ -35,9 +35,9 @@
 ## 3. Complete Pricing Matrix (One-Time Payment via Stripe — Card, Apple Pay, Google Pay)
 | Plan | Price (USD) | Regular Value | What Is Included |
 |---|---:|---:|---|
-| **Edición Individual 2027** | **$14 USD** | $24 USD | Choose 1 complete platform (iPad 7 Styles, Notion OS Ultimate 1-Click, Excel/Sheets PMO, reMarkable+Left-Handed, or Phone+Printable) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
-| **Pack de 3 a tu Medida** | **$24 USD** | $42 USD | Combine any 3 platforms + 84 GoodNotes Stickers (`.collection`) + 16 Luxury Covers + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
-| **Todo Incluido 2027 + Regalo 2028 Gratis** *(Best Value)* | **$29 USD** | $79 USD | **ALL 5 platforms** + **Full Year 2028 Planner + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 84 Stickers per language + 16 Covers + 5 Notion Widgets + Triple Calendar `.ics` + AI Focus Coach (`$0/mo`). |
+| **Edición Individual 2027 V2** | **$17 USD** | $34 USD | Choose 1 complete V2 platform (iPad/Noteful 50 PDFs + 390 Stickers, Notion OS 1-Click EN+ES, Excel/Sheets 22 tabs + OneNote, E-Ink 7 devices incl. Paper Pro Move, or Phone+Printable Standard/Large Print) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
+| **Pack de 3 a tu Medida V2** | **$29 USD** | $51 USD | Combine any 3 platforms + 390+ GoodNotes/Noteful Stickers (`.collection` + PNG) + 32 Covers (Portrait & Landscape) + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
+| **Todo Incluido 2027 + Regalo 2028 Gratis V2** *(Best Value)* | **$39 USD** | $149 USD | **ALL 5 platforms (118+ V2 files)** + **Full Year 2028 Planner (497p EN & ES) + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 Notion Widgets + 5 regional `.ics` packs + AI Focus Coach (`$0/mo`). |
 | **Licencia Equipos (10 Líderes)** | **$99 USD** | — | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
 
 ---
