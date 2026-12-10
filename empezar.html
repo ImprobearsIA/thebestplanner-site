@@ -1786,12 +1786,12 @@
         const hasDup = Boolean(dupUrls[`${nLang}_light`] || dupUrls.en_light);
         const teamKey = isEsN ? "notion_team_es" : "notion_team_en";
         panel.innerHTML = `
-          <p class="kicker">NOTION OS 2027 V3 FLAGSHIP · 5 THEMES EN+ES · BENTO 3-COL + 7 HUBS · &lt;550 BLOCKS · FREE PLAN READY</p>
+          <p class="kicker">NOTION OS 2027 V3.5 · 5 THEMES EN+ES · BENTO + 8 HUBS · 30+ VIEWS · 2027 REVIEWS · &lt;800 BLOCKS · FREE PLAN READY</p>
           <h2>${t.tabs.notion}</h2>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${isEsN ? 'Duplicar en 1 Clic (5 Temas V3 Flagship · Bento + 7 Centros)' : '1-Click Duplicate Masters (5 V3 Flagship Themes · Bento + 7 Hubs)'}</h3>
-              <p>${isEsN ? 'Elige tu tema visual favorito y duplícalo en 1 clic a tu Notion Gratis ($0/mes, <550 bloques, Ancho Completo).' : 'Choose your favorite visual theme and duplicate in 1 click into your free Notion account ($0/mo, <550 blocks, Full Width).'}</p>
+              <h3>${isEsN ? 'Duplicar en 1 Clic (5 Temas V3.5 · Bento + 8 Centros + Revisiones 2027)' : '1-Click Duplicate Masters (5 V3.5 Themes · Bento + 8 Hubs + 2027 Reviews)'}</h3>
+              <p>${isEsN ? 'Elige tu tema visual favorito y duplícalo en 1 clic a tu Notion Gratis ($0/mes, ~750 bloques). Incluye vistas Hoy, Tableros, Calendarios, plantillas listas y 69 revisiones 2027 ya agendadas.' : 'Choose your favorite visual theme and duplicate in 1 click into your free Notion account ($0/mo, ~750 blocks). Includes Today, Board and Calendar views, ready-made templates and 69 pre-scheduled 2027 reviews.'}</p>
               <div class="btn-row">
                 ${hasDup && dupUrls[`${nLang}_light`] ? `<a class="btn btn-orange btn-sm" href="${dupUrls[`${nLang}_light`]}" target="_blank" rel="noopener">1-Clic: ${isEsN ? 'Ejecutivo Claro' : 'Executive Light'} →</a>` : ''}
                 ${hasDup && dupUrls[`${nLang}_oled`] ? `<a class="btn btn-navy btn-sm" href="${dupUrls[`${nLang}_oled`]}" target="_blank" rel="noopener">1-Clic: Midnight OLED →</a>` : ''}
