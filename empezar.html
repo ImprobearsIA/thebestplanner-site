@@ -1298,18 +1298,18 @@
           const nLang = isEs ? "es" : "en";
           const hasDup = Boolean(dupUrls[`${nLang}_light`] || dupUrls.es_light || dupUrls.en_light);
           const nThemes = isEs
-            ? [{id:"light", n:"Ejecutivo Claro"}, {id:"oled", n:"Modo Oscuro OLED"}, {id:"sage", n:"Salvia Calma TDAH"}]
-            : [{id:"light", n:"Executive Light"}, {id:"oled", n:"True Midnight OLED"}, {id:"sage", n:"Calm Sage ADHD"}];
-          const curNTheme = activeStyle === "midnight" ? "oled" : (["sage","paper","beige"].includes(activeStyle) ? "sage" : "light");
+            ? [{id:"light", n:"Ejecutivo Claro"}, {id:"oled", n:"Modo Oscuro OLED"}, {id:"sage", n:"Salvia Calma TDAH"}, {id:"blush", n:"Rosa Pastel"}, {id:"beige", n:"Aesthetic Beige"}]
+            : [{id:"light", n:"Executive Light"}, {id:"oled", n:"True Midnight OLED"}, {id:"sage", n:"Calm Sage ADHD"}, {id:"blush", n:"Soft Blush"}, {id:"beige", n:"Warm Sand & Latte"}];
+          const curNTheme = activeStyle === "midnight" ? "oled" : (activeStyle === "blush" ? "blush" : (activeStyle === "beige" ? "beige" : (["sage","paper"].includes(activeStyle) ? "sage" : "light")));
           const curNUrl = dupUrls[`${nLang}_${curNTheme}`] || dupUrls[`${nLang}_light`] || dupUrls.en_light || "";
-          const v2ZipKey = `v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_${curNTheme}_zip`;
+          const v2ZipKey = `v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_${["light","oled","sage"].includes(curNTheme)?curNTheme:"light"}_zip`;
           const zipKey = hasFile(v2ZipKey) ? v2ZipKey : (isEs ? "notion_es_cobalt" : `notion_${lang}_ultimate`);
           styleControls = `<div class="style-pills" style="margin:0 0 12px;">${nThemes.map(nt => {
-            const mappedStyle = nt.id === "oled" ? "midnight" : (nt.id === "sage" ? "paper" : (isEs ? "cobalt" : "light"));
+            const mappedStyle = nt.id === "oled" ? "midnight" : (nt.id === "sage" ? "paper" : (nt.id === "blush" ? "blush" : (nt.id === "beige" ? "beige" : (isEs ? "cobalt" : "light"))));
             return `<button type="button" class="spill ${curNTheme===nt.id?'active':''}" data-wsid="${mappedStyle}">${nt.n}</button>`;
           }).join("")}</div>`;
           primaryBtn = (hasDup && curNUrl)
-            ? `<a class="btn btn-orange wiz-cta" href="${curNUrl}" target="_blank" rel="noopener">${isEs ? 'Duplicar 1-Clic en Notion V2' : '1-Click Duplicate in Notion V2'} (${nThemes.find(x=>x.id===curNTheme).n} · ${nLang.toUpperCase()}) →</a>`
+            ? `<a class="btn btn-orange wiz-cta" href="${curNUrl}" target="_blank" rel="noopener">${isEs ? 'Duplicar 1-Clic en Notion V3' : '1-Click Duplicate in Notion V3'} (${nThemes.find(x=>x.id===curNTheme).n} · ${nLang.toUpperCase()}) →</a>`
             : `<a class="btn btn-orange wiz-cta" href="${dlUrl(zipKey)}">${c.nBtn} (${lang.toUpperCase()})</a>`;
           secondaryBtns = `
             <a class="btn btn-navy btn-sm" href="${dlUrl(zipKey)}">↓ ${isEs ? 'Respaldo .ZIP V2' : 'V2 .ZIP Backup'}</a>
@@ -1786,16 +1786,18 @@
         const hasDup = Boolean(dupUrls[`${nLang}_light`] || dupUrls.en_light);
         const teamKey = isEsN ? "notion_team_es" : "notion_team_en";
         panel.innerHTML = `
-          <p class="kicker">NOTION OS 2027 V2 · 1-CLICK DUPLICATE EN+ES · &lt;250 BLOCKS · FREE PLAN READY</p>
+          <p class="kicker">NOTION OS 2027 V3 FLAGSHIP · 5 THEMES EN+ES · BENTO 3-COL + 7 HUBS · &lt;550 BLOCKS · FREE PLAN READY</p>
           <h2>${t.tabs.notion}</h2>
           <div class="grid2">
             <div class="dl-box">
-              <h3>${isEsN ? 'Duplicar en 1 Clic (3 Temas V2 · Lenguaje Claro)' : '1-Click Duplicate Masters (3 V2 Themes · Plain Language)'}</h3>
-              <p>${isEsN ? 'Elige tu tema visual favorito y duplícalo en 1 clic a tu Notion Gratis ($0/mes, <250 bloques). Todos en Ancho Completo.' : 'Choose your favorite visual theme and duplicate in 1 click into your free Notion account ($0/mo, <250 blocks, Full Width).'}</p>
+              <h3>${isEsN ? 'Duplicar en 1 Clic (5 Temas V3 Flagship · Bento + 7 Centros)' : '1-Click Duplicate Masters (5 V3 Flagship Themes · Bento + 7 Hubs)'}</h3>
+              <p>${isEsN ? 'Elige tu tema visual favorito y duplícalo en 1 clic a tu Notion Gratis ($0/mes, <550 bloques, Ancho Completo).' : 'Choose your favorite visual theme and duplicate in 1 click into your free Notion account ($0/mo, <550 blocks, Full Width).'}</p>
               <div class="btn-row">
                 ${hasDup && dupUrls[`${nLang}_light`] ? `<a class="btn btn-orange btn-sm" href="${dupUrls[`${nLang}_light`]}" target="_blank" rel="noopener">1-Clic: ${isEsN ? 'Ejecutivo Claro' : 'Executive Light'} →</a>` : ''}
                 ${hasDup && dupUrls[`${nLang}_oled`] ? `<a class="btn btn-navy btn-sm" href="${dupUrls[`${nLang}_oled`]}" target="_blank" rel="noopener">1-Clic: Midnight OLED →</a>` : ''}
                 ${hasDup && dupUrls[`${nLang}_sage`] ? `<a class="btn btn-green btn-sm" href="${dupUrls[`${nLang}_sage`]}" target="_blank" rel="noopener">1-Clic: ${isEsN ? 'Salvia Calma TDAH' : 'Calm Sage ADHD'} →</a>` : ''}
+                ${hasDup && dupUrls[`${nLang}_blush`] ? `<a class="btn btn-cobalt btn-sm" href="${dupUrls[`${nLang}_blush`]}" target="_blank" rel="noopener">1-Clic: ${isEsN ? 'Rosa Pastel' : 'Soft Blush'} →</a>` : ''}
+                ${hasDup && dupUrls[`${nLang}_beige`] ? `<a class="btn btn-outline btn-sm" href="${dupUrls[`${nLang}_beige`]}" target="_blank" rel="noopener">1-Clic: ${isEsN ? 'Aesthetic Beige' : 'Warm Sand & Latte'} →</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
