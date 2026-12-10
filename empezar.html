@@ -593,6 +593,7 @@
     const _hashPlat = (location.hash || "").replace(/^#panel-/, "").toLowerCase();
     let activePlat = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat) ? _hashPlat : "ipad";
     let activeStyle = "cobalt";
+    let activeOnTheme = "light";
     let handMode = "right"; // right | left
     let showFullLib = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat);
 
@@ -1282,14 +1283,37 @@
         } else if (wizApp === "onenote") {
           const onUrls = sessionState.onenote_master_urls || {};
           const hasOn = Boolean(onUrls.light_std);
-          badgeTxt = hasOn ? (isEs ? "4 EDICIONES MAESTRAS EN 1 CLIC · 521 PÁGS C/U" : "4 MASTER EDITIONS IN 1 CLICK · 521P EACH") : w.noZipBadge;
-          primaryBtn = hasOn
-            ? `<a class="btn btn-orange wiz-cta" href="${onUrls.light_std}" target="_blank" rel="noopener">${isEs ? '1-Clic: OneNote Light Estándar →' : '1-Click: OneNote Light Standard →'}</a>`
+          const onThemes = isEs
+            ? [
+                {id:"light", n:"Ejecutivo Claro"},
+                {id:"oled", n:"Midnight OLED"},
+                {id:"blush", n:"Rosa Pastel"},
+                {id:"beige", n:"Aesthetic Beige"},
+                {id:"sage", n:"Salvia Calma"},
+                {id:"rainbow", n:"Clásico Multicolor"},
+                {id:"moleskine", n:"Moleskine Clásico"}
+              ]
+            : [
+                {id:"light", n:"Executive Light"},
+                {id:"oled", n:"Midnight OLED"},
+                {id:"blush", n:"Soft Blush"},
+                {id:"beige", n:"Aesthetic Beige"},
+                {id:"sage", n:"Calm Sage"},
+                {id:"rainbow", n:"Classic Multicolor"},
+                {id:"moleskine", n:"Classic Moleskine"}
+              ];
+          const curOn = onThemes.find(x => x.id === activeOnTheme) || onThemes[0];
+          const stdUrl = onUrls[`${curOn.id}_std`] || onUrls.light_std || "";
+          const lgUrl = onUrls[`${curOn.id}_large`] || onUrls.light_large || "";
+          badgeTxt = hasOn ? (isEs ? "14 EDICIONES MAESTRAS EN 1 CLIC · 7 TEMAS · 521 PÁGS C/U" : "14 MASTER EDITIONS IN 1 CLICK · 7 THEMES · 521P EACH") : w.noZipBadge;
+          styleControls = hasOn ? `<div class="style-pills" style="margin:0 0 12px;">${onThemes.map(ot =>
+            `<button type="button" class="spill ${curOn.id===ot.id?'active':''}" data-onid="${ot.id}">${ot.n}</button>`
+          ).join("")}</div>` : "";
+          primaryBtn = (hasOn && stdUrl)
+            ? `<a class="btn btn-orange wiz-cta" href="${stdUrl}" target="_blank" rel="noopener">${isEs ? `1-Clic: OneNote ${curOn.n} (Normal) →` : `1-Click: OneNote ${curOn.n} (Standard) →`}</a>`
             : `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
           secondaryBtns = `
-            ${onUrls.oled_std ? `<a class="btn btn-navy btn-sm" href="${onUrls.oled_std}" target="_blank" rel="noopener">1-Clic: Midnight OLED →</a>` : ''}
-            ${onUrls.light_large ? `<a class="btn btn-green btn-sm" href="${onUrls.light_large}" target="_blank" rel="noopener">${isEs ? '1-Clic: Light Letra Grande +30% →' : '1-Click: Light Large Print +30% →'}</a>` : ''}
-            ${onUrls.oled_large ? `<a class="btn btn-cobalt btn-sm" href="${onUrls.oled_large}" target="_blank" rel="noopener">${isEs ? '1-Clic: OLED Letra Grande +30% →' : '1-Click: OLED Large Print +30% →'}</a>` : ''}
+            ${(hasOn && lgUrl) ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">${isEs ? `1-Clic: ${curOn.n} · Letra Grande (+30%) →` : `1-Click: ${curOn.n} · Large Print (+30%) →`}</a>` : ''}
             <a class="btn btn-outline btn-sm" href="academia-onenote.html" target="_blank">${isEs ? 'Academia OneNote 2026 →' : 'OneNote 2026 Academy →'}</a>
             <a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
           steps = getWizSteps("onenote");
@@ -1460,6 +1484,10 @@
       });
       el.querySelectorAll("[data-wsid]").forEach(b => b.onclick = () => {
         activeStyle = b.dataset.wsid;
+        renderPortal();
+      });
+      el.querySelectorAll("[data-onid]").forEach(b => b.onclick = () => {
+        activeOnTheme = b.dataset.onid;
         renderPortal();
       });
       el.querySelectorAll("[data-whand]").forEach(b => b.onclick = () => {
@@ -1864,13 +1892,28 @@
               </div>
             </div>
             <div class="dl-box">
-              <h3>Microsoft OneNote Ultimate 2027 V2 (4 Editions · 521p)</h3>
-              <p>${isEsM ? 'Abre cualquiera de tus 4 Blocs Maestros en 1 clic (Light, Midnight OLED, Light Letra Grande +30% y OLED Letra Grande +30%) y copia las secciones a tu OneNote personal.' : 'Open any of your 4 Master Notebooks in 1 click (Light, Midnight OLED, Light Large Print +30% & OLED Large Print +30%) and copy sections into your own OneNote.'}</p>
+              <h3>Microsoft OneNote Ultimate 2027 V2 (14 Editions · 7 Themes · 521p)</h3>
+              <p>${isEsM ? 'Abre cualquiera de tus 14 Blocs Maestros en 1 clic (7 temas de diseño × Normal y Letra Grande +30%, solo lectura) y copia las secciones a tu OneNote personal.' : 'Open any of your 14 Master Notebooks in 1 click (7 designer themes × Standard & +30% Large Print, read-only) and copy sections into your own OneNote.'}</p>
               <div class="btn-row">
-                ${(sessionState.onenote_master_urls && sessionState.onenote_master_urls.light_std) ? `<a class="btn btn-orange btn-sm" href="${sessionState.onenote_master_urls.light_std}" target="_blank" rel="noopener">1-Clic: Light Estándar →</a>` : ''}
-                ${(sessionState.onenote_master_urls && sessionState.onenote_master_urls.oled_std) ? `<a class="btn btn-navy btn-sm" href="${sessionState.onenote_master_urls.oled_std}" target="_blank" rel="noopener">1-Clic: Midnight OLED →</a>` : ''}
-                ${(sessionState.onenote_master_urls && sessionState.onenote_master_urls.light_large) ? `<a class="btn btn-green btn-sm" href="${sessionState.onenote_master_urls.light_large}" target="_blank" rel="noopener">1-Clic: Light +30% →</a>` : ''}
-                ${(sessionState.onenote_master_urls && sessionState.onenote_master_urls.oled_large) ? `<a class="btn btn-cobalt btn-sm" href="${sessionState.onenote_master_urls.oled_large}" target="_blank" rel="noopener">1-Clic: OLED +30% →</a>` : ''}
+                ${(() => {
+                  const u = sessionState.onenote_master_urls || {};
+                  const list = [
+                    {k:"light", es:"Claro", en:"Light", cls:"btn-orange"},
+                    {k:"oled", es:"OLED", en:"OLED", cls:"btn-navy"},
+                    {k:"blush", es:"Rosa Pastel", en:"Soft Blush", cls:"btn-cobalt"},
+                    {k:"beige", es:"Aesthetic Beige", en:"Beige", cls:"btn-cobalt"},
+                    {k:"sage", es:"Salvia Calma", en:"Calm Sage", cls:"btn-green"},
+                    {k:"rainbow", es:"Multicolor", en:"Multicolor", cls:"btn-cobalt"},
+                    {k:"moleskine", es:"Moleskine", en:"Moleskine", cls:"btn-navy"}
+                  ];
+                  return list.map(item => {
+                    const nm = isEsM ? item.es : item.en;
+                    const s = u[item.k + "_std"];
+                    const l = u[item.k + "_large"];
+                    return (s ? `<a class="btn ${item.cls} btn-sm" href="${s}" target="_blank" rel="noopener">${nm} →</a>` : '') +
+                           (l ? `<a class="btn btn-outline btn-sm" href="${l}" target="_blank" rel="noopener">${nm} +30% →</a>` : '');
+                  }).join('');
+                })()}
                 <a class="btn btn-outline btn-sm" href="academia-onenote.html" target="_blank">${isEsM ? 'Academia OneNote 2026 →' : 'OneNote Academy →'}</a>
                 <a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect}</a>
                 <a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn}</a>
