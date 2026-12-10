@@ -13,6 +13,7 @@ Allow: /.well-known/security.txt
 Allow: /sitemap.xml
 Disallow: /etsy-callback.html
 Disallow: /creador-notion.html
+Disallow: /admin-tbp.html
 
 # Google Search & AI Overviews / Gemini
 User-agent: Googlebot

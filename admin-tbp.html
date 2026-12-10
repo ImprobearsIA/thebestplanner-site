@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Control 2027/2028 · Panel Privado TheBestPlanner</title>
+  <link rel="icon" type="image/png" href="assets/icons/TheBestPlanner_2027_Icon_cobalt.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070C17;
+      --surface: #0F172A;
+      --surface2: #16213A;
+      --line: rgba(148,163,184,0.18);
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --orange: #FF7A00;
+      --orange-dark: #D95E00;
+      --green: #10B981;
+      --red: #EF4444;
+      --blue: #38BDF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 85% 0%, rgba(255,122,0,0.12), transparent 40%), var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .display { font-family: 'Montserrat', sans-serif; letter-spacing: -0.02em; }
+    .hidden { display: none !important; }
+
+    /* Login Gate */
+    .gate-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .gate-card {
+      width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: 32px; box-shadow: 0 28px 60px rgba(0,0,0,0.45);
+    }
+    .brand-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,122,0,0.14); color: #FFA24C; border: 1px solid rgba(255,122,0,0.35);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .gate-card h1 { font-size: 24px; margin-top: 14px; }
+    .gate-card p { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+
+    /* Shell */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7,12,23,0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-title { font-weight: 900; font-size: 17px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Buttons & Inputs */
+    label { display: block; font-size: 12px; font-weight: 700; color: #CBD5E1; margin-bottom: 6px; letter-spacing: 0.02em; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+      width: 100%; background: #0B1222; color: #FFFFFF; border: 1px solid var(--line);
+      border-radius: 10px; padding: 11px 13px; font-size: 14px; font-family: inherit; outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus { border-color: var(--orange); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.15s; text-decoration: none; font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, #FF7A00, #E05E00); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #E2E8F0; border-color: var(--line); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .btn-green { background: rgba(16,185,129,0.16); color: #34D399; border-color: rgba(52,211,153,0.4); }
+    .btn-red { background: rgba(239,68,68,0.15); color: #FCA5A5; border-color: rgba(239,68,68,0.38); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 32px; font-weight: 900; margin-top: 6px; line-height: 1.05; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Cards */
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .panel-head h2 { font-size: 18px; font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .check-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+    .chk-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #E2E8F0; cursor: pointer; margin: 0; font-weight: 600; }
+    .chk-lbl input { width: 16px; height: 16px; accent-color: var(--orange); }
+
+    .result-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.4);
+    }
+    .result-url {
+      margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #070C17;
+      font-size: 12px; word-break: break-all; color: #7DD3FC; border: 1px solid var(--line);
+    }
+
+    /* Filters & Table */
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .filter-bar input { max-width: 300px; }
+    .pill-filter {
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.05); color: #CBD5E1; border: 1px solid var(--line);
+    }
+    .pill-filter.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    td { padding: 12px; border-bottom: 1px solid rgba(148,163,184,0.1); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    }
+    .b-etsy { background: rgba(255,122,0,0.18); color: #FFA24C; border: 1px solid rgba(255,122,0,0.4); }
+    .b-stripe { background: rgba(56,189,248,0.16); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.38); }
+    .b-green { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(52,211,153,0.4); }
+    .b-red { background: rgba(239,68,68,0.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+    .b-muted { background: rgba(148,163,184,0.14); color: #94A3B8; border: 1px solid rgba(148,163,184,0.28); }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .err-msg { color: #FCA5A5; font-size: 13px; margin-top: 10px; font-weight: 600; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #0F172A; border: 1px solid var(--orange); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOCK SCREEN -->
+  <div id="gateWrap" class="gate-wrap">
+    <div class="gate-card">
+      <span class="brand-tag">Uso interno · ImproBears</span>
+      <h1 class="display">Control Compradores &amp; Bono 2028</h1>
+      <p>Ingresa tu clave administrativa (<code class="mono">TBP_QA_SECRET</code>). Se guarda solo en esta sesión del navegador y nunca en el código público.</p>
+      <form id="loginForm" style="margin-top:20px;">
+        <label for="secretInput">Clave administrativa</label>
+        <input id="secretInput" type="password" placeholder="Pega tu clave secreta..." autocomplete="current-password" required />
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;">Desbloquear Panel →</button>
+        <div id="loginErr" class="err-msg hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. MAIN DASHBOARD -->
+  <div id="appWrap" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-tag">TBP 2027 · Control 2028</span>
+        <span class="topbar-title display">Centro de Compradores (Stripe + Etsy + Zoho CRM)</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="zohoStatusBadge" class="badge b-muted">Zoho CRM: verificando...</span>
+        <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">↻ Actualizar</button>
+        <button id="csvBtn" class="btn btn-green btn-sm" type="button">↓ CSV VIP 2028</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Compradores Activos</div>
+          <div class="kpi-val display" id="kActive">—</div>
+          <div class="kpi-sub" id="kChannels">Stripe: — · Etsy: —</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Con Bono 2028 Gratis</div>
+          <div class="kpi-val display" style="color:var(--orange);" id="k2028">—</div>
+          <div class="kpi-sub">Suite $39 y Equipos $99 activos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Ya Descargaron 2028</div>
+          <div class="kpi-val display" style="color:var(--green);" id="kDl2028">—</div>
+          <div class="kpi-sub">Controlado por tope de descargas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Espejo Zoho CRM</div>
+          <div class="kpi-val display" style="color:var(--blue);" id="kZoho">—</div>
+          <div class="kpi-sub" id="kRevoked">Revocados: —</div>
+        </div>
+      </section>
+
+      <!-- GRANT ETSY FORM -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Registrar Compra de Etsy (1 Clic)</h2>
+            <p style="font-size:13px;color:var(--muted);margin-top:2px;">Guarda el pedido en Neon Postgres, habilita el Bono 2028 (si es Suite/Equipos), envía el correo con link mágico y espejea en Zoho CRM de ImproBears.</p>
+          </div>
+        </div>
+
+        <form id="etsyForm">
+          <div class="form-grid">
+            <div>
+              <label for="fOrder">N° de Pedido Etsy *</label>
+              <input id="fOrder" type="text" placeholder="Ej. 3456789012" required />
+            </div>
+            <div>
+              <label for="fEmail">Correo del Comprador *</label>
+              <input id="fEmail" type="email" placeholder="cliente@correo.com" required />
+            </div>
+            <div>
+              <label for="fName">Nombre (opcional · para Zoho CRM)</label>
+              <input id="fName" type="text" placeholder="Ej. Sofía Ramírez" />
+            </div>
+            <div>
+              <label for="fPlan">Plan Comprado</label>
+              <select id="fPlan">
+                <option value="suite" selected>Suite Completa $39 (+ Bono 2028 Gratis)</option>
+                <option value="pack3">Pack de 3 Plataformas $29</option>
+                <option value="single">Individual 1 Plataforma $17</option>
+                <option value="teams">Licencia Equipos B2B $99 (+ Bono 2028)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fLang">Idioma del Correo y Portal</label>
+              <select id="fLang">
+                <option value="es" selected>Español (ES)</option>
+                <option value="en">English (EN)</option>
+                <option value="de">Deutsch (DE)</option>
+                <option value="pt">Português (PT)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="it">Italiano (IT)</option>
+              </select>
+            </div>
+            <div id="platBox" class="hidden">
+              <label for="fPlats">Plataforma(s) si no es Suite</label>
+              <input id="fPlats" type="text" value="ipad" placeholder="ipad,notion,m365,remarkable,phone" />
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="chk-lbl"><input id="fSendEmail" type="checkbox" checked /> Enviar correo automático con Link Mágico (Resend)</label>
+            <label class="chk-lbl"><input id="fSyncZoho" type="checkbox" checked /> Espejear contacto en Zoho CRM (ImproBears)</label>
+            <button id="grantBtn" type="submit" class="btn btn-primary" style="margin-left:auto;">Registrar y Generar Acceso →</button>
+          </div>
+          <div id="etsyErr" class="err-msg hidden"></div>
+        </form>
+
+        <div id="grantResult" class="result-box hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <strong style="color:#34D399;" id="grantResTitle">¡Acceso registrado!</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="copyMagicBtn" type="button" class="btn btn-primary btn-sm">Copiar Link Mágico (para chat Etsy)</button>
+              <a id="openMagicBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Abrir Portal ↗</a>
+            </div>
+          </div>
+          <div id="grantResMeta" style="font-size:12.5px;color:#CBD5E1;margin-top:6px;"></div>
+          <div id="grantResUrl" class="result-url mono"></div>
+        </div>
+      </section>
+
+      <!-- BUYERS TABLE -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Padrón Unificado de Compradores (Stripe + Etsy)</h2>
+          <span id="tableCount" class="mono" style="font-size:12px;color:var(--muted);">0 registros</span>
+        </div>
+
+        <div class="filter-bar">
+          <input id="searchBox" type="text" placeholder="Buscar por correo, folio o pedido..." />
+          <button type="button" class="pill-filter active" data-filter="all">Todos</button>
+          <button type="button" class="pill-filter" data-filter="2028">Solo Bono 2028</button>
+          <button type="button" class="pill-filter" data-filter="etsy">Solo Etsy</button>
+          <button type="button" class="pill-filter" data-filter="stripe">Solo Stripe</button>
+          <button type="button" class="pill-filter" data-filter="revoked">Revocados</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Canal</th>
+                <th>Comprador</th>
+                <th>Plan / 2028</th>
+                <th>Descargas</th>
+                <th>Estado</th>
+                <th>Zoho CRM</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="buyersTbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:28px;">Cargando compradores...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const API = "https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp";
+    const SS_KEY = "tbp_admin_secret_v1";
+    let ADMIN_SECRET = sessionStorage.getItem(SS_KEY) || "";
+    let ALL_ITEMS = [];
+    let ACTIVE_FILTER = "all";
+    let LAST_MAGIC_URL = "";
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    async function apiFetch(path, opts = {}) {
+      const headers = Object.assign({ "x-tbp-qa-secret": ADMIN_SECRET }, opts.headers || {});
+      if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const res = await fetch(`${API}${path}`, { ...opts, headers });
+      const text = await res.text();
+      let data = text;
+      try { data = JSON.parse(text); } catch {}
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    async function loadDashboard() {
+      const r = await apiFetch("/admin/entitlements");
+      if (r.status === 403) {
+        sessionStorage.removeItem(SS_KEY);
+        ADMIN_SECRET = "";
+        document.getElementById("appWrap").classList.add("hidden");
+        document.getElementById("gateWrap").classList.remove("hidden");
+        return false;
+      }
+      if (!r.ok || !r.data?.ok) {
+        toast("Error al consultar el API (" + r.status + ")");
+        return false;
+      }
+      const sm = r.data.summary || {};
+      ALL_ITEMS = r.data.entitlements || [];
+      document.getElementById("kActive").textContent = sm.active ?? 0;
+      document.getElementById("kChannels").textContent = `Stripe: ${sm.by_channel?.stripe ?? 0} · Etsy: ${sm.by_channel?.etsy ?? 0}`;
+      document.getElementById("k2028").textContent = sm.eligible_2028 ?? 0;
+      document.getElementById("kDl2028").textContent = sm.downloaded_2028 ?? 0;
+      document.getElementById("kZoho").textContent = sm.zoho_synced ?? 0;
+      document.getElementById("kRevoked").textContent = `Revocados: ${sm.revoked ?? 0}`;
+
+      const zb = document.getElementById("zohoStatusBadge");
+      if (sm.zoho_configured) {
+        zb.className = "badge b-green";
+        zb.textContent = "Zoho CRM: Conectado (ImproBears)";
+      } else {
+        zb.className = "badge b-muted";
+        zb.textContent = "Zoho CRM: Faltan variables en Railway";
+      }
+
+      renderTable();
+      return true;
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const filtered = ALL_ITEMS.filter(it => {
+        if (ACTIVE_FILTER === "2028" && !(it.bonus_2028 && it.status === "active")) return false;
+        if (ACTIVE_FILTER === "etsy" && it.channel !== "etsy") return false;
+        if (ACTIVE_FILTER === "stripe" && it.channel !== "stripe") return false;
+        if (ACTIVE_FILTER === "revoked" && it.status !== "revoked") return false;
+        if (q) {
+          const hay = `${it.folio} ${it.email} ${it.external_order_id} ${it.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("tableCount").textContent = `${filtered.length} de ${ALL_ITEMS.length} registros`;
+      const tb = document.getElementById("buyersTbody");
+      if (!filtered.length) {
+        tb.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:28px;">Sin registros con este filtro todavía.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = filtered.map(it => {
+        const chBadge = it.channel === "etsy" ? `<span class="badge b-etsy">Etsy</span>` : `<span class="badge b-stripe">Stripe</span>`;
+        const b28 = it.bonus_2028 ? `<span class="badge b-green">2028 Gratis</span>` : `<span class="badge b-muted">Solo 2027</span>`;
+        const stBadge = it.status === "active" ? `<span class="badge b-green">Activo</span>` : `<span class="badge b-red">Revocado</span>`;
+        const zBadge = it.zoho_contact_id
+          ? `<span class="badge b-green" title="ID: ${esc(it.zoho_contact_id)}">✓ En CRM</span>`
+          : `<button class="btn btn-ghost btn-sm" onclick="syncZohoRow('${esc(it.folio)}')">↗ Zoho</button>`;
+        const toggleBtn = it.status === "active"
+          ? `<button class="btn btn-red btn-sm" onclick="toggleStatus('${esc(it.folio)}','revoked')">Revocar</button>`
+          : `<button class="btn btn-green btn-sm" onclick="toggleStatus('${esc(it.folio)}','active')">Reactivar</button>`;
+        return `
+          <tr>
+            <td class="mono" style="font-size:12px;font-weight:700;">${esc(it.folio)}</td>
+            <td>${chBadge}</td>
+            <td>
+              <div style="font-weight:700;">${esc(it.email)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(it.lang?.toUpperCase() || "")} · ${(it.created_at || "").slice(0,10)}</div>
+            </td>
+            <td>
+              <div style="font-weight:700;text-transform:uppercase;font-size:12px;">${esc(it.plan_id)}</div>
+              <div style="margin-top:4px;">${b28}</div>
+            </td>
+            <td class="mono" style="font-size:12px;">
+              <div>2028: <strong>${it.bonus_2028_downloads || 0}</strong></div>
+              <div style="color:var(--muted);">Total: ${it.total_downloads || 0} · Tope: ${it.max_downloads_per_file}</div>
+            </td>
+            <td>${stBadge}</td>
+            <td>${zBadge}</td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn btn-ghost btn-sm" onclick="boostLimit('${esc(it.folio)}', ${(it.max_downloads_per_file || 10) + 15})">+15 dl</button>
+                ${toggleBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.toggleStatus = async (folio, nextStatus) => {
+      const msg = nextStatus === "revoked"
+        ? `¿Revocar acceso para ${folio}? Se bloquearán sus descargas y bono 2028 de inmediato.`
+        : `¿Reactivar el acceso para ${folio}?`;
+      if (!confirm(msg)) return;
+      const r = await apiFetch("/admin/revoke", {
+        method: "POST",
+        body: JSON.stringify({ folio, status: nextStatus, reason: nextStatus === "revoked" ? "manual_panel_revoke" : "" })
+      });
+      if (r.ok && r.data?.ok) {
+        toast(nextStatus === "revoked" ? `Folio ${folio} revocado.` : `Folio ${folio} reactivado.`);
+        loadDashboard();
+      } else {
+        toast("Error al cambiar estado.");
+      }
+    };
+
+    window.boostLimit = async (folio, newLimit) => {
+      const r = await apiFetch("/admin/revoke", {
+        method: "POST",
+        body: JSON.stringify({ folio, status: "active", reason: "", max_downloads_per_file: newLimit })
+      });
+      if (r.ok && r.data?.ok) {
+        toast(`Tope de ${folio} ampliado a ${newLimit} descargas por archivo.`);
+        loadDashboard();
+      } else {
+        toast("No se pudo ampliar el tope.");
+      }
+    };
+
+    window.syncZohoRow = async (folio) => {
+      toast(`Enviando ${folio} a Zoho CRM...`);
+      const r = await apiFetch("/admin/sync-zoho", {
+        method: "POST",
+        body: JSON.stringify({ folio })
+      });
+      if (r.ok && r.data?.ok) {
+        toast(`✓ Sincronizado en Zoho CRM (ID: ${r.data.zoho_contact_id})`);
+        loadDashboard();
+      } else {
+        toast("Zoho CRM: " + (r.data?.error || "error de conexión"));
+      }
+    };
+
+    // Login handler
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = document.getElementById("secretInput").value.trim();
+      if (!val) return;
+      ADMIN_SECRET = val;
+      const btn = document.getElementById("loginBtn");
+      const err = document.getElementById("loginErr");
+      err.classList.add("hidden");
+      btn.disabled = true; btn.textContent = "Verificando...";
+      const ok = await loadDashboard();
+      btn.disabled = false; btn.textContent = "Desbloquear Panel →";
+      if (ok) {
+        sessionStorage.setItem(SS_KEY, ADMIN_SECRET);
+        document.getElementById("gateWrap").classList.add("hidden");
+        document.getElementById("appWrap").classList.remove("hidden");
+      } else {
+        err.textContent = "Clave incorrecta o sin permisos (HTTP 403).";
+        err.classList.remove("hidden");
+      }
+    });
+
+    // Plan selector toggle platforms box
+    document.getElementById("fPlan").addEventListener("change", (e) => {
+      const show = e.target.value === "single" || e.target.value === "pack3";
+      document.getElementById("platBox").classList.toggle("hidden", !show);
+    });
+
+    // Grant Etsy submit
+    document.getElementById("etsyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("etsyErr");
+      err.classList.add("hidden");
+      const btn = document.getElementById("grantBtn");
+      btn.disabled = true; btn.textContent = "Registrando...";
+      const plan_id = document.getElementById("fPlan").value;
+      const plats = (document.getElementById("fPlats").value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const r = await apiFetch("/admin/grant-etsy", {
+        method: "POST",
+        body: JSON.stringify({
+          etsy_order_id: document.getElementById("fOrder").value.trim(),
+          email: document.getElementById("fEmail").value.trim(),
+          buyer_name: document.getElementById("fName").value.trim(),
+          plan_id,
+          platforms: (plan_id === "single" || plan_id === "pack3") ? plats : [],
+          lang: document.getElementById("fLang").value,
+          send_email: document.getElementById("fSendEmail").checked,
+          sync_zoho: document.getElementById("fSyncZoho").checked,
+        })
+      });
+      btn.disabled = false; btn.textContent = "Registrar y Generar Acceso →";
+      if (!r.ok || !r.data?.ok) {
+        err.textContent = "Error: " + (r.data?.error || r.status);
+        err.classList.remove("hidden");
+        return;
+      }
+      const d = r.data;
+      LAST_MAGIC_URL = d.portal_url || "";
+      document.getElementById("grantResTitle").textContent = `✓ Folio ${d.folio} activo (${d.bonus_2028 ? "Con Bono 2028 Gratis" : "Plan 2027"})`;
+      const mailSt = d.resend?.ok ? "Correo enviado ✓" : (d.resend?.skipped ? "Correo omitido" : `Correo: ${d.resend?.error || "pendiente"}`);
+      const zSt = d.zoho?.ok ? `Zoho CRM ✓ (${d.zoho.zoho_contact_id || "ok"})` : (d.zoho?.skipped ? "Zoho omitido" : `Zoho: ${d.zoho?.error || "pendiente config"}`);
+      document.getElementById("grantResMeta").textContent = `${d.email} · ${mailSt} · ${zSt}`;
+      document.getElementById("grantResUrl").textContent = LAST_MAGIC_URL;
+      document.getElementById("openMagicBtn").href = LAST_MAGIC_URL;
+      document.getElementById("grantResult").classList.remove("hidden");
+      document.getElementById("fOrder").value = "";
+      document.getElementById("fEmail").value = "";
+      document.getElementById("fName").value = "";
+      toast(`✓ Pedido ${d.folio} registrado`);
+      loadDashboard();
+    });
+
+    document.getElementById("copyMagicBtn").addEventListener("click", async () => {
+      if (!LAST_MAGIC_URL) return;
+      await navigator.clipboard.writeText(LAST_MAGIC_URL);
+      toast("Link mágico copiado al portapapeles");
+    });
+
+    document.getElementById("csvBtn").addEventListener("click", async () => {
+      const r = await apiFetch("/admin/export-2028-csv");
+      if (!r.ok) { toast("Error al exportar CSV"); return; }
+      const blob = new Blob([typeof r.data === "string" ? r.data : ""], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "TheBestPlanner_2028_VIP_Buyers.csv";
+      a.click(); URL.revokeObjectURL(url);
+      toast("CSV VIP 2028 descargado");
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => { loadDashboard(); toast("Actualizado"); });
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(SS_KEY); ADMIN_SECRET = "";
+      document.getElementById("appWrap").classList.add("hidden");
+      document.getElementById("gateWrap").classList.remove("hidden");
+      document.getElementById("secretInput").value = "";
+    });
+    document.getElementById("searchBox").addEventListener("input", renderTable);
+    document.querySelectorAll(".pill-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ACTIVE_FILTER = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    // Auto-unlock if key is already in current sessionStorage
+    if (ADMIN_SECRET) {
+      loadDashboard().then(ok => {
+        if (ok) {
+          document.getElementById("gateWrap").classList.add("hidden");
+          document.getElementById("appWrap").classList.remove("hidden");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
