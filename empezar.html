@@ -581,10 +581,26 @@
       { id: "paper", name: "Papel & Salvia", dark: false },
       { id: "moleskine", name: "Moleskine Clásico", dark: false }
     ];
+    const STYLES_EN = [
+      { id: "light", name: "Light Executive", dark: false },
+      { id: "midnight", name: "Midnight OLED", dark: true },
+      { id: "blush", name: "Soft Blush", dark: false },
+      { id: "beige", name: "Beige & Latte", dark: false },
+      { id: "rainbow", name: "Classic Multicolor", dark: false },
+      { id: "paper", name: "Calm Sage", dark: false },
+      { id: "moleskine", name: "Classic Moleskine", dark: false }
+    ];
     const STYLES_INTL = [
       { id: "light", name: "Light Executive", dark: false },
       { id: "midnight", name: "Midnight OLED", dark: true }
     ];
+    function getIpadStyles(l) {
+      return l === "es" ? STYLES_ES : (l === "en" ? STYLES_EN : STYLES_INTL);
+    }
+    function mapLargePrintTheme(sid) {
+      const m = { cobalt: "cobalt", light: "cobalt", midnight: "midnight", blush: "blush", beige: "beige", paper: "sage", sage: "sage", rainbow: "rainbow", moleskine: "moleskine" };
+      return m[sid] || "cobalt";
+    }
 
     const qs = new URLSearchParams(location.search);
     let lang = (qs.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
@@ -1228,7 +1244,7 @@
             <a class="btn btn-orange wiz-cta" href="index.html?lang=${lang}#precios">${t.upgradeBtn}</a>
           </div>`;
       } else {
-        const styles = lang === "es" ? STYLES_ES : STYLES_INTL;
+        const styles = getIpadStyles(lang);
         const curStyleObj = styles.find(s => s.id === activeStyle) || styles[0];
         activeStyle = curStyleObj.id;
         const isDark = curStyleObj.dark;
@@ -1691,7 +1707,7 @@
       if (!allowed.has(activePlat)) {
         panel.innerHTML = `<h2>${t.lockedTitle}</h2><p class="sub">${t.lockedDesc}</p><a class="btn btn-orange" href="index.html?lang=${lang}#precios">${t.upgradeBtn}</a>`;
       } else if (activePlat === "ipad") {
-        const styles = lang === "es" ? STYLES_ES : STYLES_INTL;
+        const styles = getIpadStyles(lang);
         const curStyleObj = styles.find(s => s.id === activeStyle) || styles[0];
         activeStyle = curStyleObj.id;
         const isDark = curStyleObj.dark;
@@ -1730,7 +1746,13 @@
               <h3>${isEsP ? 'Ediciones Especiales V2 (Letra Grande, Mini, Zurdos)' : 'V2 Specialized Layouts (Large Print, Mini, Left-Handed)'}</h3>
               <p>${isEsP ? 'Letra Grande +30% (alta legibilidad), iPad Mini 8.3", Zurdos Espejado Horizontal y Vertical, y semana alternativa.' : 'Large Print +30% (WCAG AAA), iPad Mini 8.3", Mirrored Left-Handed (Portrait & Landscape), and alternate week-start.'}</p>
               <div class="btn-row">
-                ${hasFile(`v12_ipad_ipad_2027_${iL}_cobalt_large_print_pdf`) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(`v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_large_print_pdf`)}">↓ ${isEsP ? 'Letra Grande +30%' : 'Large Print +30%'}</a>` : ''}
+                ${(() => {
+                  const lpTh = mapLargePrintTheme(activeStyle);
+                  const lpKey = `v12_ipad_ipad_2027_${iL}_${lpTh}_large_print_pdf`;
+                  const fallbackLp = `v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_large_print_pdf`;
+                  const chosenLp = hasFile(lpKey) ? lpKey : (hasFile(fallbackLp) ? fallbackLp : '');
+                  return chosenLp ? `<a class="btn btn-navy btn-sm" href="${dlUrl(chosenLp)}">↓ ${isEsP ? `Letra Grande +30% (${curStyleObj.name})` : `Large Print +30% (${curStyleObj.name})`}</a>` : '';
+                })()}
                 ${hasFile(`v12_ipad_ipad_2027_${iL}_cobalt_ipad_mini_pdf`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_ipad_mini_pdf`)}">↓ iPad Mini 8.3"</a>` : ''}
                 ${hasFile(`v12_ipad_ipad_2027_${iL}_cobalt_landscape_lh_pdf`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_landscape_lh_pdf`)}">↓ ${isEsP ? 'Zurdos Horizontal' : 'Left-Handed Landscape'}</a>` : ''}
                 ${hasFile(isEsP ? 'v12_ipad_ipad_2027_es_sun12_cobalt_landscape_pdf' : 'v12_ipad_ipad_2027_en_mon24_cobalt_landscape_pdf') ? `<a class="btn btn-outline btn-sm" href="${dlUrl(isEsP ? `v12_ipad_ipad_2027_es_sun12_${isDark?'midnight':'cobalt'}_landscape_pdf` : `v12_ipad_ipad_2027_en_mon24_${isDark?'midnight':'cobalt'}_landscape_pdf`)}">↓ ${isEsP ? 'Inicio Domingo 12h' : 'Monday-Start 24h'}</a>` : ''}
