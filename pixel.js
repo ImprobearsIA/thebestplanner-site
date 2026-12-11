@@ -152,7 +152,7 @@
   }
 
   // 6. Unified tracking API (Meta + GA4 + Clarity + TikTok)
-  var TIER_VALUES = { single: 14, pack3: 24, suite: 29, teams: 99 };
+  var TIER_VALUES = { single: 17, pack3: 29, suite: 39, teams: 99 };
 
   window.TBP_TRACK = {
     ids: { ga4: GA4_ID, clarity: CLARITY_ID, metaPixel: META_PIXEL_ID },

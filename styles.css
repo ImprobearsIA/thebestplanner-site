@@ -2151,8 +2151,147 @@ a {
 }
 .tbp-concierge-plans:hover { border-color: #0d2540; }
 @media (max-width: 520px) {
-  .tbp-concierge-root { right: 12px; bottom: 12px; }
-  .tbp-concierge-drawer { right: 12px; bottom: 64px; width: calc(100vw - 24px); max-height: calc(100vh - 84px); }
+  .tbp-concierge-root { right: 12px; bottom: 72px; }
+  .tbp-concierge-drawer { right: 12px; bottom: 126px; width: calc(100vw - 24px); max-height: calc(100vh - 146px); }
+}
+
+/* ---------- ABOVE-THE-FOLD QUICK PLAN STRIP & TRUST ---------- */
+.hero-quick-plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hero-plan-pill {
+  appearance: none;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0d2540;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.hero-plan-pill:hover {
+  transform: translateY(-1px);
+  border-color: #426eae;
+  box-shadow: 0 4px 12px rgba(13, 37, 64, 0.08);
+}
+.hero-plan-pill.is-best {
+  background: #fff7ed;
+  border-color: #ff7a00;
+  color: #9a3412;
+  font-weight: 700;
+}
+.hero-plan-pill.is-jump {
+  background: #f1f5f9;
+  border-color: transparent;
+  color: #426eae;
+  font-weight: 700;
+}
+.hero-trust-strip {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* ---------- CHECKOUT MODAL: CURRENCY SWITCH + 7-DAY GUARANTEE ---------- */
+.stripe-curr-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.curr-opt {
+  appearance: none;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.curr-opt.active {
+  background: #0d2540;
+  border-color: #0d2540;
+  color: #ffffff;
+}
+.stripe-guarantee-pill {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- MOBILE STICKY CONVERSION BAR ---------- */
+.mobile-sticky-cta {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #dbe4f0;
+    box-shadow: 0 -8px 24px rgba(13, 37, 64, 0.12);
+    transform: translateY(115%);
+    transition: transform 0.24s ease;
+  }
+  .mobile-sticky-cta.visible {
+    transform: translateY(0);
+  }
+  .msc-plans {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #0d2540;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .msc-buy {
+    flex: 1;
+    appearance: none;
+    border: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0d2540 0%, #426eae 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
 }
 
 

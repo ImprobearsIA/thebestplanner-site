@@ -5,7 +5,7 @@
 const CHECKOUT_LINKS = {
   single: {
     price: "$17 USD",
-    priceMxn: "~$340 MXN",
+    priceMxn: "$339 MXN",
     maxPick: 1,
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 V2 (Elige 1 Plataforma)",
@@ -15,7 +15,7 @@ const CHECKOUT_LINKS = {
   },
   pack3: {
     price: "$29 USD",
-    priceMxn: "~$580 MXN",
+    priceMxn: "$579 MXN",
     maxPick: 3,
     defaultPick: ["ipad", "notion", "m365"],
     titleEs: "Pack de 3 a tu Medida V2 (Ahorras 43%)",
@@ -25,7 +25,7 @@ const CHECKOUT_LINKS = {
   },
   suite: {
     price: "$39 USD",
-    priceMxn: "~$780 MXN",
+    priceMxn: "$779 MXN",
     maxPick: 0,
     titleEs: "Suite Completa Todo Incluido 2027 + Regalo 2028 Gratis",
     titleEn: "Complete All-in-One Suite 2027 + FREE 2028 Gift",
@@ -34,7 +34,7 @@ const CHECKOUT_LINKS = {
   },
   teams: {
     price: "$99 USD",
-    priceMxn: "~$1,980 MXN",
+    priceMxn: "$1,979 MXN",
     maxPick: 0,
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
@@ -249,6 +249,24 @@ function applyLang(lang, syncInspector = true) {
     it: { hint: "Tocca una piattaforma per l’anteprima dal vivo:", sk: "CONSULENZA TECNICA IN TEMPO REALE", st: "Domande su compatibilità (iPad, reMarkable, Notion, Excel) o sul piano più adatto?", sb: "Chiedi allo Specialista →", sw: "WhatsApp Diretto" }
   };
   const u6 = UI6[lang] || UI6.en;
+  const QP6 = {
+    es: { s1: '1 Plataforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Ver Planes ↓', tr: '✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Garantía 7 días · ✓ Tarjeta, Apple Pay u OXXO (MXN)', mp: 'Planes desde $17 ↓', mb: 'Suite 2027+28 · $39 →' },
+    en: { s1: '1 Platform · <strong>$17</strong>', s3: '3-Pack · <strong>$29</strong>', s5: '★ All-5 Suite + Free 2028 · <strong>$39</strong>', jp: 'Compare Plans ↓', tr: '✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 7-day guarantee · ✓ Card, Apple Pay & Google Pay', mp: 'Plans from $17 ↓', mb: 'All-5 Suite · $39 →' },
+    de: { s1: '1 Plattform · <strong>$17</strong>', s3: '3er-Pack · <strong>$29</strong>', s5: '★ Alle 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Preise ↓', tr: '✓ Einmalzahlung (0 €/Mo) · ✓ Sofortiger CDN-Download · ✓ 7-Tage-Garantie · ✓ Karte & Apple Pay', mp: 'Ab $17 ↓', mb: 'Suite 2027+28 · $39 →' },
+    pt: { s1: '1 Plataforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suíte 5 + 2028 Grátis · <strong>$39</strong>', jp: 'Ver Planos ↓', tr: '✓ Pagamento único (R$0/mês) · ✓ Download CDN imediato · ✓ Garantia 7 dias · ✓ Cartão & Apple Pay', mp: 'Planos a partir de $17 ↓', mb: 'Suíte 2027+28 · $39 →' },
+    fr: { s1: '1 Plateforme · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Offert · <strong>$39</strong>', jp: 'Voir les Tarifs ↓', tr: '✓ Paiement unique (0 €/mois) · ✓ Téléchargement CDN immédiat · ✓ Garantie 7 jours · ✓ Carte & Apple Pay', mp: 'Dès $17 ↓', mb: 'Suite 2027+28 · $39 →' },
+    it: { s1: '1 Piattaforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Vedi Piani ↓', tr: '✓ Pagamento unico (0 €/mese) · ✓ Download CDN immediato · ✓ Garanzia 7 giorni · ✓ Carta & Apple Pay', mp: 'Piani da $17 ↓', mb: 'Suite 2027+28 · $39 →' }
+  };
+  const qp = QP6[lang] || QP6.en;
+  const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setH("qpSingle", qp.s1);
+  setH("qpPack3", qp.s3);
+  setH("qpSuite", qp.s5);
+  setT("qpJump", qp.jp);
+  setT("heroTrustStrip", qp.tr);
+  setT("mscPlansBtn", qp.mp);
+  setT("mscBuyBtn", qp.mb);
   const hintEl = document.getElementById("brandLogosHint");
   if (hintEl) hintEl.textContent = u6.hint;
   const specKicker = document.getElementById("specialistBannerKicker");
@@ -564,22 +582,41 @@ function openCheckout(tierKey) {
   const waMsg = `${modalTitleText} (${cfg.price}) — thebestplanner.app`;
 
   const ch = document.getElementById("checkoutChannels");
+  let selectedCurrency = "usd";
+  const guaranteeTxt = {
+    es: "🛡️ Garantía de satisfacción 7 días · Descarga directa CDN sin Google Drive · Pago único ($0/mes)",
+    en: "🛡️ 7-Day Satisfaction Guarantee · Instant direct CDN download · One-time payment ($0/mo)",
+    de: "🛡️ 7-Tage-Zufriedenheitsgarantie · Direkter CDN-Download · Einmalzahlung (0 €/Mo)",
+    pt: "🛡️ Garantia de 7 dias · Download direto CDN imediato · Pagamento único (R$0/mês)",
+    fr: "🛡️ Garantie satisfait ou remboursé 7 jours · Téléchargement CDN direct · Paiement unique",
+    it: "🛡️ Garanzia soddisfatti o rimborsati 7 giorni · Download CDN diretto · Pagamento unico"
+  }[currentLang] || "🛡️ 7-Day Satisfaction Guarantee · Instant direct CDN download";
+
+  const currSwitchHtml = isEs ? `
+    <div class="stripe-curr-switch" role="group" aria-label="Moneda de pago">
+      <button type="button" class="curr-opt active" data-curr="usd">USD · ${cfg.price} (Tarjeta / Apple Pay)</button>
+      <button type="button" class="curr-opt" data-curr="mxn">MXN · ${cfg.priceMxn} (OXXO / Tarjeta MX)</button>
+    </div>
+  ` : "";
+
   ch.innerHTML = `
     ${pickerHtml}
     <div class="stripe-box">
       <div class="stripe-box-top">
         <span class="stripe-brand-pill">${stripeLogo}</span>
-        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay</span>
+        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay${isEs ? " · OXXO" : ""}</span>
       </div>
+      ${currSwitchHtml}
       <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${m.emailPh}" autocomplete="email" />
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
           <strong>${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
       </button>
-      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} aprox. · tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", cfg.price)}</p>
+      <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} en pesos con Tarjeta MX u OXXO · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", cfg.price)}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
     <div class="modal-help-strip">
@@ -625,6 +662,15 @@ function openCheckout(tierKey) {
     document.getElementById("upsellToSuiteBtn")?.addEventListener("click", () => openCheckout("suite"));
   }
 
+  ch.querySelectorAll(".curr-opt").forEach((cBtn) => {
+    cBtn.addEventListener("click", () => {
+      selectedCurrency = cBtn.dataset.curr || "usd";
+      ch.querySelectorAll(".curr-opt").forEach((b) => b.classList.toggle("active", b === cBtn));
+      const amtEl = document.getElementById("stripePayAmt");
+      if (amtEl) amtEl.textContent = (selectedCurrency === "mxn" ? cfg.priceMxn : cfg.price) + " →";
+    });
+  });
+
   const payBtn = document.getElementById("stripePayBtn");
   const statusEl = document.getElementById("stripeStatusMsg");
   payBtn.addEventListener("click", async () => {
@@ -658,6 +704,7 @@ function openCheckout(tierKey) {
           plan_id: tierKey,
           selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
           lang: currentLang,
+          currency: selectedCurrency,
           email,
         }),
       });
@@ -693,28 +740,30 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
   });
 
-  // Hero video controls + live ticking clock
+  // Hero video controls + live ticking clock (safe against In-App browser autoplay/play rejections)
   const heroVid = document.getElementById("heroVideo");
   const playBtn = document.getElementById("heroPlayToggle");
   const restartBtn = document.getElementById("heroRestart");
-  heroVid.addEventListener("timeupdate", () => {
-    const s = Math.floor(heroVid.currentTime || 0);
-    restartBtn.textContent = `↺ 00:${String(s).padStart(2, "0")}`;
-  });
-  playBtn.addEventListener("click", () => {
-    const dict = getDict();
-    if (heroVid.paused) {
-      heroVid.play();
-      playBtn.textContent = dict.pause_btn;
-    } else {
-      heroVid.pause();
-      playBtn.textContent = dict.play_btn;
-    }
-  });
-  restartBtn.addEventListener("click", () => {
-    heroVid.currentTime = 0;
-    heroVid.play();
-  });
+  if (heroVid && playBtn && restartBtn) {
+    heroVid.addEventListener("timeupdate", () => {
+      const s = Math.floor(heroVid.currentTime || 0);
+      restartBtn.textContent = `↺ 00:${String(s).padStart(2, "0")}`;
+    });
+    playBtn.addEventListener("click", () => {
+      const dict = getDict();
+      if (heroVid.paused) {
+        heroVid.play().catch(() => {});
+        playBtn.textContent = dict.pause_btn;
+      } else {
+        heroVid.pause();
+        playBtn.textContent = dict.play_btn;
+      }
+    });
+    restartBtn.addEventListener("click", () => {
+      heroVid.currentTime = 0;
+      heroVid.play().catch(() => {});
+    });
+  }
 
   // Ensure Studio video autoplays cleanly when visible
   const studioVid = document.getElementById("studioVideo");
@@ -774,22 +823,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Scroll Progress + Adaptive Dark/Light Nav
+  // Scroll Progress + Adaptive Dark/Light Nav + Mobile Sticky CTA
   const bar = document.getElementById("scrollProgress");
   const nav = document.getElementById("mainNav");
+  const mSticky = document.getElementById("mobileStickyCta");
   const darkSections = Array.from(document.querySelectorAll("[data-dark-nav='true']"));
 
   window.addEventListener("scroll", () => {
     const sc = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + "%";
+    if (bar) bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + "%";
 
     const probeY = 44;
     const inDark = darkSections.some((sec) => {
       const r = sec.getBoundingClientRect();
       return r.top <= probeY && r.bottom >= probeY;
     });
-    nav.classList.toggle("is-dark-section", inDark);
+    if (nav) nav.classList.toggle("is-dark-section", inDark);
+    if (mSticky) mSticky.classList.toggle("visible", sc > 120);
   }, { passive: true });
 
   // Choreographed Scroll Reveal Observer
