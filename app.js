@@ -786,7 +786,16 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const email = (document.getElementById("stripeEmailInput")?.value || "").trim();
+    const emailInput = document.getElementById("stripeEmailInput");
+    const email = (emailInput?.value || "").trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      statusEl.style.display = "block";
+      statusEl.textContent = isEs
+        ? "Ingresa tu correo electrónico para enviarte tu enlace de descarga inmediata y tu garantía de soporte técnico."
+        : "Please enter your email so we can send your instant download portal & 1-on-1 tech support link.";
+      emailInput?.focus();
+      return;
+    }
     payBtn.disabled = true;
     statusEl.style.display = "block";
     statusEl.textContent = m.opening;
