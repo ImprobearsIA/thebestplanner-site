@@ -2,10 +2,26 @@
    THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
    ========================================================================== */
 
+const TBP_LAUNCH50_END_MS = 1797228000000; // Mon Dec 14, 2026 00:00:00 CST (end of Sun Dec 13)
+function isLaunch50Active() {
+  return Date.now() < TBP_LAUNCH50_END_MS;
+}
+function formatLaunch50Clock() {
+  const diff = Math.max(0, TBP_LAUNCH50_END_MS - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const p2 = (n) => String(n).padStart(2, "0");
+  return d > 0 ? `${d}d ${p2(h)}h ${p2(m)}m ${p2(s)}s` : `${p2(h)}h ${p2(m)}m ${p2(s)}s`;
+}
+
 const CHECKOUT_LINKS = {
   single: {
     price: "$17 USD",
     priceMxn: "$339 MXN",
+    priceL50: "$8.50 USD",
+    priceMxnL50: "$169 MXN",
     maxPick: 1,
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 V2 (Elige 1 Plataforma)",
@@ -16,6 +32,8 @@ const CHECKOUT_LINKS = {
   pack3: {
     price: "$29 USD",
     priceMxn: "$579 MXN",
+    priceL50: "$14.50 USD",
+    priceMxnL50: "$289 MXN",
     maxPick: 3,
     defaultPick: ["ipad", "notion", "m365"],
     titleEs: "Pack de 3 a tu Medida V2 (Ahorras 43%)",
@@ -26,6 +44,8 @@ const CHECKOUT_LINKS = {
   suite: {
     price: "$39 USD",
     priceMxn: "$779 MXN",
+    priceL50: "$19.50 USD",
+    priceMxnL50: "$389 MXN",
     maxPick: 0,
     titleEs: "Suite Completa Todo Incluido 2027 + Regalo 2028 Gratis",
     titleEn: "Complete All-in-One Suite 2027 + FREE 2028 Gift",
@@ -35,6 +55,8 @@ const CHECKOUT_LINKS = {
   teams: {
     price: "$99 USD",
     priceMxn: "$1,979 MXN",
+    priceL50: "$49.50 USD",
+    priceMxnL50: "$989 MXN",
     maxPick: 0,
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
@@ -249,13 +271,48 @@ function applyLang(lang, syncInspector = true) {
     it: { hint: "Tocca una piattaforma per l’anteprima dal vivo:", sk: "CONSULENZA TECNICA IN TEMPO REALE", st: "Domande su compatibilità (iPad, reMarkable, Notion, Excel) o sul piano più adatto?", sb: "Chiedi allo Specialista →", sw: "WhatsApp Diretto" }
   };
   const u6 = UI6[lang] || UI6.en;
+  const l50 = isLaunch50Active();
   const QP6 = {
-    es: { s1: '1 Plataforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Ver Planes ↓', tr: '✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Garantía 7 días · ✓ Tarjeta, Apple Pay u OXXO (MXN)', mp: 'Planes desde $17 ↓', mb: 'Suite 2027+28 · $39 →' },
-    en: { s1: '1 Platform · <strong>$17</strong>', s3: '3-Pack · <strong>$29</strong>', s5: '★ All-5 Suite + Free 2028 · <strong>$39</strong>', jp: 'Compare Plans ↓', tr: '✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 7-day guarantee · ✓ Card, Apple Pay & Google Pay', mp: 'Plans from $17 ↓', mb: 'All-5 Suite · $39 →' },
-    de: { s1: '1 Plattform · <strong>$17</strong>', s3: '3er-Pack · <strong>$29</strong>', s5: '★ Alle 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Preise ↓', tr: '✓ Einmalzahlung (0 €/Mo) · ✓ Sofortiger CDN-Download · ✓ 7-Tage-Garantie · ✓ Karte & Apple Pay', mp: 'Ab $17 ↓', mb: 'Suite 2027+28 · $39 →' },
-    pt: { s1: '1 Plataforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suíte 5 + 2028 Grátis · <strong>$39</strong>', jp: 'Ver Planos ↓', tr: '✓ Pagamento único (R$0/mês) · ✓ Download CDN imediato · ✓ Garantia 7 dias · ✓ Cartão & Apple Pay', mp: 'Planos a partir de $17 ↓', mb: 'Suíte 2027+28 · $39 →' },
-    fr: { s1: '1 Plateforme · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Offert · <strong>$39</strong>', jp: 'Voir les Tarifs ↓', tr: '✓ Paiement unique (0 €/mois) · ✓ Téléchargement CDN immédiat · ✓ Garantie 7 jours · ✓ Carte & Apple Pay', mp: 'Dès $17 ↓', mb: 'Suite 2027+28 · $39 →' },
-    it: { s1: '1 Piattaforma · <strong>$17</strong>', s3: 'Pack 3 · <strong>$29</strong>', s5: '★ Suite 5 + 2028 Gratis · <strong>$39</strong>', jp: 'Vedi Piani ↓', tr: '✓ Pagamento unico (0 €/mese) · ✓ Download CDN immediato · ✓ Garanzia 7 giorni · ✓ Carta & Apple Pay', mp: 'Piani da $17 ↓', mb: 'Suite 2027+28 · $39 →' }
+    es: {
+      s1: l50 ? '1 Plataforma · <s>$17</s> <strong>$8.50</strong>' : '1 Plataforma · <strong>$17</strong>',
+      s3: l50 ? 'Pack 3 · <s>$29</s> <strong>$14.50</strong>' : 'Pack 3 · <strong>$29</strong>',
+      s5: l50 ? '★ Suite 5 + 2028 · <s>$39</s> <strong>$19.50</strong>' : '★ Suite 5 + 2028 Gratis · <strong>$39</strong>',
+      jp: 'Ver Planes ↓',
+      tr: '✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Soporte Técnico 1-a-1 (<24h) · ✓ Cambio gratis de plataforma (7d) · ✓ Tarjeta, Apple Pay u OXXO',
+      mp: l50 ? '50% OFF desde $8.50 ↓' : 'Planes desde $17 ↓',
+      mb: l50 ? 'Suite 50% OFF · $19.50 →' : 'Suite 2027+28 · $39 →',
+      l50Copy: 'Precio de Introducción (cierra Domingo 13 Dic, 23:59): Suite 5 + 2028 <s>$39</s> <strong>$19.50 USD</strong> · Individual <s>$17</s> <strong>$8.50</strong>',
+      l50Cta: 'Aprovechar 50% →',
+      heroCta: l50 ? 'Obtener Suite 2027 (50% OFF) — $19.50 USD' : null,
+      gsK: 'ESCUDO DE COMPRA SIN OBJECIONES · SOPORTE HUMANO REAL',
+      gsT: 'Garantía de Funcionamiento e Instalación 100% en tu Dispositivo',
+      g1T: 'Instalación acompañada sin fricción',
+      g1D: 'Te garantizamos que tu agenda abre y funciona en GoodNotes, Noteful, reMarkable, Notion, Excel u OneNote. Si te trabas en cualquier paso, nuestro equipo técnico te guía 1-a-1 por WhatsApp o correo (soporte@thebestplanner.app).',
+      g2T: 'Cambio de plataforma o idioma sin costo',
+      g2D: '¿Elegiste iPad y prefieres Notion o reMarkable, o necesitabas Letra Grande (+30%)? Te cambiamos tu edición sin costo adicional dentro de los primeros 7 días.',
+      g3T: 'Protección real ante fallas técnicas',
+      g3D: 'Al ser archivos digitales de descarga inmediata no aplican devoluciones por cambio de opinión; sin embargo, si presentaras una falla técnica comprobada que nuestro soporte no resuelva en 48h, te reembolsamos el 100%.'
+    },
+    en: {
+      s1: l50 ? '1 Platform · <s>$17</s> <strong>$8.50</strong>' : '1 Platform · <strong>$17</strong>',
+      s3: l50 ? '3-Pack · <s>$29</s> <strong>$14.50</strong>' : '3-Pack · <strong>$29</strong>',
+      s5: l50 ? '★ All-5 + Free 2028 · <s>$39</s> <strong>$19.50</strong>' : '★ All-5 Suite + Free 2028 · <strong>$39</strong>',
+      jp: 'Compare Plans ↓',
+      tr: '✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (<24h) · ✓ Free platform swap (7d) · ✓ Card & Apple Pay',
+      mp: l50 ? '50% OFF from $8.50 ↓' : 'Plans from $17 ↓',
+      mb: l50 ? 'All-5 Suite 50% OFF · $19.50 →' : 'All-5 Suite · $39 →',
+      l50Copy: '72h Intro Launch (Ends Sun Dec 13, 23:59 CST): All-5 Suite + Free 2028 <s>$39</s> <strong>$19.50 USD</strong> · Single <s>$17</s> <strong>$8.50</strong>',
+      l50Cta: 'Claim 50% OFF →',
+      heroCta: l50 ? 'Get All-5 Suite (50% OFF) — $19.50 USD' : null,
+      gsK: 'ZERO-OBJECTION BUYER SHIELD · REAL HUMAN TECH SUPPORT',
+      gsT: '100% Working & Device Setup Guarantee',
+      g1T: '1-on-1 Human Setup Support (<24h)',
+      g1D: 'We guarantee your planner opens and works seamlessly on GoodNotes, Noteful, reMarkable, Notion, Excel, or OneNote. Need help importing or linking calendars? Our tech team guides you 1-on-1 via WhatsApp or soporte@thebestplanner.app.',
+      g2T: 'Free Platform or Language Swap (7 Days)',
+      g2D: 'Picked iPad and want Notion, reMarkable, or Large Print (+30%) instead? We swap your edition free of charge within 7 days.',
+      g3T: '48h Technical Resolution Protection',
+      g3D: 'Because these are instant-download digital files, change-of-mind returns do not apply; however, for any verified technical issue our support team cannot resolve within 48 hours, you receive a 100% refund.'
+    }
   };
   const qp = QP6[lang] || QP6.en;
   const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
@@ -267,6 +324,45 @@ function applyLang(lang, syncInspector = true) {
   setT("heroTrustStrip", qp.tr);
   setT("mscPlansBtn", qp.mp);
   setT("mscBuyBtn", qp.mb);
+  setT("gsKicker", qp.gsK);
+  setT("gsTitle", qp.gsT);
+  setT("gc1T", qp.g1T);
+  setT("gc1D", qp.g1D);
+  setT("gc2T", qp.g2T);
+  setT("gc2D", qp.g2D);
+  setT("gc3T", qp.g3T);
+  setT("gc3D", qp.g3D);
+
+  const l50Bar = document.getElementById("tbpLaunch50Bar");
+  if (l50Bar) {
+    l50Bar.style.display = l50 ? "flex" : "none";
+    if (l50) {
+      setH("tbpL50Copy", qp.l50Copy);
+      setT("tbpL50Cta", qp.l50Cta);
+      const clk = document.getElementById("tbpLaunch50Clock");
+      if (clk) clk.textContent = formatLaunch50Clock();
+    }
+  }
+  if (l50) {
+    if (qp.heroCta) setT("heroPrimaryCta", qp.heroCta);
+    setT("t1PriceNow", "$8.50");
+    setT("t1PriceWas", "$17 USD");
+    setT("t2PriceNow", "$14.50");
+    setT("t2PriceWas", "$29 USD");
+    setT("t3PriceNow", "$19.50");
+    setT("t3PriceWas", "$39 USD");
+    setT("t1Btn", lang === "es" ? "Elegir 1 Plataforma (50% OFF) — $8.50" : "Pick 1 Platform (50% OFF) — $8.50");
+    setT("t2Btn", lang === "es" ? "Armar Pack de 3 (50% OFF) — $14.50" : "Build 3-Pack (50% OFF) — $14.50");
+    setT("t3Btn", lang === "es" ? "Obtener Todo + 2028 Gratis (50% OFF) — $19.50" : "Get All-5 + Free 2028 (50% OFF) — $19.50");
+    setH("teamsTitleEl", lang === "es" ? "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF hasta Dom 13 Dic)" : "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF ends Sun Dec 13)");
+  } else {
+    setT("t1PriceNow", "$17");
+    setT("t1PriceWas", "$34 USD");
+    setT("t2PriceNow", "$29");
+    setT("t2PriceWas", "$51 USD");
+    setT("t3PriceNow", "$39");
+    setT("t3PriceWas", "$149 USD");
+  }
   const hintEl = document.getElementById("brandLogosHint");
   if (hintEl) hintEl.textContent = u6.hint;
   const specKicker = document.getElementById("specialistBannerKicker");
@@ -583,19 +679,29 @@ function openCheckout(tierKey) {
 
   const ch = document.getElementById("checkoutChannels");
   let selectedCurrency = "usd";
+  const l50 = isLaunch50Active();
+  const activeUsd = l50 ? cfg.priceL50 : cfg.price;
+  const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
   const guaranteeTxt = {
-    es: "🛡️ Garantía de satisfacción 7 días · Descarga directa CDN sin Google Drive · Pago único ($0/mes)",
-    en: "🛡️ 7-Day Satisfaction Guarantee · Instant direct CDN download · One-time payment ($0/mo)",
-    de: "🛡️ 7-Tage-Zufriedenheitsgarantie · Direkter CDN-Download · Einmalzahlung (0 €/Mo)",
-    pt: "🛡️ Garantia de 7 dias · Download direto CDN imediato · Pagamento único (R$0/mês)",
-    fr: "🛡️ Garantie satisfait ou remboursé 7 jours · Téléchargement CDN direct · Paiement unique",
-    it: "🛡️ Garanzia soddisfatti o rimborsati 7 giorni · Download CDN diretto · Pagamento unico"
-  }[currentLang] || "🛡️ 7-Day Satisfaction Guarantee · Instant direct CDN download";
+    es: "🛡️ Garantía de Funcionamiento e Instalación (Soporte Técnico 1-a-1 <24h) · Cambio gratis de plataforma/idioma (7 días) · Respaldo técnico 48h ante falla comprobada",
+    en: "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform/language swap (7 days) · 48h technical fix or full refund",
+    de: "🛡️ Funktions- & Installationsgarantie (1-zu-1 Technik-Support <24h) · Kostenloser Plattformwechsel (7 Tage) · 48h Technik-Garantie",
+    pt: "🛡️ Garantia de Funcionamento e Instalação (Suporte Técnico 1-a-1 <24h) · Troca grátis de plataforma (7 dias) · Respaldo técnico 48h",
+    fr: "🛡️ Garantie d'Installation (Support Technique 1-à-1 <24h) · Changement de plateforme gratuit (7 jours) · Garantie technique 48h",
+    it: "🛡️ Garanzia di Funzionamento (Supporto Tecnico 1-a-1 <24h) · Cambio piattaforma gratuito (7 giorni) · Garanzia tecnica 48h"
+  }[currentLang] || "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform swap (7d) · 48h technical protection";
+
+  const l50ModalBanner = l50 ? `
+    <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
+      <span>🔥 ${isEs ? `50% OFF Lanzamiento aplicado (${cfg.price} → ${activeUsd}) · Cierra Dom 13 Dic 23:59` : `50% OFF Intro Launch applied (${cfg.price} → ${activeUsd}) · Ends Sun Dec 13 23:59`}</span>
+      <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-50%</span>
+    </div>
+  ` : "";
 
   const currSwitchHtml = isEs ? `
     <div class="stripe-curr-switch" role="group" aria-label="Moneda de pago">
-      <button type="button" class="curr-opt active" data-curr="usd">USD · ${cfg.price} (Tarjeta / Apple Pay)</button>
-      <button type="button" class="curr-opt" data-curr="mxn">MXN · ${cfg.priceMxn} (OXXO / Tarjeta MX)</button>
+      <button type="button" class="curr-opt active" data-curr="usd">USD · ${activeUsd} (Tarjeta / Apple Pay)</button>
+      <button type="button" class="curr-opt" data-curr="mxn">MXN · ${activeMxn} (OXXO / Tarjeta MX)</button>
     </div>
   ` : "";
 
@@ -606,6 +712,7 @@ function openCheckout(tierKey) {
         <span class="stripe-brand-pill">${stripeLogo}</span>
         <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay${isEs ? " · OXXO" : ""}</span>
       </div>
+      ${l50ModalBanner}
       ${currSwitchHtml}
       <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${m.emailPh}" autocomplete="email" />
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
@@ -613,10 +720,10 @@ function openCheckout(tierKey) {
           <strong>${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${cfg.price} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${activeUsd} →</span>
       </button>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
-      <p class="stripe-mxn-note">${isEs ? `Pago único ${cfg.price} (${cfg.priceMxn} en pesos con Tarjeta MX u OXXO · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${cfg.price} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", cfg.price)}</p>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ${activeUsd} (${activeMxn} en pesos con Tarjeta MX u OXXO · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${activeUsd} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", activeUsd)}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
     <div class="modal-help-strip">
@@ -667,7 +774,7 @@ function openCheckout(tierKey) {
       selectedCurrency = cBtn.dataset.curr || "usd";
       ch.querySelectorAll(".curr-opt").forEach((b) => b.classList.toggle("active", b === cBtn));
       const amtEl = document.getElementById("stripePayAmt");
-      if (amtEl) amtEl.textContent = (selectedCurrency === "mxn" ? cfg.priceMxn : cfg.price) + " →";
+      if (amtEl) amtEl.textContent = (selectedCurrency === "mxn" ? activeMxn : activeUsd) + " →";
     });
   });
 
@@ -715,10 +822,11 @@ function openCheckout(tierKey) {
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
 
-    // 2) Fallback: Direct Stripe Payment Link
+    // 2) Fallback: Direct Stripe Payment Link (auto-applies expiring INTRO50 promo code during 72h launch)
     if (cfg.stripePaymentLink) {
       const url = new URL(cfg.stripePaymentLink);
       if (email) url.searchParams.set("prefilled_email", email);
+      if (isLaunch50Active()) url.searchParams.set("prefilled_promo_code", "INTRO50");
       const utmTag = window.TBP_TRACK?.getUtmTag?.() || "";
       const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"]), ...(utmTag ? [utmTag] : [])];
       url.searchParams.set("client_reference_id", refParts.join("_").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 180));
@@ -895,4 +1003,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const supported = ["es", "en", "de", "pt", "fr", "it"];
   const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));
   applyLang(initLang, true);
+
+  // Live 1-second countdown ticker that auto-reverts prices at Mon Dec 14 00:00 CST
+  if (isLaunch50Active()) {
+    const l50Timer = setInterval(() => {
+      const clk = document.getElementById("tbpLaunch50Clock");
+      if (!isLaunch50Active()) {
+        clearInterval(l50Timer);
+        applyLang(currentLang, false);
+        return;
+      }
+      if (clk) clk.textContent = formatLaunch50Clock();
+    }, 1000);
+  }
 });

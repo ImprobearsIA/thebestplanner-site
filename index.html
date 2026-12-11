@@ -198,7 +198,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script src="pixel.js?v=3"></script>
 </head>
 <body>
@@ -240,6 +240,17 @@
     <!-- CHAPTER 01: EDITORIAL CINEMA HERO -->
     <section class="hero">
       <div class="wrap">
+        <!-- AUTO-EXPIRING 50% OFF INTRO LAUNCH BANNER (ENDS SUN DEC 13 23:59 CST / MON DEC 14 00:00) -->
+        <div class="launch50-banner" id="tbpLaunch50Bar" role="region" aria-label="Oferta de introducción 50% OFF">
+          <div class="launch50-left">
+            <span class="launch50-pill" id="tbpL50Badge">50% OFF · 72H</span>
+            <span class="launch50-copy" id="tbpL50Copy">Precio de Introducción (cierra Domingo 13 Dic, 23:59): Suite 5 + 2028 <s>$39</s> <strong>$19.50 USD</strong> · Individual <s>$17</s> <strong>$8.50</strong></span>
+          </div>
+          <div class="launch50-right">
+            <span class="launch50-clock" id="tbpLaunch50Clock">--h --m --s</span>
+            <button type="button" class="launch50-btn" data-checkout="suite" id="tbpL50Cta">Aprovechar 50% →</button>
+          </div>
+        </div>
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="kicker" data-i18n="hero_kicker">SUITE THE BEST · EDICIÓN 2027 + 2028 · 6 IDIOMAS</p>
@@ -249,7 +260,7 @@
             </p>
 
             <div class="hero-cta-row">
-              <button type="button" class="btn btn-primary" data-checkout="suite" data-i18n="hero_cta_primary">
+              <button type="button" class="btn btn-primary" data-checkout="suite" id="heroPrimaryCta" data-i18n="hero_cta_primary">
                 Obtener Suite 2027 — $39 USD
               </button>
               <a href="estudio.html" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;">
@@ -268,7 +279,7 @@
               <a href="#precios" class="hero-plan-pill is-jump" id="qpJump">Ver Planes ↓</a>
             </div>
             <p class="hero-trust-strip" id="heroTrustStrip">
-              ✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Garantía 7 días · ✓ Tarjeta, Apple Pay u OXXO (MXN)
+              ✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Soporte Técnico 1-a-1 (<24h) · ✓ Cambio gratis de plataforma (7d) · ✓ Tarjeta, Apple Pay u OXXO
             </p>
 
             <!-- FRASE ESTRELLA: POR QUÉ THEBESTPLANNER ES LA MEJOR OPCIÓN -->
@@ -815,8 +826,8 @@
               <div class="price-tier" data-i18n="t1_k">INDIVIDUAL V2 · ELIGE 1 PLATAFORMA</div>
               <h3 class="price-name" data-i18n="t1_n">Edición Individual 2027</h3>
               <div class="price-figure">
-                <span class="price-now">$17</span>
-                <span class="price-was">$34 USD</span>
+                <span class="price-now" id="t1PriceNow">$17</span>
+                <span class="price-was" id="t1PriceWas">$34 USD</span>
               </div>
               <p class="price-sub" data-i18n="t1_s">Pago único · Elige tu plataforma favorita al comprar</p>
               <ul class="price-list">
@@ -826,7 +837,7 @@
                 <li data-i18n="t1_i4">Portal visual de instalación en 60 segundos · Cero suscripciones ($0/mes)</li>
               </ul>
             </div>
-            <button type="button" class="btn btn-dark" data-checkout="single" data-i18n="t1_btn">Elegir 1 Plataforma — $17</button>
+            <button type="button" class="btn btn-dark" data-checkout="single" id="t1Btn" data-i18n="t1_btn">Elegir 1 Plataforma — $17</button>
           </div>
 
           <!-- TIER 2: PACK DE 3 -->
@@ -835,8 +846,8 @@
               <div class="price-tier" data-i18n="t2_k">PACK DE 3 V2 · AHORRAS 43%</div>
               <h3 class="price-name" data-i18n="t2_n">Pack de 3 a tu Medida</h3>
               <div class="price-figure">
-                <span class="price-now">$29</span>
-                <span class="price-was">$51 USD</span>
+                <span class="price-now" id="t2PriceNow">$29</span>
+                <span class="price-was" id="t2PriceWas">$51 USD</span>
               </div>
               <p class="price-sub" data-i18n="t2_s">Pago único · Combina las 3 plataformas que realmente usas</p>
               <ul class="price-list">
@@ -846,7 +857,7 @@
                 <li data-i18n="t2_i4">Ideal si trabajas entre iPad, Mac/Windows y Notion o E-Ink sin fricción</li>
               </ul>
             </div>
-            <button type="button" class="btn btn-dark" data-checkout="pack3" data-i18n="t2_btn">Armar mi Pack de 3 — $29</button>
+            <button type="button" class="btn btn-dark" data-checkout="pack3" id="t2Btn" data-i18n="t2_btn">Armar mi Pack de 3 — $29</button>
           </div>
 
           <!-- TIER 3 (FEATURED): TODO INCLUIDO + REGALO 2028 -->
@@ -855,8 +866,8 @@
               <div class="price-tier" data-i18n="t3_k">MEJOR VALOR · REGALO 2028 COMPLETO GRATIS</div>
               <h3 class="price-name" data-i18n="t3_n">Todo Incluido 2027 + 2028 Gratis</h3>
               <div class="price-figure">
-                <span class="price-now">$39</span>
-                <span class="price-was">$149 USD</span>
+                <span class="price-now" id="t3PriceNow">$39</span>
+                <span class="price-was" id="t3PriceWas">$149 USD</span>
               </div>
               <p class="price-sub" data-i18n="t3_s">Solo $10 más que el Pack de 3 · 118+ archivos V2 · 2 años completos + las 5 plataformas</p>
               <ul class="price-list">
@@ -866,7 +877,32 @@
                 <li data-i18n="t3_i4">5 Widgets Notion propios + Triple Calendario .ics + AI Focus Coach ($0/mes)</li>
               </ul>
             </div>
-            <button type="button" class="btn btn-primary" data-checkout="suite" data-i18n="t3_btn">Obtener Todo + Regalo 2028 — $39</button>
+            <button type="button" class="btn btn-primary" data-checkout="suite" id="t3Btn" data-i18n="t3_btn">Obtener Todo + Regalo 2028 — $39</button>
+          </div>
+        </div>
+
+        <!-- 3-LAYER SUPPORT-FIRST BUYER GUARANTEE SHIELD -->
+        <div class="guarantee-shield-box reveal" id="supportGuaranteeShield">
+          <div class="gs-head">
+            <span class="gs-kicker" id="gsKicker">ESCUDO DE COMPRA SIN OBJECIONES · SOPORTE HUMANO REAL</span>
+            <h3 class="gs-title" id="gsTitle">Garantía de Funcionamiento e Instalación 100% en tu Dispositivo</h3>
+          </div>
+          <div class="guarantee-shield-grid">
+            <div class="guarantee-card">
+              <div class="gc-badge">1 · SOPORTE 1-A-1 (&lt;24H)</div>
+              <strong id="gc1T">Instalación acompañada sin fricción</strong>
+              <p id="gc1D">Te garantizamos que tu agenda abre y funciona en GoodNotes, Noteful, reMarkable, Notion, Excel u OneNote. Si te trabas en cualquier paso, nuestro equipo técnico te guía 1-a-1 por WhatsApp o correo (soporte@thebestplanner.app).</p>
+            </div>
+            <div class="guarantee-card">
+              <div class="gc-badge">2 · CAMBIO GRATIS (7 DÍAS)</div>
+              <strong id="gc2T">Cambio de plataforma o idioma sin costo</strong>
+              <p id="gc2D">¿Elegiste iPad y prefieres Notion o reMarkable, o necesitabas Letra Grande (+30%)? Te cambiamos tu edición sin costo adicional dentro de los primeros 7 días.</p>
+            </div>
+            <div class="guarantee-card">
+              <div class="gc-badge">3 · RESPALDO TÉCNICO 48H</div>
+              <strong id="gc3T">Protección real ante fallas técnicas</strong>
+              <p id="gc3D">Al ser archivos digitales de descarga inmediata no aplican devoluciones por cambio de opinión; sin embargo, si presentaras una falla técnica comprobada que nuestro soporte no resuelva en 48h, te reembolsamos el 100%.</p>
+            </div>
           </div>
         </div>
 
@@ -887,7 +923,7 @@
         <div class="reveal" style="margin-top:20px;padding:18px 24px;border-radius:16px;background:#FFFFFF;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div>
             <span data-i18n="teams_k" style="font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:#C25300;letter-spacing:.08em;">DIRECTIVOS Y EMPRESAS · LICENCIA EQUIPOS (10 PERSONAS)</span>
-            <div data-i18n="teams_title" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--ink);margin-top:2px;">¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — $99 USD (factura disponible)</div>
+            <div id="teamsTitleEl" data-i18n="teams_title" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--ink);margin-top:2px;">¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — $99 USD (factura disponible)</div>
           </div>
           <button type="button" class="btn btn-ghost" data-checkout="teams" data-i18n="teams_btn">Solicitar Licencia Equipos →</button>
         </div>
@@ -992,7 +1028,7 @@
 
   <script src="icons.js?v=6"></script>
   <script src="i18n.js?v=12"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
   <script src="concierge.js?v=9" defer></script>
 
   <!-- MOBILE STICKY CONVERSION BAR (IG/FB IN-APP BROWSER READY) -->
