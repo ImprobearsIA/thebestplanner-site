@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+  <link rel="dns-prefetch" href="https://connect.facebook.net" />
+  <script>
+    /* Instant Meta Pixel LPV bootstrap (<150ms in IG/FB In-App Browser; pixel.js checks !window.fbq so zero double-fire) */
+    !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1468937991987776');fbq('track','PageView');
+  </script>
   <title>TheBestPlanner 2027 — Agenda Digital Ejecutiva para iPad, Notion y reMarkable</title>
   <meta name="description" content="Agenda Digital Ejecutiva 2027 de 486 páginas hipervinculadas (~5 MB) en 7 estilos ilustrados. Modo Claro y OLED, 6 idiomas, Notion OS Ultimate, Microsoft 365 (Excel Gantt, OneNote, Planner), AI Focus Coach y Triple Calendario en un solo pago." />
   <meta name="keywords" content="TheBestPlanner 2027, agenda digital 2027 iPad, digital planner GoodNotes 2027, Notion OS Ultimate 2027, reMarkable Paper Pro planner, planner digital español OLED, agenda ejecutiva hipervinculada, Excel Gantt PMO, AI Focus Coach, ImproBears AI" />
@@ -197,9 +204,10 @@
   <link rel="icon" type="image/png" href="assets/icons/TheBestPlanner_2027_Icon_cobalt.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css?v=9" />
-  <script src="pixel.js?v=3"></script>
+  <script src="pixel.js?v=3" defer></script>
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -558,10 +566,13 @@
         <div class="studio-grid reveal">
           <div>
             <div class="studio-video-wrap">
-              <video id="studioVideo" autoplay muted loop playsinline preload="auto" poster="assets/screens/tiles_mid_p1.jpg">
+              <video id="studioVideo" muted loop playsinline preload="none" poster="assets/screens/tiles_mid_p1.jpg">
                 <source src="media/studio-tiles-covers.mp4" type="video/mp4" />
               </video>
             </div>
+            <script>
+              (function(){var v=document.getElementById('studioVideo');if(!v)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting){v.play().catch(function(){});io.disconnect();}},{rootMargin:'200px'});io.observe(v);}else{v.play().catch(function(){});}})();
+            </script>
             <div class="tiles-strip" id="tilesStrip">
               <button type="button" class="tile-thumb" data-lightbox="assets/screens/tiles_mid_p1.jpg">
                 <img src="assets/screens/tiles_mid_p1.jpg" alt="Bloques Ejecutivos de Enfoque" />
