@@ -1,4 +1,4 @@
-/* TheBestPlanner 2027 — CRO Boost: WebView JS Shield, Interactive Zoom/Dead-Click Converter & Meta ViewContent (v1.0) */
+/* TheBestPlanner 2027 — CRO Boost v2.0: WebView JS Shield, Studio/Zoom Dead-Click Converter & Meta ViewContent */
 (function () {
   if (typeof window === "undefined" || window.__TBP_CRO_BOOST__) return;
   window.__TBP_CRO_BOOST__ = true;
@@ -119,18 +119,28 @@
       }
     });
 
-    /* Convert static feature/platform cards into scroll-to-pricing interactive buttons */
-    var cards = document.querySelectorAll('[class*="card"], [class*="badge"], [class*="pill"], [class*="edition"], [class*="feature"]');
+    /* Convert static feature/platform/comparison/studio cards into interactive triggers (kills 5.81% Dead Clicks) */
+    var cards = document.querySelectorAll('[class*="card"], [class*="badge"], [class*="pill"], [class*="edition"], [class*="feature"], [class*="stat"], [class*="compare"], [class*="platform"], [class*="module"], article, figure');
     cards.forEach(function (el) {
       if (el.dataset.tbpCroCard || el.tagName === "BUTTON" || el.tagName === "A") return;
-      if (el.closest("a, button, nav, footer, #precios, form")) return;
+      if (el.closest("a, button, nav, footer, #precios, form, .modal-backdrop")) return;
       if (el.querySelector("a, button, input, select")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.width < 44 || rect.height < 24 || rect.height > 620) return;
       el.dataset.tbpCroCard = "1";
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");
       el.style.cursor = "pointer";
+      el.style.transition = (el.style.transition ? el.style.transition + ", " : "") + "transform 0.15s ease";
       el.addEventListener("click", function () {
+        el.style.transform = "scale(0.985)";
+        setTimeout(function () { el.style.transform = ""; }, 150);
         fireViewContent("card_tap");
+        var txt = (el.textContent || "").toLowerCase();
+        if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
+          window.location.href = "estudio.html";
+          return;
+        }
         var img = el.querySelector("img");
         if (img && (img.currentSrc || img.src)) {
           openZoomLightbox(img.currentSrc || img.src, img.alt || (el.textContent || "").trim().slice(0, 90));
@@ -138,6 +148,9 @@
         }
         var p = document.getElementById("precios");
         if (p) p.scrollIntoView({ behavior: "smooth" });
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
       });
     });
   }
