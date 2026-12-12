@@ -1340,21 +1340,98 @@ a {
   backdrop-filter: blur(10px);
   z-index: 1200;
   display: none;
-  place-items: center;
-  padding: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
 }
 
 .modal-backdrop.open {
-  display: grid;
+  display: flex;
 }
 
 .modal-card {
   width: min(100%, 540px);
+  margin: auto 0;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: #fff;
   border-radius: var(--radius-lg);
-  padding: 34px 30px;
+  padding: 26px 26px 22px;
   box-shadow: 0 36px 90px rgba(0, 0, 0, 0.38);
   position: relative;
+}
+
+@media (max-height: 780px) {
+  .modal-card {
+    width: min(100%, 580px);
+    padding: 18px 22px 16px;
+  }
+  .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+  #modalKicker {
+    margin-bottom: 4px !important;
+    font-size: 0.68rem !important;
+  }
+  #modalTitle {
+    font-size: 1.25rem !important;
+    line-height: 1.18 !important;
+    padding-right: 30px;
+  }
+  #modalDesc {
+    margin-top: 4px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.38 !important;
+  }
+  .checkout-channels {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .gift-banner {
+    padding: 8px 11px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+  .stripe-box {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+  .stripe-curr-switch {
+    margin-bottom: 2px;
+  }
+  .channel-btn {
+    padding: 12px 16px;
+  }
+  .stripe-guarantee-pill {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+  .stripe-mxn-note {
+    font-size: 0.7rem;
+    line-height: 1.32;
+  }
+  .modal-help-strip {
+    margin-top: 6px;
+    padding: 8px 11px;
+    gap: 6px;
+  }
+  .modal-help-btn {
+    padding: 6px 10px;
+    font-size: 0.73rem;
+  }
+  #modalFoot {
+    margin-top: 10px !important;
+    font-size: 0.66rem !important;
+  }
 }
 
 .modal-close {

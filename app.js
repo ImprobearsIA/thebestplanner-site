@@ -531,9 +531,8 @@ const MODAL_I18N = {
     upsellBtn: "Cambiar a Todo Incluido ($39) →",
     gift: "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo (497 págs ES/EN + 6 idiomas) + Atemporal Claro/OLED + 118+ Archivos V2 + 5 Plataformas.",
     stripeNote: "Pago único {price} (tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.",
-    emailPh: "tu-correo@ejemplo.com (para recibo y recuperación instantánea)",
-    payBtn: "Pagar seguro con Stripe",
-    opening: "Abriendo pasarela segura Stripe...",
+    payBtn: "Pagar",
+    opening: "Abriendo página de pago...",
     helpLbl: "¿Tienes alguna duda antes de pagar?",
     askBtn: "Preguntar al Especialista (en vivo)",
     waBtn: "Dudas por WhatsApp →",
@@ -549,9 +548,8 @@ const MODAL_I18N = {
     upsellBtn: "Switch to All-In Suite ($39) →",
     gift: "<strong>INCLUDED BONUS:</strong> Full 2028 Planner (497p EN & ES + 6 languages) + Lifetime Undated (Light & OLED) + All 5 Platforms + 118+ V2 Files.",
     stripeNote: "One-time payment {price} (auto-converted by your card · $0/mo). Instant direct CDN portal + Stripe PDF invoice — zero Google Drive login.",
-    emailPh: "your-email@example.com (for receipt & instant portal recovery)",
-    payBtn: "Pay securely with Stripe",
-    opening: "Opening secure Stripe Checkout...",
+    payBtn: "Pay",
+    opening: "Opening payment page...",
     helpLbl: "Have a question before checking out?",
     askBtn: "Ask Brand Specialist (live)",
     waBtn: "WhatsApp Support →",
@@ -567,9 +565,8 @@ const MODAL_I18N = {
     upsellBtn: "Zu Komplett-Suite ($39) wechseln →",
     gift: "<strong>BONUS INKLUSIVE:</strong> 2028 Kalender & OKRs + Undatiert Hell/OLED + 6 Sprachen + alle 5 Plattformen + 118+ V2 Dateien.",
     stripeNote: "Einmalzahlung {price} (automatische EUR-Umrechnung · 0 €/Mo). Sofortiger CDN-Download + Stripe PDF-Rechnung — kein Google Drive.",
-    emailPh: "deine-email@beispiel.de (für Beleg & Sofortzugang)",
-    payBtn: "Sicher mit Stripe bezahlen",
-    opening: "Stripe Checkout wird geöffnet...",
+    payBtn: "Bezahlen",
+    opening: "Zahlungsseite wird geöffnet...",
     helpLbl: "Noch eine Frage vor dem Kauf?",
     askBtn: "Spezialist fragen (live)",
     waBtn: "WhatsApp Support →",
@@ -585,9 +582,8 @@ const MODAL_I18N = {
     upsellBtn: "Mudar para Suíte Completa ($39) →",
     gift: "<strong>BÔNUS INCLUSO:</strong> Ano 2028 Completo + Atemporal Claro/OLED + 6 Idiomas + 5 Plataformas + 118+ Arquivos V2.",
     stripeNote: "Pagamento único {price} (conversão automática · R$0/mês). Download direto CDN imediato + recibo Stripe PDF — sem Google Drive.",
-    emailPh: "seu-email@exemplo.com (para recibo e acesso imediato)",
-    payBtn: "Pagar seguro com Stripe",
-    opening: "Abrindo Stripe Checkout seguro...",
+    payBtn: "Pagar",
+    opening: "Abrindo página de pagamento...",
     helpLbl: "Alguma dúvida antes de finalizar?",
     askBtn: "Falar com Especialista (ao vivo)",
     waBtn: "Suporte WhatsApp →",
@@ -603,9 +599,8 @@ const MODAL_I18N = {
     upsellBtn: "Passer à la Suite Complète ($39) →",
     gift: "<strong>BONUS INCLUS :</strong> Année 2028 Complète + Non Daté Clair/OLED + 6 Langues + 5 Plateformes + 118+ Fichiers V2.",
     stripeNote: "Paiement unique {price} (conversion EUR automatique · 0 €/mois). Téléchargement direct CDN + facture Stripe PDF — sans Google Drive.",
-    emailPh: "votre-email@exemple.fr (pour reçu et accès instantané)",
-    payBtn: "Payer en sécurité avec Stripe",
-    opening: "Ouverture de Stripe Checkout...",
+    payBtn: "Payer",
+    opening: "Ouverture de la page de paiement...",
     helpLbl: "Une question avant de commander ?",
     askBtn: "Demander au Spécialiste (direct)",
     waBtn: "Support WhatsApp →",
@@ -621,9 +616,8 @@ const MODAL_I18N = {
     upsellBtn: "Passa alla Suite Completa ($39) →",
     gift: "<strong>OMAGGIO INCLUSO:</strong> Anno 2028 Completo + Perpetuo Chiaro/OLED + 6 Lingue + 5 Piattaforme + 118+ File V2.",
     stripeNote: "Pagamento unico {price} (conversione EUR automatica · 0 €/mese). Download diretto CDN + fattura Stripe PDF — zero Google Drive.",
-    emailPh: "tua-email@esempio.it (per ricevuta e accesso immediato)",
-    payBtn: "Paga sicuro con Stripe",
-    opening: "Apertura Stripe Checkout sicuro...",
+    payBtn: "Paga",
+    opening: "Apertura pagina di pagamento...",
     helpLbl: "Hai domande prima dell'acquisto?",
     askBtn: "Chiedi allo Specialista (live)",
     waBtn: "Supporto WhatsApp →",
@@ -714,13 +708,12 @@ function openCheckout(tierKey) {
       </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
-      <input type="email" id="stripeEmailInput" class="stripe-input" placeholder="${m.emailPh}" autocomplete="email" />
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
-          <strong>${m.payBtn}</strong>
+          <strong style="font-size:1.06rem;">${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:14px;">${activeUsd} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:800;font-size:1.02rem;white-space:nowrap;flex-shrink:0;margin-left:14px;">${activeUsd} →</span>
       </button>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
       <p class="stripe-mxn-note">${isEs ? `Pago único ${activeUsd} (${activeMxn} en pesos con Tarjeta MX u OXXO · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${activeUsd} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", activeUsd)}</p>
@@ -786,32 +779,13 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const emailInput = document.getElementById("stripeEmailInput");
-    const email = (emailInput?.value || "").trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      statusEl.style.display = "block";
-      statusEl.textContent = isEs
-        ? "Ingresa tu correo electrónico para enviarte tu enlace de descarga inmediata y tu garantía de soporte técnico."
-        : "Please enter your email so we can send your instant download portal & 1-on-1 tech support link.";
-      emailInput?.focus();
-      return;
-    }
     payBtn.disabled = true;
     statusEl.style.display = "block";
     statusEl.textContent = m.opening;
 
-    if (email && email.includes("@")) {
-      window.TBP_CAPTURE_LEAD?.({
-        email,
-        tier: tierKey,
-        question: `Checkout modal iniciado (${selected.length ? selected.join(",") : "all5"})`,
-        event_type: "checkout_modal_email",
-      });
-    }
-
     window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
 
-    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (carries exact selected_platforms, lang, B2B RFC fields & verified session_id redirect!)
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (Stripe captures email natively or via Apple Pay/Google Pay)
     try {
       const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
         method: "POST",
@@ -821,7 +795,7 @@ function openCheckout(tierKey) {
           selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
           lang: currentLang,
           currency: selectedCurrency,
-          email,
+          email: "",
         }),
       });
       const data = await resp.json();
@@ -834,7 +808,6 @@ function openCheckout(tierKey) {
     // 2) Fallback: Direct Stripe Payment Link (auto-applies expiring INTRO50 promo code during 72h launch)
     if (cfg.stripePaymentLink) {
       const url = new URL(cfg.stripePaymentLink);
-      if (email) url.searchParams.set("prefilled_email", email);
       if (isLaunch50Active()) url.searchParams.set("prefilled_promo_code", "INTRO50");
       const utmTag = window.TBP_TRACK?.getUtmTag?.() || "";
       const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"]), ...(utmTag ? [utmTag] : [])];
