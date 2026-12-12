@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TheBestPlanner Studio 2027 · Fabrica tu Planner Personalizado en Vivo</title>
+  <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
@@ -20,74 +20,95 @@
       -webkit-font-smoothing: antialiased;
     }
     header {
-      background: #0D2540; color: #FFF; padding: 14px 28px;
-      display: flex; align-items: center; justify-content: space-between;
+      background: #0D2540; color: #FFF; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 50;
     }
-    .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .logo a { color: #CBD5E1; text-decoration: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.09); }
+    .logo a:hover { background: rgba(255,255,255,.18); color: #FFF; }
     .logo span { color: var(--orange); }
-    .hdr-badges { display: flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; }
+    .hdr-badges { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
     .hdr-pill { background: rgba(255,255,255,.1); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); }
-    .hdr-pill.cta { background: var(--orange); border-color: var(--orange); color: #FFF; cursor: pointer; }
+    .hdr-pill.cta { background: var(--orange); border-color: var(--orange); color: #FFF; cursor: pointer; text-decoration: none; }
     .shell {
-      max-width: 1380px; margin: 22px auto 60px; padding: 0 20px;
-      display: grid; grid-template-columns: 430px 1fr; gap: 24px; align-items: start;
+      max-width: 1440px; margin: 18px auto 60px; padding: 0 18px;
+      display: grid; grid-template-columns: 390px 1fr; gap: 22px; align-items: start;
     }
     .controls {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; box-shadow: 0 12px 36px rgba(13,37,64,.06);
-      display: flex; flex-direction: column; gap: 18px;
+      padding: 18px; box-shadow: 0 12px 36px rgba(13,37,64,.06);
+      display: flex; flex-direction: column; gap: 15px;
     }
-    .ctrl-block { display: flex; flex-direction: column; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .ctrl-block { display: flex; flex-direction: column; gap: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
     .ctrl-block:last-child { border-bottom: none; padding-bottom: 0; }
     .ctrl-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
     .ctrl-label span.badge { color: var(--orange); font-size: 10.5px; }
-    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .swatch-btn {
-      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 6px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 5px; background: var(--surface);
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 10px; font-weight: 700; color: var(--ink2); transition: .15s;
     }
     .swatch-btn.active { border-color: var(--orange); background: #FFF7ED; box-shadow: 0 0 0 2px rgba(255,122,0,.18); }
     .swatch-dots { display: flex; gap: 3px; }
-    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .swatch-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seg-btn {
       border: 1.5px solid var(--border); background: var(--surface); color: var(--ink2);
-      border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+      border-radius: 9px; padding: 7px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
     }
     .seg-btn.active { background: #0D2540; color: #FFF; border-color: #0D2540; }
     .seg-btn.accent-active.active { background: var(--orange); border-color: var(--orange); }
     input[type="text"], select {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px;
-      font-family: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+      width: 100%; border: 1.5px solid var(--border); border-radius: 9px; padding: 8px 11px;
+      font-family: inherit; font-size: 12.5px; color: var(--ink); background: var(--surface);
     }
     .color-pick {
       display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--border);
-      border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+      border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
     }
-    .color-pick input[type="color"] { width: 26px; height: 26px; border: none; background: none; cursor: pointer; }
+    .color-pick input[type="color"] { width: 24px; height: 24px; border: none; background: none; cursor: pointer; }
     .upload-box {
-      border: 1.5px dashed var(--border); border-radius: 10px; padding: 10px 12px;
-      background: var(--surface2); font-size: 12px; color: var(--ink2); display: flex; flex-direction: column; gap: 6px;
+      border: 1.5px dashed var(--border); border-radius: 10px; padding: 9px 11px;
+      background: var(--surface2); font-size: 11.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 6px;
     }
-    .legal-note { font-size: 10.5px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; line-height: 1.35; }
+    .legal-note { font-size: 10px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; line-height: 1.35; }
     .stage-wrap {
-      position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px;
+      position: sticky; top: 68px; display: flex; flex-direction: column; gap: 12px;
     }
     .stage-top {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 11px 14px; display: flex; flex-direction: column; gap: 9px;
     }
-    .view-tabs { display: flex; gap: 6px; }
+    .stage-head-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .spread-counter {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--ink);
+    }
+    .spread-counter .pill {
+      background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+    }
+    .nav-arrows { display: flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .view-tabs {
+      display: flex; gap: 5px; flex-wrap: wrap;
+    }
     .vtab {
-      padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface2); color: var(--ink2); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--ink2); font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: .14s; white-space: nowrap;
     }
+    .vtab:hover { border-color: var(--ink); }
     .vtab.active { background: #0D2540; color: #FFF; border-color: #0D2540; }
     .device-frame {
-      background: #0F172A; border-radius: 22px; padding: 14px;
+      background: #0F172A; border-radius: 22px; padding: 12px;
       box-shadow: 0 28px 70px -18px rgba(13,37,64,.35);
       border: 2px solid #1E293B;
     }
@@ -95,35 +116,73 @@
       width: 100%; aspect-ratio: 1440 / 940; border-radius: 12px; overflow: hidden;
       position: relative; transition: background .25s ease, color .25s ease;
     }
-    .cta-panel {
-      background: #0D2540; color: #FFF; border-radius: 16px; padding: 18px 22px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    /* Complete 10-Module Mini-Map Strip */
+    .filmstrip-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
     }
-    .cta-price strong { font-size: 26px; font-weight: 800; color: var(--orange); }
-    .cta-price small { display: block; font-size: 12px; color: #CBD5E1; }
-    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filmstrip-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 11.5px; font-weight: 800; color: var(--ink);
+    }
+    .filmstrip-head span.sub { font-weight: 600; color: var(--muted); font-size: 11px; }
+    .filmstrip-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+    }
+    .fthumb {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 9px;
+      background: var(--surface2); cursor: pointer; text-align: left; transition: .15s;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .fthumb:hover { border-color: var(--orange); background: #FFF7ED; transform: translateY(-1px); }
+    .fthumb.active { border-color: var(--orange); background: #FFF7ED; box-shadow: 0 0 0 2px rgba(255,122,0,.18); }
+    .fthumb-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 800; color: var(--orange); }
+    .fthumb-title { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .fthumb-meta { font-size: 10px; color: var(--muted); line-height: 1.25; }
+    .cta-panel {
+      background: #0D2540; color: #FFF; border-radius: 16px; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .cta-price-row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+    .cta-price strong { font-size: 25px; font-weight: 800; color: var(--orange); }
+    .cta-price s { font-size: 14px; color: #94A3B8; font-weight: 700; }
+    .cta-price .off-tag { background: #FF7A00; color: #FFF; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .cta-price small { display: block; font-size: 11.5px; color: #CBD5E1; margin-top: 2px; }
+    .cta-btns { display: flex; gap: 9px; flex-wrap: wrap; }
     .btn-main {
       background: var(--orange); color: #FFF; border: none; border-radius: 11px;
-      padding: 12px 20px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      padding: 12px 22px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
+    .btn-main:hover { background: #E86B00; }
     .btn-sec {
       background: rgba(255,255,255,.12); color: #FFF; border: 1px solid rgba(255,255,255,.25);
-      border-radius: 11px; padding: 12px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border-radius: 11px; padding: 12px 15px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: #0D2540; color: #FFF;
       padding: 12px 18px; border-radius: 10px; border-left: 4px solid var(--orange);
       font-size: 13px; font-weight: 600; display: none; z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,.3);
     }
-    @media (max-width: 1020px) { .shell { grid-template-columns: 1fr; } .stage-wrap { position: static; } }
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; }
+      .stage-wrap { position: static; order: -1; }
+      .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .canvas { aspect-ratio: 1440 / 1060; }
+      header { padding: 10px 14px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo">THEBESTPLANNER <span>STUDIO 2027</span> · Configurador Visual de tu Agenda</div>
+    <div class="logo">
+      <a href="index.html">← Inicio</a>
+      <span>THEBESTPLANNER <span>STUDIO 2027</span> · Personaliza tu Planner Completo</span>
+    </div>
     <div class="hdr-badges">
-      <span class="hdr-pill">Pago único desde $17 USD · Suite Completa $39 USD</span>
-      <a class="hdr-pill cta" href="index.html#precios" style="text-decoration:none;">Ver Planes y Comprar →</a>
+      <span class="hdr-pill" id="hdrPricePill">🔥 50% OFF · Suite Completa $19.50 USD ($389 MXN)</span>
+      <button type="button" class="hdr-pill cta" onclick="proceedToCheckout()">Pagar →</button>
     </div>
   </header>
 
@@ -166,8 +225,8 @@
           <button class="seg-btn" data-motif="nature" onclick="setMotif('nature', this)">Naturaleza</button>
           <button class="seg-btn" data-motif="corp" onclick="setMotif('corp', this)">Corporativo</button>
         </div>
-        <input type="text" id="inOwner" value="Jorge Benítez" placeholder="Nombre en portada (ej. Jorge Benítez)" oninput="render()" />
-        <input type="text" id="inOrg" value="ImproBears · Edición Ejecutiva" placeholder="Empresa, equipo o subtítulo (opcional)" oninput="render()" />
+        <input type="text" id="inOwner" value="Alex Rivera" placeholder="Tu nombre en portada (ej. Alex Rivera)" oninput="render()" />
+        <input type="text" id="inOrg" value="Edición Ejecutiva 2027" placeholder="Empresa, equipo o propósito (opcional)" oninput="render()" />
         <div class="upload-box">
           <strong>Sube tu logo empresarial o imagen personal de portada:</strong>
           <input type="file" id="inImg" accept="image/*" onchange="handleUpload(event)" />
@@ -194,10 +253,10 @@
       <div class="ctrl-block">
         <div class="ctrl-label">5. Dispositivo, Idioma y Semana</div>
         <select id="selDevice" onchange="render()">
-          <option value="suite">Suite All-in-One (iPad + OneNote Loop + E-Ink + Notion)</option>
-          <option value="onenote">Microsoft OneNote Ultimate + Loop/Planner (521 págs)</option>
-          <option value="ipad">iPad · GoodNotes 6 / Notability / Noteshelf (486 págs)</option>
-          <option value="eink">E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe / Viwoods</option>
+          <option value="suite">Suite All-in-One (5 Plataformas + Regalo 2028 · 497+ págs)</option>
+          <option value="onenote">Microsoft OneNote Ultimate + Excel/Sheets (521 págs)</option>
+          <option value="ipad">iPad · GoodNotes 6 / Notability / Noteful (497 págs)</option>
+          <option value="eink">E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe</option>
           <option value="samsung">Android · Samsung Notes / Penly / Onyx Boox</option>
         </select>
         <div class="row-2">
@@ -214,29 +273,47 @@
       </div>
     </div>
 
-    <!-- RIGHT STAGE: REAL-TIME LIVE PREVIEW -->
+    <!-- RIGHT STAGE: REAL-TIME FULL 10-SPREAD PLANNER PREVIEW -->
     <div class="stage-wrap">
       <div class="stage-top">
-        <div class="view-tabs">
-          <button class="vtab active" onclick="setView('cover', this)">Portada 2027</button>
-          <button class="vtab" onclick="setView('daily', this)">Hoja del Día (Cómo se usa)</button>
-          <button class="vtab" onclick="setView('month', this)">Calendario Enero 2027</button>
+        <div class="stage-head-row">
+          <div class="spread-counter">
+            <span class="pill" id="spreadBadge">1 / 10 · PORTADA</span>
+            <span id="liveSummary" style="font-size:11.5px;font-weight:700;color:var(--muted);"></span>
+          </div>
+          <div class="nav-arrows">
+            <button type="button" class="nav-btn" onclick="stepView(-1)">← Anterior</button>
+            <button type="button" class="nav-btn" onclick="stepView(1)">Siguiente →</button>
+          </div>
         </div>
-        <div id="liveSummary" style="font-size:12px;font-weight:700;color:var(--muted);"></div>
+        <div class="view-tabs" id="viewTabs"></div>
       </div>
 
       <div class="device-frame">
         <div class="canvas" id="previewCanvas"></div>
       </div>
 
+      <!-- COMPLETE 10-MODULE ECOSYSTEM STRIP -->
+      <div class="filmstrip-wrap">
+        <div class="filmstrip-head">
+          <span>Explora el Planner Completo (10 Módulos · 497 Páginas Hipervinculadas + Año 2028 Gratis)</span>
+          <span class="sub">Toca cualquier módulo para ver cómo queda con tu diseño en vivo</span>
+        </div>
+        <div class="filmstrip-grid" id="filmstripGrid"></div>
+      </div>
+
       <div class="cta-panel">
         <div class="cta-price">
-          <strong id="priceTag">$39 USD</strong>
-          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis · Pago único · Sin mensualidades</small>
+          <div class="cta-price-row">
+            <strong id="priceTag">$19.50 USD</strong>
+            <s id="priceOrig">$39 USD</s>
+            <span class="off-tag" id="priceOffTag">50% OFF</span>
+          </div>
+          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($389 MXN con Tarjeta u OXXO) · Pago único</small>
         </div>
         <div class="cta-btns">
-          <button class="btn-sec" onclick="downloadFreeSample()">Descargar Muestra Gratis (PDF)</button>
-          <button class="btn-main" onclick="proceedToCheckout()">Guardar Estilo y Comprar →</button>
+          <button class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
+          <button class="btn-main" onclick="proceedToCheckout()">Pagar →</button>
         </div>
       </div>
     </div>
@@ -245,6 +322,22 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const LAUNCH50_END_MS = new Date("2026-12-13T23:59:59-06:00").getTime();
+    function isLaunch50() { return Date.now() < LAUNCH50_END_MS; }
+
+    const VIEWS = [
+      { id: "cover",    num: "01", short: "Portada",      title: "Portada 2027",           pages: "1 pág · Logo + Nombre" },
+      { id: "hub",      num: "02", short: "Índice Hub",   title: "Hub Central 2027",       pages: "1-clic a 497 págs" },
+      { id: "year",     num: "03", short: "Anual 2027",   title: "Calendario Anual 2027",  pages: "12 meses + hitos" },
+      { id: "okrs",     num: "04", short: "Metas OKR",    title: "Visión & 12-Week Year",  pages: "4 Trimestres + OKRs" },
+      { id: "month",    num: "05", short: "Mensual",      title: "Calendario Mensual",     pages: "12 meses hipervinculados" },
+      { id: "week",     num: "06", short: "Semanal",      title: "Planificación Semanal",  pages: "53 semanas completas" },
+      { id: "daily",    num: "07", short: "Diario 1h",    title: "Hoja del Día (Por Hora)", pages: "365 días · 06h a 21h" },
+      { id: "habits",   num: "08", short: "Hábitos",      title: "Hábitos y Bienestar",    pages: "12 trackers + energía" },
+      { id: "finance",  num: "09", short: "Finanzas",     title: "Finanzas y Cashflow",    pages: "Presupuesto + ahorros" },
+      { id: "projects", num: "10", short: "Proyectos",    title: "Proyectos, Juntas y Notas", pages: "Minutas + Second Brain" }
+    ];
+
     const PRESETS = [
       { id: "cobalt", n: "Cobalto", p: "#0D2540", a: "#FF7A00", m: "light" },
       { id: "oled", n: "OLED Pro", p: "#38BDF8", a: "#FF9B26", m: "oled" },
@@ -272,15 +365,49 @@
       view: "cover", customImg: ""
     };
 
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
     function fontStack() {
       if (state.font === "serif") return "'Playfair Display', Georgia, serif";
       if (state.font === "round") return "'Quicksand', 'Plus Jakarta Sans', sans-serif";
       return "'Plus Jakarta Sans', -apple-system, sans-serif";
     }
 
+    function renderViewNav() {
+      document.getElementById("viewTabs").innerHTML = VIEWS.map(v => `
+        <button type="button" class="vtab ${state.view === v.id ? 'active' : ''}" onclick="setView('${v.id}')">
+          ${v.num} · ${v.short}
+        </button>`).join("");
+
+      document.getElementById("filmstripGrid").innerHTML = VIEWS.map(v => `
+        <button type="button" class="fthumb ${state.view === v.id ? 'active' : ''}" onclick="setView('${v.id}')">
+          <div class="fthumb-top"><span>MÓDULO ${v.num}</span><span>${state.view === v.id ? '● EN VIVO' : 'VER →'}</span></div>
+          <div class="fthumb-title">${v.title}</div>
+          <div class="fthumb-meta">${v.pages}</div>
+        </button>`).join("");
+
+      const idx = VIEWS.findIndex(v => v.id === state.view);
+      const cur = VIEWS[idx] || VIEWS[0];
+      document.getElementById("spreadBadge").textContent = `${idx + 1} / ${VIEWS.length} · ${cur.title.toUpperCase()}`;
+    }
+
+    function setView(v) {
+      state.view = v;
+      renderViewNav();
+      render();
+    }
+
+    function stepView(delta) {
+      const idx = VIEWS.findIndex(v => v.id === state.view);
+      const next = (idx + delta + VIEWS.length) % VIEWS.length;
+      setView(VIEWS[next].id);
+    }
+
     function renderPresets() {
       document.getElementById("palettePresets").innerHTML = PRESETS.map(pr => `
-        <button class="swatch-btn ${state.primary.toLowerCase()===pr.p.toLowerCase() && state.mode===pr.m ? 'active':''}"
+        <button type="button" class="swatch-btn ${state.primary.toLowerCase()===pr.p.toLowerCase() && state.mode===pr.m ? 'active':''}"
                 onclick="applyPreset('${pr.p}','${pr.a}','${pr.m}')">
           <div class="swatch-dots">
             <span class="swatch-dot" style="background:${pr.p};"></span>
@@ -321,12 +448,6 @@
     function setMotif(mt, btn) {
       state.motif = mt;
       document.querySelectorAll("[data-motif]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      render();
-    }
-    function setView(v, btn) {
-      state.view = v;
-      document.querySelectorAll(".vtab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       render();
     }
@@ -377,6 +498,47 @@
       </svg>`;
     }
 
+    function topRibbon(ctx, activeId) {
+      const tabs = [
+        ["hub", "HUB"], ["year", "2027"], ["okrs", "OKRs"], ["month", "MES"],
+        ["week", "SEM"], ["daily", "DÍA"], ["habits", "HÁBITOS"], ["finance", "FINANZAS"], ["projects", "PROYECTOS"]
+      ];
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:6px;border-bottom:1.5px solid ${ctx.border};flex-shrink:0;">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          ${tabs.map(([id, lbl]) => `
+            <span onclick="setView('${id}')" style="cursor:pointer;font-size:${8.5*ctx.scale}px;font-weight:800;padding:3px 7px;border-radius:5px;letter-spacing:.04em;background:${activeId===id ? ctx.p : ctx.surf};color:${activeId===id ? '#FFF' : ctx.muted};border:1px solid ${activeId===id ? ctx.p : ctx.border};">${lbl}</span>
+          `).join("")}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          ${state.customImg ? `<img src="${state.customImg}" style="height:18px;max-width:48px;object-fit:contain;border-radius:3px;" />` : ''}
+          <span style="font-size:${8.5*ctx.scale}px;font-weight:800;color:${ctx.a};">${esc(ctx.owner).toUpperCase()}</span>
+        </div>
+      </div>`;
+    }
+
+    function renderMiniMonth(year, monthIdx, name, startMonday, ctx) {
+      const firstDow = new Date(year, monthIdx, 1).getDay(); // 0=Sun..6=Sat
+      const offset = startMonday ? ((firstDow + 6) % 7) : firstDow;
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+      const hdrs = startMonday ? ["L","M","X","J","V","S","D"] : ["D","L","M","X","J","V","S"];
+      let cells = "";
+      for (let i = 0; i < 42; i++) {
+        const d = i - offset + 1;
+        const ok = d >= 1 && d <= daysInMonth;
+        cells += `<span style="text-align:center;font-size:${7.2*Math.min(ctx.scale,1.1)}px;font-weight:${ok?'600':'400'};color:${ok ? ctx.ink : 'transparent'};line-height:1.25;">${ok ? d : '0'}</span>`;
+      }
+      return `<div onclick="setView('month')" style="cursor:pointer;background:${ctx.surf};border:1px solid ${ctx.border};border-radius:8px;padding:6px 7px;display:flex;flex-direction:column;gap:3px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${ctx.border};padding-bottom:2px;">
+          <span style="font-size:${8.5*Math.min(ctx.scale,1.12)}px;font-weight:800;color:${ctx.dark ? '#FFF' : ctx.p};">${name}</span>
+          <span style="font-size:${7*ctx.scale}px;font-weight:800;color:${ctx.a};">→</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;">
+          ${hdrs.map(h => `<span style="text-align:center;font-size:${6.8*Math.min(ctx.scale,1.1)}px;font-weight:800;color:${ctx.a};">${h}</span>`).join("")}
+          ${cells}
+        </div>
+      </div>`;
+    }
+
     function render() {
       const dark = state.mode === "oled";
       const bg = dark ? "#080D18" : "#FFFFFF";
@@ -386,21 +548,34 @@
       const border = dark ? "#24344F" : "#DCE3EC";
       const p = state.primary, a = state.accent;
       const lg = state.size === "large";
-      const scale = lg ? 1.24 : 1.0;
+      const scale = lg ? 1.18 : 1.0;
       const owner = document.getElementById("inOwner").value || "Tu Nombre";
-      const org = document.getElementById("inOrg").value || "Edición 2027";
+      const org = document.getElementById("inOrg").value || "Edición Ejecutiva 2027";
       const qKey = document.getElementById("selQuotes").value;
       const quote = QUOTES[qKey];
       const dev = document.getElementById("selDevice").value;
       const start = document.getElementById("selStart").value;
+      const startMonday = start === "monday";
+      const ctx = { dark, bg, surf, ink, muted, border, p, a, lg, scale, owner, org, quote, startMonday };
 
-      // Sync pricing with index.html & live Stripe Checkout
-      document.getElementById("priceTag").textContent = dev === "suite" ? "$39 USD" : "$17 USD";
-      document.getElementById("priceSub").textContent = dev === "suite"
-        ? "Suite Todo Incluido 2027 + Año 2028 Completo Gratis + Atemporal · Pago único (~$780 MXN)"
-        : "Edición Individual 2027 V2 para tu dispositivo · Pago único (~$340 MXN) · Sin suscripciones";
+      // Sync pricing with index.html & live Stripe Checkout (including 50% OFF weekend launch)
+      const l50 = isLaunch50();
+      const isSuite = dev === "suite";
+      const priceUsd = isSuite ? (l50 ? "$19.50 USD" : "$39 USD") : (l50 ? "$8.50 USD" : "$17 USD");
+      const priceMxn = isSuite ? (l50 ? "$389 MXN" : "$779 MXN") : (l50 ? "$169 MXN" : "$339 MXN");
+      const origUsd = isSuite ? "$39 USD" : "$17 USD";
+      document.getElementById("priceTag").textContent = priceUsd;
+      document.getElementById("priceOrig").textContent = origUsd;
+      document.getElementById("priceOrig").style.display = l50 ? "inline" : "none";
+      document.getElementById("priceOffTag").style.display = l50 ? "inline-block" : "none";
+      document.getElementById("priceSub").textContent = isSuite
+        ? `Suite Todo Incluido 2027 + Regalo 2028 Gratis (${priceMxn} con Tarjeta u OXXO) · Pago único`
+        : `Edición Individual 2027 V2 para tu dispositivo (${priceMxn} con Tarjeta u OXXO) · Pago único`;
+      document.getElementById("hdrPricePill").textContent = l50
+        ? `🔥 50% OFF · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceUsd} (${priceMxn})`
+        : `Pago único · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceUsd}`;
       document.getElementById("liveSummary").textContent =
-        `${dark ? 'Modo Oscuro OLED' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Letra Estándar'} · ${start === 'monday' ? 'Inicia Lunes' : 'Inicia Domingo'}`;
+        `${dark ? 'OLED Oscuro' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Estándar'} · ${startMonday ? 'Inicia Lunes' : 'Inicia Domingo'}`;
 
       const cv = document.getElementById("previewCanvas");
       cv.style.background = bg;
@@ -409,88 +584,357 @@
 
       if (state.view === "cover") {
         const imgHtml = state.customImg
-          ? `<img src="${state.customImg}" style="max-height:110px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
+          ? `<img src="${state.customImg}" style="max-height:105px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
           : `<div style="width:52px;height:6px;background:${a};border-radius:3px;margin-bottom:16px;"></div>`;
         cv.innerHTML = `
-          <div style="width:100%;height:100%;padding:54px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};">
+          <div style="width:100%;height:100%;padding:48px 58px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};">
             ${motifSvg(p, a, dark)}
             <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;">
               <span style="font-size:${11*scale}px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${a};">THEBESTPLANNER · STUDIO EDITION</span>
-              <span style="font-size:${10*scale}px;font-weight:800;padding:5px 12px;border-radius:999px;background:${p};color:#FFF;">${lg ? 'ALTA LEGIBILIDAD +30%' : '2027 COMPLETE'}</span>
+              <span style="font-size:${10*scale}px;font-weight:800;padding:5px 12px;border-radius:999px;background:${p};color:#FFF;">${lg ? 'ALTA LEGIBILIDAD +30%' : '497 PÁGS · 2027 + 2028'}</span>
             </div>
             <div style="position:relative;z-index:2;max-width:68%;">
               ${imgHtml}
-              <div style="font-size:${72*Math.min(scale,1.12)}px;font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:${dark ? '#FFF' : p};">2027</div>
-              <div style="font-size:${26*scale}px;font-weight:800;margin-top:12px;color:${ink};">${owner}</div>
-              <div style="font-size:${14*scale}px;font-weight:600;color:${muted};margin-top:4px;">${org}</div>
-              ${quote ? `<div style="margin-top:20px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${12*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
+              <div style="font-size:${72*Math.min(scale,1.1)}px;font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:${dark ? '#FFF' : p};">2027</div>
+              <div style="font-size:${26*scale}px;font-weight:800;margin-top:12px;color:${ink};">${esc(owner)}</div>
+              <div style="font-size:${14*scale}px;font-weight:600;color:${muted};margin-top:4px;">${esc(org)}</div>
+              ${quote ? `<div style="margin-top:18px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${11.5*scale}px;font-style:italic;color:${ink};">"${esc(quote)}"</div>` : ''}
             </div>
-            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:${10.5*scale}px;font-weight:700;color:${muted};border-top:1px solid ${border};padding-top:12px;">
-              <span>VIDA · TRABAJO · METAS · FINANZAS · FÁCIL DE USAR</span>
-              <span style="color:${a};">${start === 'monday' ? 'INICIO LUNES' : 'INICIO DOMINGO'}</span>
+            <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:${10*scale}px;font-weight:700;color:${muted};border-top:1px solid ${border};padding-top:12px;">
+              <span>10 MÓDULOS · ANUAL · OKRs · MENSUAL · SEMANAL · DIARIO POR HORA · HÁBITOS · FINANZAS · PROYECTOS</span>
+              <span style="color:${a};white-space:nowrap;margin-left:10px;">${startMonday ? 'INICIO LUNES' : 'INICIO DOMINGO'}</span>
             </div>
           </div>`;
-      } else if (state.view === "daily") {
-        const hrs = lg ? ["07:00","09:00","11:00","13:00","15:00","17:00","19:00"] : ["06:00","08:00","10:00","12:00","14:00","16:00","18:00","20:00"];
+      } else if (state.view === "hub") {
+        const months = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+        const mods = [
+          ["year","Calendario Anual 2027","12 meses en 1 vista + fechas clave"],
+          ["okrs","Visión & 12-Week Year","4 pilares, OKRs Q1–Q4 y metas"],
+          ["month","Planificación Mensual","12 meses + objetivos y revisión"],
+          ["week","Vista Semanal","53 semanas + enfoque y balance"],
+          ["daily","Hoja del Día (Por Hora)","365 días · 06:00 a 21:00 + G-Cal/Apple"],
+          ["habits","Hábitos & Bienestar","31 días x 12 meses + agua/sueño"],
+          ["finance","Finanzas & Cashflow","Presupuesto, ingresos y meta ahorro"],
+          ["projects","Proyectos, Juntas y Notas","Minutas, acuerdos y Second Brain"]
+        ];
         cv.innerHTML = `
-          <div style="width:100%;height:100%;padding:22px 26px;display:flex;flex-direction:column;gap:12px;background:${bg};">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid ${border};padding-bottom:8px;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div style="width:5px;height:30px;border-radius:3px;background:${a};"></div>
-                <div>
-                  <div style="font-size:${18*scale}px;font-weight:800;color:${ink};">VIERNES, 01 DE ENERO 2027</div>
-                  <div style="font-size:${9.5*scale}px;font-weight:700;color:${muted};">DÍA 1 DE 365 · TRIMESTRE 1 · SEMANA 1 · ${owner.toUpperCase()}</div>
-                </div>
+          <div style="width:100%;height:100%;padding:18px 24px;display:flex;flex-direction:column;gap:10px;background:${bg};position:relative;">
+            ${topRibbon(ctx, "hub")}
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <div style="font-size:${18*scale}px;font-weight:800;color:${ink};">CENTRO DE MANDO · HUB 2027</div>
+                <div style="font-size:${9.5*scale}px;color:${muted};font-weight:600;">Toca cualquier mes o módulo para saltar al instante (497 páginas hipervinculadas + Año 2028 Gratis)</div>
               </div>
-              <span style="font-size:${9.5*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 10px;border-radius:6px;">${lg ? 'LETRA GRANDE +30%' : 'HOJA DEL DÍA'}</span>
+              <span style="font-size:${9.5*scale}px;font-weight:800;background:${a};color:#FFF;padding:4px 10px;border-radius:6px;">+ REGALO 2028 INCLUIDO</span>
             </div>
-            ${quote ? `<div style="background:${surf};border:1px solid ${border};border-left:4px solid ${a};padding:7px 12px;border-radius:8px;font-size:${11*scale}px;font-style:italic;color:${ink};">"${quote}"</div>` : ''}
-            <div style="flex:1;display:grid;grid-template-columns:1.1fr 0.9fr 1fr;gap:12px;min-height:0;">
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div style="background:${surf};border:1.8px solid ${a};border-radius:10px;padding:10px 12px;">
-                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">1. TUS 3 PRIORIDADES DE HOY</div>
-                  <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Escribe lo único que sí o sí debe quedar listo hoy:</div>
-                  ${[1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?5:3.5}px 0;border-bottom:1px solid ${border};"><span style="width:${18*scale}px;height:${18*scale}px;border-radius:5px;background:${a};color:#FFF;font-size:${9.5*scale}px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">0${i}</span></div>`).join('')}
-                </div>
-                <div style="flex:1;background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;">
-                  <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">2. PENDIENTES Y TAREAS RÁPIDAS</div>
-                  <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Marca cada casilla al terminar (llamadas, correos, pagos):</div>
-                  ${Array.from({length: lg?4:5}).map(()=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?5:3.5}px 0;border-bottom:1px solid ${border};"><span style="width:${12*scale}px;height:${12*scale}px;border:1.6px solid ${muted};border-radius:3px;"></span></div>`).join('')}
-                </div>
+            <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:5px;">
+              ${months.map((m,i)=>`<div onclick="setView('month')" style="cursor:pointer;background:${i===0?p:surf};color:${i===0?'#FFF':ink};border:1px solid ${i===0?p:border};border-radius:7px;padding:7px 2px;text-align:center;font-size:${9.5*scale}px;font-weight:800;">${m}</div>`).join("")}
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              ${["Q1 · Ene–Mar","Q2 · Abr–Jun","Q3 · Jul–Sep","Q4 · Oct–Dic"].map((q,i)=>`<div onclick="setView('okrs')" style="cursor:pointer;background:${surf};border:1px solid ${border};border-left:3.5px solid ${i===0?a:p};border-radius:7px;padding:6px 10px;font-size:${9.5*scale}px;font-weight:800;color:${ink};">${q}</div>`).join("")}
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-height:0;">
+              ${mods.map(([id,t,d],i)=>`
+                <div onclick="setView('${id}')" style="cursor:pointer;background:${surf};border:1.3px solid ${border};border-top:3px solid ${i%2===0?p:a};border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;">
+                  <div style="font-size:${8*scale}px;font-weight:800;color:${a};">MÓDULO 0${i+1}</div>
+                  <div style="font-size:${11.5*scale}px;font-weight:800;color:${ink};line-height:1.2;">${t}</div>
+                  <div style="font-size:${8.5*scale}px;color:${muted};line-height:1.3;">${d}</div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      } else if (state.view === "year") {
+        const mNames = ["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:8px;background:${bg};">
+            ${topRibbon(ctx, "year")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">CALENDARIO ANUAL · 2027</div>
+              <span style="font-size:${9*scale}px;font-weight:800;color:${muted};">365 DÍAS · 53 SEMANAS · ${startMonday ? 'LUN–DOM' : 'DOM–SÁB'} · CLIC EN CUALQUIER MES</span>
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:7px;min-height:0;">
+              ${mNames.map((mn, idx) => renderMiniMonth(2027, idx, mn, startMonday, ctx)).join("")}
+            </div>
+          </div>`;
+      } else if (state.view === "okrs") {
+        const pillars = [
+          ["01 · NEGOCIO Y CARRERA", "Escalar ingresos y delegar operación repetitiva", 75],
+          ["02 · SALUD Y ENERGÍA", "Entrenar 4x/semana y dormir 7.5h promedio", 60],
+          ["03 · FINANZAS Y PATRIMONIO", "Fondo de libertad + inversión mensual automática", 82],
+          ["04 · FAMILIA Y LEGADO", "Presencia plena fines de semana + 2 viajes clave", 50]
+        ];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:9px;background:${bg};">
+            ${topRibbon(ctx, "okrs")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">VISIÓN 2027 &amp; METAS 12-WEEK YEAR (Q1)</div>
+                <div style="font-size:${9*scale}px;color:${muted};">Convierte tus metas anuales en sprints trimestrales medibles con acciones semanales</div>
               </div>
-              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;">
-                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};margin-bottom:2px;">3. AGENDA POR HORAS</div>
-                <div style="font-size:${8.5*scale}px;color:${muted};margin-bottom:5px;">Anota citas, juntas o bloques de trabajo:</div>
-                ${hrs.map(h=>`<div style="flex:1;display:flex;align-items:center;border-bottom:1px solid ${border};font-size:${9.5*scale}px;font-weight:800;color:${muted};">${h}</div>`).join('')}
+              <span style="font-size:${9*scale}px;font-weight:800;background:${p};color:#FFF;padding:4px 10px;border-radius:6px;">Q1 · SEMANAS 1–12</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              ${pillars.map(([k,v,pct])=>`
+                <div style="background:${surf};border:1px solid ${border};border-top:3px solid ${a};border-radius:9px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;">
+                  <div style="font-size:${8*scale}px;font-weight:800;color:${a};">${k}</div>
+                  <div style="font-size:${9.5*scale}px;font-weight:700;color:${ink};line-height:1.25;">${v}</div>
+                  <div style="height:5px;border-radius:99px;background:${border};overflow:hidden;margin-top:auto;">
+                    <div style="width:${pct}%;height:100%;background:${p};"></div>
+                  </div>
+                </div>`).join("")}
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:1.35fr 0.65fr;gap:10px;min-height:0;">
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">OBJETIVOS CLAVE DEL TRIMESTRE (OKRs) + RESULTADOS MEDIBLES</div>
+                ${[1,2,3].map(n=>`
+                  <div style="flex:1;background:${bg};border:1px solid ${border};border-left:3.5px solid ${n===1?a:p};border-radius:7px;padding:7px 10px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="display:flex;justify-content:space-between;font-size:${9.5*scale}px;font-weight:800;color:${ink};">
+                      <span>OBJETIVO 0${n}: ________________________________________</span>
+                      <span style="color:${a};">FECHA LÍMITE: ___ / ___</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:${8.5*scale}px;color:${muted};">
+                      <span>☐ KR1: __________________________ (Meta: ___)</span>
+                      <span>☐ KR2: __________________________ (Meta: ___)</span>
+                    </div>
+                  </div>`).join("")}
               </div>
               <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
-                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">4. ESPACIO LIBRE PARA NOTAS E IDEAS</div>
-                <div style="font-size:${8.5*scale}px;color:${muted};">Úsalo para apuntes de juntas, bocetos o descargar tu mente:</div>
-                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px, transparent 1px);background-size:${lg?18:14}px ${lg?18:14}px;opacity:.55;"></div>
-                <div style="font-size:${9*scale}px;font-weight:800;color:${a};">CIERRE DEL DÍA · ¿QUÉ SALIÓ BIEN? + AGUA + ENERGÍA</div>
+                <div style="font-size:${10*scale}px;font-weight:800;color:${a};">HÁBITO ANCLA &amp; REVISIÓN</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};">¿Qué acción diaria garantiza el éxito de este trimestre?</div>
+                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px,transparent 1px);background-size:14px 14px;opacity:.55;"></div>
+                <div style="font-size:${8.5*scale}px;font-weight:700;color:${ink};border-top:1px solid ${border};padding-top:5px;">RECOMPENSA AL CUMPLIR Q1: ________________</div>
               </div>
             </div>
           </div>`;
-      } else {
-        const hdrs = start === "monday" ? ["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"] : ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
-        const offset = start === "monday" ? 4 : 5; // Jan 1, 2027 is Friday!
+      } else if (state.view === "month") {
+        const hdrs = startMonday ? ["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"] : ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+        const offset = startMonday ? 4 : 5; // Jan 1, 2027 is Friday
         const cells = [];
         for (let i = 0; i < 35; i++) {
           const d = i - offset + 1;
           const valid = d >= 1 && d <= 31;
-          cells.push(`<div style="border:1px solid ${border};padding:6px;background:${valid ? bg : surf};font-size:${12*scale}px;font-weight:800;color:${valid ? ink : 'transparent'};">${valid ? String(d).padStart(2,'0') : '0'}</div>`);
+          cells.push(`<div onclick="setView('daily')" style="cursor:pointer;border:1px solid ${border};padding:5px 6px;background:${valid ? bg : surf};display:flex;flex-direction:column;justify-content:space-between;">
+            <span style="font-size:${10.5*scale}px;font-weight:800;color:${valid ? (d===1?a:ink) : 'transparent'};">${valid ? String(d).padStart(2,'0') : '0'}</span>
+            ${d===1 ? `<span style="font-size:${7.5*scale}px;font-weight:700;background:${a};color:#FFF;padding:1px 4px;border-radius:3px;">Inicio 2027</span>` : ''}
+          </div>`);
         }
         cv.innerHTML = `
-          <div style="width:100%;height:100%;padding:22px 26px;display:flex;flex-direction:column;gap:10px;background:${bg};">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid ${border};padding-bottom:8px;">
-              <div style="font-size:${20*scale}px;font-weight:800;color:${ink};">ENERO · 2027</div>
-              <span style="font-size:${10*scale}px;font-weight:800;background:${p};color:#FFF;padding:5px 12px;border-radius:6px;">${org}</span>
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:8px;background:${bg};">
+            ${topRibbon(ctx, "month")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:${18*scale}px;font-weight:800;color:${ink};">ENERO · 2027</div>
+              <span style="font-size:${9*scale}px;font-weight:800;background:${p};color:#FFF;padding:4px 10px;border-radius:6px;">${esc(org)}</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0;">
-              ${hdrs.map(h=>`<div style="background:${p};color:#FFF;text-align:center;font-size:${10*scale}px;font-weight:800;padding:6px;">${h}</div>`).join('')}
+            <div style="flex:1;display:grid;grid-template-columns:1fr 220px;gap:10px;min-height:0;">
+              <div style="display:flex;flex-direction:column;min-height:0;">
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);">
+                  ${hdrs.map(h=>`<div style="background:${p};color:#FFF;text-align:center;font-size:${9*scale}px;font-weight:800;padding:5px;">${h}</div>`).join('')}
+                </div>
+                <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);">
+                  ${cells.join('')}
+                </div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${a};">OBJETIVOS DE ENERO</div>
+                ${[1,2,3,4].map(i=>`<div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid ${border};padding-bottom:6px;font-size:${8.5*scale}px;color:${muted};"><span style="width:11px;height:11px;border:1.5px solid ${p};border-radius:3px;"></span>Meta 0${i}</div>`).join("")}
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${ink};margin-top:4px;">FECHAS CLAVE / NOTAS</div>
+                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px,transparent 1px);background-size:13px 13px;opacity:.55;"></div>
+              </div>
             </div>
-            <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);">
-              ${cells.join('')}
+          </div>`;
+      } else if (state.view === "week") {
+        const wDays = startMonday
+          ? [["LUN","04"],["MAR","05"],["MIÉ","06"],["JUE","07"],["VIE","08"],["SÁB","09"],["DOM","10"]]
+          : [["DOM","03"],["LUN","04"],["MAR","05"],["MIÉ","06"],["JUE","07"],["VIE","08"],["SÁB","09"]];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:8px;background:${bg};">
+            ${topRibbon(ctx, "week")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">SEMANA 02 · ENERO 2027</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};font-weight:700;">VISTA DE 7 DÍAS + TOP 3 SEMANAL + REVISIÓN DE CIERRE (53 SEMANAS INCLUIDAS)</div>
+              </div>
+              <span style="font-size:${9*scale}px;font-weight:800;background:${a};color:#FFF;padding:4px 10px;border-radius:6px;">Q1 · SEMANA 2 DE 53</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
+              ${["PRIORIDAD SEMANAL #1","PRIORIDAD SEMANAL #2","PRIORIDAD SEMANAL #3"].map((lbl,i)=>`
+                <div style="background:${surf};border:1px solid ${border};border-left:3.5px solid ${i===0?a:p};border-radius:7px;padding:6px 9px;font-size:${8.5*scale}px;font-weight:800;color:${ink};">${lbl}</div>`).join("")}
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;min-height:0;">
+              ${wDays.map(([d,num],i)=>`
+                <div onclick="setView('daily')" style="cursor:pointer;background:${surf};border:1px solid ${border};border-radius:9px;overflow:hidden;display:flex;flex-direction:column;">
+                  <div style="background:${i===0?a:p};color:#FFF;padding:5px 7px;display:flex;justify-content:space-between;align-items:center;font-size:${9*scale}px;font-weight:800;">
+                    <span>${d}</span><span>${num}</span>
+                  </div>
+                  <div style="flex:1;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;">
+                    ${["Mañana","Mediodía","Tarde","☐ Tarea 1","☐ Tarea 2","☐ Tarea 3"].map(slot=>`<div style="border-bottom:1px solid ${border};padding-bottom:3px;font-size:${7.8*scale}px;color:${muted};">${slot}</div>`).join("")}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      } else if (state.view === "daily") {
+        // FULL HOUR-BY-HOUR SCHEDULE (1-hour intervals, never 2-hour jumps!)
+        const hrs = lg
+          ? ["07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"]
+          : ["06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:15px 22px;display:flex;flex-direction:column;gap:8px;background:${bg};">
+            ${topRibbon(ctx, "daily")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <div style="width:5px;height:28px;border-radius:3px;background:${a};"></div>
+                <div>
+                  <div style="font-size:${16.5*scale}px;font-weight:800;color:${ink};">VIERNES, 01 DE ENERO 2027</div>
+                  <div style="font-size:${8.5*scale}px;font-weight:700;color:${muted};">DÍA 1 DE 365 · Q1 · SEMANA 1 · AGENDA HORA POR HORA</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <span style="font-size:${8*scale}px;font-weight:800;border:1px solid ${border};background:${surf};color:${ink};padding:3px 7px;border-radius:5px;">+G-CAL</span>
+                <span style="font-size:${8*scale}px;font-weight:800;border:1px solid ${border};background:${surf};color:${ink};padding:3px 7px;border-radius:5px;">+APPLE</span>
+                <span style="font-size:${8*scale}px;font-weight:800;background:${p};color:#FFF;padding:3px 8px;border-radius:5px;">${lg ? 'LETRA GRANDE +30%' : 'POR HORA (1h)'}</span>
+              </div>
+            </div>
+            ${quote ? `<div style="background:${surf};border:1px solid ${border};border-left:4px solid ${a};padding:5px 10px;border-radius:7px;font-size:${9.8*scale}px;font-style:italic;color:${ink};">"${esc(quote)}"</div>` : ''}
+            <div style="flex:1;display:grid;grid-template-columns:1.05fr 1.05fr 0.9fr;gap:10px;min-height:0;">
+              <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+                <div style="background:${surf};border:1.8px solid ${a};border-radius:10px;padding:8px 10px;">
+                  <div style="font-size:${9.5*scale}px;font-weight:800;color:${ink};margin-bottom:3px;">1. TUS 3 PRIORIDADES DE HOY</div>
+                  ${[1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:7px;padding:${lg?4:3}px 0;border-bottom:1px solid ${border};"><span style="width:${16*scale}px;height:${16*scale}px;border-radius:4px;background:${a};color:#FFF;font-size:${8.5*scale}px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">0${i}</span></div>`).join('')}
+                </div>
+                <div style="flex:1;background:${surf};border:1px solid ${border};border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;">
+                  <div style="font-size:${9.5*scale}px;font-weight:800;color:${ink};margin-bottom:3px;">2. PENDIENTES Y TAREAS RÁPIDAS</div>
+                  <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+                    ${Array.from({length: lg?5:6}).map(()=>`<div style="display:flex;align-items:center;gap:7px;padding:2px 0;border-bottom:1px solid ${border};"><span style="width:${11*scale}px;height:${11*scale}px;border:1.5px solid ${muted};border-radius:3px;"></span></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:8px 11px;display:flex;flex-direction:column;min-height:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:${9.5*scale}px;font-weight:800;color:${ink};">3. AGENDA POR HORA</span>
+                  <span style="font-size:${7.8*scale}px;font-weight:800;color:${a};">${hrs[0]} – ${hrs[hrs.length-1]}</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+                  ${hrs.map((h,i)=>`<div style="flex:1;display:flex;align-items:center;gap:8px;border-bottom:1px solid ${border};font-size:${8.3*Math.min(scale,1.08)}px;font-weight:800;color:${i%2===0?ink:muted};"><span style="width:36px;flex-shrink:0;">${h}</span><span style="flex:1;border-left:1px dashed ${border};height:70%;"></span></div>`).join('')}
+                </div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-height:0;">
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${ink};">4. NOTAS E IDEAS</div>
+                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px, transparent 1px);background-size:13px 13px;opacity:.55;"></div>
+                <div style="background:${bg};border:1px solid ${border};border-radius:7px;padding:6px 8px;">
+                  <div style="font-size:${8*scale}px;font-weight:800;color:${a};">CIERRE · AGUA · ENERGÍA</div>
+                  <div style="font-size:${8*scale}px;color:${muted};margin-top:2px;">💧 ○○○○○○○○ · ⚡ 1 2 3 4 5</div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === "habits") {
+        const habits = ["Ejercicio / Movimiento 30 min","Lectura / Aprendizaje","Hidratación (2L Agua)","Sueño Reparador (7.5h+)","Bloque Enfoque Profundo","Cero pantallas antes de dormir","Gratitud y Revisión Diaria","Finanzas en orden"];
+        const days = Array.from({length: 31}, (_, i) => i + 1);
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:9px;background:${bg};">
+            ${topRibbon(ctx, "habits")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">HÁBITOS &amp; BIENESTAR · ENERO 2027</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};">Rastreador visual de 31 días x 12 meses + registro de ánimo, sueño y energía</div>
+              </div>
+              <span style="font-size:${9*scale}px;font-weight:800;background:${p};color:#FFF;padding:4px 10px;border-radius:6px;">12 MESES INCLUIDOS</span>
+            </div>
+            <div style="flex:1;background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;">
+              <div style="display:grid;grid-template-columns:180px repeat(31,1fr);gap:2px;align-items:center;padding-bottom:4px;border-bottom:1.5px solid ${p};">
+                <span style="font-size:${8.5*scale}px;font-weight:800;color:${ink};">HÁBITO CLAVE</span>
+                ${days.map(d=>`<span style="text-align:center;font-size:${7*scale}px;font-weight:800;color:${muted};">${d}</span>`).join("")}
+              </div>
+              ${habits.map((h,r)=>`
+                <div style="flex:1;display:grid;grid-template-columns:180px repeat(31,1fr);gap:2px;align-items:center;border-bottom:1px solid ${border};">
+                  <span style="font-size:${8.5*Math.min(scale,1.1)}px;font-weight:700;color:${ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px;">${h}</span>
+                  ${days.map(d=>{
+                    const filled = d <= 12 && ((d + r) % 3 !== 0);
+                    return `<span style="height:12px;border-radius:3px;border:1px solid ${filled ? a : border};background:${filled ? a : bg};opacity:${filled ? '.85' : '1'};"></span>`;
+                  }).join("")}
+                </div>`).join("")}
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:${surf};border:1px solid ${border};border-radius:9px;padding:8px 11px;font-size:${8.5*scale}px;color:${ink};">
+                <strong style="color:${a};">BALANCE DEL MES:</strong> Racha más larga: ____ días · Hábito #1 consolidado: ________________
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:9px;padding:8px 11px;font-size:${8.5*scale}px;color:${ink};">
+                <strong style="color:${p};">ENERGÍA PROMEDIO:</strong> ☐ Alta · ☐ Estable · ☐ Ajustar descanso
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === "finance") {
+        const kpis = [["INGRESOS DEL MES","$ —"],["GASTOS FIJOS","$ —"],["GASTOS VARIABLES","$ —"],["AHORRO / INVERSIÓN","$ —"]];
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:9px;background:${bg};">
+            ${topRibbon(ctx, "finance")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">FINANZAS PERSONALES &amp; FLUJO DE CAJA</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};">Control mensual de presupuesto, suscripciones, deudas y metas de ahorro (+ Excel/Sheets con 6,119 fórmulas)</div>
+              </div>
+              <span style="font-size:${9*scale}px;font-weight:800;background:${a};color:#FFF;padding:4px 10px;border-radius:6px;">CASHFLOW 2027</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              ${kpis.map(([k,v],i)=>`
+                <div style="background:${surf};border:1px solid ${border};border-top:3px solid ${i===3?a:p};border-radius:9px;padding:9px 11px;">
+                  <div style="font-size:${8*scale}px;font-weight:800;color:${muted};">${k}</div>
+                  <div style="font-size:${15*scale}px;font-weight:800;color:${i===3?a:ink};margin-top:3px;">${v}</div>
+                </div>`).join("")}
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:1.3fr 0.7fr;gap:10px;min-height:0;">
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;">
+                <div style="display:grid;grid-template-columns:70px 1fr 90px 80px;font-size:${8.5*scale}px;font-weight:800;color:#FFF;background:${p};padding:5px 8px;border-radius:6px;">
+                  <span>FECHA</span><span>CONCEPTO / CATEGORÍA</span><span>PRESUP.</span><span>REAL</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:4px;">
+                  ${["Vivienda / Oficina","Alimentación","Transporte / Viajes","Salud & Seguros","Software / Suscripciones","Inversión & Fondo Emergencia","Educación / Proyectos"].map(cat=>`
+                    <div style="display:grid;grid-template-columns:70px 1fr 90px 80px;align-items:center;border-bottom:1px solid ${border};padding:4px 8px;font-size:${8.8*scale}px;color:${ink};">
+                      <span style="color:${muted};">__/__</span><span style="font-weight:700;">${cat}</span><span style="color:${muted};">$ _____</span><span style="color:${muted};">$ _____</span>
+                    </div>`).join("")}
+                </div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${a};">META DE AHORRO 2027</div>
+                <div style="background:${bg};border:1px solid ${border};border-radius:8px;padding:8px;font-size:${8.5*scale}px;color:${ink};">
+                  <div>Objetivo Anual: <strong>$ ____________</strong></div>
+                  <div style="margin-top:6px;height:8px;border-radius:99px;background:${border};overflow:hidden;"><div style="width:40%;height:100%;background:${a};"></div></div>
+                </div>
+                <div style="font-size:${9.5*scale}px;font-weight:800;color:${ink};margin-top:2px;">RECORDATORIOS DE PAGO</div>
+                ${["Tarjeta Crédito","Impuestos / Contador","Servicios / Dominios","Ahorro Automático"].map(r=>`<div style="font-size:${8.5*scale}px;color:${muted};border-bottom:1px solid ${border};padding-bottom:4px;">☐ ${r}</div>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      } else {
+        // projects: Proyectos, Juntas & Notas
+        cv.innerHTML = `
+          <div style="width:100%;height:100%;padding:16px 22px;display:flex;flex-direction:column;gap:9px;background:${bg};">
+            ${topRibbon(ctx, "projects")}
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:${17*scale}px;font-weight:800;color:${ink};">PROYECTOS, MINUTAS DE JUNTAS &amp; SECOND BRAIN</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};">Fichas de proyecto, minutas ejecutivas con dueño/fecha y hojas punteadas, rayadas y cuadrícula</div>
+              </div>
+              <span style="font-size:${9*scale}px;font-weight:800;background:${p};color:#FFF;padding:4px 10px;border-radius:6px;">TRABAJO &amp; EQUIPOS</span>
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0;">
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${a};">FICHA DE PROYECTO ACTIVO</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:${8.5*scale}px;color:${ink};">
+                  <div style="background:${bg};border:1px solid ${border};border-radius:6px;padding:6px 8px;"><strong>Proyecto:</strong> _______________</div>
+                  <div style="background:${bg};border:1px solid ${border};border-radius:6px;padding:6px 8px;"><strong>Entrega:</strong> ____ / ____ / 2027</div>
+                </div>
+                <div style="font-size:${9*scale}px;font-weight:800;color:${ink};">HITOS Y ENTREGABLES</div>
+                ${[1,2,3,4,5].map(i=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid ${border};padding:4px 0;font-size:${8.5*scale}px;color:${muted};"><span>☐ Hito 0${i}: _________________________</span><span>Dueño: ______</span></div>`).join("")}
+                <div style="margin-top:auto;font-size:${8.5*scale}px;font-weight:800;color:${p};">ESTADO: ☐ Planeación · ☐ En Curso · ☐ Revisión · ☐ Cerrado</div>
+              </div>
+              <div style="background:${surf};border:1px solid ${border};border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+                <div style="font-size:${10*scale}px;font-weight:800;color:${ink};">MINUTA DE JUNTA &amp; ACUERDOS</div>
+                <div style="font-size:${8.5*scale}px;color:${muted};border-bottom:1px solid ${border};padding-bottom:5px;">Tema: _______________________ · Participantes: _________________</div>
+                <div style="flex:1;border:1px dashed ${border};border-radius:7px;background-image:radial-gradient(${muted} 1px,transparent 1px);background-size:14px 14px;opacity:.55;"></div>
+                <div style="background:${bg};border:1px solid ${border};border-left:3.5px solid ${a};border-radius:6px;padding:6px 8px;font-size:${8.5*scale}px;color:${ink};">
+                  <strong>PRÓXIMO PASO CON FECHA:</strong> ____________________________________
+                </div>
+              </div>
             </div>
           </div>`;
       }
@@ -539,11 +983,13 @@
     function proceedToCheckout() {
       const cfg = collectStudioConfig();
       try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
-      showToast("Estilo guardado. Abriendo opciones de compra segura...");
-      setTimeout(() => { window.location.href = "index.html#precios"; }, 450);
+      const tier = cfg.device === "suite" ? "suite" : "single";
+      showToast("Estilo guardado. Abriendo pago...");
+      setTimeout(() => { window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`; }, 350);
     }
 
     renderPresets();
+    renderViewNav();
     render();
   </script>
 </body>

@@ -986,6 +986,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));
   applyLang(initLang, true);
 
+  // Auto-open checkout modal when arriving from Studio (estudio.html?checkout=suite|single)
+  const autoCheckout = (new URLSearchParams(location.search).get("checkout") || "").toLowerCase();
+  if (autoCheckout && CHECKOUT_LINKS[autoCheckout]) {
+    setTimeout(() => openCheckout(autoCheckout), 220);
+  }
+
   // Live 1-second countdown ticker that auto-reverts prices at Mon Dec 14 00:00 CST
   if (isLaunch50Active()) {
     const l50Timer = setInterval(() => {
