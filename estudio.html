@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+  <link rel="dns-prefetch" href="https://connect.facebook.net" />
+  <script>
+    !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1468937991987776');fbq('track','PageView');fbq('track','ViewContent',{content_name:'TheBestPlanner Studio Customizer 2027',content_category:'studio_customizer',currency:'USD',value:19.50});
+  </script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -986,6 +992,60 @@
       const tier = cfg.device === "suite" ? "suite" : "single";
       showToast("Estilo guardado. Abriendo pago...");
       setTimeout(() => { window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`; }, 350);
+    }
+
+    const EN_STUDIO_REPLACEMENTS = [
+      ["497 PÁGS · 2027 + 2028", "497 PAGES · 2027 + 2028"],
+      ["ALTA LEGIBILIDAD +30%", "LARGE PRINT +30%"],
+      ["10 MÓDULOS · ANUAL · OKRs · MENSUAL · SEMANAL · DIARIO POR HORA · HÁBITOS · FINANZAS · PROYECTOS", "10 MODULES · YEARLY · OKRs · MONTHLY · WEEKLY · HOURLY DAILY · HABITS · FINANCE · PROJECTS"],
+      ["INICIO LUNES", "MONDAY START"], ["INICIO DOMINGO", "SUNDAY START"],
+      ["VIERNES, 01 DE ENERO 2027", "FRIDAY, JANUARY 01, 2027"],
+      ["DÍA 1 DE 365 · Q1 · SEMANA 1 · AGENDA HORA POR HORA", "DAY 1 OF 365 · Q1 · WEEK 1 · HOUR-BY-HOUR SCHEDULE"],
+      ["POR HORA (1h)", "HOURLY (1h)"], ["LETRA GRANDE +30%", "LARGE PRINT +30%"],
+      ["1. TUS 3 PRIORIDADES DE HOY", "1. TOP 3 PRIORITIES TODAY"],
+      ["2. PENDIENTES Y TAREAS RÁPIDAS", "2. QUICK TASKS & TO-DOS"],
+      ["3. AGENDA POR HORA", "3. HOURLY SCHEDULE"], ["4. NOTAS E IDEAS", "4. NOTES & IDEAS"],
+      ["CIERRE · AGUA · ENERGÍA", "DAILY WRAP · WATER · ENERGY"],
+      ["CENTRO DE MANDO · HUB 2027", "COMMAND CENTER · 2027 HUB"],
+      ["+ REGALO 2028 INCLUIDO", "+ FREE 2028 INCLUDED"],
+      ["VISIÓN 2027 &amp; METAS 12-WEEK YEAR (Q1)", "2027 VISION &amp; 12-WEEK YEAR OKRs (Q1)"],
+      ["HÁBITOS &amp; BIENESTAR · ENERO 2027", "HABITS &amp; WELLNESS · JANUARY 2027"],
+      ["FINANZAS PERSONALES &amp; FLUJO DE CAJA", "PERSONAL FINANCE &amp; CASHFLOW"],
+      ["PROYECTOS, MINUTAS DE JUNTAS &amp; SECOND BRAIN", "PROJECTS, MEETING NOTES &amp; SECOND BRAIN"],
+      ["CALENDARIO ANUAL · 2027", "YEARLY CALENDAR · 2027"],
+      ["SEMANA 02 · ENERO 2027", "WEEK 02 · JANUARY 2027"],
+      ["ENERO · 2027", "JANUARY · 2027"]
+    ];
+
+    function applyStudioLocale() {
+      const lang = (document.getElementById("selLang").value || "es").toLowerCase();
+      const isEn = lang !== "es";
+      document.documentElement.lang = isEn ? "en" : "es";
+      if (isEn) {
+        const cv = document.getElementById("previewCanvas");
+        let h = cv.innerHTML;
+        for (const [es, en] of EN_STUDIO_REPLACEMENTS) h = h.split(es).join(en);
+        cv.innerHTML = h;
+      }
+      const payBtns = document.querySelectorAll(".hdr-pill.cta, .btn-main");
+      payBtns.forEach(b => { b.textContent = isEn ? "Pay →" : "Pagar →"; });
+      const sampleBtn = document.querySelector(".btn-sec");
+      if (sampleBtn) sampleBtn.textContent = isEn ? "Free PDF Sample" : "Muestra Gratis (PDF)";
+    }
+
+    const _origRender = render;
+    render = function() {
+      _origRender();
+      applyStudioLocale();
+    };
+
+    // Respect ?lang=en from Meta Ads EN campaign automatically
+    const _urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
+    if (_urlLang && ["es","en","de","pt","fr","it"].includes(_urlLang)) {
+      document.getElementById("selLang").value = _urlLang;
+      if (_urlLang === "en") {
+        document.getElementById("inOrg").value = "Executive Edition 2027";
+      }
     }
 
     renderPresets();
