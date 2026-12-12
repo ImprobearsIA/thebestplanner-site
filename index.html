@@ -1026,15 +1026,16 @@
     </div>
   </div>
 
-  <script src="icons.js?v=6"></script>
-  <script src="i18n.js?v=12"></script>
-  <script src="app.js?v=15"></script>
-  <script src="concierge.js?v=9" defer></script>
-
-  <!-- MOBILE STICKY CONVERSION BAR (IG/FB IN-APP BROWSER READY) -->
+  <!-- MOBILE STICKY CONVERSION BAR (IG/FB IN-APP BROWSER READY — MUST BE BEFORE app.js!) -->
   <div class="mobile-sticky-cta" id="mobileStickyCta" aria-label="Acceso rápido a planes">
     <a href="#precios" class="msc-plans" id="mscPlansBtn">Planes desde $17 ↓</a>
     <button type="button" class="msc-buy" data-checkout="suite" id="mscBuyBtn">Suite 2027+28 · $39 →</button>
   </div>
+
+  <script src="icons.js?v=6"></script>
+  <script src="i18n.js?v=12"></script>
+  <script src="app.js?v=15"></script>
+  <script src="tbp-cro-boost.js?v=20261211cro1" defer></script>
+  <script src="concierge.js?v=9" defer></script>
 </body>
 </html>
