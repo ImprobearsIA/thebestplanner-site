@@ -7,9 +7,13 @@
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
   <script>
     !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');fbq('track','PageView');fbq('track','ViewContent',{content_name:'TheBestPlanner Studio Customizer 2027',content_category:'studio_customizer',currency:'USD',value:19.50});
   </script>
+  <script src="pixel.js?v=4" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
+  <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
+  <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
@@ -516,7 +520,7 @@
           `).join("")}
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          ${state.customImg ? `<img src="${state.customImg}" style="height:18px;max-width:48px;object-fit:contain;border-radius:3px;" />` : ''}
+          ${state.customImg ? `<img src="${state.customImg}" alt="Logo personalizado del planner" style="height:18px;max-width:48px;object-fit:contain;border-radius:3px;" />` : ''}
           <span style="font-size:${8.5*ctx.scale}px;font-weight:800;color:${ctx.a};">${esc(ctx.owner).toUpperCase()}</span>
         </div>
       </div>`;
@@ -590,7 +594,7 @@
 
       if (state.view === "cover") {
         const imgHtml = state.customImg
-          ? `<img src="${state.customImg}" style="max-height:105px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
+          ? `<img src="${state.customImg}" alt="Logo de portada personalizada" style="max-height:105px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
           : `<div style="width:52px;height:6px;background:${a};border-radius:3px;margin-bottom:16px;"></div>`;
         cv.innerHTML = `
           <div style="width:100%;height:100%;padding:48px 58px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};">
@@ -990,8 +994,13 @@
       const cfg = collectStudioConfig();
       try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
       const tier = cfg.device === "suite" ? "suite" : "single";
-      showToast("Estilo guardado. Abriendo pago...");
-      setTimeout(() => { window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`; }, 350);
+      const val = tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17);
+      try {
+        if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "Studio_" + tier, value: val, currency: "USD" });
+        if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: "USD", value: val, items: [{ item_id: "studio_" + tier }] });
+      } catch (_) {}
+      showToast(cfg.language === "en" ? "Style saved. Opening secure checkout..." : "Estilo guardado. Abriendo pago seguro...");
+      setTimeout(() => { window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`; }, 280);
     }
 
     const EN_STUDIO_REPLACEMENTS = [
