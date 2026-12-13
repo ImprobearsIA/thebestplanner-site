@@ -1,6 +1,6 @@
 /* ==========================================================================
    THEBESTPLANNER 2027 — Unified Conversion Pixel, GA4, Clarity & UTM Bridge
-   Meta Pixel: 1468937991987776 | GA4: G-3K358K07YY | Clarity: zo1pabjryt
+   Meta Pixel: 1468937991987776 | TikTok Pixel: DCFID33C77U3TBBAG42G | GA4: G-3K358K07YY | Clarity: zo1pabjryt
    Portfolio ImproBears (114970068094918)
    ========================================================================== */
 (function () {
@@ -10,7 +10,7 @@
   var META_PIXEL_ID = "1468937991987776";
   var GA4_ID = "G-3K358K07YY";
   var CLARITY_ID = "zo1pabjryt";
-  var TIKTOK_PIXEL_ID = ""; // Set when TikTok Pixel is created
+  var TIKTOK_PIXEL_ID = "DCFID33C77U3TBBAG42G";
 
   // 1. Capture & persist UTM attribution parameters for Stripe client_reference_id & Clarity tags
   var utmObj = {};
@@ -21,7 +21,7 @@
 
   try {
     var sp = new URLSearchParams(window.location.search);
-    var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+    var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "ttclid"];
     var hasNew = false;
     utmKeys.forEach(function (k) {
       var v = sp.get(k);
@@ -155,7 +155,7 @@
   var TIER_VALUES = { single: 17, pack3: 29, suite: 39, teams: 99 };
 
   window.TBP_TRACK = {
-    ids: { ga4: GA4_ID, clarity: CLARITY_ID, metaPixel: META_PIXEL_ID },
+    ids: { ga4: GA4_ID, clarity: CLARITY_ID, metaPixel: META_PIXEL_ID, tiktokPixel: TIKTOK_PIXEL_ID },
     getUtmTag: getUtmTag,
     viewContent: function (tierKey, name) {
       var val = TIER_VALUES[tierKey] || 29;
