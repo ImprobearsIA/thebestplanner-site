@@ -2,7 +2,7 @@
    THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
    ========================================================================== */
 
-const TBP_LAUNCH50_END_MS = 1797228000000; // Mon Dec 14, 2026 00:00:00 CST (end of Sun Dec 13)
+const TBP_LAUNCH50_END_MS = 1797314400000; // Tue Dec 15, 2026 00:00:00 CST (end of Mon Dec 14)
 function isLaunch50Active() {
   return Date.now() < TBP_LAUNCH50_END_MS;
 }
@@ -281,7 +281,7 @@ function applyLang(lang, syncInspector = true) {
       tr: '✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Soporte Técnico 1-a-1 (<24h) · ✓ Cambio gratis de plataforma (7d) · ✓ Tarjeta, Apple Pay u OXXO',
       mp: l50 ? '50% OFF desde $8.50 ↓' : 'Planes desde $17 ↓',
       mb: l50 ? 'Suite 50% OFF · $19.50 →' : 'Suite 2027+28 · $39 →',
-      l50Copy: 'Precio de Introducción (cierra Domingo 13 Dic, 23:59): Suite 5 + 2028 <s>$39</s> <strong>$19.50 USD</strong> · Individual <s>$17</s> <strong>$8.50</strong>',
+      l50Copy: 'Precio de Introducción Extendido (cierra Lunes 14 Dic, 23:59): Suite 5 + 2028 <s>$39</s> <strong>$19.50 USD</strong> · Individual <s>$17</s> <strong>$8.50</strong>',
       l50Cta: 'Aprovechar 50% →',
       heroCta: l50 ? 'Obtener Suite 2027 (50% OFF) — $19.50 USD' : null,
       gsK: 'ESCUDO DE COMPRA SIN OBJECIONES · SOPORTE HUMANO REAL',
@@ -301,7 +301,7 @@ function applyLang(lang, syncInspector = true) {
       tr: '✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (<24h) · ✓ Free platform swap (7d) · ✓ Card & Apple Pay',
       mp: l50 ? '50% OFF from $8.50 ↓' : 'Plans from $17 ↓',
       mb: l50 ? 'All-5 Suite 50% OFF · $19.50 →' : 'All-5 Suite · $39 →',
-      l50Copy: '72h Intro Launch (Ends Sun Dec 13, 23:59 CST): All-5 Suite + Free 2028 <s>$39</s> <strong>$19.50 USD</strong> · Single <s>$17</s> <strong>$8.50</strong>',
+      l50Copy: 'Intro Launch Extended (Ends Mon Dec 14, 23:59 CST): All-5 Suite + Free 2028 <s>$39</s> <strong>$19.50 USD</strong> · Single <s>$17</s> <strong>$8.50</strong>',
       l50Cta: 'Claim 50% OFF →',
       heroCta: l50 ? 'Get All-5 Suite (50% OFF) — $19.50 USD' : null,
       gsK: 'ZERO-OBJECTION BUYER SHIELD · REAL HUMAN TECH SUPPORT',
@@ -354,7 +354,7 @@ function applyLang(lang, syncInspector = true) {
     setT("t1Btn", lang === "es" ? "Elegir 1 Plataforma (50% OFF) — $8.50" : "Pick 1 Platform (50% OFF) — $8.50");
     setT("t2Btn", lang === "es" ? "Armar Pack de 3 (50% OFF) — $14.50" : "Build 3-Pack (50% OFF) — $14.50");
     setT("t3Btn", lang === "es" ? "Obtener Todo + 2028 Gratis (50% OFF) — $19.50" : "Get All-5 + Free 2028 (50% OFF) — $19.50");
-    setH("teamsTitleEl", lang === "es" ? "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF hasta Dom 13 Dic)" : "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF ends Sun Dec 13)");
+    setH("teamsTitleEl", lang === "es" ? "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF extendido hasta Lun 14 Dic)" : "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF extended through Mon Dec 14)");
   } else {
     setT("t1PriceNow", "$17");
     setT("t1PriceWas", "$34 USD");
@@ -687,7 +687,7 @@ function openCheckout(tierKey) {
 
   const l50ModalBanner = l50 ? `
     <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
-      <span>🔥 ${isEs ? `50% OFF Lanzamiento aplicado (${cfg.price} → ${activeUsd}) · Cierra Dom 13 Dic 23:59` : `50% OFF Intro Launch applied (${cfg.price} → ${activeUsd}) · Ends Sun Dec 13 23:59`}</span>
+      <span>🔥 ${isEs ? `50% OFF Lanzamiento extendido (${cfg.price} → ${activeUsd}) · Cierra Lun 14 Dic 23:59` : `50% OFF Intro Launch extended (${cfg.price} → ${activeUsd}) · Ends Mon Dec 14 23:59`}</span>
       <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-50%</span>
     </div>
   ` : "";
