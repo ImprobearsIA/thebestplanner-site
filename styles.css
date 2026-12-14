@@ -578,7 +578,7 @@ a {
 
 .device-stage {
   position: relative;
-  background: url('assets/studio/backdrop_flatlay.jpg') center/cover no-repeat;
+  background: url('/assets/studio/backdrop_flatlay.jpg') center/cover no-repeat;
   border-radius: var(--radius-lg);
   padding: clamp(18px, 3vw, 40px);
   box-shadow: var(--shadow-soft);
@@ -1043,7 +1043,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background-image: url('assets/studio/backdrop_light.jpg');
+  background-image: url('/assets/studio/backdrop_light.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -2854,15 +2854,18 @@ a {
     max-height: 204px;
     border-radius: 16px;
   }
-  .hero-curr-and-pills {
-    order: 4;
-    width: 100%;
-  }
   .hero-cta-row {
-    order: 5;
+    order: 4;
     margin-top: 2px;
     gap: 8px;
     width: 100%;
+  }
+  .hero-quick-plans,
+  .hero-curr-and-pills {
+    order: 5;
+    width: 100%;
+    margin-top: 2px;
+    gap: 6px;
   }
   #heroPrimaryCta {
     width: 100%;
@@ -2901,6 +2904,288 @@ a {
   .msc-buy {
     background: #FF7A00;
     color: #FFFFFF;
+  }
+}
+
+/* Compact Mobile Hero (<= 480px: brings .cinema-stage + Primary CTA cleanly above the fold) */
+@media (max-width: 480px) {
+  .hero {
+    padding: 58px 0 26px;
+    min-height: auto;
+  }
+  .launch50-banner {
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    gap: 5px;
+    border-radius: 12px;
+  }
+  .launch50-pill {
+    font-size: 0.64rem;
+    padding: 2px 7px;
+  }
+  .launch50-copy {
+    font-size: 0.69rem;
+    line-height: 1.24;
+  }
+  .launch50-clock {
+    font-size: 0.68rem;
+    padding: 3px 7px;
+  }
+  .launch50-btn {
+    padding: 6px 10px;
+    font-size: 0.71rem;
+  }
+  .hero-grid {
+    gap: 8px;
+  }
+  .hero-copy .kicker {
+    font-size: 0.61rem;
+    margin-bottom: 0;
+    letter-spacing: 0.08em;
+  }
+  .hero-copy .h1-hero {
+    font-size: clamp(1.66rem, 7.1vw, 2.02rem);
+    line-height: 1.02;
+    margin: 0;
+  }
+  .cinema-stage {
+    aspect-ratio: 16 / 9.1;
+    max-height: 184px;
+    border-radius: 14px;
+  }
+  .cinema-controls {
+    bottom: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .cinema-btn {
+    padding: 5px 9px;
+    font-size: 0.66rem;
+  }
+  .hero-cta-row {
+    gap: 6px;
+    margin-top: 0;
+  }
+  #heroPrimaryCta {
+    padding: 12px 16px;
+    font-size: 0.89rem;
+  }
+  .hero-cta-row .btn-ghost {
+    padding: 8px 8px;
+    font-size: 0.72rem;
+  }
+  .hero-quick-plans {
+    gap: 5px;
+    margin-top: 0;
+  }
+  .hero-plan-pill {
+    padding: 6px 9px;
+    font-size: 0.7rem;
+  }
+  .hero-trust-strip {
+    font-size: 0.67rem;
+    line-height: 1.35;
+    margin-top: 0;
+  }
+  .metrics-strip {
+    margin-top: 20px;
+  }
+}
+
+/* WebView-Safe 7-Day Free Sample Modal / Mobile Bottom Sheet (Brandbook V5.1 Lienzo Claro) */
+.sample-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(13, 37, 64, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.sample-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sample-sheet-card {
+  position: relative;
+  width: min(100%, 460px);
+  background: #FFFFFF;
+  color: #0D2540;
+  border: 1.5px solid #DCE3EC;
+  border-radius: 20px;
+  padding: 24px 22px 22px;
+  box-shadow: 0 24px 64px rgba(13, 37, 64, 0.28);
+  transform: translateY(14px);
+  transition: transform 0.22s ease;
+}
+
+.sample-modal-backdrop.open .sample-sheet-card {
+  transform: translateY(0);
+}
+
+.sample-sheet-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #C25300;
+  background: #FFF7ED;
+  border: 1px solid #FDBA74;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.sample-sheet-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0D2540;
+  letter-spacing: -0.02em;
+  padding-right: 28px;
+}
+
+.sample-sheet-desc {
+  margin-top: 8px;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.sample-sheet-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sample-sheet-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0D2540;
+}
+
+.sample-sheet-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0D2540;
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sample-sheet-input:focus {
+  border-color: #FF7A00;
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.16);
+}
+
+.sample-sheet-err {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #B91C1C;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+
+.sample-sheet-submit {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.sample-sheet-submit:hover {
+  background: #E56C00;
+}
+
+.sample-sheet-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.sample-sheet-note {
+  font-size: 0.72rem;
+  color: #64748B;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.sample-sheet-success {
+  display: none;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #065F46;
+}
+
+.sample-sheet-success strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 5px;
+}
+
+.sample-sheet-success p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.sample-sheet-open-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 11px;
+  background: #0D2540;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.sample-sheet-open-btn:hover {
+  background: #163558;
+}
+
+@media (max-width: 520px) {
+  .sample-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .sample-sheet-card {
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
   }
 }
 

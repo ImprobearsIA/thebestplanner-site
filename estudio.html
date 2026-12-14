@@ -18,9 +18,9 @@
   <script>
     !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     window.__TBP_FBQ_INLINE__=true;
-    fbq('init','1468937991987776');fbq('track','PageView');fbq('track','ViewContent',{content_name:'TheBestPlanner Studio Customizer 2027',content_category:'studio_customizer',currency:'USD',value:19.50});
+    fbq('init','1468937991987776');fbq('track','PageView');
   </script>
-  <script src="/pixel.js?v=20261214" defer></script>
+  <script src="/pixel.js?v=20261214p0" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
   <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
@@ -161,7 +161,43 @@
     .fthumb-meta { font-size: 10px; color: var(--muted); line-height: 1.25; }
     .cta-panel {
       background: #0D2540; color: #FFF; border-radius: 16px; padding: 16px 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cta-top-row {
       display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .studio-email-wrap {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18);
+    }
+    .studio-email-label {
+      font-size: 12px; font-weight: 800; color: #F8FAFC;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .studio-email-label span.req-tag {
+      font-size: 10.5px; font-weight: 700; color: #FDBA74;
+    }
+    .studio-email-row {
+      display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap;
+    }
+    .studio-email-input {
+      flex: 1 1 240px; min-width: 0;
+      border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 11px 13px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      color: #0D2540; background: #FFFFFF; outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .studio-email-input:focus {
+      border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,0,.28);
+    }
+    .studio-email-input.is-invalid {
+      border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,.24);
+    }
+    .studio-email-err {
+      display: none; font-size: 12px; font-weight: 700;
+      color: #FECACA; background: rgba(185,28,28,.35);
+      border: 1px solid rgba(248,113,113,.55); border-radius: 8px; padding: 7px 10px;
     }
     .cta-price-row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
     .cta-price strong { font-size: 25px; font-weight: 800; color: var(--orange); }
@@ -245,7 +281,7 @@
           <button class="seg-btn" data-motif="nature" onclick="setMotif('nature', this)">Naturaleza</button>
           <button class="seg-btn" data-motif="corp" onclick="setMotif('corp', this)">Corporativo</button>
         </div>
-        <input type="text" id="inOwner" value="Alex Rivera" placeholder="Tu nombre en portada (ej. Alex Rivera)" oninput="render()" />
+        <input type="text" id="inOwner" value="Daniel Rivera" placeholder="Tu nombre en portada (ej. Daniel Rivera)" oninput="render()" />
         <input type="text" id="inOrg" value="Edición Ejecutiva 2027" placeholder="Empresa, equipo o propósito (opcional)" oninput="render()" />
         <div class="upload-box">
           <strong>Sube tu logo empresarial o imagen personal de portada:</strong>
@@ -323,17 +359,29 @@
       </div>
 
       <div class="cta-panel">
-        <div class="cta-price">
-          <div class="cta-price-row">
-            <strong id="priceTag">$19.50 USD</strong>
-            <s id="priceOrig">$39 USD</s>
-            <span class="off-tag" id="priceOffTag">50% OFF</span>
+        <div class="cta-top-row">
+          <div class="cta-price">
+            <div class="cta-price-row">
+              <strong id="priceTag">$19.50 USD</strong>
+              <s id="priceOrig">$39 USD</s>
+              <span class="off-tag" id="priceOffTag">50% OFF</span>
+            </div>
+            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($389 MXN con Tarjeta u OXXO) · Pago único</small>
           </div>
-          <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($389 MXN con Tarjeta u OXXO) · Pago único</small>
+          <div class="cta-btns">
+            <button type="button" class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
+          </div>
         </div>
-        <div class="cta-btns">
-          <button class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
-          <button class="btn-main" onclick="proceedToCheckout()">Pagar →</button>
+        <div class="studio-email-wrap">
+          <label class="studio-email-label" for="studioCheckoutEmail">
+            <span id="studioEmailLbl">Tu correo electrónico para entrega inmediata y recibo Stripe *</span>
+            <span class="req-tag" id="studioEmailReqTag">Obligatorio · Apple Pay y Tarjeta disponibles</span>
+          </label>
+          <div class="studio-email-row">
+            <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" required placeholder="tu@correo.com" />
+            <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar →</button>
+          </div>
+          <div class="studio-email-err" id="studioEmailErr" role="alert"></div>
         </div>
       </div>
     </div>
@@ -989,20 +1037,49 @@
       const cfg = collectStudioConfig();
       try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
       const url = cfg.language === "en"
-        ? "downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
-        : "downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+        ? "/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+        : "/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
       const a = document.createElement("a");
       a.href = url;
       a.download = "";
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast("Descargando tu Muestra Gratis en PDF para probar en tu tablet o computadora.");
+      showToast(cfg.language === "en"
+        ? "Downloading your Free Interactive PDF Sample..."
+        : "Descargando tu Muestra Gratis en PDF para probar en tu tablet o computadora.");
     }
+
+    const STUDIO_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function lsGetSafe(k) { try { return window.localStorage ? window.localStorage.getItem(k) : ""; } catch (_) { return ""; } }
+    function lsSetSafe(k, v) { try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (_) {} }
 
     async function proceedToCheckout() {
       const cfg = collectStudioConfig();
-      try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const emailEl = document.getElementById("studioCheckoutEmail");
+      const errEl = document.getElementById("studioEmailErr");
+      const emailVal = (emailEl ? emailEl.value : "").trim();
+
+      if (!STUDIO_EMAIL_RE.test(emailVal)) {
+        const msg = isEn
+          ? "Please enter a valid email address (e.g. name@domain.com) to receive your custom planner & Stripe receipt."
+          : "Ingresa un correo electrónico válido (ej. nombre@correo.com) para enviarte tu planner personalizado y recibo Stripe.";
+        if (errEl) { errEl.textContent = msg; errEl.style.display = "block"; }
+        if (emailEl) {
+          emailEl.classList.add("is-invalid");
+          try { emailEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+          setTimeout(() => { try { emailEl.focus(); } catch (_) {} }, 180);
+        }
+        showToast(msg);
+        return;
+      }
+
+      if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+      if (emailEl) emailEl.classList.remove("is-invalid");
+      lsSetSafe("tbp_buyer_email", emailVal);
+      lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
+
       const tier = cfg.device === "suite" ? "suite" : "single";
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
       const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || (navigator.language || "").toLowerCase() === "es-mx";
@@ -1010,13 +1087,15 @@
       const val = curr === "mxn"
         ? (tier === "suite" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 169 : 339))
         : (tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17));
-      try {
-        if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "Studio_" + tier, value: val, currency: curr.toUpperCase() });
-        if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: curr.toUpperCase(), value: val, items: [{ item_id: "studio_" + tier }] });
-        if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { content_id: "studio_" + tier, content_type: "product", value: val, currency: curr.toUpperCase() });
-        if (typeof window.clarity === "function") window.clarity("event", "studio_direct_checkout_" + tier);
-      } catch (_) {}
-      showToast(cfg.language === "en" ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización...");
+
+      const payBtn = document.getElementById("studioPayBtn");
+      const origPayLabel = payBtn ? payBtn.textContent : "";
+      if (payBtn) {
+        payBtn.disabled = true;
+        payBtn.textContent = isEn ? "Opening Stripe..." : "Abriendo Stripe...";
+      }
+
+      showToast(isEn ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización...");
       const platMap = { ipad: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
       const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (platMap[cfg.device] || ["ipad"]);
       try {
@@ -1028,7 +1107,7 @@
             selected_platforms: picked,
             lang: cfg.language || "es",
             currency: curr,
-            email: (localStorage.getItem("tbp_buyer_email") || ""),
+            email: emailVal,
             offer_code: isLaunch50() ? "intro50" : "",
             studio_prefs: cfg,
             attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
@@ -1036,11 +1115,38 @@
         });
         const data = await resp.json();
         if (resp.ok && data.ok && data.url) {
+          let sessionId = data.session_id || data.id || "";
+          if (!sessionId && typeof data.url === "string") {
+            const m = data.url.match(/(cs_(?:live|test)_[A-Za-z0-9_]+)/);
+            if (m) sessionId = m[1];
+          }
+          if (!sessionId) {
+            sessionId = (window.TBP_TRACK && typeof window.TBP_TRACK.makeEventId === "function")
+              ? window.TBP_TRACK.makeEventId("ic_studio")
+              : ("ic_studio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8));
+          }
+          try {
+            if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
+              window.TBP_TRACK.initiateCheckout("studio_" + tier, "TheBestPlanner Studio " + tier, val, curr.toUpperCase(), { eventId: sessionId, email: emailVal });
+            } else {
+              if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_ids: ["studio_" + tier], content_name: "Studio_" + tier, content_type: "product", value: val, currency: curr.toUpperCase() }, { eventID: sessionId });
+              if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: curr.toUpperCase(), value: val, items: [{ item_id: "studio_" + tier }] });
+              if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { content_id: "studio_" + tier, content_type: "product", value: val, currency: curr.toUpperCase() }, { event_id: sessionId });
+            }
+            if (typeof window.clarity === "function") window.clarity("event", "studio_direct_checkout_" + tier);
+          } catch (_) {}
+          await new Promise((r) => setTimeout(r, 100));
           window.location.href = data.url;
           return;
         }
       } catch (_) {}
-      window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`;
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.textContent = origPayLabel || (isEn ? "Pay →" : "Pagar →");
+      }
+      window.location.href = isEn
+        ? `/en/?checkout=${encodeURIComponent(tier)}#precios`
+        : `/index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${encodeURIComponent(tier)}#precios`;
     }
 
     const EN_STUDIO_REPLACEMENTS = [
@@ -1077,9 +1183,15 @@
         cv.innerHTML = h;
       }
       const payBtns = document.querySelectorAll(".hdr-pill.cta, .btn-main");
-      payBtns.forEach(b => { b.textContent = isEn ? "Pay →" : "Pagar →"; });
+      payBtns.forEach(b => { if (!b.disabled) b.textContent = isEn ? "Pay →" : "Pagar →"; });
       const sampleBtn = document.querySelector(".btn-sec");
       if (sampleBtn) sampleBtn.textContent = isEn ? "Free PDF Sample" : "Muestra Gratis (PDF)";
+      const emailLbl = document.getElementById("studioEmailLbl");
+      if (emailLbl) emailLbl.textContent = isEn ? "Your email for instant delivery & Stripe receipt *" : "Tu correo electrónico para entrega inmediata y recibo Stripe *";
+      const emailReqTag = document.getElementById("studioEmailReqTag");
+      if (emailReqTag) emailReqTag.textContent = isEn ? "Required · Apple Pay & Card available" : "Obligatorio · Apple Pay y Tarjeta disponibles";
+      const emailInp = document.getElementById("studioCheckoutEmail");
+      if (emailInp) emailInp.placeholder = isEn ? "you@email.com" : "tu@correo.com";
     }
 
     const _origRender = render;
@@ -1096,6 +1208,37 @@
         document.getElementById("inOrg").value = "Executive Edition 2027";
       }
     }
+
+    // Pre-fill mandatory buyer email safely & clear error on typing
+    (function initStudioEmail() {
+      const emailInp = document.getElementById("studioCheckoutEmail");
+      const errEl = document.getElementById("studioEmailErr");
+      if (emailInp) {
+        const saved = lsGetSafe("tbp_buyer_email");
+        if (saved && !emailInp.value) emailInp.value = saved;
+        emailInp.addEventListener("input", () => {
+          const v = emailInp.value.trim();
+          if (STUDIO_EMAIL_RE.test(v)) {
+            emailInp.classList.remove("is-invalid");
+            if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+            lsSetSafe("tbp_buyer_email", v);
+          }
+        });
+      }
+    })();
+
+    // Fire deduplicated ViewContent (Meta + TikTok + CAPI) once pixel.js (defer) is ready
+    document.addEventListener("DOMContentLoaded", function() {
+      try {
+        const val = isLaunch50() ? 19.50 : 39;
+        if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
+          window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, "USD");
+        } else if (typeof fbq === "function") {
+          const evId = "vc_studio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+          fbq("track", "ViewContent", { content_ids: ["studio_customizer"], content_name: "TheBestPlanner Studio Customizer 2027", content_category: "studio_customizer", currency: "USD", value: val }, { eventID: evId });
+        }
+      } catch (_) {}
+    });
 
     renderPresets();
     renderViewNav();

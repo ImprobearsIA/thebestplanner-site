@@ -328,7 +328,8 @@
     })(window, document, "ttq");
   }
 
-  // 6. Unified tracking API (Meta + GA4 + Clarity + TikTok) with CAPI deduplication
+  // 6. Unified tracking API (Meta + GA4 + Clarity + TikTok + Server-Side CAPI backup) with 1:1 deduplication
+  var TRACKING_CAPI_URL = "https://thebestbrand-api-studio-production.up.railway.app/api/v1/tracking/event";
   var TIER_VALUES_USD = { single: 17, pack3: 29, suite: 39, suite_upgrade: 11, teams: 99 };
   var TIER_VALUES_MXN = { single: 339, pack3: 579, suite: 779, suite_upgrade: 220, teams: 1979 };
 
@@ -338,28 +339,81 @@
     return curr === "MXN" ? (TIER_VALUES_MXN[tierKey] || 389) : (TIER_VALUES_USD[tierKey] || 29);
   }
 
+  function makeEventId(prefix) {
+    return String(prefix || "tbp") + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function getStoredBuyerEmail() {
+    try {
+      return String(localStorage.getItem("tbp_buyer_email") || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function sendServerEvent(eventName, opts) {
+    try {
+      var o = opts || {};
+      var att = window.TBP_GET_ATTRIBUTION ? window.TBP_GET_ATTRIBUTION() : {};
+      var evId = String(o.event_id || o.eventId || makeEventId(String(eventName || "ev").toLowerCase()));
+      var email = String(o.email || getStoredBuyerEmail() || "").trim();
+      var valNum = Number(o.value);
+      var payload = {
+        brand: "thebestplanner",
+        event_name: String(eventName || ""),
+        event_id: evId,
+        event_source_url: String(o.event_source_url || window.location.href || ""),
+        value: !isNaN(valNum) ? valNum : 0,
+        currency: String(o.currency || "USD").toUpperCase(),
+        email: email,
+        fbp: att.fbp || "",
+        fbc: att.fbc || "",
+        ttp: att.ttp || "",
+        ttclid: att.ttclid || "",
+        content_ids: Array.isArray(o.content_ids) ? o.content_ids : (o.content_id ? [String(o.content_id)] : []),
+        content_name: String(o.content_name || "")
+      };
+      if (typeof fetch === "function") {
+        fetch(TRACKING_CAPI_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function () {});
+      }
+      return evId;
+    } catch (_) {
+      return "";
+    }
+  }
+
   window.TBP_TRACK = {
     ids: { ga4: GA4_ID, clarity: CLARITY_ID, metaPixel: META_PIXEL_ID, tiktokPixel: TIKTOK_PIXEL_ID },
     getUtmTag: getUtmTag,
     getAttribution: window.TBP_GET_ATTRIBUTION,
-    viewContent: function (tierKey, name, value, currency) {
+    makeEventId: makeEventId,
+    sendServerEvent: sendServerEvent,
+    viewContent: function (tierKey, name, value, currency, eventIdOrOpts) {
       var tier = tierKey || "suite";
       var curr = String(currency || "USD").toUpperCase();
       var val = resolveValue(tier, value, curr);
+      var opts = typeof eventIdOrOpts === "string" ? { eventId: eventIdOrOpts } : (eventIdOrOpts || {});
+      var evId = String(opts.eventId || opts.event_id || makeEventId("vc_" + tier));
+      var cName = name || tier;
       if (window.fbq) {
         window.fbq("track", "ViewContent", {
           content_ids: [tier],
-          content_name: name || tier,
+          content_name: cName,
           content_type: "product",
           value: val,
           currency: curr
-        });
+        }, { eventID: evId });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "view_item", Object.assign({
           currency: curr,
           value: val,
-          items: [{ item_id: tier, item_name: name || tier, price: val, quantity: 1 }]
+          items: [{ item_id: tier, item_name: cName, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }
       if (typeof window.clarity === "function") {
@@ -369,32 +423,44 @@
         window.ttq.track("ViewContent", {
           content_id: tier,
           content_type: "product",
-          content_name: name || tier,
+          content_name: cName,
           value: val,
           currency: curr
-        });
+        }, { event_id: evId });
       }
+      sendServerEvent("ViewContent", {
+        event_id: evId,
+        value: val,
+        currency: curr,
+        email: opts.email || "",
+        content_ids: [tier],
+        content_name: cName
+      });
+      return evId;
     },
-    initiateCheckout: function (tierKey, name, value, currency) {
+    initiateCheckout: function (tierKey, name, value, currency, eventIdOrOpts) {
       var tier = tierKey || "suite";
       var curr = String(currency || "USD").toUpperCase();
       var val = resolveValue(tier, value, curr);
+      var opts = typeof eventIdOrOpts === "string" ? { eventId: eventIdOrOpts } : (eventIdOrOpts || {});
+      var evId = String(opts.eventId || opts.event_id || makeEventId("ic_" + tier));
+      var cName = name || tier;
       window.__TBP_LAST_IC_TS__ = Date.now();
       if (window.fbq) {
         window.fbq("track", "InitiateCheckout", {
           content_ids: [tier],
-          content_name: name || tier,
+          content_name: cName,
           content_type: "product",
           num_items: 1,
           value: val,
           currency: curr
-        });
+        }, { eventID: evId });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "begin_checkout", Object.assign({
           currency: curr,
           value: val,
-          items: [{ item_id: tier, item_name: name || tier, price: val, quantity: 1 }]
+          items: [{ item_id: tier, item_name: cName, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }
       if (typeof window.clarity === "function") {
@@ -405,11 +471,20 @@
         window.ttq.track("InitiateCheckout", {
           content_id: tier,
           content_type: "product",
-          content_name: name || tier,
+          content_name: cName,
           value: val,
           currency: curr
-        });
+        }, { event_id: evId });
       }
+      sendServerEvent("InitiateCheckout", {
+        event_id: evId,
+        value: val,
+        currency: curr,
+        email: opts.email || "",
+        content_ids: [tier],
+        content_name: cName
+      });
+      return evId;
     },
     purchase: function (planId, amountPaid, orderId, currency) {
       var tier = planId || "suite";

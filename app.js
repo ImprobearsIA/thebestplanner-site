@@ -19,16 +19,25 @@ function isLaunch50Active() {
   } catch (_) {}
   return Date.now() < TBP_LAUNCH50_END_MS;
 }
+function tbpIsEnRoute() {
+  try {
+    return /^\/en(\/|$)/i.test(window.location.pathname || "");
+  } catch (_) {
+    return false;
+  }
+}
 function tbpDetectPreferredCurrency() {
   try {
     const sp = new URLSearchParams(window.location.search || "");
     const qCurr = (sp.get("currency") || "").toLowerCase();
+    const storeKey = tbpIsEnRoute() ? "tbp_pref_currency_en" : "tbp_pref_currency";
     if (qCurr === "mxn" || qCurr === "usd") {
-      localStorage.setItem("tbp_pref_currency", qCurr);
+      localStorage.setItem(storeKey, qCurr);
       return qCurr;
     }
-    const saved = localStorage.getItem("tbp_pref_currency");
+    const saved = localStorage.getItem(storeKey);
     if (saved === "mxn" || saved === "usd") return saved;
+    if (tbpIsEnRoute()) return "usd";
     const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
     if (/mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas/.test(tz)) return "mxn";
     if ((navigator.language || "").toLowerCase() === "es-mx") return "mxn";
@@ -36,25 +45,140 @@ function tbpDetectPreferredCurrency() {
   return "usd";
 }
 window.tbpPreferredCurrency = tbpDetectPreferredCurrency();
-window.tbpSetPreferredCurrency = function (curr) {
-  const c = curr === "mxn" ? "mxn" : "usd";
-  window.tbpPreferredCurrency = c;
-  try { localStorage.setItem("tbp_pref_currency", c); } catch (_) {}
-  try { if (typeof window.clarity === "function") window.clarity("event", "tbp_currency_" + c); } catch (_) {}
+
+function getTbpPriceCatalog(curr, l50) {
+  const isMxn = curr === "mxn";
+  if (isMxn) {
+    return {
+      code: "MXN",
+      bumpNum: 99,
+      bumpLbl: "$99 MXN",
+      single: { num: l50 ? 169 : 339, now: l50 ? "$169" : "$339", full: l50 ? "$169 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "$678 MXN", wasShort: "$339" },
+      pack3:  { num: l50 ? 289 : 579, now: l50 ? "$289" : "$579", full: l50 ? "$289 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "$1,019 MXN", wasShort: "$579" },
+      suite:  { num: l50 ? 389 : 779, now: l50 ? "$389" : "$779", full: l50 ? "$389 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "$2,980 MXN", wasShort: "$779" },
+      teams:  { num: l50 ? 989 : 1979, now: l50 ? "$989" : "$1,979", full: l50 ? "$989 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "$3,958 MXN", wasShort: "$1,979" },
+    };
+  }
+  return {
+    code: "USD",
+    bumpNum: 5,
+    bumpLbl: "$5 USD",
+    single: { num: l50 ? 8.5 : 17, now: l50 ? "$8.50" : "$17", full: l50 ? "$8.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "$34 USD", wasShort: "$17" },
+    pack3:  { num: l50 ? 14.5 : 29, now: l50 ? "$14.50" : "$29", full: l50 ? "$14.50 USD" : "$29 USD", was: l50 ? "$29 USD" : "$51 USD", wasShort: "$29" },
+    suite:  { num: l50 ? 19.5 : 39, now: l50 ? "$19.50" : "$39", full: l50 ? "$19.50 USD" : "$39 USD", was: l50 ? "$39 USD" : "$149 USD", wasShort: "$39" },
+    teams:  { num: l50 ? 49.5 : 99, now: l50 ? "$49.50" : "$99", full: l50 ? "$49.50 USD" : "$99 USD", was: l50 ? "$99 USD" : "$198 USD", wasShort: "$99" },
+  };
+}
+
+function formatTbpMoney(amount, curr) {
+  const n = Number(amount) || 0;
+  if (curr === "mxn") {
+    return "$" + Math.round(n).toLocaleString("en-US") + " MXN";
+  }
+  return "$" + (Number.isInteger(n) ? String(n) : n.toFixed(2)) + " USD";
+}
+
+function syncDisplayedPrices(langOverride) {
+  const c = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
+  const isMxn = c === "mxn";
   const l50 = isLaunch50Active();
-  const map = {
-    single: c === "mxn" ? (l50 ? "$169 MXN" : "$339 MXN") : (l50 ? "$8.50 USD" : "$17 USD"),
-    pack3: c === "mxn" ? (l50 ? "$289 MXN" : "$579 MXN") : (l50 ? "$14.50 USD" : "$29 USD"),
-    suite: c === "mxn" ? (l50 ? "$389 MXN" : "$779 MXN") : (l50 ? "$19.50 USD" : "$39 USD"),
-    teams: c === "mxn" ? (l50 ? "$989 MXN" : "$1,979 MXN") : (l50 ? "$49.50 USD" : "$99 USD"),
+  const lang = langOverride || (typeof currentLang === "string" ? currentLang : "es");
+  const isEs = lang === "es";
+  const p = getTbpPriceCatalog(c, l50);
+  const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+  const tierMap = {
+    single: p.single.full,
+    pack3: p.pack3.full,
+    suite: p.suite.full,
+    teams: p.teams.full,
   };
   document.querySelectorAll("[data-tbp-price-tier]").forEach((el) => {
     const tk = el.getAttribute("data-tbp-price-tier");
-    if (map[tk]) el.textContent = map[tk];
+    if (tierMap[tk]) el.textContent = tierMap[tk];
   });
   document.querySelectorAll("[data-tbp-curr-pill]").forEach((btn) => {
-    btn.classList.toggle("active", btn.getAttribute("data-tbp-curr-pill") === c);
+    const active = btn.getAttribute("data-tbp-curr-pill") === c;
+    btn.classList.toggle("active", active);
+    btn.style.background = active ? "#0D2540" : "transparent";
+    btn.style.color = active ? "#FFFFFF" : "#0D2540";
   });
+
+  const tag = isMxn ? " MXN" : "";
+  setH("qpSingle", isEs
+    ? (l50 ? `1 Plataforma · <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>` : `1 Plataforma · <strong>${p.single.now}${tag}</strong>`)
+    : (l50 ? `1 Platform · <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>` : `1 Platform · <strong>${p.single.now}${tag}</strong>`));
+  setH("qpPack3", isEs
+    ? (l50 ? `Pack 3 · <s>${p.pack3.wasShort}</s> <strong>${p.pack3.now}${tag}</strong>` : `Pack 3 · <strong>${p.pack3.now}${tag}</strong>`)
+    : (l50 ? `3-Pack · <s>${p.pack3.wasShort}</s> <strong>${p.pack3.now}${tag}</strong>` : `3-Pack · <strong>${p.pack3.now}${tag}</strong>`));
+  setH("qpSuite", isEs
+    ? (l50 ? `★ Suite 5 + 2028 · <s>${p.suite.wasShort}</s> <strong>${p.suite.now}${tag}</strong>` : `★ Suite 5 + 2028 Gratis · <strong>${p.suite.now}${tag}</strong>`)
+    : (l50 ? `★ All-5 + Free 2028 · <s>${p.suite.wasShort}</s> <strong>${p.suite.now}${tag}</strong>` : `★ All-5 Suite + Free 2028 · <strong>${p.suite.now}${tag}</strong>`));
+
+  setT("mscPlansBtn", isEs
+    ? (l50 ? `50% OFF desde ${p.single.now}${tag} ↓` : `Planes desde ${p.single.now}${tag} ↓`)
+    : (l50 ? `50% OFF from ${p.single.now}${tag} ↓` : `Plans from ${p.single.now}${tag} ↓`));
+  setT("mscBuyBtn", isEs
+    ? (l50 ? `Suite 50% OFF · ${p.suite.now}${tag} →` : `Suite 2027+28 · ${p.suite.now}${tag} →`)
+    : (l50 ? `All-5 Suite 50% OFF · ${p.suite.now}${tag} →` : `All-5 Suite · ${p.suite.now}${tag} →`));
+
+  const l50Bar = document.getElementById("tbpLaunch50Bar");
+  if (l50Bar) {
+    l50Bar.style.display = l50 ? "flex" : "none";
+    if (l50) {
+      setH("tbpL50Copy", isEs
+        ? `Precio de Introducción Extendido (cierra Lunes 14 Dic, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
+        : `Intro Launch Extended (Ends Mon Dec 14, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
+      setT("tbpL50Cta", isEs ? "Aprovechar 50% →" : "Claim 50% OFF →");
+      const clk = document.getElementById("tbpLaunch50Clock");
+      if (clk) clk.textContent = formatLaunch50Clock();
+    }
+  }
+
+  setT("heroPrimaryCta", isEs
+    ? (l50 ? `Obtener Suite 2027 (50% OFF) — ${p.suite.full}` : `Obtener Suite 2027 — ${p.suite.full}`)
+    : (l50 ? `Get All-5 Suite (50% OFF) — ${p.suite.full}` : `Get Full 2027 Suite — ${p.suite.full}`));
+
+  ["t1PriceNow", "t2PriceNow", "t3PriceNow"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("is-mxn", isMxn);
+  });
+  setT("t1PriceNow", isMxn ? p.single.full : p.single.now);
+  setT("t1PriceWas", p.single.was);
+  setT("t2PriceNow", isMxn ? p.pack3.full : p.pack3.now);
+  setT("t2PriceWas", p.pack3.was);
+  setT("t3PriceNow", isMxn ? p.suite.full : p.suite.now);
+  setT("t3PriceWas", p.suite.was);
+
+  if (l50) {
+    setT("t1Btn", isEs ? `Elegir 1 Plataforma (50% OFF) — ${p.single.full}` : `Pick 1 Platform (50% OFF) — ${p.single.full}`);
+    setT("t2Btn", isEs ? `Armar Pack de 3 (50% OFF) — ${p.pack3.full}` : `Build 3-Pack (50% OFF) — ${p.pack3.full}`);
+    setT("t3Btn", isEs ? `Obtener Todo + 2028 Gratis (50% OFF) — ${p.suite.full}` : `Get All-5 + Free 2028 (50% OFF) — ${p.suite.full}`);
+    setH("teamsTitleEl", isEs
+      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (50% OFF extendido hasta Lun 14 Dic)`
+      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (50% OFF extended through Mon Dec 14)`);
+  } else {
+    setT("t1Btn", isEs ? `Elegir 1 Plataforma — ${p.single.full}` : `Pick 1 Platform — ${p.single.full}`);
+    setT("t2Btn", isEs ? `Armar mi Pack de 3 — ${p.pack3.full}` : `Build My Pack of 3 — ${p.pack3.full}`);
+    setT("t3Btn", isEs ? `Obtener Todo + Regalo 2028 — ${p.suite.full}` : `Get All-In + Free 2028 — ${p.suite.full}`);
+    setH("teamsTitleEl", isEs
+      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <strong>${p.teams.full}</strong> (factura disponible)`
+      : `Equipping your team? All-In 2027 + 2028 for 10 leaders — <strong>${p.teams.full}</strong> (invoice ready)`);
+  }
+}
+
+window.tbpSetPreferredCurrency = function (curr, persist = true) {
+  const c = curr === "mxn" ? "mxn" : "usd";
+  window.tbpPreferredCurrency = c;
+  if (persist) {
+    try {
+      const storeKey = tbpIsEnRoute() ? "tbp_pref_currency_en" : "tbp_pref_currency";
+      localStorage.setItem(storeKey, c);
+    } catch (_) {}
+    try { if (typeof window.clarity === "function") window.clarity("event", "tbp_currency_" + c); } catch (_) {}
+  }
+  syncDisplayedPrices();
 };
 function formatLaunch50Clock() {
   const diff = Math.max(0, TBP_LAUNCH50_END_MS - Date.now());
@@ -128,118 +252,118 @@ const EDITIONS = {
   cobalt_es: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.092", titleKey: "daily", src: "assets/screens/cobalt_daily.jpg",
+      { id: "daily", num: "P.092", titleKey: "daily", src: "/assets/screens/cobalt_daily.jpg",
         hotspots: [
           { x: 89.2, y: 8.6, tKey: "gcal_t", dKey: "gcal_d" },
           { x: 47.0, y: 20.0, tKey: "key3_t", dKey: "key3_d" },
           { x: 78.0, y: 45.0, tKey: "grid_t", dKey: "grid_d" },
         ]
       },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/cobalt_hub.jpg",
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/cobalt_hub.jpg",
         hotspots: [
           { x: 64.0, y: 29.0, tKey: "q14_t", dKey: "q14_d" },
           { x: 22.0, y: 66.0, tKey: "biz_t", dKey: "biz_d" },
         ]
       },
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/cobalt_cover.jpg", hotspots: [] },
-      { id: "year", num: "P.003", titleKey: "year", src: "assets/screens/cobalt_year.jpg", hotspots: [] },
-      { id: "okrs", num: "P.005", titleKey: "okrs", src: "assets/screens/cobalt_okrs.jpg", hotspots: [] },
-      { id: "jan", num: "P.015", titleKey: "jan", src: "assets/screens/cobalt_jan.jpg", hotspots: [] },
-      { id: "habits", num: "P.016", titleKey: "habits", src: "assets/screens/cobalt_habits.jpg", hotspots: [] },
-      { id: "week", num: "P.039", titleKey: "week", src: "assets/screens/cobalt_week.jpg", hotspots: [] },
-      { id: "project", num: "P.460", titleKey: "project", src: "assets/screens/cobalt_project.jpg", hotspots: [] },
-      { id: "meeting", num: "P.467", titleKey: "meeting", src: "assets/screens/cobalt_meeting.jpg", hotspots: [] },
-      { id: "reset", num: "P.004", titleKey: "reset", src: "assets/screens/v3_brain_dump.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/cobalt_cover.jpg", hotspots: [] },
+      { id: "year", num: "P.003", titleKey: "year", src: "/assets/screens/cobalt_year.jpg", hotspots: [] },
+      { id: "okrs", num: "P.005", titleKey: "okrs", src: "/assets/screens/cobalt_okrs.jpg", hotspots: [] },
+      { id: "jan", num: "P.015", titleKey: "jan", src: "/assets/screens/cobalt_jan.jpg", hotspots: [] },
+      { id: "habits", num: "P.016", titleKey: "habits", src: "/assets/screens/cobalt_habits.jpg", hotspots: [] },
+      { id: "week", num: "P.039", titleKey: "week", src: "/assets/screens/cobalt_week.jpg", hotspots: [] },
+      { id: "project", num: "P.460", titleKey: "project", src: "/assets/screens/cobalt_project.jpg", hotspots: [] },
+      { id: "meeting", num: "P.467", titleKey: "meeting", src: "/assets/screens/cobalt_meeting.jpg", hotspots: [] },
+      { id: "reset", num: "P.004", titleKey: "reset", src: "/assets/screens/v3_brain_dump.jpg", hotspots: [] },
     ],
   },
   midnight_es: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.092", titleKey: "mid_daily", src: "assets/screens/midnight_daily.jpg",
+      { id: "daily", num: "P.092", titleKey: "mid_daily", src: "/assets/screens/midnight_daily.jpg",
         hotspots: [
           { x: 97.5, y: 17.5, tKey: "oled_tab_t", dKey: "oled_tab_d" },
           { x: 89.2, y: 8.6, tKey: "oled_cal_t", dKey: "oled_cal_d" },
         ]
       },
-      { id: "hub", num: "P.002", titleKey: "mid_hub", src: "assets/screens/midnight_hub.jpg", hotspots: [] },
-      { id: "cover", num: "P.001", titleKey: "mid_cover", src: "assets/screens/midnight_cover.jpg", hotspots: [] },
-      { id: "jan", num: "P.015", titleKey: "mid_jan", src: "assets/screens/midnight_jan.jpg", hotspots: [] },
-      { id: "week", num: "P.039", titleKey: "mid_week", src: "assets/screens/midnight_week.jpg", hotspots: [] },
-      { id: "meeting", num: "P.467", titleKey: "mid_meeting", src: "assets/screens/midnight_meeting.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "mid_hub", src: "/assets/screens/midnight_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "mid_cover", src: "/assets/screens/midnight_cover.jpg", hotspots: [] },
+      { id: "jan", num: "P.015", titleKey: "mid_jan", src: "/assets/screens/midnight_jan.jpg", hotspots: [] },
+      { id: "week", num: "P.039", titleKey: "mid_week", src: "/assets/screens/midnight_week.jpg", hotspots: [] },
+      { id: "meeting", num: "P.467", titleKey: "mid_meeting", src: "/assets/screens/midnight_meeting.jpg", hotspots: [] },
     ],
   },
   blush_pastel: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_blush_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_blush_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_blush_jan.jpg", hotspots: [] },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_blush_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_blush_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_blush_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_blush_jan.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_blush_hub.jpg", hotspots: [] },
     ],
   },
   aesthetic_beige: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_beige_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_beige_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_beige_jan.jpg", hotspots: [] },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_beige_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_beige_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_beige_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_beige_jan.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_beige_hub.jpg", hotspots: [] },
     ],
   },
   rainbow_classic: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_rainbow_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_rainbow_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_rainbow_jan.jpg", hotspots: [] },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_rainbow_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_rainbow_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_rainbow_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_rainbow_jan.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_rainbow_hub.jpg", hotspots: [] },
     ],
   },
   paper_ring: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_paper_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_paper_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_paper_jan.jpg", hotspots: [] },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_paper_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_paper_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_paper_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_paper_jan.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_paper_hub.jpg", hotspots: [] },
     ],
   },
   moleskine: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "cover", src: "assets/screens/style_moleskine_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.106", titleKey: "daily", src: "assets/screens/style_moleskine_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "assets/screens/style_moleskine_jan.jpg", hotspots: [] },
-      { id: "hub", num: "P.002", titleKey: "hub", src: "assets/screens/style_moleskine_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_moleskine_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_moleskine_daily.jpg", hotspots: [] },
+      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_moleskine_jan.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_moleskine_hub.jpg", hotspots: [] },
     ],
   },
   obsidian_en: {
     bezelClass: "",
     pages: [
-      { id: "daily", num: "P.092", titleKey: "en_daily", src: "assets/screens/en_obsidian_daily.jpg",
+      { id: "daily", num: "P.092", titleKey: "en_daily", src: "/assets/screens/en_obsidian_daily.jpg",
         hotspots: [
           { x: 9.0, y: 27.0, tKey: "en12_t", dKey: "en12_d" },
           { x: 89.2, y: 8.6, tKey: "en_cal_t", dKey: "en_cal_d" },
         ]
       },
-      { id: "hub", num: "P.002", titleKey: "en_hub", src: "assets/screens/en_obsidian_hub.jpg", hotspots: [] },
-      { id: "cover", num: "P.001", titleKey: "en_cover", src: "assets/screens/en_obsidian_cover.jpg", hotspots: [] },
-      { id: "dark_en", num: "P.092", titleKey: "en_dark", src: "assets/screens/en_midnight_daily.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "en_hub", src: "/assets/screens/en_obsidian_hub.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "en_cover", src: "/assets/screens/en_obsidian_cover.jpg", hotspots: [] },
+      { id: "dark_en", num: "P.092", titleKey: "en_dark", src: "/assets/screens/en_midnight_daily.jpg", hotspots: [] },
     ],
   },
   intl6: {
     bezelClass: "",
     pages: [
-      { id: "de", num: "DE", titleKey: "de_daily", src: "assets/screens/de_daily.jpg",
+      { id: "de", num: "DE", titleKey: "de_daily", src: "/assets/screens/de_daily.jpg",
         hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_de_t", dKey: "intl_de_d" }]
       },
-      { id: "pt", num: "PT", titleKey: "pt_hub", src: "assets/screens/pt_hub_oled.jpg",
+      { id: "pt", num: "PT", titleKey: "pt_hub", src: "/assets/screens/pt_hub_oled.jpg",
         hotspots: [{ x: 24.0, y: 26.0, tKey: "intl_pt_t", dKey: "intl_pt_d" }]
       },
-      { id: "fr", num: "FR", titleKey: "fr_daily", src: "assets/screens/fr_daily.jpg",
+      { id: "fr", num: "FR", titleKey: "fr_daily", src: "/assets/screens/fr_daily.jpg",
         hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_fr_t", dKey: "intl_fr_d" }]
       },
-      { id: "it", num: "IT", titleKey: "it_daily", src: "assets/screens/it_daily_oled.jpg",
+      { id: "it", num: "IT", titleKey: "it_daily", src: "/assets/screens/it_daily_oled.jpg",
         hotspots: [{ x: 18.0, y: 9.0, tKey: "intl_it_t", dKey: "intl_it_d" }]
       },
     ],
@@ -247,27 +371,27 @@ const EDITIONS = {
   zurdos: {
     bezelClass: "is-portrait",
     pages: [
-      { id: "daily", num: "P.092", titleKey: "z_daily", src: "assets/screens/zurdos_daily.jpg",
+      { id: "daily", num: "P.092", titleKey: "z_daily", src: "/assets/screens/zurdos_daily.jpg",
         hotspots: [{ x: 3.2, y: 18.0, tKey: "left_t", dKey: "left_d" }]
       },
-      { id: "hub", num: "P.002", titleKey: "z_hub", src: "assets/screens/zurdos_hub.jpg", hotspots: [] },
+      { id: "hub", num: "P.002", titleKey: "z_hub", src: "/assets/screens/zurdos_hub.jpg", hotspots: [] },
     ],
   },
   paperpro: {
     bezelClass: "is-portrait is-remarkable",
     pages: [
-      { id: "daily", num: "P.092", titleKey: "pp_daily", src: "assets/screens/paperpro_daily.jpg",
+      { id: "daily", num: "P.092", titleKey: "pp_daily", src: "/assets/screens/paperpro_daily.jpg",
         hotspots: [{ x: 4.5, y: 42.0, tKey: "pp_t", dKey: "pp_d" }]
       },
-      { id: "cover", num: "P.001", titleKey: "pp_cover", src: "assets/screens/paperpro_cover.jpg", hotspots: [] },
-      { id: "en_daily", num: "P.092", titleKey: "pp_en", src: "assets/screens/en_paperpro_daily.jpg", hotspots: [] },
+      { id: "cover", num: "P.001", titleKey: "pp_cover", src: "/assets/screens/paperpro_cover.jpg", hotspots: [] },
+      { id: "en_daily", num: "P.092", titleKey: "pp_en", src: "/assets/screens/en_paperpro_daily.jpg", hotspots: [] },
     ],
   },
   undated: {
     bezelClass: "",
     pages: [
-      { id: "cover", num: "P.001", titleKey: "u_cover", src: "assets/screens/undated_cover.jpg", hotspots: [] },
-      { id: "daily", num: "P.051", titleKey: "u_daily", src: "assets/screens/undated_daily.jpg",
+      { id: "cover", num: "P.001", titleKey: "u_cover", src: "/assets/screens/undated_cover.jpg", hotspots: [] },
+      { id: "daily", num: "P.051", titleKey: "u_daily", src: "/assets/screens/undated_daily.jpg",
         hotspots: [{ x: 20.0, y: 9.0, tKey: "und_t", dKey: "und_d" }]
       },
     ],
@@ -275,10 +399,10 @@ const EDITIONS = {
 };
 
 const COMPARATOR_PAIRS = {
-  daily: { light: "assets/screens/cobalt_daily.jpg", dark: "assets/screens/midnight_daily.jpg" },
-  hub: { light: "assets/screens/cobalt_hub.jpg", dark: "assets/screens/midnight_hub.jpg" },
-  week: { light: "assets/screens/cobalt_week.jpg", dark: "assets/screens/midnight_week.jpg" },
-  meeting: { light: "assets/screens/cobalt_meeting.jpg", dark: "assets/screens/midnight_meeting.jpg" },
+  daily: { light: "/assets/screens/cobalt_daily.jpg", dark: "/assets/screens/midnight_daily.jpg" },
+  hub: { light: "/assets/screens/cobalt_hub.jpg", dark: "/assets/screens/midnight_hub.jpg" },
+  week: { light: "/assets/screens/cobalt_week.jpg", dark: "/assets/screens/midnight_week.jpg" },
+  meeting: { light: "/assets/screens/cobalt_meeting.jpg", dark: "/assets/screens/midnight_meeting.jpg" },
 };
 
 /* ---------- Application State ---------- */
@@ -321,19 +445,10 @@ function applyLang(lang, syncInspector = true) {
     it: { hint: "Tocca una piattaforma per l’anteprima dal vivo:", sk: "CONSULENZA TECNICA IN TEMPO REALE", st: "Domande su compatibilità (iPad, reMarkable, Notion, Excel) o sul piano più adatto?", sb: "Chiedi allo Specialista →", sw: "WhatsApp Diretto" }
   };
   const u6 = UI6[lang] || UI6.en;
-  const l50 = isLaunch50Active();
   const QP6 = {
     es: {
-      s1: l50 ? '1 Plataforma · <s>$17</s> <strong>$8.50</strong>' : '1 Plataforma · <strong>$17</strong>',
-      s3: l50 ? 'Pack 3 · <s>$29</s> <strong>$14.50</strong>' : 'Pack 3 · <strong>$29</strong>',
-      s5: l50 ? '★ Suite 5 + 2028 · <s>$39</s> <strong>$19.50</strong>' : '★ Suite 5 + 2028 Gratis · <strong>$39</strong>',
       jp: 'Ver Planes ↓',
       tr: '✓ Pago único ($0/mes) · ✓ Descarga CDN inmediata · ✓ Soporte Técnico 1-a-1 (<24h) · ✓ Cambio gratis de plataforma (7d) · ✓ Tarjeta, Apple Pay u OXXO',
-      mp: l50 ? '50% OFF desde $8.50 ↓' : 'Planes desde $17 ↓',
-      mb: l50 ? 'Suite 50% OFF · $19.50 →' : 'Suite 2027+28 · $39 →',
-      l50Copy: 'Precio de Introducción Extendido (cierra Lunes 14 Dic, 23:59): Suite 5 + 2028 <s>$39</s> <strong>$19.50 USD</strong> · Individual <s>$17</s> <strong>$8.50</strong>',
-      l50Cta: 'Aprovechar 50% →',
-      heroCta: l50 ? 'Obtener Suite 2027 (50% OFF) — $19.50 USD' : null,
       gsK: 'ESCUDO DE COMPRA SIN OBJECIONES · SOPORTE HUMANO REAL',
       gsT: 'Garantía de Funcionamiento e Instalación 100% en tu Dispositivo',
       g1T: 'Instalación acompañada sin fricción',
@@ -344,16 +459,8 @@ function applyLang(lang, syncInspector = true) {
       g3D: 'Al ser archivos digitales de descarga inmediata no aplican devoluciones por cambio de opinión; sin embargo, si presentaras una falla técnica comprobada que nuestro soporte no resuelva en 48h, te reembolsamos el 100%.'
     },
     en: {
-      s1: l50 ? '1 Platform · <s>$17</s> <strong>$8.50</strong>' : '1 Platform · <strong>$17</strong>',
-      s3: l50 ? '3-Pack · <s>$29</s> <strong>$14.50</strong>' : '3-Pack · <strong>$29</strong>',
-      s5: l50 ? '★ All-5 + Free 2028 · <s>$39</s> <strong>$19.50</strong>' : '★ All-5 Suite + Free 2028 · <strong>$39</strong>',
       jp: 'Compare Plans ↓',
       tr: '✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (<24h) · ✓ Free platform swap (7d) · ✓ Card & Apple Pay',
-      mp: l50 ? '50% OFF from $8.50 ↓' : 'Plans from $17 ↓',
-      mb: l50 ? 'All-5 Suite 50% OFF · $19.50 →' : 'All-5 Suite · $39 →',
-      l50Copy: 'Intro Launch Extended (Ends Mon Dec 14, 23:59 CST): All-5 Suite + Free 2028 <s>$39</s> <strong>$19.50 USD</strong> · Single <s>$17</s> <strong>$8.50</strong>',
-      l50Cta: 'Claim 50% OFF →',
-      heroCta: l50 ? 'Get All-5 Suite (50% OFF) — $19.50 USD' : null,
       gsK: 'ZERO-OBJECTION BUYER SHIELD · REAL HUMAN TECH SUPPORT',
       gsT: '100% Working & Device Setup Guarantee',
       g1T: '1-on-1 Human Setup Support (<24h)',
@@ -365,15 +472,9 @@ function applyLang(lang, syncInspector = true) {
     }
   };
   const qp = QP6[lang] || QP6.en;
-  const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  setH("qpSingle", qp.s1);
-  setH("qpPack3", qp.s3);
-  setH("qpSuite", qp.s5);
   setT("qpJump", qp.jp);
   setT("heroTrustStrip", qp.tr);
-  setT("mscPlansBtn", qp.mp);
-  setT("mscBuyBtn", qp.mb);
   setT("gsKicker", qp.gsK);
   setT("gsTitle", qp.gsT);
   setT("gc1T", qp.g1T);
@@ -382,37 +483,6 @@ function applyLang(lang, syncInspector = true) {
   setT("gc2D", qp.g2D);
   setT("gc3T", qp.g3T);
   setT("gc3D", qp.g3D);
-
-  const l50Bar = document.getElementById("tbpLaunch50Bar");
-  if (l50Bar) {
-    l50Bar.style.display = l50 ? "flex" : "none";
-    if (l50) {
-      setH("tbpL50Copy", qp.l50Copy);
-      setT("tbpL50Cta", qp.l50Cta);
-      const clk = document.getElementById("tbpLaunch50Clock");
-      if (clk) clk.textContent = formatLaunch50Clock();
-    }
-  }
-  if (l50) {
-    if (qp.heroCta) setT("heroPrimaryCta", qp.heroCta);
-    setT("t1PriceNow", "$8.50");
-    setT("t1PriceWas", "$17 USD");
-    setT("t2PriceNow", "$14.50");
-    setT("t2PriceWas", "$29 USD");
-    setT("t3PriceNow", "$19.50");
-    setT("t3PriceWas", "$39 USD");
-    setT("t1Btn", lang === "es" ? "Elegir 1 Plataforma (50% OFF) — $8.50" : "Pick 1 Platform (50% OFF) — $8.50");
-    setT("t2Btn", lang === "es" ? "Armar Pack de 3 (50% OFF) — $14.50" : "Build 3-Pack (50% OFF) — $14.50");
-    setT("t3Btn", lang === "es" ? "Obtener Todo + 2028 Gratis (50% OFF) — $19.50" : "Get All-5 + Free 2028 (50% OFF) — $19.50");
-    setH("teamsTitleEl", lang === "es" ? "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF extendido hasta Lun 14 Dic)" : "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>$99</s> <strong>$49.50 USD</strong> (50% OFF extended through Mon Dec 14)");
-  } else {
-    setT("t1PriceNow", "$17");
-    setT("t1PriceWas", "$34 USD");
-    setT("t2PriceNow", "$29");
-    setT("t2PriceWas", "$51 USD");
-    setT("t3PriceNow", "$39");
-    setT("t3PriceWas", "$149 USD");
-  }
   const hintEl = document.getElementById("brandLogosHint");
   if (hintEl) hintEl.textContent = u6.hint;
   const specKicker = document.getElementById("specialistBannerKicker");
@@ -438,8 +508,10 @@ function applyLang(lang, syncInspector = true) {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
   });
+  // Respect active currency (MXN or USD) across all pricing cards, buttons & banners
+  syncDisplayedPrices(lang);
   // Pass ?lang= cleanly across ALL internal navigation, cards & footer links (runs AFTER data-i18n-html!)
-  document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"], a[href^="notion-preview.html"], a[href^="soporte.html"], a[href^="empezar.html"]').forEach((a) => {
+  document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"], a[href^="/ai-coach.html"], a[href^="notion-preview.html"], a[href^="/notion-preview.html"], a[href^="soporte.html"], a[href^="/soporte.html"], a[href^="empezar.html"], a[href^="/empezar.html"], a[href^="estudio.html"], a[href^="/estudio.html"]').forEach((a) => {
     const base = (a.getAttribute("href") || "").split("?")[0];
     if (base && !base.startsWith("http") && !base.startsWith("#")) a.setAttribute("href", `${base}?lang=${lang}`);
   });
@@ -477,8 +549,9 @@ function renderInspector() {
   const bezel = document.getElementById("inspectorBezel");
   bezel.className = "tablet-bezel " + ed.bezelClass;
 
+  const normPath = (p) => String(p || "").replace(/^\/+/, "");
   document.querySelectorAll("#inspectorSlideDeck .insp-slide").forEach((slide) => {
-    slide.classList.toggle("active", slide.dataset.src === page.src);
+    slide.classList.toggle("active", normPath(slide.dataset.src) === normPath(page.src));
   });
 
   // Build rail tabs
@@ -586,7 +659,11 @@ const MODAL_I18N = {
     helpLbl: "¿Tienes alguna duda antes de pagar?",
     askBtn: "Preguntar al Especialista (en vivo)",
     waBtn: "Dudas por WhatsApp →",
-    selErr: "Selecciona las plataformas antes de continuar."
+    selErr: "Selecciona las plataformas antes de continuar.",
+    emailLbl: "📧 Tu correo electrónico (obligatorio para recibir tu descarga inmediata y respaldo):",
+    emailPh: "tucorreo@ejemplo.com",
+    emailHint: "Disponible Apple Pay, Google Pay, Tarjeta u OXXO en el siguiente paso.",
+    emailErr: "Ingresa un correo electrónico válido (ej. nombre@dominio.com) para recibir tu descarga inmediata."
   },
   en: {
     titles: { single: "Single Edition 2027 V2 (1 Platform)", pack3: "Custom 3-Platform Pack V2 (-43%)", suite: "All-in-One Suite 2027 + Free 2028 Gift", teams: "Corporate Teams License (10 Leaders)" },
@@ -603,7 +680,11 @@ const MODAL_I18N = {
     helpLbl: "Have a question before checking out?",
     askBtn: "Ask Brand Specialist (live)",
     waBtn: "WhatsApp Support →",
-    selErr: "Please select your platform(s) first."
+    selErr: "Please select your platform(s) first.",
+    emailLbl: "📧 Your email address (required for instant CDN download link & backup):",
+    emailPh: "you@example.com",
+    emailHint: "Apple Pay, Google Pay & Card remain available in Stripe Checkout right after.",
+    emailErr: "Please enter a valid email address (e.g. name@domain.com) so we can deliver your download link."
   },
   de: {
     titles: { single: "Einzel-Edition 2027 V2 (1 Plattform)", pack3: "3-Plattformen-Paket V2 (-43%)", suite: "Komplett-Suite 2027 + 2028 Bonus", teams: "Firmenlizenz Teams (10 Führungskräfte)" },
@@ -728,14 +809,10 @@ function openCheckout(tierKey) {
   const waMsg = `${modalTitleText} (${cfg.price}) — thebestplanner.app`;
 
   const ch = document.getElementById("checkoutChannels");
-  let selectedCurrency = window.tbpPreferredCurrency || tbpDetectPreferredCurrency();
-  if (!isEs && selectedCurrency === "mxn" && !(new URLSearchParams(window.location.search).get("currency"))) {
-    selectedCurrency = "usd";
-  }
+  let selectedCurrency = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
   const l50 = isLaunch50Active();
   const activeUsd = l50 ? cfg.priceL50 : cfg.price;
   const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
-  const activeDisplay = selectedCurrency === "mxn" ? activeMxn : activeUsd;
   const isWebViewUA = /Instagram|FBAN|FBAV|BytedanceWebview|TikTok/i.test(navigator.userAgent || "");
   let savedBuyerEmail = "";
   try { savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || ""; } catch (_) {}
@@ -750,34 +827,41 @@ function openCheckout(tierKey) {
 
   const l50ModalBanner = l50 ? `
     <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
-      <span>🔥 ${isEs ? `50% OFF Lanzamiento extendido (${cfg.price} → ${activeUsd}) · Cierra Lun 14 Dic 23:59` : `50% OFF Intro Launch extended (${cfg.price} → ${activeUsd}) · Ends Mon Dec 14 23:59`}</span>
+      <span id="l50ModalBannerTxt">🔥 ${isEs ? `50% OFF Lanzamiento extendido (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Cierra Lun 14 Dic 23:59` : `50% OFF Intro Launch extended (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Ends Mon Dec 14 23:59`}</span>
       <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-50%</span>
     </div>
   ` : "";
 
   const currSwitchHtml = `
-    <div class="stripe-curr-switch" role="group" aria-label="Moneda de pago">
-      <button type="button" class="curr-opt ${selectedCurrency === "mxn" ? "active" : ""}" data-curr="mxn">🇲🇽 MXN · ${activeMxn} (Tarjeta MX / Apple Pay / OXXO)</button>
+    <div class="stripe-curr-switch" role="group" aria-label="${isEs ? "Moneda de pago" : "Payment currency"}">
+      <button type="button" class="curr-opt ${selectedCurrency === "mxn" ? "active" : ""}" data-curr="mxn">🇲🇽 MXN · ${activeMxn} (${isEs ? "Tarjeta MX / Apple Pay / OXXO" : "Card / Apple Pay / OXXO"})</button>
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd} (Card / Apple Pay)</button>
     </div>
   `;
+  const emailLblTxt = m.emailLbl || (isEs ? "📧 Tu correo electrónico (obligatorio para recibir tu descarga inmediata y respaldo):" : "📧 Your email address (required for instant CDN download link & backup):");
+  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
+  const emailHintTxt = m.emailHint || (isEs ? "Disponible Apple Pay, Google Pay, Tarjeta u OXXO en el siguiente paso." : "Apple Pay, Google Pay & Card remain available in Stripe Checkout right after.");
+  const emailErrTxt = m.emailErr || (isEs ? "Ingresa un correo electrónico válido (ej. nombre@dominio.com) para recibir tu descarga inmediata." : "Please enter a valid email address (e.g. name@domain.com) so we can deliver your download link.");
+
   const preEmailHtml = `
     <div style="margin:8px 0 10px;">
       <label for="tbpCheckoutEmail" style="display:block;font-size:0.74rem;font-weight:700;color:#0d2540;margin-bottom:4px;">
-        ${isEs ? "📧 Tu correo para recibir descarga instantánea y respaldo:" : "📧 Your email for instant download link & backup:"}
+        ${emailLblTxt} <span style="color:#dc2626;">*</span>
       </label>
-      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
+      <input id="tbpCheckoutEmail" type="email" required aria-required="true" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
-        placeholder="${isEs ? "tucorreo@ejemplo.com (opcional con Apple Pay)" : "you@example.com (optional with Apple Pay)"}"
-        style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:0.88rem;box-sizing:border-box;" />
+        placeholder="${emailPhTxt}"
+        style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:0.88rem;box-sizing:border-box;background:#ffffff;color:#0d2540;" />
+      <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:5px 0 0;font-size:0.74rem;font-weight:700;color:#dc2626;"></p>
+      <p style="margin:4px 0 0;font-size:0.7rem;color:#64748b;">${emailHintTxt}</p>
     </div>
   `;
   const orderBumpHtml = `
     <label style="display:flex;align-items:flex-start;gap:8px;margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.77rem;color:#0d2540;">
       <input type="checkbox" id="tbpOrderBumpChk" style="margin-top:2px;accent-color:#ff7a00;" />
       <span><strong>${isEs ? "⚡ Oferta 1-Clic:" : "⚡ 1-Click Add-On:"}</strong> ${isEs
-        ? `Añadir Kit Ejecutivo de Portada Personalizada con tu Nombre + Plantillas de Minutas B2B (+${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"})`
-        : "Add Custom Personalized Cover Kit + Executive B2B Meeting Templates (+$5 USD)"}</span>
+        ? `Añadir Kit Ejecutivo de Portada Personalizada con tu Nombre + Plantillas de Minutas B2B (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`
+        : `Add Custom Personalized Cover Kit + Executive B2B Meeting Templates (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`}</span>
     </label>
   `;
   const webViewEscapeHtml = isWebViewUA ? `
@@ -787,6 +871,20 @@ function openCheckout(tierKey) {
         : "💡 Inside Instagram/TikTok? Use Apple/Google Pay in 1 tap or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>copy secure link for Safari/Chrome</button>."}
     </div>
   ` : "";
+
+  const computeModalTotal = () => {
+    const cat = getTbpPriceCatalog(selectedCurrency, l50);
+    const tierEntry = cat[tierKey] || cat.suite;
+    const bumpChecked = Boolean(document.getElementById("tbpOrderBumpChk")?.checked);
+    const totalNum = tierEntry.num + (bumpChecked ? cat.bumpNum : 0);
+    return { totalNum, display: formatTbpMoney(totalNum, selectedCurrency), bumpLbl: cat.bumpLbl, bumpChecked };
+  };
+
+  const initTotals = (() => {
+    const cat = getTbpPriceCatalog(selectedCurrency, l50);
+    const tierEntry = cat[tierKey] || cat.suite;
+    return { totalNum: tierEntry.num, display: formatTbpMoney(tierEntry.num, selectedCurrency) };
+  })();
 
   ch.innerHTML = `
     ${pickerHtml}
@@ -804,7 +902,7 @@ function openCheckout(tierKey) {
           <strong style="font-size:1.06rem;">${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.98rem;white-space:nowrap;flex-shrink:0;margin-left:12px;">${activeDisplay} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.98rem;white-space:nowrap;flex-shrink:0;margin-left:12px;">${initTotals.display} →</span>
       </button>
       ${webViewEscapeHtml}
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -823,6 +921,38 @@ function openCheckout(tierKey) {
     </div>
   `;
   window.hydrateTBPIcons?.();
+
+  const syncModalPricing = () => {
+    const totals = computeModalTotal();
+    const amtEl = document.getElementById("stripePayAmt");
+    if (amtEl) amtEl.textContent = totals.display + " →";
+    const bumpPriceEl = document.getElementById("tbpOrderBumpPrice");
+    if (bumpPriceEl) bumpPriceEl.textContent = totals.bumpLbl;
+    const bannerTxt = document.getElementById("l50ModalBannerTxt");
+    if (bannerTxt && l50) {
+      bannerTxt.textContent = `🔥 ${isEs
+        ? `50% OFF Lanzamiento extendido (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Cierra Lun 14 Dic 23:59`
+        : `50% OFF Intro Launch extended (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Ends Mon Dec 14 23:59`}`;
+    }
+    const upsellBtn = document.getElementById("upsellToSuiteBtn");
+    if (upsellBtn) {
+      const cat = getTbpPriceCatalog(selectedCurrency, l50);
+      const diff = Math.max(1, cat.suite.num - (cat[tierKey]?.num || 0));
+      const diffLbl = formatTbpMoney(diff, selectedCurrency);
+      const sp = upsellBtn.querySelector("span:first-child");
+      if (sp) {
+        sp.textContent = isEs
+          ? `💡 Por solo +${diffLbl} desbloquea las 5 Plataformas + Año 2028 Gratis`
+          : `💡 For just +${diffLbl} unlock All 5 Platforms + FREE 2028 Year`;
+      }
+      const ctaSp = upsellBtn.querySelector(".upsell-cta");
+      if (ctaSp) {
+        ctaSp.textContent = isEs
+          ? `Cambiar a Todo Incluido (${cat.suite.full}) →`
+          : `Switch to All-In Suite (${cat.suite.full}) →`;
+      }
+    }
+  };
 
   document.getElementById("modalAskSpecialistBtn")?.addEventListener("click", () => {
     document.getElementById("checkoutModal")?.classList.remove("open");
@@ -859,26 +989,56 @@ function openCheckout(tierKey) {
 
   ch.querySelectorAll(".curr-opt").forEach((cBtn) => {
     cBtn.addEventListener("click", () => {
-      selectedCurrency = cBtn.dataset.curr || "usd";
-      window.tbpSetPreferredCurrency(selectedCurrency);
+      selectedCurrency = cBtn.dataset.curr === "mxn" ? "mxn" : "usd";
+      window.tbpSetPreferredCurrency(selectedCurrency, true);
       ch.querySelectorAll(".curr-opt").forEach((b) => b.classList.toggle("active", b === cBtn));
-      const amtEl = document.getElementById("stripePayAmt");
-      if (amtEl) amtEl.textContent = (selectedCurrency === "mxn" ? activeMxn : activeUsd) + " →";
+      syncModalPricing();
     });
   });
 
-  async function buildStripeCheckoutUrl(copyOnly) {
-    const emailVal = (document.getElementById("tbpCheckoutEmail")?.value || "").trim();
-    if (emailVal && emailVal.includes("@")) {
-      try { localStorage.setItem("tbp_buyer_email", emailVal); } catch (_) {}
+  document.getElementById("tbpOrderBumpChk")?.addEventListener("change", syncModalPricing);
+  syncModalPricing();
+
+  const emailInputEl = document.getElementById("tbpCheckoutEmail");
+  const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
+  const validateCheckoutEmail = () => {
+    const raw = (emailInputEl?.value || "").trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
+    if (!ok) {
+      if (emailInputEl) {
+        emailInputEl.style.borderColor = "#dc2626";
+        emailInputEl.style.background = "#fef2f2";
+        emailInputEl.focus();
+      }
+      if (emailErrEl) {
+        emailErrEl.textContent = emailErrTxt;
+        emailErrEl.style.display = "block";
+      }
+      return "";
     }
+    if (emailInputEl) {
+      emailInputEl.style.borderColor = "#16a34a";
+      emailInputEl.style.background = "#ffffff";
+    }
+    if (emailErrEl) {
+      emailErrEl.style.display = "none";
+      emailErrEl.textContent = "";
+    }
+    try { localStorage.setItem("tbp_buyer_email", raw); } catch (_) {}
+    return raw;
+  };
+  emailInputEl?.addEventListener("input", () => {
+    if (emailErrEl && emailErrEl.style.display !== "none") {
+      emailErrEl.style.display = "none";
+      emailInputEl.style.borderColor = "#cbd5e1";
+      emailInputEl.style.background = "#ffffff";
+    }
+  });
+
+  async function createStripeCheckoutSession(emailVal, copyOnly) {
     const orderBump = Boolean(document.getElementById("tbpOrderBumpChk")?.checked);
     let studioPrefs = null;
     try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
-    const numVal = selectedCurrency === "mxn"
-      ? parseFloat(activeMxn.replace(/[^0-9.]/g, ""))
-      : parseFloat(activeUsd.replace(/[^0-9.]/g, ""));
-    window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, numVal, selectedCurrency.toUpperCase());
 
     const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
       method: "POST",
@@ -897,22 +1057,32 @@ function openCheckout(tierKey) {
     });
     const data = await resp.json();
     if (resp.ok && data.ok && data.url) {
+      const urlMatch = String(data.url).match(/cs_(?:live|test)_[A-Za-z0-9]+/);
+      const sessionId = String(data.session_id || data.id || (urlMatch ? urlMatch[0] : "")).trim();
       if (copyOnly && navigator.clipboard) {
-        await navigator.clipboard.writeText(data.url);
+        try { await navigator.clipboard.writeText(data.url); } catch (_) {}
       }
-      return data.url;
+      return { url: data.url, sessionId };
     }
-    return "";
+    return null;
   }
 
   document.getElementById("tbpCopyCheckoutLinkBtn")?.addEventListener("click", async (ev) => {
+    const emailVal = validateCheckoutEmail();
+    if (!emailVal) return;
     const b = ev.currentTarget;
     b.textContent = isEs ? "Generando enlace..." : "Generating link...";
     try {
-      const u = await buildStripeCheckoutUrl(true);
-      if (u) {
+      const session = await createStripeCheckoutSession(emailVal, true);
+      if (session && session.url) {
+        try {
+          window.clarity?.("event", "copy_checkout_link");
+          if (typeof window.gtag === "function") window.gtag("event", "copy_checkout_link", { tier: tierKey });
+        } catch (_) {}
         b.textContent = isEs ? "✓ Enlace copiado — pégalo en Safari/Chrome" : "✓ Link copied — paste in Safari/Chrome";
-        window.open(u, "_blank", "noopener");
+        window.open(session.url, "_blank", "noopener");
+      } else {
+        b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
       }
     } catch (_) {
       b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
@@ -927,46 +1097,66 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
+    const emailVal = validateCheckoutEmail();
+    if (!emailVal) {
+      statusEl.style.display = "none";
+      return;
+    }
+
     payBtn.disabled = true;
     statusEl.style.display = "block";
     statusEl.textContent = m.opening;
+    const totals = computeModalTotal();
 
-    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (with email pre-capture, MXN/OXXO, CAPI attribution & zero B2C RFC friction)
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (with mandatory pre-captured email, MXN/OXXO & 1:1 session_id CAPI deduplication)
     try {
-      const checkoutUrl = await buildStripeCheckoutUrl(false);
-      if (checkoutUrl) {
-        window.location.href = checkoutUrl;
+      const session = await createStripeCheckoutSession(emailVal, false);
+      if (session && session.url) {
+        const evId = session.sessionId || window.TBP_TRACK?.makeEventId?.("ic_" + tierKey) || ("ic_" + tierKey + "_" + Date.now());
+        window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), {
+          eventId: evId,
+          email: emailVal,
+        });
+        await new Promise((r) => setTimeout(r, 100));
+        window.location.href = session.url;
         return;
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
 
-    // 2) Fallback: Direct Stripe Payment Link (auto-applies expiring INTRO50 promo code during 72h launch)
+    // 2) Fallback: Direct Stripe Payment Link (passes prefilled_email & auto-applies INTRO50 promo code)
     if (cfg.stripePaymentLink) {
       const url = new URL(cfg.stripePaymentLink);
+      url.searchParams.set("prefilled_email", emailVal);
       if (isLaunch50Active()) url.searchParams.set("prefilled_promo_code", "INTRO50");
       const utmTag = window.TBP_TRACK?.getUtmTag?.() || "";
       const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"]), ...(utmTag ? [utmTag] : [])];
       url.searchParams.set("client_reference_id", refParts.join("_").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 180));
       url.searchParams.set("locale", currentLang === "pt" ? "pt-BR" : currentLang);
+      const fbEvId = window.TBP_TRACK?.makeEventId?.("ic_pl_" + tierKey) || ("ic_pl_" + tierKey + "_" + Date.now());
+      window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), {
+        eventId: fbEvId,
+        email: emailVal,
+      });
+      await new Promise((r) => setTimeout(r, 100));
       window.location.href = url.toString();
       return;
     }
     payBtn.disabled = false;
   });
 
-  window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs);
+  window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase());
   document.getElementById("checkoutModal").classList.add("open");
 }
 
 /* ---------- Init Everything on DOM Ready ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  window.tbpSetPreferredCurrency(window.tbpPreferredCurrency);
+  window.tbpSetPreferredCurrency(window.tbpPreferredCurrency, false);
   // 6-Language Switcher
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
   });
 
-  // Hero video controls + live ticking clock (safe against In-App browser autoplay/play rejections)
+  // Hero video controls + live ticking clock (preload="none" keeps mobile LCP fast; desktop auto-starts gently after paint)
   const heroVid = document.getElementById("heroVideo");
   function safePlayMedia(vid) {
     try {
@@ -978,24 +1168,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const playBtn = document.getElementById("heroPlayToggle");
   const restartBtn = document.getElementById("heroRestart");
   if (heroVid && playBtn && restartBtn) {
+    const syncHeroPlayLbl = () => {
+      const dict = getDict();
+      playBtn.textContent = heroVid.paused ? dict.play_btn : dict.pause_btn;
+    };
+    heroVid.addEventListener("play", syncHeroPlayLbl);
+    heroVid.addEventListener("pause", syncHeroPlayLbl);
     heroVid.addEventListener("timeupdate", () => {
       const s = Math.floor(heroVid.currentTime || 0);
       restartBtn.textContent = `↺ 00:${String(s).padStart(2, "0")}`;
     });
     playBtn.addEventListener("click", () => {
-      const dict = getDict();
       if (heroVid.paused) {
         safePlayMedia(heroVid);
-        playBtn.textContent = dict.pause_btn;
       } else {
         heroVid.pause();
-        playBtn.textContent = dict.play_btn;
       }
     });
     restartBtn.addEventListener("click", () => {
       heroVid.currentTime = 0;
       safePlayMedia(heroVid);
     });
+    const isSocialWV = /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|TikTok/i.test(navigator.userAgent || "");
+    if (!isSocialWV && window.innerWidth > 768) {
+      window.addEventListener("load", () => {
+        setTimeout(() => safePlayMedia(heroVid), 800);
+      }, { once: true });
+    }
   }
 
   // Ensure Studio video autoplays cleanly when visible
@@ -1122,12 +1321,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initCurtain();
+  const isEnRoute = tbpIsEnRoute();
   const urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
   let savedLang = "";
   try { savedLang = (localStorage.getItem("tbp_lang_v1") || "").slice(0, 2).toLowerCase(); } catch (_) {}
   const navLang = (navigator.language || "es").slice(0, 2).toLowerCase();
   const supported = ["es", "en", "de", "pt", "fr", "it"];
-  const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));
+  const initLang = supported.includes(urlLang)
+    ? urlLang
+    : (isEnRoute ? "en" : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es")));
   applyLang(initLang, true);
 
   // Auto-open checkout modal when arriving from Studio (estudio.html?checkout=suite|single)

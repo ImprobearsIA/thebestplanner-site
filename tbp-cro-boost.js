@@ -40,37 +40,43 @@
     return Date.now() < 1797314400000;
   }
 
-  /* 2. Engaged Meta + TikTok + GA4 + Clarity ViewContent at 6s, >=20% scroll, or showcase tap */
+  /* 2. Engaged Meta + TikTok + GA4 + Clarity + CAPI ViewContent at 6s, >=20% scroll, or showcase tap */
   var vcFired = false;
   function fireViewContent(src) {
     if (vcFired) return;
     vcFired = true;
     try {
-      var curr = (typeof window.tbpDetectPreferredCurrency === "function" && window.tbpDetectPreferredCurrency() === "mxn") ? "MXN" : "USD";
+      var pref = window.tbpPreferredCurrency || (typeof window.tbpDetectPreferredCurrency === "function" ? window.tbpDetectPreferredCurrency() : "usd");
+      var curr = pref === "mxn" ? "MXN" : "USD";
       var promo = isPromoActive();
       var vcVal = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "ViewContent", {
-          content_ids: ["suite"],
-          content_name: "TheBestPlanner 2027 Complete Suite",
-          content_category: "Digital Planner",
-          content_type: "product",
-          value: vcVal,
-          currency: curr,
-          trigger_source: src
-        });
-      }
-      if (window.ttq && typeof window.ttq.track === "function") {
-        window.ttq.track("ViewContent", {
-          content_id: "suite",
-          content_type: "product",
-          content_name: "TheBestPlanner 2027 Complete Suite",
-          value: vcVal,
-          currency: curr
-        });
-      }
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: vcVal, currency: curr, trigger_source: src });
+      if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
+        window.TBP_TRACK.viewContent("suite", "TheBestPlanner 2027 Complete Suite", vcVal, curr);
+      } else {
+        var evId = "vc_suite_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "ViewContent", {
+            content_ids: ["suite"],
+            content_name: "TheBestPlanner 2027 Complete Suite",
+            content_category: "Digital Planner",
+            content_type: "product",
+            value: vcVal,
+            currency: curr,
+            trigger_source: src
+          }, { eventID: evId });
+        }
+        if (window.ttq && typeof window.ttq.track === "function") {
+          window.ttq.track("ViewContent", {
+            content_id: "suite",
+            content_type: "product",
+            content_name: "TheBestPlanner 2027 Complete Suite",
+            value: vcVal,
+            currency: curr
+          }, { event_id: evId });
+        }
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: vcVal, currency: curr, trigger_source: src });
+        }
       }
       if (typeof window.clarity === "function") {
         window.clarity("event", "engaged_view_content");
@@ -97,13 +103,18 @@
           window.__TBP_LAST_IC_TS__ = Date.now();
           var promo = isPromoActive();
           var val = promo ? 19.5 : 39;
-          window.ttq?.track("InitiateCheckout", {
-            content_id: tier,
-            content_type: "product",
-            content_name: "TheBestPlanner 2027 · " + tier,
-            value: val,
-            currency: "USD"
-          });
+          if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
+            window.TBP_TRACK.initiateCheckout(tier, "TheBestPlanner 2027 · " + tier, val, "USD");
+          } else {
+            var evId = "ic_direct_" + tier + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+            window.ttq?.track("InitiateCheckout", {
+              content_id: tier,
+              content_type: "product",
+              content_name: "TheBestPlanner 2027 · " + tier,
+              value: val,
+              currency: "USD"
+            }, { event_id: evId });
+          }
           window.clarity?.("event", "direct_stripe_link_checkout");
         }
       }
@@ -134,18 +145,19 @@
     var ov = document.createElement("div");
     ov.id = "tbpCroLightbox";
     ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(13,37,64,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;backdrop-filter:blur(8px);";
+    var isEnPage = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;
     ov.innerHTML =
-      '<button type="button" aria-label="Cerrar" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:20px;cursor:pointer;">×</button>' +
+      '<button type="button" aria-label="' + (isEnPage ? "Close" : "Cerrar") + '" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:20px;cursor:pointer;">×</button>' +
       '<img src="' + imgSrc + '" alt="" style="max-width:94vw;max-height:72vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.45);object-fit:contain;background:#fff;" />' +
       (caption ? '<div style="color:#E2ECF7;font-size:14px;text-align:center;max-width:560px;">' + caption.replace(/</g, "&lt;") + '</div>' : '') +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
-      '  <a href="#precios" id="tbpLbPricing" style="padding:12px 22px;border-radius:999px;background:#FF7A00;color:#FFFFFF;font-weight:800;text-decoration:none;font-size:14px;">Ver planes y descargar →</a>' +
-      '  <button type="button" id="tbpLbClose" style="padding:12px 18px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);font-weight:600;cursor:pointer;font-size:14px;">Seguir explorando</button>' +
+      '  <a href="#precios" id="tbpLbPricing" style="padding:12px 22px;border-radius:999px;background:#FF7A00;color:#FFFFFF;font-weight:800;text-decoration:none;font-size:14px;">' + (isEnPage ? "View Plans &amp; Download →" : "Ver planes y descargar →") + '</a>' +
+      '  <button type="button" id="tbpLbClose" style="padding:12px 18px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);font-weight:600;cursor:pointer;font-size:14px;">' + (isEnPage ? "Keep Exploring" : "Seguir explorando") + '</button>' +
       '</div>';
     document.body.appendChild(ov);
     var close = function () { ov.remove(); };
     ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
-    ov.querySelector("button[aria-label='Cerrar']").addEventListener("click", close);
+    ov.querySelector("button[aria-label]").addEventListener("click", close);
     ov.querySelector("#tbpLbClose").addEventListener("click", close);
     ov.querySelector("#tbpLbPricing").addEventListener("click", function () {
       close();
@@ -193,7 +205,8 @@
         window.clarity?.("event", "cro_card_tap");
         var txt = (el.textContent || "").toLowerCase();
         if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
-          window.location.href = "estudio.html";
+          var isEnPath = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;
+          window.location.href = isEnPath ? "/estudio.html?lang=en" : "/estudio.html";
           return;
         }
         var img = el.querySelector("img");
