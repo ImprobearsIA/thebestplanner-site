@@ -1,9 +1,9 @@
-/* TheBestPlanner 2027 — CRO Boost v3.0: WebView JS Shield, Studio/Zoom Dead-Click Converter & Meta + TikTok + Clarity Signals */
+/* TheBestPlanner 2027 — CRO Boost v3.2: WebView JS Shield, High-Intent ViewContent (Zero False Positives) & Zero-Thrash Mobile Perf */
 (function () {
   if (typeof window === "undefined" || window.__TBP_CRO_BOOST__) return;
   window.__TBP_CRO_BOOST__ = true;
 
-  /* 1. IG/FB/TikTok In-App Browser JS Error Shield (idempotent fallback if <head> shield has not run) */
+  /* 1. IG/FB/TikTok In-App Browser JS Error Shield (suppresses Android WebView postMessage & autoplay noise) */
   if (!window.__TBP_WEBVIEW_SHIELD__) {
     window.__TBP_WEBVIEW_SHIELD__ = true;
     try {
@@ -18,20 +18,23 @@
           }
         };
       }
+      var SHIELD_RE = /ResizeObserver loop|Script error\.?|NotAllowedError|AbortError|play\(\)|java object is gone|error invoking postmessage/i;
       window.addEventListener("error", function (ev) {
-        var msg = String((ev && ev.message) || "");
-        if (/ResizeObserver loop|Script error\.|NotAllowedError|AbortError|play\(\)/i.test(msg)) {
+        var msg = String((ev && (ev.message || (ev.error && ev.error.message))) || "");
+        if (SHIELD_RE.test(msg)) {
           ev.preventDefault();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
           return false;
         }
       }, true);
       window.addEventListener("unhandledrejection", function (ev) {
         var r = ev && ev.reason;
         var msg = String((r && (r.message || r.name)) || r || "");
-        if (/NotAllowedError|AbortError|play\(\)|ResizeObserver/i.test(msg)) {
+        if (SHIELD_RE.test(msg)) {
           ev.preventDefault();
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
         }
-      });
+      }, true);
     } catch (_) {}
   }
 
@@ -40,10 +43,19 @@
     return Date.now() < 1797314400000;
   }
 
-  /* 2. Engaged Meta + TikTok + GA4 + Clarity + CAPI ViewContent at 6s, >=20% scroll, or showcase tap */
+  /* 2. HIGH-INTENT ONLY ViewContent (Meta + TikTok + GA4 + Clarity + CAPI)
+        NO passive timer auto-fire! Requires genuine buying signal:
+        (a) Scroll >= 25% AND >= 8s visible dwell, OR
+        (b) Pricing section (#precios) visible for >= 1.2s, OR
+        (c) Active product tap (lightbox zoom, interactive card, platform chip, or checkout CTA) */
   var vcFired = false;
+  var pageStartTs = Date.now();
+  var reachedScroll25 = false;
+  var scrollCheckScheduled = false;
+
   function fireViewContent(src) {
     if (vcFired) return;
+    if (document.visibilityState === "hidden") return;
     vcFired = true;
     try {
       var pref = window.tbpPreferredCurrency || (typeof window.tbpDetectPreferredCurrency === "function" ? window.tbpDetectPreferredCurrency() : "usd");
@@ -51,7 +63,7 @@
       var promo = isPromoActive();
       var vcVal = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
       if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
-        window.TBP_TRACK.viewContent("suite", "TheBestPlanner 2027 Complete Suite", vcVal, curr);
+        window.TBP_TRACK.viewContent("suite", "TheBestPlanner 2027 Complete Suite", vcVal, curr, { triggerSource: src });
       } else {
         var evId = "vc_suite_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
         if (typeof window.fbq === "function") {
@@ -80,19 +92,66 @@
       }
       if (typeof window.clarity === "function") {
         window.clarity("event", "engaged_view_content");
-        window.clarity("set", "vc_trigger", String(src || "auto"));
+        window.clarity("set", "vc_trigger", String(src || "engaged"));
       }
     } catch (_) {}
   }
-  setTimeout(function () { fireViewContent("time_6s"); }, 6000);
+
+  function tryScrollEngagedVC() {
+    if (vcFired || !reachedScroll25) return;
+    var elapsed = Date.now() - pageStartTs;
+    if (elapsed >= 8000) {
+      fireViewContent("scroll_25_dwell_8s");
+    } else {
+      setTimeout(function () {
+        if (!vcFired && reachedScroll25 && document.visibilityState !== "hidden") {
+          fireViewContent("scroll_25_dwell_8s");
+        }
+      }, 8000 - elapsed);
+    }
+  }
+
   window.addEventListener("scroll", function () {
-    if (vcFired) return;
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if ((window.scrollY / max) >= 0.20) fireViewContent("scroll_20pct");
+    if (vcFired || reachedScroll25 || scrollCheckScheduled) return;
+    scrollCheckScheduled = true;
+    requestAnimationFrame(function () {
+      scrollCheckScheduled = false;
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if ((window.scrollY / max) >= 0.25) {
+        reachedScroll25 = true;
+        tryScrollEngagedVC();
+      }
+    });
   }, { passive: true });
+
+  function observePricingSection() {
+    var preciosEl = document.getElementById("precios");
+    if (!preciosEl || typeof IntersectionObserver !== "function") return;
+    var stayTimer = null;
+    var pio = new IntersectionObserver(function (entries) {
+      if (vcFired) { pio.disconnect(); return; }
+      var visible = entries.some(function (en) { return en.isIntersecting; });
+      if (visible && !stayTimer) {
+        stayTimer = setTimeout(function () {
+          stayTimer = null;
+          if (!vcFired && document.visibilityState !== "hidden") {
+            fireViewContent("pricing_section_viewed");
+            pio.disconnect();
+          }
+        }, 1200);
+      } else if (!visible && stayTimer) {
+        clearTimeout(stayTimer);
+        stayTimer = null;
+      }
+    }, { threshold: 0.20 });
+    pio.observe(preciosEl);
+  }
 
   /* Delegated InitiateCheckout & Clarity signal for direct Stripe payment links or checkout buttons */
   document.addEventListener("click", function (ev) {
+    var chip = ev.target && ev.target.closest ? ev.target.closest("[data-jump-edition], [data-jump-target], .edition-pill, .cover-btn") : null;
+    if (chip && !vcFired) fireViewContent("product_explorer_tap");
+
     var t = ev.target && ev.target.closest ? ev.target.closest("[data-checkout], a[href*='buy.stripe.com']") : null;
     if (!t) return;
     try {
@@ -101,10 +160,12 @@
       if (t.tagName === "A" && /buy\.stripe\.com/i.test(t.getAttribute("href") || "")) {
         if (!window.__TBP_LAST_IC_TS__ || (Date.now() - window.__TBP_LAST_IC_TS__ > 2500)) {
           window.__TBP_LAST_IC_TS__ = Date.now();
+          var pref = window.tbpPreferredCurrency || "usd";
+          var curr = pref === "mxn" ? "MXN" : "USD";
           var promo = isPromoActive();
-          var val = promo ? 19.5 : 39;
+          var val = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
           if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
-            window.TBP_TRACK.initiateCheckout(tier, "TheBestPlanner 2027 · " + tier, val, "USD");
+            window.TBP_TRACK.initiateCheckout(tier, "TheBestPlanner 2027 · " + tier, val, curr);
           } else {
             var evId = "ic_direct_" + tier + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
             window.ttq?.track("InitiateCheckout", {
@@ -112,7 +173,7 @@
               content_type: "product",
               content_name: "TheBestPlanner 2027 · " + tier,
               value: val,
-              currency: "USD"
+              currency: curr
             }, { event_id: evId });
           }
           window.clarity?.("event", "direct_stripe_link_checkout");
@@ -167,40 +228,47 @@
   }
 
   function enhanceImagesAndCards() {
-    /* Add async decoding & lazy loading below fold (preserving eager slide 0 in #inspectorSlideDeck) */
-    document.querySelectorAll("img").forEach(function (img, idx) {
+    /* Pass 1 (READ ONLY — zero layout thrashing): collect eligible images & cards */
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("img"));
+    var zoomableImgs = [];
+    imgs.forEach(function (img, idx) {
       if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
       if (idx > 2 && !img.getAttribute("loading") && !img.hasAttribute("data-eager")) {
         img.setAttribute("loading", "lazy");
       }
       if (img.dataset.tbpZoomBound || img.closest("a, button, nav, footer, #inspectorSlideDeck")) return;
-      var rect = img.getBoundingClientRect();
-      if (rect.width >= 120 || img.className.indexOf("preview") !== -1 || img.className.indexOf("mockup") !== -1 || img.className.indexOf("showcase") !== -1) {
-        img.dataset.tbpZoomBound = "1";
-        img.style.cursor = "zoom-in";
-        img.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          openZoomLightbox(img.currentSrc || img.src, img.alt || "TheBestPlanner 2027");
-        });
-      }
+      var cls = String(img.className || "");
+      var isPreview = /preview|mockup|showcase|slide|gallery/i.test(cls) || (img.naturalWidth || img.width || 0) >= 120;
+      if (isPreview) zoomableImgs.push(img);
     });
 
-    /* Convert static feature/platform/comparison/studio cards into interactive triggers */
-    var cards = document.querySelectorAll('[class*="card"], [class*="badge"], [class*="pill"], [class*="edition"], [class*="feature"], [class*="stat"], [class*="compare"], [class*="platform"], [class*="module"], article, figure');
-    cards.forEach(function (el) {
-      if (el.dataset.tbpCroCard || el.tagName === "BUTTON" || el.tagName === "A") return;
-      if (el.closest("a, button, nav, footer, #precios, form, .modal-backdrop")) return;
-      if (el.querySelector("a, button, input, select")) return;
-      var rect = el.getBoundingClientRect();
-      if (rect.width < 44 || rect.height < 24 || rect.height > 620) return;
+    /* Pass 2 (WRITE ONLY): bind zoom listeners without interleaving getBoundingClientRect */
+    zoomableImgs.forEach(function (img) {
+      img.dataset.tbpZoomBound = "1";
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openZoomLightbox(img.currentSrc || img.src, img.alt || "TheBestPlanner 2027");
+      });
+    });
+
+    /* Narrow selector for showcase/feature cards only — avoids scanning hundreds of tiny badges/pills */
+    var candidateCards = Array.prototype.slice.call(
+      document.querySelectorAll("article, figure, .edition-card, .feature-card, .platform-card, .module-card, .compare-card")
+    );
+    var eligibleCards = candidateCards.filter(function (el) {
+      if (el.dataset.tbpCroCard || el.tagName === "BUTTON" || el.tagName === "A") return false;
+      if (el.closest("a, button, nav, footer, #precios, form, .modal-backdrop")) return false;
+      if (el.querySelector("a, button, input, select")) return false;
+      return true;
+    });
+
+    eligibleCards.forEach(function (el) {
       el.dataset.tbpCroCard = "1";
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");
       el.style.cursor = "pointer";
-      el.style.transition = (el.style.transition ? el.style.transition + ", " : "") + "transform 0.15s ease";
       el.addEventListener("click", function () {
-        el.style.transform = "scale(0.985)";
-        setTimeout(function () { el.style.transform = ""; }, 150);
         fireViewContent("card_tap");
         window.clarity?.("event", "cro_card_tap");
         var txt = (el.textContent || "").toLowerCase();
@@ -225,8 +293,11 @@
 
   function boot() {
     activateStickyBar();
-    enhanceImagesAndCards();
-    setTimeout(enhanceImagesAndCards, 1500);
+    observePricingSection();
+    var scheduleEnhance = typeof window.requestIdleCallback === "function"
+      ? function (fn) { window.requestIdleCallback(fn, { timeout: 1200 }); }
+      : function (fn) { setTimeout(fn, 450); };
+    scheduleEnhance(enhanceImagesAndCards);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

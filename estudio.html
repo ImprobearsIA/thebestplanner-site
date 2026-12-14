@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
   <script>
-    /* WebView Media Shield + Instant TikTok Pixel Bootstrap (DCFID33C77U3TBBAG42G) */
+    /* WebView JS & Media Shield + Instant TikTok Pixel Bootstrap (DCFID33C77U3TBBAG42G) */
     (function(){
-      window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(/play\(\)|NotAllowedError|AbortError|interrupted/i.test(r))e.preventDefault();});
+      var _sh=/play\(\)|NotAllowedError|AbortError|interrupted|java object is gone|error invoking postmessage|Script error\.?|ResizeObserver loop/i;
+      window.addEventListener('error',function(e){var m=String((e&&(e.message||(e.error&&e.error.message)))||'');if(_sh.test(m)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return false;}},true);
+      window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(_sh.test(r)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}},true);
       try{
         if(window.ttq)return;
         !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
@@ -20,7 +22,7 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');fbq('track','PageView');
   </script>
-  <script src="/pixel.js?v=20261214p0" defer></script>
+  <script src="/pixel.js?v=20261214p2" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
   <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
@@ -1061,10 +1063,11 @@
       const errEl = document.getElementById("studioEmailErr");
       const emailVal = (emailEl ? emailEl.value : "").trim();
 
-      if (!STUDIO_EMAIL_RE.test(emailVal)) {
+      // Non-blocking optional email: blank proceeds straight to Stripe (Apple/Google Pay autofills email)
+      if (emailVal && !STUDIO_EMAIL_RE.test(emailVal)) {
         const msg = isEn
-          ? "Please enter a valid email address (e.g. name@domain.com) to receive your custom planner & Stripe receipt."
-          : "Ingresa un correo electrónico válido (ej. nombre@correo.com) para enviarte tu planner personalizado y recibo Stripe.";
+          ? "Check your email format or leave it blank to continue directly to Stripe."
+          : "Revisa el formato de tu correo o déjalo vacío para continuar directo a Stripe.";
         if (errEl) { errEl.textContent = msg; errEl.style.display = "block"; }
         if (emailEl) {
           emailEl.classList.add("is-invalid");
@@ -1077,13 +1080,18 @@
 
       if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
       if (emailEl) emailEl.classList.remove("is-invalid");
-      lsSetSafe("tbp_buyer_email", emailVal);
+      if (emailVal) lsSetSafe("tbp_buyer_email", emailVal);
       lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
 
       const tier = cfg.device === "suite" ? "suite" : "single";
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || (navigator.language || "").toLowerCase() === "es-mx";
-      const curr = (cfg.language === "es" && isMx) ? "mxn" : "usd";
+      const navLang = (navigator.language || "").toLowerCase();
+      const tzOff = new Date().getTimezoneOffset();
+      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz)
+        || navLang === "es-mx"
+        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize/.test(tz));
+      const savedPref = lsGetSafe("tbp_pref_currency");
+      const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref : ((cfg.language === "es" && isMx) ? "mxn" : "usd");
       const val = curr === "mxn"
         ? (tier === "suite" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 169 : 339))
         : (tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17));
@@ -1187,11 +1195,11 @@
       const sampleBtn = document.querySelector(".btn-sec");
       if (sampleBtn) sampleBtn.textContent = isEn ? "Free PDF Sample" : "Muestra Gratis (PDF)";
       const emailLbl = document.getElementById("studioEmailLbl");
-      if (emailLbl) emailLbl.textContent = isEn ? "Your email for instant delivery & Stripe receipt *" : "Tu correo electrónico para entrega inmediata y recibo Stripe *";
+      if (emailLbl) emailLbl.textContent = isEn ? "Your email for backup delivery (optional)" : "Tu correo electrónico para respaldo (opcional)";
       const emailReqTag = document.getElementById("studioEmailReqTag");
-      if (emailReqTag) emailReqTag.textContent = isEn ? "Required · Apple Pay & Card available" : "Obligatorio · Apple Pay y Tarjeta disponibles";
+      if (emailReqTag) emailReqTag.textContent = isEn ? "Optional · Apple Pay & Card autofill in Stripe" : "Opcional · Apple Pay y Tarjeta en 1 toque";
       const emailInp = document.getElementById("studioCheckoutEmail");
-      if (emailInp) emailInp.placeholder = isEn ? "you@email.com" : "tu@correo.com";
+      if (emailInp) emailInp.placeholder = isEn ? "you@email.com (optional)" : "tu@correo.com (opcional)";
     }
 
     const _origRender = render;
@@ -1227,18 +1235,34 @@
       }
     })();
 
-    // Fire deduplicated ViewContent (Meta + TikTok + CAPI) once pixel.js (defer) is ready
-    document.addEventListener("DOMContentLoaded", function() {
-      try {
-        const val = isLaunch50() ? 19.50 : 39;
-        if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
-          window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, "USD");
-        } else if (typeof fbq === "function") {
-          const evId = "vc_studio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-          fbq("track", "ViewContent", { content_ids: ["studio_customizer"], content_name: "TheBestPlanner Studio Customizer 2027", content_category: "studio_customizer", currency: "USD", value: val }, { eventID: evId });
+    // Fire deduplicated high-intent ViewContent ONLY after real Studio interaction (never on instant bounce)
+    (function setupStudioEngagedVC() {
+      let studioVcFired = false;
+      function fireStudioVC(src) {
+        if (studioVcFired || document.visibilityState === "hidden") return;
+        studioVcFired = true;
+        try {
+          const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+          const navLang = (navigator.language || "").toLowerCase();
+          const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || navLang === "es-mx";
+          const savedPref = lsGetSafe("tbp_pref_currency");
+          const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref.toUpperCase() : (isMx ? "MXN" : "USD");
+          const val = curr === "MXN" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 19.50 : 39);
+          if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
+            window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, curr, { triggerSource: src });
+          } else if (typeof fbq === "function") {
+            const evId = "vc_studio_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+            fbq("track", "ViewContent", { content_ids: ["studio_customizer"], content_name: "TheBestPlanner Studio Customizer 2027", content_category: "studio_customizer", currency: curr, value: val }, { eventID: evId });
+          }
+        } catch (_) {}
+      }
+      document.addEventListener("change", () => fireStudioVC("studio_control_change"), { passive: true });
+      document.addEventListener("click", (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest(".preset-btn, .view-tab, .swatch, #studioPayBtn, .hdr-pill.cta, .btn-main")) {
+          fireStudioVC("studio_interactive_tap");
         }
-      } catch (_) {}
-    });
+      }, { passive: true });
+    })();
 
     renderPresets();
     renderViewNav();

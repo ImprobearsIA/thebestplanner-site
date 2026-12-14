@@ -398,7 +398,12 @@
       var curr = String(currency || "USD").toUpperCase();
       var val = resolveValue(tier, value, curr);
       var opts = typeof eventIdOrOpts === "string" ? { eventId: eventIdOrOpts } : (eventIdOrOpts || {});
+      var triggerSrc = String(opts.triggerSource || opts.trigger_source || "");
+      // Deduplicate ViewContent per tier within the same page view (prevents CRO boost + modal double-fire)
+      window.__TBP_VC_SENT__ = window.__TBP_VC_SENT__ || {};
+      if (!opts.force && window.__TBP_VC_SENT__[tier]) return window.__TBP_VC_SENT__[tier];
       var evId = String(opts.eventId || opts.event_id || makeEventId("vc_" + tier));
+      window.__TBP_VC_SENT__[tier] = evId;
       var cName = name || tier;
       if (window.fbq) {
         window.fbq("track", "ViewContent", {
@@ -413,6 +418,7 @@
         window.gtag("event", "view_item", Object.assign({
           currency: curr,
           value: val,
+          trigger_source: triggerSrc || "engaged",
           items: [{ item_id: tier, item_name: cName, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }

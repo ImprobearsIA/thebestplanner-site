@@ -40,7 +40,11 @@ function tbpDetectPreferredCurrency() {
     if (tbpIsEnRoute()) return "usd";
     const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
     if (/mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas/.test(tz)) return "mxn";
-    if ((navigator.language || "").toLowerCase() === "es-mx") return "mxn";
+    const navLang = (navigator.language || "").toLowerCase();
+    if (navLang === "es-mx") return "mxn";
+    // iOS Facebook/Instagram In-App Browser often reports es-ES with UTC-6 / UTC-7 offset in Mexico
+    const tzOff = new Date().getTimezoneOffset();
+    if (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize/.test(tz)) return "mxn";
   } catch (_) {}
   return "usd";
 }
@@ -834,41 +838,39 @@ function openCheckout(tierKey) {
 
   const currSwitchHtml = `
     <div class="stripe-curr-switch" role="group" aria-label="${isEs ? "Moneda de pago" : "Payment currency"}">
-      <button type="button" class="curr-opt ${selectedCurrency === "mxn" ? "active" : ""}" data-curr="mxn">🇲🇽 MXN · ${activeMxn} (${isEs ? "Tarjeta MX / Apple Pay / OXXO" : "Card / Apple Pay / OXXO"})</button>
-      <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd} (Card / Apple Pay)</button>
+      <button type="button" class="curr-opt ${selectedCurrency === "mxn" ? "active" : ""}" data-curr="mxn">🇲🇽 MXN · ${activeMxn}</button>
+      <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = m.emailLbl || (isEs ? "📧 Tu correo electrónico (obligatorio para recibir tu descarga inmediata y respaldo):" : "📧 Your email address (required for instant CDN download link & backup):");
-  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
-  const emailHintTxt = m.emailHint || (isEs ? "Disponible Apple Pay, Google Pay, Tarjeta u OXXO en el siguiente paso." : "Apple Pay, Google Pay & Card remain available in Stripe Checkout right after.");
-  const emailErrTxt = m.emailErr || (isEs ? "Ingresa un correo electrónico válido (ej. nombre@dominio.com) para recibir tu descarga inmediata." : "Please enter a valid email address (e.g. name@domain.com) so we can deliver your download link.");
+  const emailLblTxt = isEs ? "📧 Correo para respaldo (opcional — Stripe también lo toma con Apple Pay):" : "📧 Backup email (optional — Apple/Google Pay autofills in Stripe):";
+  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com (opcional)" : "you@example.com (optional)");
+  const emailErrTxt = isEs ? "Revisa el formato del correo o déjalo vacío para continuar directo a Stripe." : "Check email format or leave blank to continue directly to Stripe.";
 
   const preEmailHtml = `
-    <div style="margin:8px 0 10px;">
-      <label for="tbpCheckoutEmail" style="display:block;font-size:0.74rem;font-weight:700;color:#0d2540;margin-bottom:4px;">
-        ${emailLblTxt} <span style="color:#dc2626;">*</span>
+    <div style="margin:4px 0 6px;">
+      <label for="tbpCheckoutEmail" style="display:block;font-size:0.71rem;font-weight:700;color:#475569;margin-bottom:3px;">
+        ${emailLblTxt}
       </label>
-      <input id="tbpCheckoutEmail" type="email" required aria-required="true" autocomplete="email" inputmode="email"
+      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
-        style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:0.88rem;box-sizing:border-box;background:#ffffff;color:#0d2540;" />
-      <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:5px 0 0;font-size:0.74rem;font-weight:700;color:#dc2626;"></p>
-      <p style="margin:4px 0 0;font-size:0.7rem;color:#64748b;">${emailHintTxt}</p>
+        style="width:100%;padding:8px 11px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:0.86rem;box-sizing:border-box;background:#ffffff;color:#0d2540;" />
+      <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.72rem;font-weight:700;color:#dc2626;"></p>
     </div>
   `;
   const orderBumpHtml = `
-    <label style="display:flex;align-items:flex-start;gap:8px;margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.77rem;color:#0d2540;">
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:4px 0 8px;padding:7px 10px;border-radius:9px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.74rem;color:#0d2540;line-height:1.3;">
       <input type="checkbox" id="tbpOrderBumpChk" style="margin-top:2px;accent-color:#ff7a00;" />
       <span><strong>${isEs ? "⚡ Oferta 1-Clic:" : "⚡ 1-Click Add-On:"}</strong> ${isEs
-        ? `Añadir Kit Ejecutivo de Portada Personalizada con tu Nombre + Plantillas de Minutas B2B (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`
-        : `Add Custom Personalized Cover Kit + Executive B2B Meeting Templates (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`}</span>
+        ? `Kit Portada Personalizada con tu Nombre + Minutas B2B (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`
+        : `Custom Personalized Cover Kit + B2B Meeting Templates (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`}</span>
     </label>
   `;
   const webViewEscapeHtml = isWebViewUA ? `
-    <div style="margin-top:8px;font-size:0.73rem;color:#475569;text-align:center;">
+    <div style="margin-top:6px;font-size:0.71rem;color:#475569;text-align:center;">
       ${isEs
-        ? "💡 ¿Navegando dentro de Instagram/TikTok? Arriba puedes pagar en 1 toque con Apple/Google Pay o <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>copiar enlace seguro para Safari/Chrome</button>."
-        : "💡 Inside Instagram/TikTok? Use Apple/Google Pay in 1 tap or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>copy secure link for Safari/Chrome</button>."}
+        ? "💡 En FB/IG/TikTok puedes pagar con Apple/Google Pay o <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>abrir en Safari/Chrome</button>."
+        : "💡 Inside FB/IG/TikTok? Pay with Apple/Google Pay or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>open in Safari/Chrome</button>."}
     </div>
   ` : "";
 
@@ -891,26 +893,23 @@ function openCheckout(tierKey) {
     <div class="stripe-box">
       <div class="stripe-box-top">
         <span class="stripe-brand-pill">${stripeLogo}</span>
-        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay · OXXO</span>
+        <span class="stripe-sec-tag">Apple Pay · Google Pay · Tarjeta · OXXO</span>
       </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
-      ${preEmailHtml}
       ${orderBumpHtml}
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
-          <strong style="font-size:1.06rem;">${m.payBtn}</strong>
+          <strong style="font-size:1.04rem;">${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.98rem;white-space:nowrap;flex-shrink:0;margin-left:12px;">${initTotals.display} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.96rem;white-space:nowrap;flex-shrink:0;margin-left:10px;">${initTotals.display} →</span>
       </button>
+      ${preEmailHtml}
       ${webViewEscapeHtml}
-      <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
-      <div style="margin-top:7px;font-size:0.74rem;color:#166534;background:#f0fdf4;border-radius:8px;padding:6px 9px;font-weight:600;">
-        ★★★★★ ${isEs ? "Verificado en iPad Air (GoodNotes 6), reMarkable Paper Pro, Samsung Notes, Notion y Excel · <9 MB cero lag." : "Verified on iPad Air (GoodNotes 6), reMarkable Paper Pro, Samsung Notes, Notion & Excel · <9 MB zero lag."}
-      </div>
-      <p class="stripe-mxn-note">${isEs ? `Pago único (${activeMxn} con Tarjeta MX, Apple Pay u OXXO · ${activeUsd} internacional · $0/mes). Descarga directa CDN en 30 segundos.` : `One-time payment ${activeUsd} ($0/month). Instant direct CDN download in 30 seconds.`}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
+      <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
+      <p class="stripe-mxn-note">${isEs ? `Pago único (${activeMxn} Tarjeta MX / Apple Pay / OXXO · ${activeUsd} internacional · $0/mes). Descarga CDN inmediata.` : `One-time payment ${activeUsd} ($0/month). Instant CDN download.`}</p>
     </div>
     <div class="modal-help-strip">
       <span class="modal-help-label">${m.helpLbl}</span>
@@ -1001,8 +1000,14 @@ function openCheckout(tierKey) {
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
+  // Non-blocking optional email check: blank proceeds straight to Stripe (Apple/Google Pay autofills email)
   const validateCheckoutEmail = () => {
     const raw = (emailInputEl?.value || "").trim();
+    if (!raw) {
+      if (emailErrEl) { emailErrEl.style.display = "none"; emailErrEl.textContent = ""; }
+      if (emailInputEl) { emailInputEl.style.borderColor = "#cbd5e1"; emailInputEl.style.background = "#ffffff"; }
+      return { ok: true, email: "" };
+    }
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
     if (!ok) {
       if (emailInputEl) {
@@ -1014,7 +1019,7 @@ function openCheckout(tierKey) {
         emailErrEl.textContent = emailErrTxt;
         emailErrEl.style.display = "block";
       }
-      return "";
+      return { ok: false, email: "" };
     }
     if (emailInputEl) {
       emailInputEl.style.borderColor = "#16a34a";
@@ -1025,7 +1030,7 @@ function openCheckout(tierKey) {
       emailErrEl.textContent = "";
     }
     try { localStorage.setItem("tbp_buyer_email", raw); } catch (_) {}
-    return raw;
+    return { ok: true, email: raw };
   };
   emailInputEl?.addEventListener("input", () => {
     if (emailErrEl && emailErrEl.style.display !== "none") {
@@ -1068,8 +1073,9 @@ function openCheckout(tierKey) {
   }
 
   document.getElementById("tbpCopyCheckoutLinkBtn")?.addEventListener("click", async (ev) => {
-    const emailVal = validateCheckoutEmail();
-    if (!emailVal) return;
+    const check = validateCheckoutEmail();
+    if (!check.ok) return;
+    const emailVal = check.email;
     const b = ev.currentTarget;
     b.textContent = isEs ? "Generando enlace..." : "Generating link...";
     try {
@@ -1097,18 +1103,19 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const emailVal = validateCheckoutEmail();
-    if (!emailVal) {
+    const check = validateCheckoutEmail();
+    if (!check.ok) {
       statusEl.style.display = "none";
       return;
     }
+    const emailVal = check.email;
 
     payBtn.disabled = true;
     statusEl.style.display = "block";
     statusEl.textContent = m.opening;
     const totals = computeModalTotal();
 
-    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (with mandatory pre-captured email, MXN/OXXO & 1:1 session_id CAPI deduplication)
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (zero-friction 1-tap Apple/Google Pay/OXXO + optional email & 1:1 session_id CAPI deduplication)
     try {
       const session = await createStripeCheckoutSession(emailVal, false);
       if (session && session.url) {
@@ -1117,16 +1124,16 @@ function openCheckout(tierKey) {
           eventId: evId,
           email: emailVal,
         });
-        await new Promise((r) => setTimeout(r, 100));
+        await new Promise((r) => setTimeout(r, 80));
         window.location.href = session.url;
         return;
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
 
-    // 2) Fallback: Direct Stripe Payment Link (passes prefilled_email & auto-applies INTRO50 promo code)
+    // 2) Fallback: Direct Stripe Payment Link (passes prefilled_email if entered & auto-applies INTRO50 promo code)
     if (cfg.stripePaymentLink) {
       const url = new URL(cfg.stripePaymentLink);
-      url.searchParams.set("prefilled_email", emailVal);
+      if (emailVal) url.searchParams.set("prefilled_email", emailVal);
       if (isLaunch50Active()) url.searchParams.set("prefilled_promo_code", "INTRO50");
       const utmTag = window.TBP_TRACK?.getUtmTag?.() || "";
       const refParts = [tierKey, currentLang, ...(selected.length ? selected : ["all5"]), ...(utmTag ? [utmTag] : [])];
@@ -1137,14 +1144,14 @@ function openCheckout(tierKey) {
         eventId: fbEvId,
         email: emailVal,
       });
-      await new Promise((r) => setTimeout(r, 100));
+      await new Promise((r) => setTimeout(r, 80));
       window.location.href = url.toString();
       return;
     }
     payBtn.disabled = false;
   });
 
-  window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase());
+  window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase(), { triggerSource: "checkout_modal_open" });
   document.getElementById("checkoutModal").classList.add("open");
 }
 
@@ -1255,24 +1262,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Scroll Progress + Adaptive Dark/Light Nav + Mobile Sticky CTA
+  // Scroll Progress + Adaptive Dark/Light Nav + Mobile Sticky CTA (rAF-throttled, GPU-composited)
   const bar = document.getElementById("scrollProgress");
   const nav = document.getElementById("mainNav");
   const mSticky = document.getElementById("mobileStickyCta");
   const darkSections = Array.from(document.querySelectorAll("[data-dark-nav='true']"));
+  let scrollRafPending = false;
+  let lastNavCheckTs = 0;
 
   window.addEventListener("scroll", () => {
-    const sc = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + "%";
-
-    const probeY = 44;
-    const inDark = darkSections.some((sec) => {
-      const r = sec.getBoundingClientRect();
-      return r.top <= probeY && r.bottom >= probeY;
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      scrollRafPending = false;
+      const sc = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) {
+        const ratio = max > 0 ? Math.min(1, Math.max(0, sc / max)) : 0;
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (mSticky) mSticky.classList.toggle("visible", sc > 120);
+      const now = performance.now();
+      if (nav && now - lastNavCheckTs > 140) {
+        lastNavCheckTs = now;
+        const probeY = 44;
+        const inDark = darkSections.some((sec) => {
+          const r = sec.getBoundingClientRect();
+          return r.top <= probeY && r.bottom >= probeY;
+        });
+        nav.classList.toggle("is-dark-section", inDark);
+      }
     });
-    if (nav) nav.classList.toggle("is-dark-section", inDark);
-    if (mSticky) mSticky.classList.toggle("visible", sc > 120);
   }, { passive: true });
 
   // Choreographed Scroll Reveal Observer
