@@ -33,3 +33,7 @@
 - **Tinta Electrónica (E-Ink):** reMarkable 2, reMarkable Paper Pro Color, Onyx Boox, Kindle Scribe (incluye edición vertical para zurdos).
 - **Escritorio y Nube:** Notion (100% compatible con el plan gratuito), Microsoft Excel, Google Sheets, Microsoft OneNote, Microsoft Planner.
 - **Calendarios:** Google Calendar, Microsoft Outlook, Apple Calendar y paquetes anuales `.ics`.
+
+- [Interactive Custom Planner Studio](https://thebestplanner.app/estudio.html): Customize cover name, hex colors, fonts & large print +30%.
+- [OneNote 2027 Academy](https://thebestplanner.app/academia-onenote.html): Setup guides for Microsoft OneNote 521-page suite.
+- [English Storefront](https://thebestplanner.app/en/): Official English 2027 + 2028 Hyperlinked Digital Planner Suite.

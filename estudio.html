@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>
+    /* WebView Media Shield + Instant TikTok Pixel Bootstrap (DCFID33C77U3TBBAG42G) */
+    (function(){
+      window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(/play\(\)|NotAllowedError|AbortError|interrupted/i.test(r))e.preventDefault();});
+      try{
+        if(window.ttq)return;
+        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
+      }catch(_){}
+    })();
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
@@ -10,7 +20,7 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');fbq('track','PageView');fbq('track','ViewContent',{content_name:'TheBestPlanner Studio Customizer 2027',content_category:'studio_customizer',currency:'USD',value:19.50});
   </script>
-  <script src="pixel.js?v=5" defer></script>
+  <script src="/pixel.js?v=20261214" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
   <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
@@ -990,17 +1000,47 @@
       showToast("Descargando tu Muestra Gratis en PDF para probar en tu tablet o computadora.");
     }
 
-    function proceedToCheckout() {
+    async function proceedToCheckout() {
       const cfg = collectStudioConfig();
       try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
       const tier = cfg.device === "suite" ? "suite" : "single";
-      const val = tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17);
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || (navigator.language || "").toLowerCase() === "es-mx";
+      const curr = (cfg.language === "es" && isMx) ? "mxn" : "usd";
+      const val = curr === "mxn"
+        ? (tier === "suite" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 169 : 339))
+        : (tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17));
       try {
-        if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "Studio_" + tier, value: val, currency: "USD" });
-        if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: "USD", value: val, items: [{ item_id: "studio_" + tier }] });
+        if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "Studio_" + tier, value: val, currency: curr.toUpperCase() });
+        if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: curr.toUpperCase(), value: val, items: [{ item_id: "studio_" + tier }] });
+        if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { content_id: "studio_" + tier, content_type: "product", value: val, currency: curr.toUpperCase() });
+        if (typeof window.clarity === "function") window.clarity("event", "studio_direct_checkout_" + tier);
       } catch (_) {}
-      showToast(cfg.language === "en" ? "Style saved. Opening secure checkout..." : "Estilo guardado. Abriendo pago seguro...");
-      setTimeout(() => { window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`; }, 280);
+      showToast(cfg.language === "en" ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización...");
+      const platMap = { ipad: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
+      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (platMap[cfg.device] || ["ipad"]);
+      try {
+        const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: tier,
+            selected_platforms: picked,
+            lang: cfg.language || "es",
+            currency: curr,
+            email: (localStorage.getItem("tbp_buyer_email") || ""),
+            offer_code: isLaunch50() ? "intro50" : "",
+            studio_prefs: cfg,
+            attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+          }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+      } catch (_) {}
+      window.location.href = `index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${tier}#precios`;
     }
 
     const EN_STUDIO_REPLACEMENTS = [

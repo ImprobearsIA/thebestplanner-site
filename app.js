@@ -3,9 +3,59 @@
    ========================================================================== */
 
 const TBP_LAUNCH50_END_MS = 1797314400000; // Tue Dec 15, 2026 00:00:00 CST (end of Mon Dec 14)
+(function persistOfferParam() {
+  try {
+    const sp = new URLSearchParams(window.location.search || "");
+    const ofr = (sp.get("offer") || sp.get("promo") || "").toLowerCase();
+    if (ofr === "intro50" || ofr === "launch50") {
+      localStorage.setItem("tbp_offer_override_exp", String(Date.now() + 7 * 86400000));
+    }
+  } catch (_) {}
+})();
 function isLaunch50Active() {
+  try {
+    const exp = Number(localStorage.getItem("tbp_offer_override_exp") || 0);
+    if (exp > Date.now()) return true;
+  } catch (_) {}
   return Date.now() < TBP_LAUNCH50_END_MS;
 }
+function tbpDetectPreferredCurrency() {
+  try {
+    const sp = new URLSearchParams(window.location.search || "");
+    const qCurr = (sp.get("currency") || "").toLowerCase();
+    if (qCurr === "mxn" || qCurr === "usd") {
+      localStorage.setItem("tbp_pref_currency", qCurr);
+      return qCurr;
+    }
+    const saved = localStorage.getItem("tbp_pref_currency");
+    if (saved === "mxn" || saved === "usd") return saved;
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+    if (/mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas/.test(tz)) return "mxn";
+    if ((navigator.language || "").toLowerCase() === "es-mx") return "mxn";
+  } catch (_) {}
+  return "usd";
+}
+window.tbpPreferredCurrency = tbpDetectPreferredCurrency();
+window.tbpSetPreferredCurrency = function (curr) {
+  const c = curr === "mxn" ? "mxn" : "usd";
+  window.tbpPreferredCurrency = c;
+  try { localStorage.setItem("tbp_pref_currency", c); } catch (_) {}
+  try { if (typeof window.clarity === "function") window.clarity("event", "tbp_currency_" + c); } catch (_) {}
+  const l50 = isLaunch50Active();
+  const map = {
+    single: c === "mxn" ? (l50 ? "$169 MXN" : "$339 MXN") : (l50 ? "$8.50 USD" : "$17 USD"),
+    pack3: c === "mxn" ? (l50 ? "$289 MXN" : "$579 MXN") : (l50 ? "$14.50 USD" : "$29 USD"),
+    suite: c === "mxn" ? (l50 ? "$389 MXN" : "$779 MXN") : (l50 ? "$19.50 USD" : "$39 USD"),
+    teams: c === "mxn" ? (l50 ? "$989 MXN" : "$1,979 MXN") : (l50 ? "$49.50 USD" : "$99 USD"),
+  };
+  document.querySelectorAll("[data-tbp-price-tier]").forEach((el) => {
+    const tk = el.getAttribute("data-tbp-price-tier");
+    if (map[tk]) el.textContent = map[tk];
+  });
+  document.querySelectorAll("[data-tbp-curr-pill]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-tbp-curr-pill") === c);
+  });
+};
 function formatLaunch50Clock() {
   const diff = Math.max(0, TBP_LAUNCH50_END_MS - Date.now());
   const d = Math.floor(diff / 86400000);
@@ -27,7 +77,7 @@ const CHECKOUT_LINKS = {
     titleEs: "Edición Individual 2027 V2 (Elige 1 Plataforma)",
     titleEn: "Single Edition 2027 V2 (Pick 1 Platform)",
     stripePaymentLink: "https://buy.stripe.com/3cI6oH17Ba9vfk3eDra7C00",
-    etsyUrl: "https://www.etsy.com/shop/ImproBearsAI",
+    etsyUrl: "https://improbearsai.etsy.com",
   },
   pack3: {
     price: "$29 USD",
@@ -39,7 +89,7 @@ const CHECKOUT_LINKS = {
     titleEs: "Pack de 3 a tu Medida V2 (Ahorras 43%)",
     titleEn: "Custom Pack of 3 V2 (Save 43%)",
     stripePaymentLink: "https://buy.stripe.com/4gMfZh9E75Tf6Nx66Va7C01",
-    etsyUrl: "https://www.etsy.com/shop/ImproBearsAI",
+    etsyUrl: "https://improbearsai.etsy.com",
   },
   suite: {
     price: "$39 USD",
@@ -50,7 +100,7 @@ const CHECKOUT_LINKS = {
     titleEs: "Suite Completa Todo Incluido 2027 + Regalo 2028 Gratis",
     titleEn: "Complete All-in-One Suite 2027 + FREE 2028 Gift",
     stripePaymentLink: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02",
-    etsyUrl: "https://www.etsy.com/shop/ImproBearsAI",
+    etsyUrl: "https://improbearsai.etsy.com",
   },
   teams: {
     price: "$99 USD",
@@ -61,7 +111,7 @@ const CHECKOUT_LINKS = {
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
     stripePaymentLink: "https://buy.stripe.com/00w7sLaIbftP2xhdzna7C03",
-    etsyUrl: "https://www.etsy.com/shop/ImproBearsAI",
+    etsyUrl: "https://improbearsai.etsy.com",
   },
 };
 
@@ -658,9 +708,15 @@ function openCheckout(tierKey) {
           </button>
         `).join("")}
       </div>
-      ${tierKey === "pack3" ? `
+      ${(tierKey === "pack3" || tierKey === "single") ? `
         <button type="button" class="upsell-strip" id="upsellToSuiteBtn">
-          <span>${m.upsell}</span>
+          <span>${tierKey === "single"
+            ? (isEs
+              ? (window.tbpPreferredCurrency === "mxn" ? "💡 Por solo +$220 MXN llévate las 5 Plataformas + Año 2028 Gratis" : "💡 For just +$11 USD unlock All 5 Platforms + FREE 2028 Year")
+              : "💡 For just +$11 USD unlock All 5 Platforms + FREE 2028 Year")
+            : (isEs
+              ? (window.tbpPreferredCurrency === "mxn" ? "💡 Por solo +$100 MXN desbloquea las 5 Plataformas + Año 2028 Gratis" : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")
+              : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")}</span>
           <span class="upsell-cta">${m.upsellBtn}</span>
         </button>
       ` : ""}
@@ -672,10 +728,17 @@ function openCheckout(tierKey) {
   const waMsg = `${modalTitleText} (${cfg.price}) — thebestplanner.app`;
 
   const ch = document.getElementById("checkoutChannels");
-  let selectedCurrency = "usd";
+  let selectedCurrency = window.tbpPreferredCurrency || tbpDetectPreferredCurrency();
+  if (!isEs && selectedCurrency === "mxn" && !(new URLSearchParams(window.location.search).get("currency"))) {
+    selectedCurrency = "usd";
+  }
   const l50 = isLaunch50Active();
   const activeUsd = l50 ? cfg.priceL50 : cfg.price;
   const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
+  const activeDisplay = selectedCurrency === "mxn" ? activeMxn : activeUsd;
+  const isWebViewUA = /Instagram|FBAN|FBAV|BytedanceWebview|TikTok/i.test(navigator.userAgent || "");
+  let savedBuyerEmail = "";
+  try { savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || ""; } catch (_) {}
   const guaranteeTxt = {
     es: "🛡️ Garantía de Funcionamiento e Instalación (Soporte Técnico 1-a-1 <24h) · Cambio gratis de plataforma/idioma (7 días) · Respaldo técnico 48h ante falla comprobada",
     en: "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform/language swap (7 days) · 48h technical fix or full refund",
@@ -692,10 +755,36 @@ function openCheckout(tierKey) {
     </div>
   ` : "";
 
-  const currSwitchHtml = isEs ? `
+  const currSwitchHtml = `
     <div class="stripe-curr-switch" role="group" aria-label="Moneda de pago">
-      <button type="button" class="curr-opt active" data-curr="usd">USD · ${activeUsd} (Tarjeta / Apple Pay)</button>
-      <button type="button" class="curr-opt" data-curr="mxn">MXN · ${activeMxn} (OXXO / Tarjeta MX)</button>
+      <button type="button" class="curr-opt ${selectedCurrency === "mxn" ? "active" : ""}" data-curr="mxn">🇲🇽 MXN · ${activeMxn} (Tarjeta MX / Apple Pay / OXXO)</button>
+      <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd} (Card / Apple Pay)</button>
+    </div>
+  `;
+  const preEmailHtml = `
+    <div style="margin:8px 0 10px;">
+      <label for="tbpCheckoutEmail" style="display:block;font-size:0.74rem;font-weight:700;color:#0d2540;margin-bottom:4px;">
+        ${isEs ? "📧 Tu correo para recibir descarga instantánea y respaldo:" : "📧 Your email for instant download link & backup:"}
+      </label>
+      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
+        value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
+        placeholder="${isEs ? "tucorreo@ejemplo.com (opcional con Apple Pay)" : "you@example.com (optional with Apple Pay)"}"
+        style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:0.88rem;box-sizing:border-box;" />
+    </div>
+  `;
+  const orderBumpHtml = `
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.77rem;color:#0d2540;">
+      <input type="checkbox" id="tbpOrderBumpChk" style="margin-top:2px;accent-color:#ff7a00;" />
+      <span><strong>${isEs ? "⚡ Oferta 1-Clic:" : "⚡ 1-Click Add-On:"}</strong> ${isEs
+        ? `Añadir Kit Ejecutivo de Portada Personalizada con tu Nombre + Plantillas de Minutas B2B (+${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"})`
+        : "Add Custom Personalized Cover Kit + Executive B2B Meeting Templates (+$5 USD)"}</span>
+    </label>
+  `;
+  const webViewEscapeHtml = isWebViewUA ? `
+    <div style="margin-top:8px;font-size:0.73rem;color:#475569;text-align:center;">
+      ${isEs
+        ? "💡 ¿Navegando dentro de Instagram/TikTok? Arriba puedes pagar en 1 toque con Apple/Google Pay o <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>copiar enlace seguro para Safari/Chrome</button>."
+        : "💡 Inside Instagram/TikTok? Use Apple/Google Pay in 1 tap or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>copy secure link for Safari/Chrome</button>."}
     </div>
   ` : "";
 
@@ -704,26 +793,32 @@ function openCheckout(tierKey) {
     <div class="stripe-box">
       <div class="stripe-box-top">
         <span class="stripe-brand-pill">${stripeLogo}</span>
-        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay${isEs ? " · OXXO" : ""}</span>
+        <span class="stripe-sec-tag">PCI-DSS · Apple Pay · Google Pay · OXXO</span>
       </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
+      ${preEmailHtml}
+      ${orderBumpHtml}
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
           <strong style="font-size:1.06rem;">${m.payBtn}</strong>
           <small>${dict.ch_direct_s}</small>
         </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:var(--orange);font-weight:800;font-size:1.02rem;white-space:nowrap;flex-shrink:0;margin-left:14px;">${activeUsd} →</span>
+        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.98rem;white-space:nowrap;flex-shrink:0;margin-left:12px;">${activeDisplay} →</span>
       </button>
+      ${webViewEscapeHtml}
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
-      <p class="stripe-mxn-note">${isEs ? `Pago único ${activeUsd} (${activeMxn} en pesos con Tarjeta MX u OXXO · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.` : (m.stripeNote || `One-time payment ${activeUsd} (auto-converted by your card · $0/month). Instant direct CDN download portal — zero Google Drive login required.`).replace("{price}", activeUsd)}</p>
+      <div style="margin-top:7px;font-size:0.74rem;color:#166534;background:#f0fdf4;border-radius:8px;padding:6px 9px;font-weight:600;">
+        ★★★★★ ${isEs ? "Verificado en iPad Air (GoodNotes 6), reMarkable Paper Pro, Samsung Notes, Notion y Excel · <9 MB cero lag." : "Verified on iPad Air (GoodNotes 6), reMarkable Paper Pro, Samsung Notes, Notion & Excel · <9 MB zero lag."}
+      </div>
+      <p class="stripe-mxn-note">${isEs ? `Pago único (${activeMxn} con Tarjeta MX, Apple Pay u OXXO · ${activeUsd} internacional · $0/mes). Descarga directa CDN en 30 segundos.` : `One-time payment ${activeUsd} ($0/month). Instant direct CDN download in 30 seconds.`}</p>
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
     </div>
     <div class="modal-help-strip">
       <span class="modal-help-label">${m.helpLbl}</span>
       <div class="modal-help-actions">
         <button type="button" class="modal-help-btn" id="modalAskSpecialistBtn">${m.askBtn}</button>
-        <a class="modal-help-btn wa" href="https://wa.me/524421311937?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${m.waBtn}</a>
+        <a class="modal-help-btn wa" href="https://wa.me/524421812822?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${m.waBtn}</a>
       </div>
     </div>
   `;
@@ -765,10 +860,63 @@ function openCheckout(tierKey) {
   ch.querySelectorAll(".curr-opt").forEach((cBtn) => {
     cBtn.addEventListener("click", () => {
       selectedCurrency = cBtn.dataset.curr || "usd";
+      window.tbpSetPreferredCurrency(selectedCurrency);
       ch.querySelectorAll(".curr-opt").forEach((b) => b.classList.toggle("active", b === cBtn));
       const amtEl = document.getElementById("stripePayAmt");
       if (amtEl) amtEl.textContent = (selectedCurrency === "mxn" ? activeMxn : activeUsd) + " →";
     });
+  });
+
+  async function buildStripeCheckoutUrl(copyOnly) {
+    const emailVal = (document.getElementById("tbpCheckoutEmail")?.value || "").trim();
+    if (emailVal && emailVal.includes("@")) {
+      try { localStorage.setItem("tbp_buyer_email", emailVal); } catch (_) {}
+    }
+    const orderBump = Boolean(document.getElementById("tbpOrderBumpChk")?.checked);
+    let studioPrefs = null;
+    try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
+    const numVal = selectedCurrency === "mxn"
+      ? parseFloat(activeMxn.replace(/[^0-9.]/g, ""))
+      : parseFloat(activeUsd.replace(/[^0-9.]/g, ""));
+    window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, numVal, selectedCurrency.toUpperCase());
+
+    const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        plan_id: tierKey,
+        selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
+        lang: currentLang,
+        currency: selectedCurrency,
+        email: emailVal,
+        offer_code: isLaunch50Active() ? "intro50" : "",
+        order_bump: orderBump,
+        studio_prefs: studioPrefs || {},
+        attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+      }),
+    });
+    const data = await resp.json();
+    if (resp.ok && data.ok && data.url) {
+      if (copyOnly && navigator.clipboard) {
+        await navigator.clipboard.writeText(data.url);
+      }
+      return data.url;
+    }
+    return "";
+  }
+
+  document.getElementById("tbpCopyCheckoutLinkBtn")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    b.textContent = isEs ? "Generando enlace..." : "Generating link...";
+    try {
+      const u = await buildStripeCheckoutUrl(true);
+      if (u) {
+        b.textContent = isEs ? "✓ Enlace copiado — pégalo en Safari/Chrome" : "✓ Link copied — paste in Safari/Chrome";
+        window.open(u, "_blank", "noopener");
+      }
+    } catch (_) {
+      b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
+    }
   });
 
   const payBtn = document.getElementById("stripePayBtn");
@@ -783,24 +931,11 @@ function openCheckout(tierKey) {
     statusEl.style.display = "block";
     statusEl.textContent = m.opening;
 
-    window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs);
-
-    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (Stripe captures email natively or via Apple Pay/Google Pay)
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (with email pre-capture, MXN/OXXO, CAPI attribution & zero B2C RFC friction)
     try {
-      const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          plan_id: tierKey,
-          selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
-          lang: currentLang,
-          currency: selectedCurrency,
-          email: "",
-        }),
-      });
-      const data = await resp.json();
-      if (resp.ok && data.ok && data.url) {
-        window.location.href = data.url;
+      const checkoutUrl = await buildStripeCheckoutUrl(false);
+      if (checkoutUrl) {
+        window.location.href = checkoutUrl;
         return;
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
@@ -825,6 +960,7 @@ function openCheckout(tierKey) {
 
 /* ---------- Init Everything on DOM Ready ---------- */
 document.addEventListener("DOMContentLoaded", () => {
+  window.tbpSetPreferredCurrency(window.tbpPreferredCurrency);
   // 6-Language Switcher
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));

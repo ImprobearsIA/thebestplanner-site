@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THEBESTPLANNER 2027 — Unified Conversion Pixel, GA4, Clarity & UTM Bridge
+   THEBESTPLANNER 2027 — Unified Conversion Pixel, GA4, Clarity, TikTok & 30d Attribution
    Meta Pixel: 1468937991987776 | TikTok Pixel: DCFID33C77U3TBBAG42G | GA4: G-3K358K07YY | Clarity: zo1pabjryt
    Portfolio ImproBears (114970068094918)
    ========================================================================== */
@@ -12,35 +12,209 @@
   var CLARITY_ID = "zo1pabjryt";
   var TIKTOK_PIXEL_ID = "DCFID33C77U3TBBAG42G";
 
-  // 1. Capture & persist UTM attribution parameters for Stripe client_reference_id & Clarity tags
-  var utmObj = {};
+  var ATTR_KEY = "tbp_attr_v1";
+  var ATTR_TTL_MS = 30 * 86400000; // 30 days
+  var PROMO_KEY = "tbp_promo_override_v1";
+  var PROMO_TTL_MS = 7 * 86400000; // 7 days
+
+  function readCookie(name) {
+    try {
+      var escName = name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1");
+      var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + escName + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function cleanParam(val, maxLen) {
+    return String(val || "").replace(/[^a-zA-Z0-9_.-]/g, "").slice(0, maxLen || 120);
+  }
+
+  function isSocialWebView() {
+    try {
+      return /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|TikTok|musical_ly|Line\/|MicroMessenger/i.test(navigator.userAgent || "");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // 0. Persist ?offer=intro50 or ?promo=launch50 for 7 days in localStorage
   try {
-    var existing = sessionStorage.getItem("tbp_utm");
-    if (existing) utmObj = JSON.parse(existing) || {};
+    var spPromo = new URLSearchParams(window.location.search);
+    var rawOffer = (spPromo.get("offer") || "").toLowerCase();
+    var rawPromo = (spPromo.get("promo") || "").toLowerCase();
+    if (rawOffer === "intro50" || rawPromo === "launch50" || rawOffer === "launch50" || rawPromo === "intro50") {
+      localStorage.setItem(PROMO_KEY, JSON.stringify({
+        code: "intro50",
+        saved_at: Date.now(),
+        expires_at: Date.now() + PROMO_TTL_MS
+      }));
+    }
+  } catch (_) {}
+
+  window.TBP_HAS_INTRO50_OVERRIDE = function () {
+    try {
+      var spCheck = new URLSearchParams(window.location.search);
+      var o = (spCheck.get("offer") || "").toLowerCase();
+      var p = (spCheck.get("promo") || "").toLowerCase();
+      if (o === "intro50" || p === "launch50" || o === "launch50" || p === "intro50") return true;
+      var raw = localStorage.getItem(PROMO_KEY);
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.code === "intro50" && Number(parsed.expires_at) > Date.now()) return true;
+      localStorage.removeItem(PROMO_KEY);
+    } catch (_) {}
+    return false;
+  };
+
+  window.TBP_GET_OFFER_CODE = function () {
+    return window.TBP_HAS_INTRO50_OVERRIDE() ? "intro50" : "";
+  };
+
+  // 1. Capture & persist 30-day attribution (first_touch + last_touch + fbc + _fbp + _ttp)
+  var utmObj = {};
+  var attrStore = null;
+  var nowTs = Date.now();
+
+  try {
+    var rawStore = localStorage.getItem(ATTR_KEY);
+    if (rawStore) {
+      var parsedStore = JSON.parse(rawStore);
+      if (parsedStore && Number(parsedStore.expires_at) > nowTs) {
+        attrStore = parsedStore;
+      } else {
+        localStorage.removeItem(ATTR_KEY);
+      }
+    }
+  } catch (_) {}
+
+  try {
+    var existingSess = sessionStorage.getItem("tbp_utm");
+    if (existingSess) utmObj = JSON.parse(existingSess) || {};
   } catch (_) {}
 
   try {
     var sp = new URLSearchParams(window.location.search);
     var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "ttclid"];
+    var incoming = {};
     var hasNew = false;
+
     utmKeys.forEach(function (k) {
       var v = sp.get(k);
       if (v) {
-        utmObj[k] = v.replace(/[^a-zA-Z0-9_.-]/g, "").slice(0, 60);
-        hasNew = true;
+        var maxL = (k === "fbclid" || k === "ttclid" || k === "gclid") ? 240 : 80;
+        var cl = cleanParam(v, maxL);
+        if (cl) {
+          incoming[k] = cl;
+          utmObj[k] = cl;
+          hasNew = true;
+        }
       }
     });
-    if (hasNew) {
-      sessionStorage.setItem("tbp_utm", JSON.stringify(utmObj));
+
+    if (!attrStore) {
+      var initTouch = Object.assign({
+        ts: nowTs,
+        landing_path: window.location.pathname || "/",
+        referrer: (document.referrer || "").slice(0, 180)
+      }, incoming);
+      attrStore = {
+        created_at: nowTs,
+        updated_at: nowTs,
+        expires_at: nowTs + ATTR_TTL_MS,
+        first_touch: initTouch,
+        last_touch: Object.assign({}, initTouch),
+        fbc: "",
+        fbp: "",
+        ttp: ""
+      };
+    } else if (hasNew) {
+      attrStore.updated_at = nowTs;
+      attrStore.expires_at = nowTs + ATTR_TTL_MS;
+      attrStore.last_touch = Object.assign({}, attrStore.last_touch || {}, incoming, {
+        ts: nowTs,
+        landing_path: window.location.pathname || "/"
+      });
     }
+
+    // Synthesize fbc (fb.1.<ts>.<fbclid>) when fbclid arrives, or read _fbc cookie
+    var cookieFbc = readCookie("_fbc");
+    if (incoming.fbclid) {
+      attrStore.fbc = "fb.1." + nowTs + "." + incoming.fbclid;
+    } else if (cookieFbc) {
+      attrStore.fbc = cookieFbc;
+    }
+
+    var cookieFbp = readCookie("_fbp");
+    if (cookieFbp) attrStore.fbp = cookieFbp;
+
+    var cookieTtp = readCookie("_ttp");
+    if (cookieTtp) attrStore.ttp = cookieTtp;
+
+    // Keep utmObj hydrated from last_touch / first_touch
+    var mergedTouch = Object.assign({}, attrStore.first_touch || {}, attrStore.last_touch || {}, utmObj);
+    utmKeys.forEach(function (k) {
+      if (mergedTouch[k]) utmObj[k] = mergedTouch[k];
+    });
+
+    localStorage.setItem(ATTR_KEY, JSON.stringify(attrStore));
+    sessionStorage.setItem("tbp_utm", JSON.stringify(utmObj));
   } catch (_) {}
+
+  window.TBP_GET_ATTRIBUTION = function () {
+    var current = attrStore || {};
+    try {
+      var saved = localStorage.getItem(ATTR_KEY);
+      if (saved) {
+        var p = JSON.parse(saved);
+        if (p && Number(p.expires_at) > Date.now()) current = p;
+      }
+    } catch (_) {}
+
+    var liveFbp = readCookie("_fbp") || current.fbp || "";
+    var liveFbc = readCookie("_fbc") || current.fbc || "";
+    var liveTtp = readCookie("_ttp") || current.ttp || "";
+    var ft = current.first_touch || {};
+    var lt = current.last_touch || {};
+
+    if (!liveFbc && (lt.fbclid || ft.fbclid)) {
+      liveFbc = "fb.1." + (lt.ts || ft.ts || Date.now()) + "." + (lt.fbclid || ft.fbclid);
+    }
+
+    // Persist refreshed pixel cookies back into 30d storage if newly populated
+    try {
+      if (current && current.expires_at && (liveFbp !== current.fbp || liveFbc !== current.fbc || liveTtp !== current.ttp)) {
+        current.fbp = liveFbp;
+        current.fbc = liveFbc;
+        current.ttp = liveTtp;
+        localStorage.setItem(ATTR_KEY, JSON.stringify(current));
+      }
+    } catch (_) {}
+
+    return {
+      utm_source: lt.utm_source || ft.utm_source || utmObj.utm_source || "",
+      utm_medium: lt.utm_medium || ft.utm_medium || utmObj.utm_medium || "",
+      utm_campaign: lt.utm_campaign || ft.utm_campaign || utmObj.utm_campaign || "",
+      utm_content: lt.utm_content || ft.utm_content || utmObj.utm_content || "",
+      utm_term: lt.utm_term || ft.utm_term || utmObj.utm_term || "",
+      fbclid: lt.fbclid || ft.fbclid || utmObj.fbclid || "",
+      ttclid: lt.ttclid || ft.ttclid || utmObj.ttclid || "",
+      gclid: lt.gclid || ft.gclid || utmObj.gclid || "",
+      fbc: liveFbc,
+      fbp: liveFbp,
+      ttp: liveTtp,
+      offer_code: window.TBP_GET_OFFER_CODE(),
+      is_webview: isSocialWebView(),
+      first_touch: ft,
+      last_touch: lt
+    };
+  };
 
   function getUtmTag() {
     try {
-      var raw = sessionStorage.getItem("tbp_utm");
-      if (!raw) return "";
-      var u = JSON.parse(raw);
-      return [u.utm_source, u.utm_campaign, u.utm_content].filter(Boolean).join("-");
+      var a = window.TBP_GET_ATTRIBUTION();
+      return [a.utm_source, a.utm_campaign, a.utm_content].filter(Boolean).join("-");
     } catch (_) {
       return "";
     }
@@ -48,14 +222,15 @@
 
   function getUtmEventParams() {
     var out = {};
-    if (utmObj.utm_source) out.ad_source = utmObj.utm_source;
-    if (utmObj.utm_medium) out.ad_medium = utmObj.utm_medium;
-    if (utmObj.utm_campaign) out.ad_campaign = utmObj.utm_campaign;
-    if (utmObj.utm_content) out.ad_content = utmObj.utm_content;
+    var a = window.TBP_GET_ATTRIBUTION();
+    if (a.utm_source) out.ad_source = a.utm_source;
+    if (a.utm_medium) out.ad_medium = a.utm_medium;
+    if (a.utm_campaign) out.ad_campaign = a.utm_campaign;
+    if (a.utm_content) out.ad_content = a.utm_content;
     return out;
   }
 
-  // 2. Meta Pixel base loader
+  // 2. Meta Pixel base loader (skips if inline <head> bootstrap already initialized window.fbq)
   if (META_PIXEL_ID && !window.fbq) {
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
@@ -113,14 +288,16 @@
 
   try {
     if (typeof window.clarity === "function") {
-      if (utmObj.utm_source) window.clarity("set", "utm_source", utmObj.utm_source);
-      if (utmObj.utm_medium) window.clarity("set", "utm_medium", utmObj.utm_medium);
-      if (utmObj.utm_campaign) window.clarity("set", "utm_campaign", utmObj.utm_campaign);
-      if (utmObj.utm_content) window.clarity("set", "utm_content", utmObj.utm_content);
+      var att = window.TBP_GET_ATTRIBUTION();
+      if (att.utm_source) window.clarity("set", "utm_source", att.utm_source);
+      if (att.utm_medium) window.clarity("set", "utm_medium", att.utm_medium);
+      if (att.utm_campaign) window.clarity("set", "utm_campaign", att.utm_campaign);
+      if (att.utm_content) window.clarity("set", "utm_content", att.utm_content);
+      if (att.is_webview) window.clarity("set", "in_app_webview", "true");
     }
   } catch (_) {}
 
-  // 5. TikTok Pixel base loader (auto-activates once TIKTOK_PIXEL_ID is populated)
+  // 5. TikTok Pixel base loader (skips if inline <head> bootstrap already initialized window.ttq)
   if (TIKTOK_PIXEL_ID && !window.ttq) {
     !(function (w, d, t) {
       w.TiktokAnalyticsObject = t;
@@ -151,108 +328,141 @@
     })(window, document, "ttq");
   }
 
-  // 6. Unified tracking API (Meta + GA4 + Clarity + TikTok)
-  var TIER_VALUES = { single: 17, pack3: 29, suite: 39, teams: 99 };
+  // 6. Unified tracking API (Meta + GA4 + Clarity + TikTok) with CAPI deduplication
+  var TIER_VALUES_USD = { single: 17, pack3: 29, suite: 39, suite_upgrade: 11, teams: 99 };
+  var TIER_VALUES_MXN = { single: 339, pack3: 579, suite: 779, suite_upgrade: 220, teams: 1979 };
+
+  function resolveValue(tierKey, amount, curr) {
+    var num = Number(amount);
+    if (!isNaN(num) && num > 0) return num;
+    return curr === "MXN" ? (TIER_VALUES_MXN[tierKey] || 389) : (TIER_VALUES_USD[tierKey] || 29);
+  }
 
   window.TBP_TRACK = {
     ids: { ga4: GA4_ID, clarity: CLARITY_ID, metaPixel: META_PIXEL_ID, tiktokPixel: TIKTOK_PIXEL_ID },
     getUtmTag: getUtmTag,
-    viewContent: function (tierKey, name) {
-      var val = TIER_VALUES[tierKey] || 29;
+    getAttribution: window.TBP_GET_ATTRIBUTION,
+    viewContent: function (tierKey, name, value, currency) {
+      var tier = tierKey || "suite";
+      var curr = String(currency || "USD").toUpperCase();
+      var val = resolveValue(tier, value, curr);
       if (window.fbq) {
         window.fbq("track", "ViewContent", {
-          content_ids: [tierKey],
-          content_name: name || tierKey,
+          content_ids: [tier],
+          content_name: name || tier,
           content_type: "product",
           value: val,
-          currency: "USD"
+          currency: curr
         });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "view_item", Object.assign({
-          currency: "USD",
+          currency: curr,
           value: val,
-          items: [{ item_id: tierKey, item_name: name || tierKey, price: val, quantity: 1 }]
+          items: [{ item_id: tier, item_name: name || tier, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }
       if (typeof window.clarity === "function") {
-        window.clarity("event", "view_item_" + tierKey);
+        window.clarity("event", "view_item_" + tier);
       }
-      if (window.ttq) {
+      if (window.ttq && typeof window.ttq.track === "function") {
         window.ttq.track("ViewContent", {
-          content_id: tierKey,
-          content_name: name || tierKey,
+          content_id: tier,
+          content_type: "product",
+          content_name: name || tier,
           value: val,
-          currency: "USD"
+          currency: curr
         });
       }
     },
-    initiateCheckout: function (tierKey, name) {
-      var val = TIER_VALUES[tierKey] || 29;
+    initiateCheckout: function (tierKey, name, value, currency) {
+      var tier = tierKey || "suite";
+      var curr = String(currency || "USD").toUpperCase();
+      var val = resolveValue(tier, value, curr);
+      window.__TBP_LAST_IC_TS__ = Date.now();
       if (window.fbq) {
         window.fbq("track", "InitiateCheckout", {
-          content_ids: [tierKey],
-          content_name: name || tierKey,
+          content_ids: [tier],
+          content_name: name || tier,
           content_type: "product",
           num_items: 1,
           value: val,
-          currency: "USD"
+          currency: curr
         });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "begin_checkout", Object.assign({
-          currency: "USD",
+          currency: curr,
           value: val,
-          items: [{ item_id: tierKey, item_name: name || tierKey, price: val, quantity: 1 }]
+          items: [{ item_id: tier, item_name: name || tier, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }
       if (typeof window.clarity === "function") {
         window.clarity("event", "begin_checkout");
         window.clarity("upgrade", "begin_checkout");
       }
-      if (window.ttq) {
+      if (window.ttq && typeof window.ttq.track === "function") {
         window.ttq.track("InitiateCheckout", {
-          content_id: tierKey,
-          content_name: name || tierKey,
+          content_id: tier,
+          content_type: "product",
+          content_name: name || tier,
           value: val,
-          currency: "USD"
+          currency: curr
         });
       }
     },
-    purchase: function (tierKey, valueUsd, orderId) {
-      var val = Number(valueUsd) || TIER_VALUES[tierKey] || 29;
-      var tier = tierKey || "suite";
+    purchase: function (planId, amountPaid, orderId, currency) {
+      var tier = planId || "suite";
+      var curr = String(currency || "USD").toUpperCase();
+      var dedupId = String(orderId || "").trim();
+
+      // SessionStorage deduplication lock (prevents reload double-counting & matches Server-Side CAPI event_id)
+      if (dedupId) {
+        try {
+          var lockKey = "tbp_pur_dedup_" + dedupId;
+          if (sessionStorage.getItem(lockKey) === "1") return;
+          sessionStorage.setItem(lockKey, "1");
+        } catch (_) {}
+      }
+
+      var val = resolveValue(tier, amountPaid, curr);
+      var txId = dedupId || ("tbp_" + Date.now());
+
       if (window.fbq) {
         window.fbq("track", "Purchase", {
           content_ids: [tier],
+          content_name: "TheBestPlanner 2027 · " + tier,
           content_type: "product",
           value: val,
-          currency: "USD"
-        }, orderId ? { eventID: String(orderId) } : undefined);
+          currency: curr
+        }, { eventID: txId });
       }
       if (typeof window.gtag === "function") {
         window.gtag("event", "purchase", Object.assign({
-          transaction_id: String(orderId || Date.now()),
-          currency: "USD",
+          transaction_id: txId,
+          currency: curr,
           value: val,
           items: [{ item_id: tier, item_name: "TheBestPlanner 2027 · " + tier, price: val, quantity: 1 }]
         }, getUtmEventParams()));
       }
       if (typeof window.clarity === "function") {
+        window.clarity("set", "transaction_id", txId);
         window.clarity("event", "purchase");
         window.clarity("upgrade", "purchase_completed");
       }
-      if (window.ttq) {
+      if (window.ttq && typeof window.ttq.track === "function") {
         window.ttq.track("CompletePayment", {
           content_id: tier,
+          content_type: "product",
+          content_name: "TheBestPlanner 2027 · " + tier,
           value: val,
-          currency: "USD"
-        });
+          currency: curr
+        }, { event_id: txId });
       }
     }
   };
 
-  // 7. Delegated outbound clicks (Etsy, WhatsApp, downloads) & scroll depth
+  // 7. Delegated outbound clicks (Etsy Share & Save, WhatsApp, downloads) & scroll depth
   document.addEventListener("click", function (e) {
     var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!link) return;
@@ -264,9 +474,14 @@
     } else if (/wa\.me|api\.whatsapp\.com/i.test(href)) {
       if (typeof window.gtag === "function") window.gtag("event", "click_whatsapp", Object.assign({ link_label: label }, getUtmEventParams()));
       if (window.fbq) window.fbq("track", "Contact", { content_name: "WhatsApp · TheBestPlanner" });
-      if (typeof window.clarity === "function") window.clarity("upgrade", "whatsapp_click");
-    } else if (/\.zip$|\.pdf$|\.xlsx$/i.test(href)) {
+      if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("Contact", { content_name: "WhatsApp · TheBestPlanner" });
+      if (typeof window.clarity === "function") {
+        window.clarity("event", "click_whatsapp");
+        window.clarity("upgrade", "whatsapp_click");
+      }
+    } else if (/\.zip$|\.pdf$|\.xlsx$|\.ics$/i.test(href)) {
       if (typeof window.gtag === "function") window.gtag("event", "file_download", Object.assign({ file_name: href.split("/").pop(), link_label: label }, getUtmEventParams()));
+      if (typeof window.clarity === "function") window.clarity("event", "file_download");
     }
   });
 
@@ -285,6 +500,9 @@
           scrollFired[m] = true;
           if (typeof window.gtag === "function") {
             window.gtag("event", "scroll_depth", Object.assign({ percent_scrolled: m, page_path: window.location.pathname || "/" }, getUtmEventParams()));
+          }
+          if (typeof window.clarity === "function") {
+            window.clarity("event", "scroll_depth_" + m);
           }
         }
       });

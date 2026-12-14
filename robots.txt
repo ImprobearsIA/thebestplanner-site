@@ -2,6 +2,9 @@
 # Official 2026 SEO, AEO, GEO & Agentic Discovery Directives
 
 User-agent: *
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Allow: /llms.txt
@@ -18,100 +21,169 @@ Disallow: /admin-tbp.html
 # Google Search & AI Overviews / Gemini
 User-agent: Googlebot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: GoogleOther
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # Microsoft Bing & Copilot
 User-agent: Bingbot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # OpenAI (ChatGPT Search, Live User Fetch & Models)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: OAI-AdsBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # Anthropic (Claude Search, Live User Fetch & ClaudeBot)
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # Perplexity AI
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # Apple Intelligence & Siri
 User-agent: Applebot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 # Amazon, DuckDuckGo AI, Meta AI, Mistral & You.com
 User-agent: Amazonbot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: MistralAI-User
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 User-agent: YouBot
 Allow: /
+Disallow: /admin-tbp.html
+Disallow: /creador-notion.html
+Disallow: /empezar.html
 Disallow: /etsy-callback.html
 
 Sitemap: https://thebestplanner.app/sitemap.xml

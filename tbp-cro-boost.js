@@ -1,55 +1,80 @@
-/* TheBestPlanner 2027 — CRO Boost v2.0: WebView JS Shield, Studio/Zoom Dead-Click Converter & Meta ViewContent */
+/* TheBestPlanner 2027 — CRO Boost v3.0: WebView JS Shield, Studio/Zoom Dead-Click Converter & Meta + TikTok + Clarity Signals */
 (function () {
   if (typeof window === "undefined" || window.__TBP_CRO_BOOST__) return;
   window.__TBP_CRO_BOOST__ = true;
 
-  /* 1. IG/FB In-App Browser JS Error Shield (cuts 11.63% JS errors in WebViews) */
-  try {
-    var origPlay = HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play;
-    if (origPlay) {
-      HTMLMediaElement.prototype.play = function () {
-        try {
-          var p = origPlay.apply(this, arguments);
-          return p && typeof p.catch === "function" ? p.catch(function () { return undefined; }) : p;
-        } catch (_) {
-          return Promise.resolve();
+  /* 1. IG/FB/TikTok In-App Browser JS Error Shield (idempotent fallback if <head> shield has not run) */
+  if (!window.__TBP_WEBVIEW_SHIELD__) {
+    window.__TBP_WEBVIEW_SHIELD__ = true;
+    try {
+      var origPlay = HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play;
+      if (origPlay) {
+        HTMLMediaElement.prototype.play = function () {
+          try {
+            var p = origPlay.apply(this, arguments);
+            return p && typeof p.catch === "function" ? p.catch(function () { return undefined; }) : p;
+          } catch (_) {
+            return Promise.resolve();
+          }
+        };
+      }
+      window.addEventListener("error", function (ev) {
+        var msg = String((ev && ev.message) || "");
+        if (/ResizeObserver loop|Script error\.|NotAllowedError|AbortError|play\(\)/i.test(msg)) {
+          ev.preventDefault();
+          return false;
         }
-      };
-    }
-    window.addEventListener("error", function (ev) {
-      var msg = String((ev && ev.message) || "");
-      if (/ResizeObserver loop|Script error\.|NotAllowedError|AbortError|play\(\)/i.test(msg)) {
-        ev.preventDefault();
-        return false;
-      }
-    }, true);
-    window.addEventListener("unhandledrejection", function (ev) {
-      var r = ev && ev.reason;
-      var msg = String((r && (r.message || r.name)) || r || "");
-      if (/NotAllowedError|AbortError|play\(\)|ResizeObserver/i.test(msg)) {
-        ev.preventDefault();
-      }
-    });
-  } catch (_) {}
+      }, true);
+      window.addEventListener("unhandledrejection", function (ev) {
+        var r = ev && ev.reason;
+        var msg = String((r && (r.message || r.name)) || r || "");
+        if (/NotAllowedError|AbortError|play\(\)|ResizeObserver/i.test(msg)) {
+          ev.preventDefault();
+        }
+      });
+    } catch (_) {}
+  }
 
-  /* 2. Engaged Meta Pixel ViewContent (Pixel 1468937991987776) at 6s, >=20% scroll, or showcase tap */
+  function isPromoActive() {
+    if (typeof window.TBP_HAS_INTRO50_OVERRIDE === "function" && window.TBP_HAS_INTRO50_OVERRIDE()) return true;
+    return Date.now() < 1797314400000;
+  }
+
+  /* 2. Engaged Meta + TikTok + GA4 + Clarity ViewContent at 6s, >=20% scroll, or showcase tap */
   var vcFired = false;
   function fireViewContent(src) {
     if (vcFired) return;
     vcFired = true;
     try {
-      var vcVal = Date.now() < 1797314400000 ? 19.5 : 39;
+      var curr = (typeof window.tbpDetectPreferredCurrency === "function" && window.tbpDetectPreferredCurrency() === "mxn") ? "MXN" : "USD";
+      var promo = isPromoActive();
+      var vcVal = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
       if (typeof window.fbq === "function") {
         window.fbq("track", "ViewContent", {
+          content_ids: ["suite"],
           content_name: "TheBestPlanner 2027 Complete Suite",
           content_category: "Digital Planner",
+          content_type: "product",
           value: vcVal,
-          currency: "USD",
+          currency: curr,
           trigger_source: src
         });
       }
+      if (window.ttq && typeof window.ttq.track === "function") {
+        window.ttq.track("ViewContent", {
+          content_id: "suite",
+          content_type: "product",
+          content_name: "TheBestPlanner 2027 Complete Suite",
+          value: vcVal,
+          currency: curr
+        });
+      }
       if (typeof window.gtag === "function") {
-        window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: vcVal, currency: "USD", trigger_source: src });
+        window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: vcVal, currency: curr, trigger_source: src });
+      }
+      if (typeof window.clarity === "function") {
+        window.clarity("event", "engaged_view_content");
+        window.clarity("set", "vc_trigger", String(src || "auto"));
       }
     } catch (_) {}
   }
@@ -60,7 +85,32 @@
     if ((window.scrollY / max) >= 0.20) fireViewContent("scroll_20pct");
   }, { passive: true });
 
-  /* 3. Ensure mobile sticky CTA becomes visible early (1.5s) on mobile so 74% non-scrollers still see it */
+  /* Delegated InitiateCheckout & Clarity signal for direct Stripe payment links or checkout buttons */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-checkout], a[href*='buy.stripe.com']") : null;
+    if (!t) return;
+    try {
+      var tier = t.getAttribute("data-checkout") || "suite";
+      window.clarity?.("event", "open_checkout_modal_" + tier);
+      if (t.tagName === "A" && /buy\.stripe\.com/i.test(t.getAttribute("href") || "")) {
+        if (!window.__TBP_LAST_IC_TS__ || (Date.now() - window.__TBP_LAST_IC_TS__ > 2500)) {
+          window.__TBP_LAST_IC_TS__ = Date.now();
+          var promo = isPromoActive();
+          var val = promo ? 19.5 : 39;
+          window.ttq?.track("InitiateCheckout", {
+            content_id: tier,
+            content_type: "product",
+            content_name: "TheBestPlanner 2027 · " + tier,
+            value: val,
+            currency: "USD"
+          });
+          window.clarity?.("event", "direct_stripe_link_checkout");
+        }
+      }
+    } catch (_) {}
+  });
+
+  /* 3. Ensure mobile sticky CTA becomes visible early (1.5s) on mobile so non-scrollers still see it */
   function activateStickyBar() {
     var mSticky = document.getElementById("mobileStickyCta");
     if (!mSticky) return;
@@ -75,9 +125,10 @@
     }, 1500);
   }
 
-  /* 4. Interactive Image Lightbox + Dead-Click Card-to-Button Converter (kills 5.81% Dead Clicks) */
+  /* 4. Interactive Image Lightbox + Dead-Click Card-to-Button Converter */
   function openZoomLightbox(imgSrc, caption) {
     fireViewContent("image_zoom_lightbox");
+    window.clarity?.("event", "image_zoom_lightbox");
     var existing = document.getElementById("tbpCroLightbox");
     if (existing) existing.remove();
     var ov = document.createElement("div");
@@ -88,7 +139,7 @@
       '<img src="' + imgSrc + '" alt="" style="max-width:94vw;max-height:72vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.45);object-fit:contain;background:#fff;" />' +
       (caption ? '<div style="color:#E2ECF7;font-size:14px;text-align:center;max-width:560px;">' + caption.replace(/</g, "&lt;") + '</div>' : '') +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">' +
-      '  <a href="#precios" id="tbpLbPricing" style="padding:12px 22px;border-radius:999px;background:#FF7A00;color:#fff;font-weight:700;text-decoration:none;font-size:14px;">Ver planes y descargar →</a>' +
+      '  <a href="#precios" id="tbpLbPricing" style="padding:12px 22px;border-radius:999px;background:#FF7A00;color:#FFFFFF;font-weight:800;text-decoration:none;font-size:14px;">Ver planes y descargar →</a>' +
       '  <button type="button" id="tbpLbClose" style="padding:12px 18px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);font-weight:600;cursor:pointer;font-size:14px;">Seguir explorando</button>' +
       '</div>';
     document.body.appendChild(ov);
@@ -104,11 +155,13 @@
   }
 
   function enhanceImagesAndCards() {
-    /* Add async decoding & lazy loading below fold to protect LCP/INP */
+    /* Add async decoding & lazy loading below fold (preserving eager slide 0 in #inspectorSlideDeck) */
     document.querySelectorAll("img").forEach(function (img, idx) {
       if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
-      if (idx > 2 && !img.getAttribute("loading")) img.setAttribute("loading", "lazy");
-      if (img.dataset.tbpZoomBound || img.closest("a, button, nav, footer")) return;
+      if (idx > 2 && !img.getAttribute("loading") && !img.hasAttribute("data-eager")) {
+        img.setAttribute("loading", "lazy");
+      }
+      if (img.dataset.tbpZoomBound || img.closest("a, button, nav, footer, #inspectorSlideDeck")) return;
       var rect = img.getBoundingClientRect();
       if (rect.width >= 120 || img.className.indexOf("preview") !== -1 || img.className.indexOf("mockup") !== -1 || img.className.indexOf("showcase") !== -1) {
         img.dataset.tbpZoomBound = "1";
@@ -120,7 +173,7 @@
       }
     });
 
-    /* Convert static feature/platform/comparison/studio cards into interactive triggers (kills 5.81% Dead Clicks) */
+    /* Convert static feature/platform/comparison/studio cards into interactive triggers */
     var cards = document.querySelectorAll('[class*="card"], [class*="badge"], [class*="pill"], [class*="edition"], [class*="feature"], [class*="stat"], [class*="compare"], [class*="platform"], [class*="module"], article, figure');
     cards.forEach(function (el) {
       if (el.dataset.tbpCroCard || el.tagName === "BUTTON" || el.tagName === "A") return;
@@ -137,6 +190,7 @@
         el.style.transform = "scale(0.985)";
         setTimeout(function () { el.style.transform = ""; }, 150);
         fireViewContent("card_tap");
+        window.clarity?.("event", "cro_card_tap");
         var txt = (el.textContent || "").toLowerCase();
         if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
           window.location.href = "estudio.html";

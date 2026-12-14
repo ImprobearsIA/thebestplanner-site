@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download &amp; Setup Portal — TheBestPlanner 2027</title>
   <meta name="robots" content="noindex, nofollow" />
-  <script src="pixel.js?v=5"></script>
+  <script src="/pixel.js?v=20261214"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -2143,12 +2143,30 @@
         try {
           const r = await fetch(`${API}/api/v1/tbp/verify-session?session_id=${encodeURIComponent(sid)}`);
           const j = await r.json();
+          if (r.ok && j.ok && j.payment_status === "unpaid") {
+            document.getElementById("loadingBox").classList.add("hidden");
+            const gb = document.getElementById("gateBox");
+            gb.classList.remove("hidden");
+            gb.innerHTML = `<div style="padding:22px;border-radius:18px;background:#fff8f1;border:2px solid #ff7a00;color:#0d2540;text-align:center;">
+              <h2 style="margin:0 0 8px;">🧾 ¡Tu ficha de pago OXXO está lista!</h2>
+              <p style="margin:0 0 12px;font-size:0.95rem;">En cuanto realices tu pago en cualquier caja OXXO, Stripe nos notificará automáticamente y <strong>recibirás tu enlace mágico de descarga instantánea en tu correo</strong>.</p>
+              <a href="https://wa.me/524421812822?text=${encodeURIComponent('Hola, generé mi ficha OXXO para TheBestPlanner 2027 (' + sid.slice(0, 18) + ')')}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#0d2540;color:#fff;text-decoration:none;font-weight:800;">¿Dudas? Soporte directo en WhatsApp →</a>
+            </div>`;
+            return;
+          }
           if (r.ok && j.ok && j.download_token) {
             sessionState = j;
+            if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
+              try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+            }
             if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
             sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
-            window.TBP_TRACK?.purchase?.(j.plan_id, j.order_folio);
+            if (!sessionStorage.getItem("tbp_purch_fired_" + sid)) {
+              sessionStorage.setItem("tbp_purch_fired_" + sid, "1");
+              window.TBP_TRACK?.purchase?.(j.plan_id, j.amount_paid || j.amount_usd, sid, j.currency || "USD");
+            }
             renderLangUI();
+            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j);
             return;
           }
         } catch (_) {}
