@@ -832,6 +832,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Hero video controls + live ticking clock (safe against In-App browser autoplay/play rejections)
   const heroVid = document.getElementById("heroVideo");
+  function safePlayMedia(vid) {
+    try {
+      const p = vid && typeof vid.play === "function" ? vid.play() : null;
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch (_) {}
+  }
+
   const playBtn = document.getElementById("heroPlayToggle");
   const restartBtn = document.getElementById("heroRestart");
   if (heroVid && playBtn && restartBtn) {
@@ -842,7 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
     playBtn.addEventListener("click", () => {
       const dict = getDict();
       if (heroVid.paused) {
-        heroVid.play().catch(() => {});
+        safePlayMedia(heroVid);
         playBtn.textContent = dict.pause_btn;
       } else {
         heroVid.pause();
@@ -851,16 +858,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     restartBtn.addEventListener("click", () => {
       heroVid.currentTime = 0;
-      heroVid.play().catch(() => {});
+      safePlayMedia(heroVid);
     });
   }
 
   // Ensure Studio video autoplays cleanly when visible
   const studioVid = document.getElementById("studioVideo");
-  if (studioVid) {
+  if (studioVid && "IntersectionObserver" in window) {
     const vio = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) studioVid.play().catch(() => {});
+        if (e.isIntersecting) safePlayMedia(studioVid);
       });
     }, { threshold: 0.2 });
     vio.observe(studioVid);
@@ -980,7 +987,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initCurtain();
   const urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
-  const savedLang = (localStorage.getItem("tbp_lang_v1") || "").slice(0, 2).toLowerCase();
+  let savedLang = "";
+  try { savedLang = (localStorage.getItem("tbp_lang_v1") || "").slice(0, 2).toLowerCase(); } catch (_) {}
   const navLang = (navigator.language || "es").slice(0, 2).toLowerCase();
   const supported = ["es", "en", "de", "pt", "fr", "it"];
   const initLang = supported.includes(urlLang) ? urlLang : (supported.includes(savedLang) ? savedLang : (supported.includes(navLang) ? navLang : "es"));

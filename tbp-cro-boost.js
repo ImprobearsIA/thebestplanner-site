@@ -38,17 +38,18 @@
     if (vcFired) return;
     vcFired = true;
     try {
+      var vcVal = Date.now() < 1797314400000 ? 19.5 : 39;
       if (typeof window.fbq === "function") {
         window.fbq("track", "ViewContent", {
           content_name: "TheBestPlanner 2027 Complete Suite",
           content_category: "Digital Planner",
-          value: 39,
+          value: vcVal,
           currency: "USD",
           trigger_source: src
         });
       }
       if (typeof window.gtag === "function") {
-        window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: 39, currency: "USD", trigger_source: src });
+        window.gtag("event", "view_item", { item_name: "TheBestPlanner 2027", value: vcVal, currency: "USD", trigger_source: src });
       }
     } catch (_) {}
   }
