@@ -842,20 +842,23 @@ function openCheckout(tierKey) {
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = isEs ? "📧 Correo para respaldo (opcional — Stripe también lo toma con Apple Pay):" : "📧 Backup email (optional — Apple/Google Pay autofills in Stripe):";
-  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com (opcional)" : "you@example.com (optional)");
-  const emailErrTxt = isEs ? "Revisa el formato del correo o déjalo vacío para continuar directo a Stripe." : "Check email format or leave blank to continue directly to Stripe.";
+  const emailLblTxt = isEs ? "📧 ¿A qué correo enviamos tu descarga inmediata?" : "📧 Where should we send your instant download?";
+  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
+  const emailErrTxt = isEs ? "Revisa el formato del correo o déjalo vacío para continuar con Apple/Google Pay." : "Check email format or leave blank to continue with Apple/Google Pay.";
+  const emailNudgeTxt = isEs
+    ? "✨ Te enviamos los archivos y tu acceso 2028 aquí (o toca Pagar de nuevo para ir directo con Apple/Google Pay)."
+    : "✨ We'll send your files & free 2028 bonus here (or tap Pay again to continue with Apple/Google Pay).";
 
   const preEmailHtml = `
-    <div style="margin:4px 0 6px;">
-      <label for="tbpCheckoutEmail" style="display:block;font-size:0.71rem;font-weight:700;color:#475569;margin-bottom:3px;">
+    <div style="margin:6px 0 8px;">
+      <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
         ${emailLblTxt}
       </label>
       <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
-        style="width:100%;padding:8px 11px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:0.86rem;box-sizing:border-box;background:#ffffff;color:#0d2540;" />
-      <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.72rem;font-weight:700;color:#dc2626;"></p>
+        style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
+      <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
     </div>
   `;
   const orderBumpHtml = `
@@ -897,6 +900,7 @@ function openCheckout(tierKey) {
       </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
+      ${preEmailHtml}
       ${orderBumpHtml}
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
@@ -905,7 +909,6 @@ function openCheckout(tierKey) {
         </div>
         <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.96rem;white-space:nowrap;flex-shrink:0;margin-left:10px;">${initTotals.display} →</span>
       </button>
-      ${preEmailHtml}
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -1097,6 +1100,7 @@ function openCheckout(tierKey) {
 
   const payBtn = document.getElementById("stripePayBtn");
   const statusEl = document.getElementById("stripeStatusMsg");
+  let emailNudgeShown = false;
   payBtn.addEventListener("click", async () => {
     if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
       statusEl.style.display = "block";
@@ -1109,6 +1113,20 @@ function openCheckout(tierKey) {
       return;
     }
     const emailVal = check.email;
+    if (!emailVal && !emailNudgeShown && emailInputEl) {
+      emailNudgeShown = true;
+      emailInputEl.style.borderColor = "#ff7a00";
+      emailInputEl.style.background = "#fff8f1";
+      emailInputEl.focus();
+      if (emailErrEl) {
+        emailErrEl.style.color = "#b45309";
+        emailErrEl.textContent = emailNudgeTxt;
+        emailErrEl.style.display = "block";
+      }
+      try { window.clarity?.("event", "checkout_email_soft_nudge"); } catch (_) {}
+      return;
+    }
+    try { window.clarity?.("event", emailVal ? "checkout_email_captured" : "checkout_express_blank_email"); } catch (_) {}
 
     payBtn.disabled = true;
     statusEl.style.display = "block";
