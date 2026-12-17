@@ -18,7 +18,8 @@
   <title>VIP Buyer Bonus Vault — Free 2027 Holiday .ICS Sync &amp; Sticker Drops | TheBestPlanner 2027</title>
   <meta name="description" content="Official VIP Perk Vault for TheBestPlanner 2027 buyers: download your free Regional 2027 Holiday .ICS Calendar Sync (US, UK, Mexico, Spain, Colombia) and monthly sticker drops." />
   <link rel="canonical" href="https://thebestplanner.app/vip-welcome.html" />
-  <script src="/pixel.js?v=20261214" defer></script>
+  <script src="/promo-config.js?v=20261217p7"></script>
+  <script src="/pixel.js?v=20261217p7" defer></script>
   <style>
     body{margin:0;background:#FFFFFF;color:#333333;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,Arial,sans-serif;}
     .wrap{max-width:920px;margin:0 auto;padding:40px 20px 64px;}
@@ -30,6 +31,8 @@
     a.dl:hover{border-color:#FF7A00;color:#FF7A00;}
     .btn{background:#FF7A00;color:#FFFFFF;border:none;border-radius:999px;padding:13px 24px;font-weight:800;font-size:0.95rem;cursor:pointer;text-decoration:none;display:inline-block;}
   </style>
+  <meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
+  <meta name="twitter:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
 </head>
 <body>
   <main class="wrap">
@@ -59,21 +62,49 @@
     <div class="card" style="background:#FFF8F1;border-color:#FDBA74;">
       <h2 style="margin:0 0 8px;color:#0D2540;font-size:1.2rem;">🚀 Bought a Single Edition on Etsy? Upgrade to All 5 Platforms + 2028 Free</h2>
       <p style="margin:0 0 14px;color:#475569;font-size:0.94rem;">Unlock iPad GoodNotes + E-Ink 300 PPI + Notion OS + Excel/Sheets 22-Tab Finance + OneNote 521p + Corporate Teams directly with zero marketplace fees.</p>
-      <a class="btn" href="/?offer=founders60#precios">Upgrade to Complete 5-App Suite (Founders 60% OFF) →</a>
+      <a class="btn" href="/?offer=founders60#precios" onclick="return vipUpgrade(event)">Upgrade to the Complete 5-App Suite (pay only the difference) →</a>
+      <p id="vipUpMsg" role="alert" style="display:none;margin:10px 0 0;font-weight:700;font-size:0.9rem;"></p>
     </div>
   </main>
   <script>
+    var API='https://thebestbrand-api-studio-production.up.railway.app';
     document.getElementById('vipForm').addEventListener('submit', function(e){
       e.preventDefault();
       var em = document.getElementById('vipEmail').value.trim();
-      fetch('https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/concierge-lead',{
+      var m = document.getElementById('vipMsg'), btn = e.target.querySelector('button');
+      m.style.display='block'; m.style.color='#166534'; m.textContent='...'; btn.disabled=true;
+      fetch(API+'/api/v1/planner/lead',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email:em,lang:'en',source:'etsy_vip_welcome_vault'})
-      }).catch(function(){});
-      var m = document.getElementById('vipMsg');
-      m.style.display='block';
-      m.textContent='✓ VIP Access Activated! Check your inbox for your welcome kit and bonus links.';
+        body:JSON.stringify({email:em,lang:'en',event_type:'etsy_vip_welcome',tier:'etsy_vip'})
+      }).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,s:r.status};});})
+      .then(function(x){
+        if(x.ok){ m.textContent='✓ Done. We saved your email; you will receive updates and bonus links there.'; }
+        else { m.style.color='#B91C1C'; m.textContent=(x.s===429?'Too many attempts, please try again in a minute.':'We could not save your email. Please try again or write to soporte@thebestplanner.app.'); btn.disabled=false; }
+      }).catch(function(){ m.style.color='#B91C1C'; m.textContent='Network error. Please try again or write to soporte@thebestplanner.app.'; btn.disabled=false; });
     });
+    // Upgrade 1-clic (plan_id=suite_upgrade): paga solo la diferencia. Requiere compra previa con ese correo.
+    function vipUpgrade(ev){
+      ev.preventDefault();
+      var em=(document.getElementById('vipEmail').value||'').trim();
+      var m=document.getElementById('vipUpMsg');
+      m.style.display='block'; m.style.color='#B45309';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ m.textContent='Enter the email you used to buy (field above) to upgrade.'; document.getElementById('vipEmail').focus(); return false; }
+      m.textContent='Opening checkout...';
+      var curr='usd'; try{var sv=localStorage.getItem('tbp_pref_currency'); if(sv==='mxn'||sv==='usd')curr=sv;}catch(_){}
+      var on = Date.now() < (Number(window.TBP_PROMO_END_MS)||0);
+      fetch(API+'/api/v1/tbp/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({plan_id:'suite_upgrade',selected_platforms:[],lang:'en',currency:curr,email:em,offer_code:on?'founders60':''})})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {r:r,j:j};});})
+      .then(function(x){
+        if(x.r.ok&&x.j.ok&&x.j.url){ window.location.href=x.j.url; return; }
+        if(x.r.status===409||x.j.error==='upgrade_requires_existing_purchase'){
+          m.textContent='We could not find a purchase with that email, or you already have the Suite. If you bought on Etsy, write to soporte@thebestplanner.app with your order number and we will activate the upgrade; or get the full Suite at the launch price.';
+          m.innerHTML+=' <a href="/#precios" style="color:#0D2540;font-weight:800;">See plans</a>'; return;
+        }
+        m.textContent='Could not open checkout. Please try again or write to soporte@thebestplanner.app.';
+      }).catch(function(){ m.textContent='Network error. Please try again.'; });
+      return false;
+    }
   </script>
 </body>
 </html>

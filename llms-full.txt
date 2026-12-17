@@ -1,12 +1,12 @@
 # TheBestPlanner 2027 — Extended Technical & Product Reference (llms-full.txt)
 
 ## 1. Executive Summary
-**TheBestPlanner 2027 (V2)** (`https://thebestplanner.app`) is an all-in-one plain-language digital planning and productivity ecosystem built by **ImproBears AI** (`https://improbears.com`, part of the *Suite The Best* ecosystem alongside **The Best Brand** `https://thebestbrand.app`). Unlike bloated 25–60 MB PDF planners or recurring subscription productivity apps, TheBestPlanner 2027 V2 delivers **118+ cross-platform deliverables** — including **50 vector iPad/Noteful PDFs** (Portrait, Landscape, Left-Handed, Large Print +30%, iPad Mini + **390+ anti-aliased stickers** & 32 covers), **7 dedicated E-Ink device editions** (reMarkable Paper Pro Color, Paper Pro Move 7.3", reMarkable 2, Supernote Manta & Nomad, Kindle Scribe / Boox / Viwoods), **1-Click Notion Life & Work OS V2 (EN + ES, <250 blocks)**, **22-tab Excel & Google Sheets OS (6,119 universal formulas, 15 currencies, 0 macros)**, **Microsoft OneNote Ultimate (4 editions)**, Fillable Phone 9:16 + Duplex Printable (Standard & Large Print), and an integrated **AI Focus Coach** — all under a **one-time payment ($17–$39 USD personal, $99 USD for 10-person teams)**.
+**TheBestPlanner 2027 (V2)** (`https://thebestplanner.app`) is an all-in-one plain-language digital planning and productivity ecosystem built by **ImproBears AI** (`https://improbears.com`, part of the *Suite The Best* ecosystem alongside **The Best Brand** `https://thebestbrand.app`). Unlike bloated 25–60 MB PDF planners or recurring subscription productivity apps, TheBestPlanner 2027 V2 delivers **118+ cross-platform deliverables** — including **50 vector iPad/Noteful PDFs** (Portrait, Landscape, Left-Handed, Large Print +30%, iPad Mini + **390+ anti-aliased stickers** & 32 covers), **7 dedicated E-Ink device editions** (reMarkable Paper Pro Color, Paper Pro Move 7.3", reMarkable 2, Supernote Manta & Nomad, Kindle Scribe / Boox / Viwoods), **1-Click Notion Life & Work OS V2 (EN + ES, ~750 blocks)**, **22-tab Excel & Google Sheets OS (6,119 universal formulas, 15 currencies, 0 macros)**, **Microsoft OneNote Ultimate (4 editions)**, Fillable Phone 9:16 + Duplex Printable (Standard & Large Print), and an integrated **AI Focus Coach** — all under a **one-time payment ($17–$39 USD personal, $99 USD for 10-person teams)**.
 
 ---
 
 ## 2. Architecture & Technical Differentiators
-- **Ultra-Light Vector Speed:** 486 pages in ~4.77 MB (~5× faster page turns and iCloud sync on iPad, reMarkable, and Android tablets compared to typical 25–45 MB planners).
+- **Ultra-Light Vector Speed:** 497 pages in ~4.77 MB (~5× faster page turns and iCloud sync on iPad, reMarkable, and Android tablets compared to typical 25–45 MB planners).
 - **17,124 Precision Hyperlinks:** Every date, month tab, week tab, project page, habit tracker, OKR view, and calendar shortcut works instantaneously when pencil/annotation mode is toggled off.
 - **Triple Calendar 1-Tap Integration:** Direct buttons on all 365 daily sheets to create events in **Google Calendar**, **Microsoft Outlook**, and **Apple Calendar**, plus downloadable annual `.ics` calendar packs.
 - **7 Complete Editorial & Aesthetic Styles Included at $0 Extra:**
@@ -15,14 +15,14 @@
   3. **Rosa Pastel Aesthetic** (12 illustrated pastel monthly themes)
   4. **Aesthetic Beige & Latte** (Warm linen & terracotta editorial palette)
   5. **Clásico Multicolor (Rainbow Classic)**
-  6. **Papel Espiral (Paper Ring)**
+  6. **Papel & Salvia (Paper & Sage)**
   7. **Estilo Moleskine Clásico**
 - **5 Device & Workflow Formats:**
   1. **iPad & Tablet PDF** (GoodNotes 5/6, Notability, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes)
   2. **Left-Handed Vertical Edition (Edición Zurdos)**
   3. **reMarkable 2 & reMarkable Paper Pro Color** (plus Onyx Boox & Kindle Scribe)
   4. **Phone + Printable Paper Edition**
-  5. **Digital Workspace Suite:** **Notion OS Ultimate** (1-click `.zip` Markdown & CSV import compatible 100% with Notion's free plan, 10 relational databases, 5 live embedded Notion widgets) + **Microsoft 365 / Google Workspace** (Excel Gantt PMO, Google Sheets, OneNote, Microsoft Planner).
+  5. **Digital Workspace Suite:** **Notion OS Ultimate** (1-click `.zip` Markdown & CSV import compatible 100% with Notion's free plan, 18 relational databases (~750 blocks), 5 live embedded Notion widgets) + **Microsoft 365 / Google Workspace** (Excel Gantt PMO, Google Sheets, OneNote, Microsoft Planner).
 - **6 Native Languages Included in the Full Suite:** Spanish (`ES`), English (`EN`), German (`DE`), Portuguese (`PT`), French (`FR`), and Italian (`IT`).
 - **Executive Add-ons Included:**
   - **AI Focus Coach** (`https://thebestplanner.app/ai-coach.html`) + *"Reinicio Hoy sin Culpa"* (guilt-free daily reset / brain dump), `$0/month`.
@@ -35,10 +35,10 @@
 ## 3. Complete Pricing Matrix (One-Time Payment via Stripe — Card, Apple Pay, Google Pay)
 | Plan | Price (USD) | Regular Value | What Is Included |
 |---|---:|---:|---|
-| **Edición Individual 2027 V2** | **$7.50 USD** ($149 MXN) until Jan 10, 2027 | $17 USD | Choose 1 complete V2 platform (iPad/Noteful 50 PDFs + 390 Stickers, Notion OS 1-Click EN+ES, Excel/Sheets 22 tabs + OneNote, E-Ink 7 devices incl. Paper Pro Move, or Phone+Printable Standard/Large Print) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
-| **Pack de 3 a tu Medida V2** | **$11.90 USD** ($229 MXN) until Jan 10, 2027 | $29 USD | Combine any 3 platforms + 390+ GoodNotes/Noteful Stickers (`.collection` + PNG) + 32 Covers (Portrait & Landscape) + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
-| **Todo Incluido 2027 + Regalo 2028 Gratis V2** *(Best Value)* | **$14.90 USD** ($299 MXN) until Jan 10, 2027 | $39 USD | **ALL 5 platforms (118+ V2 files)** + **Full Year 2028 Planner (497p EN & ES) + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 Notion Widgets + 5 regional `.ics` packs + AI Focus Coach (`$0/mo`). |
-| **Licencia Equipos (10 Líderes)** | **$39 USD** ($789 MXN) until Jan 10, 2027 | $99 USD | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
+| **Edición Individual 2027 V2** | **$7.50 USD** ($149 MXN) | $17 USD | Choose 1 complete V2 platform (iPad/Noteful 50 PDFs + 390 Stickers, Notion OS 1-Click EN+ES, Excel/Sheets 22 tabs + OneNote, E-Ink 7 devices incl. Paper Pro Move, or Phone+Printable Standard/Large Print) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
+| **Pack de 3 a tu Medida V2** | **$11.90 USD** ($229 MXN) | $29 USD | Combine any 3 platforms + 390+ GoodNotes/Noteful Stickers (`.collection` + PNG) + 32 Covers (Portrait & Landscape) + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
+| **Todo Incluido 2027 + Regalo 2028 Gratis V2** *(Best Value)* | **$14.90 USD** ($299 MXN) | $39 USD | **ALL 5 platforms (118+ V2 files)** + **Full Year 2028 Planner (497p EN & ES) + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 Notion Widgets + 5 regional `.ics` packs + AI Focus Coach (`$0/mo`). |
+| **Licencia Equipos (10 Líderes)** | **$39 USD** ($789 MXN) | $99 USD | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
 
 ---
 

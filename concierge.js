@@ -65,7 +65,7 @@
       chips: [
         "¿Funciona en mi iPad, Notion o reMarkable?",
         "¿En qué teoría científica se fundamenta?",
-        Date.now() < 1799647199000 ? "¿Qué plan me conviene (oferta de lanzamiento: $149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?",
+        Date.now() < (window.TBP_PROMO_END_MS || 0) ? "¿Qué plan me conviene (oferta de lanzamiento: $149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?",
         "¿Cómo recibo e instalo al pagar?",
       ],
       placeholder: "Escribe tu pregunta técnica o comercial...",
@@ -85,13 +85,13 @@
       fab: "Questions? Brand Specialist",
       kicker: "BRAND LEAD · THEBESTPLANNER 2027",
       title: "Technical & Product Specialist",
-      sub: "Compatibility, ~5 MB vector architecture, productivity science & plan guidance.",
+      sub: "Compatibility, 5–9.8 MB vector architecture, productivity science & plan guidance.",
       welcome:
         "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027. Ask me anything about device compatibility (iPad, GoodNotes, Notion, reMarkable, Excel), the cognitive science behind the system, pricing, or 60-second setup. How can I help?",
       chips: [
         "Does it work on iPad, Notion or reMarkable?",
         "What productivity science backs this system?",
-        Date.now() < 1799647199000 ? "Which plan fits me (launch offer: $7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?",
+        Date.now() < (window.TBP_PROMO_END_MS || 0) ? "Which plan fits me (launch offer: $7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?",
         "How do I download and install after paying?",
       ],
       placeholder: "Ask a technical or product question...",
@@ -233,10 +233,10 @@
         : "TheBestPlanner 2027 integra cinco fundamentos científicos: Teoría de la Carga Cognitiva (Sweller) con retícula suiza sin ruido visual, Regla de 3 / Daily Key 3 (elimina parálisis por listas interminables), Deep Work y Time Blocking (Cal Newport, bloques de 25 min + colchón de 2 días), GTD con Reinicio Hoy sin Culpa (David Allen) para no abandonar tras un día difícil, y OKRs + Hábitos Atómicos (James Clear).";
     }
     if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team/.test(m)) {
-      if (Date.now() < 1799647199000) {
+      if (Date.now() < (window.TBP_PROMO_END_MS || 0)) {
         return isEn
-          ? "Launch pricing through Sun Jan 10, 2027, 23:59 CST (one-time payment, $0/month forever, auto-applied in Stripe): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
-          : "Precios de lanzamiento hasta el domingo 10 de enero de 2027 a las 23:59 CST (pago único, $0/mes para siempre, automático en Stripe con Tarjeta, Apple/Google Pay y OXXO): Individual $7.50 USD / $149 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+          ? "Founders launch pricing (one-time payment, $0/month forever, auto-applied in Stripe): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+          : "Precios de lanzamiento Fundadores (pago único, $0/mes para siempre, automático en Stripe con Tarjeta, Apple/Google Pay y OXXO): Individual $7.50 USD / $149 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
       }
       return isEn
         ? "One-time payment ($0/month forever): Single Platform $17 USD, Custom Pack of 3 $29 USD (save 43%), All-In Suite 2027 + Free 2028 + Undated Lifetime $39 USD (all 5 platforms & 6 languages for +$10 more), or Corporate Teams (10 users) $99 USD with instant tax invoice / CFDI request inside the portal. Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
@@ -248,8 +248,8 @@
         : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante a tu Portal Verificado de Descarga Directa (empezar.html) con enlaces directos CDN (cero login de Google Drive) y recuperación por correo en cualquier momento. Incluye stickers .collection para GoodNotes y ZIP de 84 PNGs transparentes para Notability, Samsung Notes y Penly, Google Sheets Make a Copy en 1 clic y OneNote 100% sin scripts.";
     }
     return isEn
-      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 486 vector pages in ~5 MB with 7 styles (Light + Midnight OLED) for $17–$39 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
-      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 486 páginas vectoriales en ~5 MB, 7 estilos (Claro + Midnight OLED) y pago único ($17–$39 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
+      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 497 vector pages in 5–9.8 MB with 7 styles (Light + Midnight OLED) for $17–$39 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
+      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 497 páginas vectoriales en 5–9.8 MB, 7 estilos (Claro + Midnight OLED) y pago único ($17–$39 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
   }
 
   function track(evName, params) {

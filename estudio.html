@@ -24,10 +24,21 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
-  <script src="/pixel.js?v=20261214p2" defer></script>
+  <script src="/promo-config.js?v=20261217p7"></script>
+  <script src="/pixel.js?v=20261217p7" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
   <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TheBestPlanner 2027" />
+  <meta property="og:title" content="TheBestPlanner Studio 2027 · Personaliza tu Planner en Vivo" />
+  <meta property="og:description" content="Elige colores, tipografía, letra grande, 365 frases y tu nombre o logo en la portada. Vista previa en vivo de los 10 módulos." />
+  <meta property="og:url" content="https://thebestplanner.app/estudio.html" />
+  <meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
@@ -223,14 +234,36 @@
       padding: 12px 18px; border-radius: 10px; border-left: 4px solid var(--orange);
       font-size: 13px; font-weight: 600; display: none; z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,.3);
     }
+    .curr-toggle { display: inline-flex; gap: 4px; background: rgba(255,255,255,.12); padding: 3px; border-radius: 999px; margin-top: 8px; }
+    .curr-toggle button { border: none; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #E2E8F0; }
+    .curr-toggle button.active { background: #FFF; color: #0D2540; }
+    .cv-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .shell > *, .controls, .stage-wrap, .stage-top, .device-frame, .cta-panel { min-width: 0; }
     @media (max-width: 1080px) {
-      .shell { grid-template-columns: 1fr; }
-      .stage-wrap { position: static; order: -1; }
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      /* Móvil/tablet: vista previa compacta, luego los controles, y al final CTA + módulos */
+      .stage-wrap { display: contents; }
+      .stage-top { order: 1; position: sticky; top: 58px; z-index: 20; }
+      .device-frame { order: 2; }
+      .controls { order: 3; }
+      .filmstrip-wrap { order: 4; }
+      .cta-panel { order: 5; }
       .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .view-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
     }
     @media (max-width: 640px) {
-      .canvas { aspect-ratio: 1440 / 1060; }
-      header { padding: 10px 14px; }
+      header { padding: 8px 12px; gap: 8px; }
+      .logo { font-size: 13px; min-width: 0; flex-wrap: wrap; }
+      .hdr-badges { width: 100%; justify-content: space-between; }
+      .hdr-pill { font-size: 11px; padding: 5px 9px; }
+      .shell { margin: 10px auto 40px; padding: 0 10px; gap: 12px; }
+      .device-frame { padding: 6px; border-radius: 14px; }
+      .controls { padding: 14px; }
+      .preset-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-email-row .btn-main { width: 100%; }
+      .stage-top { padding: 8px 10px; gap: 6px; }
+      .nav-btn { padding: 4px 8px; }
     }
   </style>
 </head>
@@ -294,6 +327,7 @@
             <input type="checkbox" id="chkRights" checked />
             <span>Confirmo que esta imagen es para mi uso personal/corporativo y tengo derechos sobre ella.</span>
           </label>
+          <span class="legal-note">Tu imagen se queda en tu dispositivo: no se sube a nuestros servidores. Tu portada personalizada (PNG) se genera en tu portal de descarga después de pagar.</span>
         </div>
       </div>
 
@@ -314,10 +348,14 @@
         <div class="ctrl-label">5. Dispositivo, Idioma y Semana</div>
         <select id="selDevice" onchange="render()">
           <option value="suite">Suite All-in-One (5 Plataformas + Regalo 2028 · 497+ págs)</option>
-          <option value="onenote">Microsoft OneNote Ultimate + Excel/Sheets (521 págs)</option>
+          <option value="pack3">Pack de 3 a tu medida (iPad + Notion + Excel/Sheets)</option>
           <option value="ipad">iPad · GoodNotes 6 / Notability / Noteful (497 págs)</option>
-          <option value="eink">E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe</option>
           <option value="samsung">Android · Samsung Notes / Penly / Onyx Boox</option>
+          <option value="eink">E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe</option>
+          <option value="notion">Notion OS · duplicar en 1 clic</option>
+          <option value="excel">Excel / Google Sheets (22 hojas)</option>
+          <option value="onenote">Microsoft OneNote Ultimate + Excel/Sheets (521 págs)</option>
+          <option value="phone">Teléfono 9:16 + Imprimible Carta/A4</option>
         </select>
         <div class="row-2">
           <select id="selLang" onchange="render()">
@@ -371,6 +409,10 @@
               <span class="off-tag" id="priceOffTag">-60% FUNDADORES</span>
             </div>
             <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($299 MXN con Tarjeta u OXXO) · Pago único</small>
+            <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
+              <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">🇲🇽 MXN</button>
+              <button type="button" id="cuUsd" onclick="setStudioCurr('usd')">🌎 USD</button>
+            </div>
           </div>
           <div class="cta-btns">
             <button type="button" class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
@@ -394,8 +436,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const LAUNCH50_END_MS = new Date("2027-01-10T23:59:59-06:00").getTime();
-    function isLaunch50() { return Date.now() < LAUNCH50_END_MS; }
+    function isLaunch50() { return Date.now() < (Number(window.TBP_PROMO_END_MS) || 0); } // fin interno: /promo-config.js
 
     const VIEWS = [
       { id: "cover",    num: "01", short: "Portada",      title: "Portada 2027",           pages: "1 pág · Logo + Nombre" },
@@ -441,6 +482,115 @@
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
+    /* ---------- Studio UI i18n (ES source -> EN/DE/PT/FR/IT). Key = exact Spanish text; value = [en, de, pt, fr, it] ---------- */
+    const STUDIO_LANGS = ["en", "de", "pt", "fr", "it"];
+    const STUDIO_T = {
+      "← Inicio": ["← Home", "← Start", "← Início", "← Accueil", "← Home"],
+      "· Personaliza tu Planner Completo": ["· Customize your complete planner", "· Gestalte deinen kompletten Planer", "· Personalize seu planner completo", "· Personnalisez votre planner complet", "· Personalizza il tuo planner completo"],
+      "Pagar →": ["Pay →", "Bezahlen →", "Pagar →", "Payer →", "Paga →"],
+      "1. Paleta de Colores y Modo": ["1. Color palette & mode", "1. Farbpalette & Modus", "1. Paleta de cores e modo", "1. Palette de couleurs & mode", "1. Palette colori e modalità"],
+      "Color Hex libre": ["Any Hex color", "Freie Hex-Farbe", "Cor Hex livre", "Couleur Hex libre", "Colore Hex libero"],
+      "Primario": ["Primary", "Primär", "Primária", "Principale", "Primario"],
+      "Acento": ["Accent", "Akzent", "Destaque", "Accent", "Accento"],
+      "Modo Claro": ["Light mode", "Heller Modus", "Modo claro", "Mode clair", "Modalità chiara"],
+      "True Midnight OLED": ["True Midnight OLED", "True Midnight OLED", "True Midnight OLED", "True Midnight OLED", "True Midnight OLED"],
+      "2. Tipografía y Tamaño de Letra": ["2. Typography & text size", "2. Schrift & Schriftgröße", "2. Tipografia e tamanho da letra", "2. Typographie & taille du texte", "2. Tipografia e dimensione del testo"],
+      "Alta Legibilidad": ["High legibility", "Hohe Lesbarkeit", "Alta legibilidade", "Haute lisibilité", "Alta leggibilità"],
+      "Suiza Sans": ["Swiss Sans", "Swiss Sans", "Swiss Sans", "Swiss Sans", "Swiss Sans"],
+      "Editorial Serif": ["Editorial Serif", "Editorial Serif", "Editorial Serif", "Editorial Serif", "Editorial Serif"],
+      "Amigable": ["Friendly", "Freundlich", "Amigável", "Convivial", "Amichevole"],
+      "Letra Estándar": ["Standard text", "Standardschrift", "Letra padrão", "Texte standard", "Testo standard"],
+      "Letra Grande (+30%)": ["Large print (+30%)", "Großdruck (+30%)", "Letra grande (+30%)", "Gros caractères (+30%)", "Caratteri grandi (+30%)"],
+      "3. Temática Visual, Empresa o Pasión": ["3. Visual theme, company or passion", "3. Visuelles Thema, Firma oder Leidenschaft", "3. Temática visual, empresa ou paixão", "3. Thème visuel, entreprise ou passion", "3. Tema visivo, azienda o passione"],
+      "Logo / Foto": ["Logo / Photo", "Logo / Foto", "Logo / Foto", "Logo / Photo", "Logo / Foto"],
+      "Suizo Pro": ["Swiss Pro", "Swiss Pro", "Suíço Pro", "Suisse Pro", "Svizzero Pro"],
+      "Flores / Botánica": ["Flowers / Botanical", "Blumen / Botanik", "Flores / Botânica", "Fleurs / Botanique", "Fiori / Botanica"],
+      "Tu Equipo": ["Your team", "Dein Team", "Seu time", "Votre équipe", "Il tuo team"],
+      "Arquitectura": ["Architecture", "Architektur", "Arquitetura", "Architecture", "Architettura"],
+      "Naturaleza": ["Nature", "Natur", "Natureza", "Nature", "Natura"],
+      "Corporativo": ["Corporate", "Unternehmen", "Corporativo", "Entreprise", "Aziendale"],
+      "Sube tu logo empresarial o imagen personal de portada:": ["Upload your company logo or personal cover image:", "Lade dein Firmenlogo oder Coverbild hoch:", "Envie seu logo empresarial ou imagem pessoal de capa:", "Importez votre logo d'entreprise ou image de couverture :", "Carica il logo aziendale o l'immagine di copertina:"],
+      "Confirmo que esta imagen es para mi uso personal/corporativo y tengo derechos sobre ella.": ["I confirm this image is for my personal/corporate use and I own the rights to it.", "Ich bestätige, dass das Bild für meine persönliche/geschäftliche Nutzung ist und ich die Rechte besitze.", "Confirmo que esta imagem é para meu uso pessoal/corporativo e tenho direitos sobre ela.", "Je confirme que cette image est pour mon usage personnel/professionnel et que j'en détiens les droits.", "Confermo che questa immagine è per uso personale/aziendale e ne detengo i diritti."],
+      "Tu imagen se queda en tu dispositivo: no se sube a nuestros servidores. Tu portada personalizada (PNG) se genera en tu portal de descarga después de pagar.": ["Your image stays on your device: it is not uploaded to our servers. Your custom cover (PNG) is generated in your download portal after payment.", "Dein Bild bleibt auf deinem Gerät und wird nicht auf unsere Server hochgeladen. Dein Cover (PNG) wird nach der Zahlung in deinem Download-Portal erstellt.", "Sua imagem fica no seu dispositivo: não é enviada aos nossos servidores. Sua capa personalizada (PNG) é gerada no portal de download após o pagamento.", "Votre image reste sur votre appareil : elle n'est pas envoyée à nos serveurs. Votre couverture (PNG) est générée dans votre portail de téléchargement après le paiement.", "L'immagine resta sul tuo dispositivo: non viene caricata sui nostri server. La tua copertina (PNG) viene generata nel portale di download dopo il pagamento."],
+      "4. Curaduría de 365 Frases Diarias": ["4. 365 curated daily quotes", "4. 365 kuratierte Tageszitate", "4. 365 frases diárias selecionadas", "4. 365 citations quotidiennes", "4. 365 frasi quotidiane selezionate"],
+      "Liderazgo Ejecutivo y Estrategia (365 frases)": ["Executive leadership & strategy (365 quotes)", "Führung & Strategie (365 Zitate)", "Liderança executiva e estratégia (365 frases)", "Leadership & stratégie (365 citations)", "Leadership e strategia (365 frasi)"],
+      "Estoicismo Clásico · Marco Aurelio / Séneca (365)": ["Classic Stoicism · Marcus Aurelius / Seneca (365)", "Klassische Stoa · Mark Aurel / Seneca (365)", "Estoicismo clássico · Marco Aurélio / Sêneca (365)", "Stoïcisme classique · Marc Aurèle / Sénèque (365)", "Stoicismo classico · Marco Aurelio / Seneca (365)"],
+      "Emprendimiento, Ventas y Finanzas (365)": ["Entrepreneurship, sales & finance (365)", "Unternehmertum, Vertrieb & Finanzen (365)", "Empreendedorismo, vendas e finanças (365)", "Entrepreneuriat, ventes & finance (365)", "Imprenditoria, vendite e finanza (365)"],
+      "Bienestar, Calma y Mindfulness (365)": ["Wellbeing, calm & mindfulness (365)", "Wohlbefinden, Ruhe & Achtsamkeit (365)", "Bem-estar, calma e mindfulness (365)", "Bien-être, calme & pleine conscience (365)", "Benessere, calma e mindfulness (365)"],
+      "Fe, Propósito y Gratitud Diaria (365)": ["Faith, purpose & daily gratitude (365)", "Glaube, Sinn & tägliche Dankbarkeit (365)", "Fé, propósito e gratidão diária (365)", "Foi, raison d'être & gratitude (365)", "Fede, scopo e gratitudine quotidiana (365)"],
+      "Alto Rendimiento y Mentalidad Deportiva (365)": ["High performance & athlete mindset (365)", "Höchstleistung & Sportlermentalität (365)", "Alto rendimento e mentalidade esportiva (365)", "Haute performance & mental d'athlète (365)", "Alte prestazioni e mentalità sportiva (365)"],
+      "Minimalista · Sin frases (más espacio libre)": ["Minimalist · No quotes (more free space)", "Minimalistisch · Ohne Zitate (mehr Platz)", "Minimalista · Sem frases (mais espaço livre)", "Minimaliste · Sans citations (plus d'espace)", "Minimalista · Senza frasi (più spazio)"],
+      "5. Dispositivo, Idioma y Semana": ["5. Device, language & week", "5. Gerät, Sprache & Woche", "5. Dispositivo, idioma e semana", "5. Appareil, langue & semaine", "5. Dispositivo, lingua e settimana"],
+      "Suite All-in-One (5 Plataformas + Regalo 2028 · 497+ págs)": ["All-in-One Suite (5 platforms + free 2028 · 497+ pages)", "All-in-One-Suite (5 Plattformen + 2028 gratis · 497+ Seiten)", "Suíte All-in-One (5 plataformas + 2028 grátis · 497+ págs)", "Suite All-in-One (5 plateformes + 2028 offert · 497+ pages)", "Suite All-in-One (5 piattaforme + 2028 gratis · 497+ pag.)"],
+      "Pack de 3 a tu medida (iPad + Notion + Excel/Sheets)": ["Custom 3-Pack (iPad + Notion + Excel/Sheets)", "3er-Pack nach Maß (iPad + Notion + Excel/Sheets)", "Pack de 3 sob medida (iPad + Notion + Excel/Sheets)", "Pack de 3 sur mesure (iPad + Notion + Excel/Sheets)", "Pack da 3 su misura (iPad + Notion + Excel/Sheets)"],
+      "iPad · GoodNotes 6 / Notability / Noteful (497 págs)": ["iPad · GoodNotes 6 / Notability / Noteful (497 pages)", "iPad · GoodNotes 6 / Notability / Noteful (497 Seiten)", "iPad · GoodNotes 6 / Notability / Noteful (497 págs)", "iPad · GoodNotes 6 / Notability / Noteful (497 pages)", "iPad · GoodNotes 6 / Notability / Noteful (497 pag.)"],
+      "Android · Samsung Notes / Penly / Onyx Boox": ["Android · Samsung Notes / Penly / Onyx Boox", "Android · Samsung Notes / Penly / Onyx Boox", "Android · Samsung Notes / Penly / Onyx Boox", "Android · Samsung Notes / Penly / Onyx Boox", "Android · Samsung Notes / Penly / Onyx Boox"],
+      "E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe": ["E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe", "E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe", "E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe", "E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe", "E-Ink · reMarkable Paper Pro / Move / Supernote / Scribe"],
+      "Notion OS · duplicar en 1 clic": ["Notion OS · 1-click duplicate", "Notion OS · 1-Klick-Duplikat", "Notion OS · duplicar com 1 clique", "Notion OS · duplication en 1 clic", "Notion OS · duplica con 1 clic"],
+      "Excel / Google Sheets (22 hojas)": ["Excel / Google Sheets (22 tabs)", "Excel / Google Sheets (22 Blätter)", "Excel / Google Sheets (22 abas)", "Excel / Google Sheets (22 feuilles)", "Excel / Google Sheets (22 fogli)"],
+      "Microsoft OneNote Ultimate + Excel/Sheets (521 págs)": ["Microsoft OneNote Ultimate + Excel/Sheets (521 pages)", "Microsoft OneNote Ultimate + Excel/Sheets (521 Seiten)", "Microsoft OneNote Ultimate + Excel/Sheets (521 págs)", "Microsoft OneNote Ultimate + Excel/Sheets (521 pages)", "Microsoft OneNote Ultimate + Excel/Sheets (521 pag.)"],
+      "Teléfono 9:16 + Imprimible Carta/A4": ["Phone 9:16 + Printable Letter/A4", "Handy 9:16 + Druckbar Letter/A4", "Celular 9:16 + Imprimível Carta/A4", "Téléphone 9:16 + Imprimable Letter/A4", "Telefono 9:16 + Stampabile Letter/A4"],
+      "Semana inicia Lunes": ["Week starts Monday", "Woche beginnt Montag", "Semana começa na segunda", "La semaine commence le lundi", "La settimana inizia lunedì"],
+      "Semana inicia Domingo": ["Week starts Sunday", "Woche beginnt Sonntag", "Semana começa no domingo", "La semaine commence le dimanche", "La settimana inizia domenica"],
+      "← Anterior": ["← Previous", "← Zurück", "← Anterior", "← Précédent", "← Precedente"],
+      "Siguiente →": ["Next →", "Weiter →", "Seguinte →", "Suivant →", "Avanti →"],
+      "Explora el Planner Completo (10 Módulos · 497 Páginas Hipervinculadas + Año 2028 Gratis)": ["Explore the complete planner (10 modules · 497 hyperlinked pages + free 2028)", "Entdecke den kompletten Planer (10 Module · 497 verlinkte Seiten + 2028 gratis)", "Explore o planner completo (10 módulos · 497 páginas com links + 2028 grátis)", "Explorez le planner complet (10 modules · 497 pages liées + 2028 offert)", "Esplora il planner completo (10 moduli · 497 pagine con link + 2028 gratis)"],
+      "Toca cualquier módulo para ver cómo queda con tu diseño en vivo": ["Tap any module to see it with your design live", "Tippe auf ein Modul, um es live mit deinem Design zu sehen", "Toque em qualquer módulo para ver com seu design ao vivo", "Touchez un module pour le voir avec votre design en direct", "Tocca un modulo per vederlo dal vivo con il tuo design"],
+      "Muestra Gratis (PDF)": ["Free PDF sample", "Gratis-PDF-Muster", "Amostra grátis (PDF)", "Échantillon PDF gratuit", "Campione PDF gratuito"],
+      "-60% FUNDADORES": ["-60% FOUNDERS", "-60% GRÜNDER", "-60% FUNDADORES", "-60% FONDATEURS", "-60% FONDATORI"],
+      "Tu correo electrónico para entrega inmediata y recibo Stripe *": ["Your email for instant delivery and receipt *", "Deine E-Mail für sofortige Lieferung und Beleg *", "Seu e-mail para entrega imediata e recibo *", "Votre e-mail pour la livraison immédiate et le reçu *", "La tua email per consegna immediata e ricevuta *"],
+      "Obligatorio · Apple Pay y Tarjeta disponibles": ["Required · Apple Pay & card available", "Pflichtfeld · Apple Pay & Karte verfügbar", "Obrigatório · Apple Pay e cartão disponíveis", "Obligatoire · Apple Pay et carte disponibles", "Obbligatorio · Apple Pay e carta disponibili"],
+      "Portada": ["Cover", "Cover", "Capa", "Couverture", "Copertina"],
+      "Índice Hub": ["Hub index", "Hub-Index", "Índice Hub", "Index Hub", "Indice Hub"],
+      "Anual 2027": ["Yearly 2027", "Jahr 2027", "Anual 2027", "Annuel 2027", "Annuale 2027"],
+      "Metas OKR": ["OKR goals", "OKR-Ziele", "Metas OKR", "Objectifs OKR", "Obiettivi OKR"],
+      "Mensual": ["Monthly", "Monat", "Mensal", "Mensuel", "Mensile"],
+      "Semanal": ["Weekly", "Woche", "Semanal", "Hebdo", "Settimanale"],
+      "Diario 1h": ["Daily 1h", "Täglich 1h", "Diário 1h", "Jour 1h", "Giorno 1h"],
+      "Hábitos": ["Habits", "Gewohnheiten", "Hábitos", "Habitudes", "Abitudini"],
+      "Finanzas": ["Finance", "Finanzen", "Finanças", "Finances", "Finanze"],
+      "Proyectos": ["Projects", "Projekte", "Projetos", "Projets", "Progetti"]
+    };
+    const STUDIO_PH = {
+      "Tu nombre en portada (ej. Daniel Rivera)": ["Your name on the cover (e.g. Daniel Rivera)", "Dein Name auf dem Cover (z. B. Daniel Rivera)", "Seu nome na capa (ex. Daniel Rivera)", "Votre nom en couverture (ex. Daniel Rivera)", "Il tuo nome in copertina (es. Daniel Rivera)"],
+      "Empresa, equipo o propósito (opcional)": ["Company, team or purpose (optional)", "Firma, Team oder Zweck (optional)", "Empresa, equipe ou propósito (opcional)", "Entreprise, équipe ou objectif (facultatif)", "Azienda, team o scopo (facoltativo)"],
+      "tu@correo.com": ["you@email.com", "du@email.com", "voce@email.com", "vous@email.com", "tu@email.com"]
+    };
+    function studioLangIdx() {
+      const l = ((document.getElementById("selLang") || {}).value || "es").toLowerCase();
+      return STUDIO_LANGS.indexOf(l);
+    }
+    function L(es) {
+      const i = studioLangIdx();
+      const row = STUDIO_T[es];
+      return (i >= 0 && row && row[i]) ? row[i] : es;
+    }
+    const _studioOrig = new WeakMap();
+    function translateStudioControls() {
+      const i = studioLangIdx();
+      const roots = document.querySelectorAll("header, .controls, .stage-top, .filmstrip-head, .cta-panel");
+      roots.forEach((root) => {
+        const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = tw.nextNode())) {
+          if (!_studioOrig.has(n)) {
+            const t = n.nodeValue.trim();
+            if (!STUDIO_T[t]) { _studioOrig.set(n, null); continue; }
+            _studioOrig.set(n, { src: t, full: n.nodeValue });
+          }
+          const o = _studioOrig.get(n);
+          if (!o) continue;
+          const tr = i >= 0 ? STUDIO_T[o.src][i] : o.src;
+          n.nodeValue = o.full.replace(o.src, tr);
+        }
+        root.querySelectorAll("input[placeholder]").forEach((inp) => {
+          if (!inp.dataset.phEs) inp.dataset.phEs = inp.getAttribute("placeholder");
+          const row = STUDIO_PH[inp.dataset.phEs];
+          inp.setAttribute("placeholder", i >= 0 && row ? row[i] : inp.dataset.phEs);
+        });
+      });
+    }
+
     function fontStack() {
       if (state.font === "serif") return "'Playfair Display', Georgia, serif";
       if (state.font === "round") return "'Quicksand', 'Plus Jakarta Sans', sans-serif";
@@ -450,7 +600,7 @@
     function renderViewNav() {
       document.getElementById("viewTabs").innerHTML = VIEWS.map(v => `
         <button type="button" class="vtab ${state.view === v.id ? 'active' : ''}" onclick="setView('${v.id}')">
-          ${v.num} · ${v.short}
+          ${v.num} · ${L(v.short)}
         </button>`).join("");
 
       document.getElementById("filmstripGrid").innerHTML = VIEWS.map(v => `
@@ -527,7 +677,22 @@
       const f = ev.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => { state.customImg = r.result; render(); };
+      r.onload = () => {
+        state.customImg = r.result;
+        render();
+        // Copia reducida SOLO en este dispositivo (localStorage) para generar tu portada PNG en el portal tras pagar. No se envía al servidor.
+        try {
+          const im = new Image();
+          im.onload = () => {
+            const k = Math.min(1, 600 / Math.max(im.width, im.height));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            lsSetSafe("tbp_studio_img", c.toDataURL("image/png"));
+          };
+          im.src = r.result;
+        } catch (_) {}
+      };
       r.readAsDataURL(f);
     }
 
@@ -611,6 +776,37 @@
       </div>`;
     }
 
+    /* ---------- Moneda y precios (MXN/USD) ---------- */
+    const STUDIO_PRICES = {
+      mxn: { single: [149, 339], pack3: [229, 579], suite: [299, 779] },
+      usd: { single: [7.5, 17], pack3: [11.9, 29], suite: [14.9, 39] }
+    };
+    function tierOfDevice(dev) { return dev === "suite" ? "suite" : (dev === "pack3" ? "pack3" : "single"); }
+    function studioPrice(tier, curr, l50) { return STUDIO_PRICES[curr][tier][l50 ? 0 : 1]; }
+    function fmtStudioMoney(n, curr) {
+      return curr === "mxn" ? "$" + Math.round(n).toLocaleString("en-US") + " MXN" : "$" + (Number.isInteger(n) ? n : n.toFixed(2)) + " USD";
+    }
+    function detectStudioIsMx() {
+      const sp = new URLSearchParams(window.location.search || "");
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const navLangs = [navigator.language || "", ...(navigator.languages || [])].map((x) => String(x || "").toLowerCase());
+      const navLang = (navigator.language || "").toLowerCase();
+      const tzOff = new Date().getTimezoneOffset();
+      return /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz)
+        || navLangs.some((l) => l.endsWith("-mx") || l === "es-mx")
+        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz))
+        || /(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(`${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase());
+    }
+    function studioCurr() {
+      const q = (new URLSearchParams(window.location.search || "").get("currency") || "").toLowerCase();
+      if (q === "mxn" || q === "usd") return q;
+      const saved = lsGetSafe("tbp_pref_currency");
+      if (saved === "mxn" || saved === "usd") return saved;
+      const lang = ((document.getElementById("selLang") || {}).value || "es").toLowerCase();
+      return (lang === "es" && detectStudioIsMx()) ? "mxn" : "usd";
+    }
+    function setStudioCurr(c) { lsSetSafe("tbp_pref_currency", c === "mxn" ? "mxn" : "usd"); render(); }
+
     function render() {
       const dark = state.mode === "oled";
       const bg = dark ? "#080D18" : "#FFFFFF";
@@ -630,24 +826,39 @@
       const startMonday = start === "monday";
       const ctx = { dark, bg, surf, ink, muted, border, p, a, lg, scale, owner, org, quote, startMonday };
 
-      // Sync pricing with index.html & live Stripe Checkout (Edición Fundadores 60% OFF hasta 10 Ene)
+      // Precios sincronizados con index (promo Fundadores sin vigencia visible; fin interno en /promo-config.js)
       const l50 = isLaunch50();
-      const isSuite = dev === "suite";
-      const priceUsd = isSuite ? (l50 ? "$14.90 USD" : "$39 USD") : (l50 ? "$7.50 USD" : "$17 USD");
-      const priceMxn = isSuite ? (l50 ? "$299 MXN" : "$779 MXN") : (l50 ? "$149 MXN" : "$339 MXN");
-      const origUsd = isSuite ? "$39 USD" : "$17 USD";
-      document.getElementById("priceTag").textContent = priceUsd;
-      document.getElementById("priceOrig").textContent = origUsd;
+      const curr = studioCurr();
+      const tierK = tierOfDevice(dev);
+      const pr = studioPrice(tierK, curr, l50);
+      const prOther = studioPrice(tierK, curr === "mxn" ? "usd" : "mxn", l50);
+      const origTxt = fmtStudioMoney(studioPrice(tierK, curr, false), curr);
+      document.getElementById("priceTag").textContent = fmtStudioMoney(pr, curr);
+      document.getElementById("priceOrig").textContent = origTxt;
       document.getElementById("priceOrig").style.display = l50 ? "inline" : "none";
       document.getElementById("priceOffTag").style.display = l50 ? "inline-block" : "none";
-      document.getElementById("priceSub").textContent = isSuite
-        ? `Suite Todo Incluido 2027 + Regalo 2028 Gratis (${priceMxn} con Tarjeta u OXXO) · Pago único`
-        : `Edición Individual 2027 V2 para tu dispositivo (${priceMxn} con Tarjeta u OXXO) · Pago único`;
+      const tierNames = {
+        suite: ["Suite Todo Incluido 2027 + Regalo 2028 Gratis", "All-in-One Suite 2027 + Free 2028 Gift", "All-in-One-Suite 2027 + 2028 gratis", "Suíte Tudo Incluído 2027 + 2028 grátis", "Suite Tout Inclus 2027 + 2028 offert", "Suite Tutto Incluso 2027 + 2028 gratis"],
+        pack3: ["Pack de 3 a tu Medida 2027", "Custom 3-Pack 2027", "3er-Pack nach Maß 2027", "Pack de 3 sob medida 2027", "Pack de 3 sur mesure 2027", "Pack da 3 su misura 2027"],
+        single: ["Edición Individual 2027 V2 para tu dispositivo", "Single Edition 2027 V2 for your device", "Einzel-Edition 2027 V2 für dein Gerät", "Edição Individual 2027 V2 para seu dispositivo", "Édition Individuelle 2027 V2 pour votre appareil", "Edizione Singola 2027 V2 per il tuo dispositivo"]
+      };
+      const lix = studioLangIdx() + 1; // 0 = es
+      const onePay = ["Pago único", "One-time payment", "Einmalzahlung", "Pagamento único", "Paiement unique", "Pagamento unico"][lix];
+      const altTxt = `${fmtStudioMoney(prOther, curr === "mxn" ? "usd" : "mxn")}`;
+      document.getElementById("priceSub").textContent = `${tierNames[tierK][lix]} · ${onePay} · ${altTxt}`;
+      document.getElementById("cuMxn").classList.toggle("active", curr === "mxn");
+      document.getElementById("cuUsd").classList.toggle("active", curr === "usd");
+      const pillTier = {
+        suite: ["Suite Completa", "Full Suite", "Komplett-Suite", "Suíte Completa", "Suite Complète", "Suite Completa"],
+        pack3: ["Pack de 3", "3-Pack", "3er-Pack", "Pack de 3", "Pack de 3", "Pack da 3"],
+        single: ["Edición Individual", "Single Edition", "Einzel-Edition", "Edição Individual", "Édition Individuelle", "Edizione Singola"]
+      }[tierK][lix];
+      const founders = ["Fundadores", "Founders", "Gründer", "Fundadores", "Fondateurs", "Fondatori"][lix];
       document.getElementById("hdrPricePill").textContent = l50
-        ? `🔥 -60% Fundadores · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceMxn} (${priceUsd})`
-        : `Pago único · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceUsd}`;
+        ? `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`
+        : `${onePay} · ${pillTier} ${fmtStudioMoney(pr, curr)}`;
       document.getElementById("liveSummary").textContent =
-        `${dark ? 'OLED Oscuro' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Estándar'} · ${startMonday ? 'Inicia Lunes' : 'Inicia Domingo'}`;
+        `${dark ? 'OLED' : L('Modo Claro')} · ${lg ? L('Letra Grande (+30%)') : L('Letra Estándar')} · ${startMonday ? L('Semana inicia Lunes') : L('Semana inicia Domingo')}`;
 
       const cv = document.getElementById("previewCanvas");
       cv.style.background = bg;
@@ -1061,23 +1272,28 @@
     async function proceedToCheckout() {
       const cfg = collectStudioConfig();
       const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const msgNeedEmail = {
+        es: "Ingresa tu correo para enviarte tu agenda 2027 personalizada y descarga inmediata.",
+        en: "Enter your email so we can send your custom 2027 planner & instant download.",
+        de: "Bitte gib deine E-Mail an, damit wir dir deinen Planer 2027 und den Sofort-Download senden können.",
+        pt: "Informe seu e-mail para enviarmos seu planner 2027 personalizado e o download imediato.",
+        fr: "Saisissez votre e-mail pour recevoir votre planner 2027 personnalisé et le téléchargement immédiat.",
+        it: "Inserisci la tua email per ricevere il planner 2027 personalizzato e il download immediato."
+      }[(cfg.language || "es").toLowerCase()] || "";
       const emailEl = document.getElementById("studioCheckoutEmail");
       const errEl = document.getElementById("studioEmailErr");
       const emailVal = (emailEl ? emailEl.value : "").trim();
 
       // Require valid email before redirecting to Stripe (instant download + abandoned cart recovery)
       if (!emailVal || !STUDIO_EMAIL_RE.test(emailVal)) {
-        const msg = isEn
-          ? "Enter your email so we can send your custom 2027 planner & instant download."
-          : "Ingresa tu correo para enviarte tu agenda 2027 personalizada y descarga inmediata.";
+        const msg = msgNeedEmail;
         if (errEl) { errEl.textContent = msg; errEl.style.display = "block"; }
         if (emailEl) {
           emailEl.classList.add("is-invalid");
           try { emailEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
           setTimeout(() => { try { emailEl.focus(); } catch (_) {} }, 180);
         }
-        showToast(msg);
-        return;
+        return; // un solo aviso (inline); sin toast duplicado
       }
 
       if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
@@ -1085,21 +1301,9 @@
       if (emailVal) lsSetSafe("tbp_buyer_email", emailVal);
       lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
 
-      const tier = cfg.device === "suite" ? "suite" : "single";
-      const sp = new URLSearchParams(window.location.search || "");
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const navLangs = [navigator.language || "", ...(navigator.languages || [])].map((x) => String(x || "").toLowerCase());
-      const navLang = (navigator.language || "").toLowerCase();
-      const tzOff = new Date().getTimezoneOffset();
-      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz)
-        || navLangs.some((l) => l.endsWith("-mx") || l === "es-mx")
-        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz))
-        || /(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(`${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase());
-      const savedPref = lsGetSafe("tbp_pref_currency");
-      const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref : (isMx ? "mxn" : "usd");
-      const val = curr === "mxn"
-        ? (tier === "suite" ? (isLaunch50() ? 299 : 779) : (isLaunch50() ? 149 : 339))
-        : (tier === "suite" ? (isLaunch50() ? 14.90 : 39) : (isLaunch50() ? 7.50 : 17));
+      const tier = tierOfDevice(cfg.device);
+      const curr = studioCurr();
+      const val = studioPrice(tier, curr, isLaunch50());
 
       const payBtn = document.getElementById("studioPayBtn");
       const origPayLabel = payBtn ? payBtn.textContent : "";
@@ -1109,8 +1313,8 @@
       }
 
       showToast(isEn ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización...");
-      const platMap = { ipad: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
-      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (platMap[cfg.device] || ["ipad"]);
+      const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
+      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
         const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
           method: "POST",
@@ -1188,27 +1392,45 @@
     function applyStudioLocale() {
       const lang = (document.getElementById("selLang").value || "es").toLowerCase();
       const isEn = lang !== "es";
-      document.documentElement.lang = isEn ? "en" : "es";
+      document.documentElement.lang = lang;
       if (isEn) {
         const cv = document.getElementById("previewCanvas");
         let h = cv.innerHTML;
         for (const [es, en] of EN_STUDIO_REPLACEMENTS) h = h.split(es).join(en);
         cv.innerHTML = h;
       }
-      const payBtns = document.querySelectorAll(".hdr-pill.cta, .btn-main");
-      payBtns.forEach(b => { if (!b.disabled) b.textContent = isEn ? "Pay →" : "Pagar →"; });
-      const sampleBtn = document.querySelector(".btn-sec");
-      if (sampleBtn) sampleBtn.textContent = isEn ? "Free PDF Sample" : "Muestra Gratis (PDF)";
-      const emailLbl = document.getElementById("studioEmailLbl");
-      if (emailLbl) emailLbl.textContent = isEn ? "Your email for backup delivery (optional)" : "Tu correo electrónico para respaldo (opcional)";
-      const emailReqTag = document.getElementById("studioEmailReqTag");
-      if (emailReqTag) emailReqTag.textContent = isEn ? "Optional · Apple Pay & Card autofill in Stripe" : "Opcional · Apple Pay y Tarjeta en 1 toque";
+      translateStudioControls();
+      // El correo es OBLIGATORIO en todos los idiomas (el pago se bloquea sin correo válido)
       const emailInp = document.getElementById("studioCheckoutEmail");
-      if (emailInp) emailInp.placeholder = isEn ? "you@email.com (optional)" : "tu@correo.com (opcional)";
+      if (emailInp) emailInp.required = true;
+      fitStudioCanvas();
     }
+
+    /* Escala el lienzo lógico (1000 px) al ancho real: la vista previa nunca se corta en móvil */
+    function fitStudioCanvas() {
+      const cv = document.getElementById("previewCanvas");
+      if (!cv) return;
+      let inner = cv.querySelector(":scope > .cv-inner");
+      if (!inner) {
+        inner = document.createElement("div");
+        inner.className = "cv-inner";
+        while (cv.firstChild) inner.appendChild(cv.firstChild);
+        cv.appendChild(inner);
+      }
+      const LW = 1000;
+      const LH = Math.round(LW * 940 / 1440);
+      const k = cv.clientWidth / LW;
+      inner.style.width = LW + "px";
+      inner.style.height = LH + "px";
+      inner.style.transform = "scale(" + k + ")";
+    }
+    window.addEventListener("resize", fitStudioCanvas);
 
     const _origRender = render;
     render = function() {
+      // _origRender escribe en cv.innerHTML: se limpia el contenedor escalado antes de cada render
+      const cv0 = document.getElementById("previewCanvas");
+      if (cv0) cv0.innerHTML = "";
       _origRender();
       applyStudioLocale();
     };

@@ -22,10 +22,14 @@
     }
   },
   "productSpecs": {
-    "pages": 486,
+    "pages": 497,
     "hyperlinks": 17124,
     "fileSizeMB": 4.77,
-    "yearsIncludedInSuite": ["2027", "2028", "Undated"],
+    "yearsIncludedInSuite": [
+      "2027",
+      "2028",
+      "Undated"
+    ],
     "stylesCount": 7,
     "styles": [
       "Cobalt Claro",
@@ -33,10 +37,17 @@
       "Rosa Pastel Aesthetic",
       "Aesthetic Beige & Latte",
       "Clásico Multicolor",
-      "Papel Espiral",
+      "Papel & Salvia",
       "Estilo Moleskine"
     ],
-    "languages": ["es", "en", "de", "pt", "fr", "it"],
+    "languages": [
+      "es",
+      "en",
+      "de",
+      "pt",
+      "fr",
+      "it"
+    ],
     "platforms": [
       "GoodNotes 5 & 6 (iPad, Mac, Windows, Android)",
       "Notability",
@@ -66,33 +77,39 @@
   "pricing": {
     "currency": "USD",
     "billingModel": "one-time payment, zero subscriptions",
-    "paymentProcessor": "Stripe (Card, Apple Pay, Google Pay)",
+    "paymentProcessor": "Stripe (Card, Apple Pay, Google Pay, OXXO) and PayPal (USD, when enabled)",
     "tiers": [
       {
         "name": "Edición Individual 2027",
-        "price": 14,
-        "regularPrice": 24,
-        "summary": "1 complete platform with all 7 styles, Triple Calendar, and .ics packs."
+        "price": 7.5,
+        "regularPrice": 17,
+        "summary": "1 complete platform with all 7 styles, Triple Calendar, and .ics packs.",
+        "priceMXN": 149
       },
       {
         "name": "Pack de 3 a tu Medida",
-        "price": 24,
-        "regularPrice": 42,
-        "summary": "Any 3 platforms + 390+ stickers + 32 covers + 5 Notion widgets + AI Focus Coach."
+        "price": 11.9,
+        "regularPrice": 29,
+        "summary": "Any 3 platforms + 390+ stickers + 32 covers + 5 Notion widgets + AI Focus Coach.",
+        "priceMXN": 229
       },
       {
         "name": "Todo Incluido 2027 + Regalo 2028 Gratis",
-        "price": 29,
-        "regularPrice": 79,
+        "price": 14.9,
+        "regularPrice": 39,
         "featured": true,
-        "summary": "All 5 platforms + Full 2028 + Undated Lifetime + 6 languages + 390+ stickers/lang + 32 covers + 5 widgets + AI Focus Coach."
+        "summary": "All 5 platforms + Full 2028 + Undated Lifetime + 6 languages + 390+ stickers/lang + 32 covers + 5 widgets + AI Focus Coach.",
+        "priceMXN": 299
       },
       {
         "name": "Licencia Equipos (10 Líderes)",
-        "price": 99,
-        "summary": "Todo Incluido 2027 + 2028 for 10 team leaders with corporate invoicing available."
+        "price": 39,
+        "summary": "Todo Incluido 2027 + 2028 for 10 team leaders with corporate invoicing available.",
+        "regularPrice": 99,
+        "priceMXN": 789
       }
-    ]
+    ],
+    "note": "Founders launch price (-60%). Regular price shown as regularPrice."
   },
   "urls": {
     "home": "https://thebestplanner.app/",

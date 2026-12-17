@@ -3210,3 +3210,70 @@ a {
 
 
 
+
+/* ==========================================================================
+   P0-6 · MÓVIL SIN SCROLL HORIZONTAL (gauntlet 2026-12-17)
+   Causa: columnas `1fr` (minmax(auto,1fr)) dejaban que tabla/rail/tarjetas ensancharan la página.
+   ========================================================================== */
+html { overflow-x: clip; }
+body { max-width: 100%; }
+@media (max-width: 1024px) {
+  .hero-grid,
+  .inspector-shell,
+  .studio-grid,
+  .ergo-grid,
+  .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > *,
+  .inspector-shell > *,
+  .pricing-grid > *,
+  .ergo-grid > *,
+  .studio-grid > * { min-width: 0; }
+  .page-rail { min-width: 0; max-width: 100%; }
+  .page-rail .inspector-note { flex: 0 0 min(260px, 78vw); white-space: normal; margin-top: 0; }
+  .page-tab-btn { white-space: nowrap; }
+  .bench-table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 720px) {
+  .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.25; }
+  .price-card .btn { padding: 14px 16px; }
+  .price-card { padding: 28px 20px; min-width: 0; }
+  .nav { min-width: 0; overflow: hidden; }
+  .nav-actions { min-width: 0; flex-shrink: 1; }
+  .brand-year { display: none; }
+  .lang-switch { flex-wrap: nowrap; }
+  .mobile-sticky-cta { box-sizing: border-box; max-width: 100vw; }
+  .msc-plans { white-space: normal; max-width: 38%; text-align: center; line-height: 1.2; font-size: 0.72rem; }
+  .msc-buy { min-width: 0; white-space: normal; line-height: 1.2; padding: 10px 10px; font-size: 0.78rem; }
+
+  /* Hero móvil: 1 titular + 1 vista + 1 CTA + 1 enlace secundario */
+  .hero { padding-top: 96px; }
+  .hero-cta-row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
+  .hero-cta-row .btn { width: 100%; padding: 15px 18px; font-size: 0.95rem; }
+  .hero-cta-row .btn-ghost[href*="estudio"] { display: none; }
+  .hero-cta-row .btn-ghost { border: none; background: transparent; text-decoration: underline; padding: 8px; font-size: 0.86rem; }
+  .hero-quick-plans,
+  .hero-why-box,
+  .brand-logos-hint,
+  .brand-logos-bar,
+  .hero-compat { display: none !important; }
+  .hero-trust-strip { font-size: 0.74rem; line-height: 1.5; margin-top: 14px; }
+  .launch50-banner { padding: 8px 12px; }
+  .launch50-right { display: none; }
+  .cinema-controls { display: none; }
+
+  /* Modal de compra: cabe en 360-430 px */
+  .modal-backdrop { padding-left: 8px; padding-right: 8px; }
+  .modal-card { width: 100%; max-width: 100%; padding: 14px 12px; overflow-x: hidden; }
+  .modal-card * { min-width: 0; max-width: 100%; }
+  .modal-card .channel-btn { flex-wrap: wrap; gap: 6px; }
+  .modal-card #stripePayAmt { margin-left: 0 !important; }
+  .stripe-curr-switch { flex-wrap: wrap; }
+  .picker-opt { align-items: flex-start; }
+  .picker-label { overflow-wrap: anywhere; }
+  .modal-help-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 720px) {
+  #tdahGrid { grid-template-columns: minmax(0, 1fr) !important; }
+  #tdah { padding: 28px 0 !important; }
+}

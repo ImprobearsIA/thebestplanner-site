@@ -2,7 +2,8 @@
    THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
    ========================================================================== */
 
-const TBP_LAUNCH50_END_MS = 1799647199000; // Sun Jan 10, 2027 23:59:59 CST (Edición Fundadores 60% OFF)
+/* Fin INTERNO de la promo (no se muestra): ver /promo-config.js (única fuente). */
+const TBP_LAUNCH50_END_MS = Number(window.TBP_PROMO_END_MS) || 0;
 (function persistOfferParam() {
   try {
     const sp = new URLSearchParams(window.location.search || "");
@@ -37,6 +38,7 @@ function tbpDetectPreferredCurrency() {
     }
     const saved = localStorage.getItem(storeKey);
     if (saved === "mxn" || saved === "usd") return saved;
+    if (tbpIsEnRoute()) return "usd"; // /en/ muestra USD salvo elección explícita (selector)
     const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
     const isMxTz = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz);
     const navLangs = [navigator.language || "", ...(navigator.languages || [])].map((x) => String(x || "").toLowerCase());
@@ -52,6 +54,15 @@ function tbpDetectPreferredCurrency() {
   return "usd";
 }
 window.tbpPreferredCurrency = tbpDetectPreferredCurrency();
+function tbpHasExplicitCurrency() {
+  try {
+    const sp = new URLSearchParams(window.location.search || "");
+    const q = (sp.get("currency") || "").toLowerCase();
+    if (q === "mxn" || q === "usd") return true;
+    const v = localStorage.getItem(tbpIsEnRoute() ? "tbp_pref_currency_en" : "tbp_pref_currency");
+    return v === "mxn" || v === "usd";
+  } catch (_) { return false; }
+}
 
 function getTbpPriceCatalog(curr, l50) {
   const isMxn = curr === "mxn";
@@ -85,15 +96,50 @@ function formatTbpMoney(amount, curr) {
   return "$" + (Number.isInteger(n) ? String(n) : n.toFixed(2)) + " USD";
 }
 
+/* 6-language copy for every price-bearing control (ES/EN/DE/PT/FR/IT). Placeholders are filled in syncDisplayedPrices. */
+const TBP_PRICE_I18N = {
+  es: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 Gratis", plansL: "60% OFF desde {a} ↓", plansN: "Planes desde {a} ↓", buyL: "Suite 60% OFF · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "FUNDADORES · -60%", copy: "Edición Fundadores 2027 (precio de lanzamiento): Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -60% →",
+    heroL: "Obtener Suite 2027 — {a}", heroN: "Obtener Suite 2027 — {a}",
+    t1L: "Elegir 1 Plataforma — {a}", t2L: "Armar Pack de 3 — {a}", t3L: "Obtener Todo + 2028 Gratis — {a}", t1N: "Elegir 1 Plataforma — {a}", t2N: "Armar mi Pack de 3 — {a}", t3N: "Obtener Todo + Regalo 2028 — {a}",
+    teamsL: "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — {was} {now} (factura disponible)", teamsN: "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — {now} (factura disponible)" },
+  en: { p1: "1 Platform", p3: "3-Pack", suiteL: "★ All-5 + Free 2028", suiteN: "★ All-5 Suite + Free 2028", plansL: "60% OFF from {a} ↓", plansN: "Plans from {a} ↓", buyL: "All-5 Suite 60% OFF · {a} →", buyN: "All-5 Suite · {a} →",
+    badge: "FOUNDERS · -60%", copy: "2027 Founders Edition (launch price): All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 60% OFF →",
+    heroL: "Get the All-5 Suite — {a}", heroN: "Get the Full 2027 Suite — {a}",
+    t1L: "Pick 1 Platform — {a}", t2L: "Build 3-Pack — {a}", t3L: "Get All-5 + Free 2028 — {a}", t1N: "Pick 1 Platform — {a}", t2N: "Build My Pack of 3 — {a}", t3N: "Get All-In + Free 2028 — {a}",
+    teamsL: "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — {was} {now} (invoice available)", teamsN: "Equipping your team? All-In 2027 + 2028 for 10 leaders — {now} (invoice available)" },
+  de: { p1: "1 Plattform", p3: "3er-Pack", suiteL: "★ Alle 5 + 2028 gratis", suiteN: "★ Alle 5 + 2028 gratis", plansL: "-60 % ab {a} ↓", plansN: "Pläne ab {a} ↓", buyL: "Komplett-Suite -60 % · {a} →", buyN: "Komplett-Suite · {a} →",
+    badge: "GRÜNDER · -60 %", copy: "Gründer-Edition 2027 (Startpreis): Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-60 % sichern →",
+    heroL: "Komplett-Suite 2027 holen — {a}", heroN: "Komplett-Suite 2027 holen — {a}",
+    t1L: "1 Plattform wählen — {a}", t2L: "3er-Pack bauen — {a}", t3L: "Alles + 2028 gratis — {a}", t1N: "1 Plattform wählen — {a}", t2N: "3er-Pack bauen — {a}", t3N: "Alles + 2028 gratis — {a}",
+    teamsL: "Für Ihr Team? Alles inklusive 2027 + 2028 für 10 Führungskräfte — {was} {now} (Rechnung verfügbar)", teamsN: "Für Ihr Team? Alles inklusive 2027 + 2028 für 10 Führungskräfte — {now} (Rechnung verfügbar)" },
+  pt: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suíte 5 + 2028", suiteN: "★ Suíte 5 + 2028 grátis", plansL: "60% OFF a partir de {a} ↓", plansN: "Planos a partir de {a} ↓", buyL: "Suíte 60% OFF · {a} →", buyN: "Suíte 2027+28 · {a} →",
+    badge: "FUNDADORES · -60%", copy: "Edição Fundadores 2027 (preço de lançamento): Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -60% →",
+    heroL: "Obter a Suíte 2027 — {a}", heroN: "Obter a Suíte 2027 — {a}",
+    t1L: "Escolher 1 Plataforma — {a}", t2L: "Montar Pack de 3 — {a}", t3L: "Obter Tudo + 2028 grátis — {a}", t1N: "Escolher 1 Plataforma — {a}", t2N: "Montar meu Pack de 3 — {a}", t3N: "Obter Tudo + 2028 grátis — {a}",
+    teamsL: "Equipando sua empresa? Tudo Incluído 2027 + 2028 para 10 líderes — {was} {now} (nota fiscal disponível)", teamsN: "Equipando sua empresa? Tudo Incluído 2027 + 2028 para 10 líderes — {now} (nota fiscal disponível)" },
+  fr: { p1: "1 Plateforme", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 offert", plansL: "-60 % dès {a} ↓", plansN: "Offres dès {a} ↓", buyL: "Suite -60 % · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "FONDATEURS · -60 %", copy: "Édition Fondateurs 2027 (prix de lancement) : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -60 % →",
+    heroL: "Obtenir la Suite 2027 — {a}", heroN: "Obtenir la Suite 2027 — {a}",
+    t1L: "Choisir 1 Plateforme — {a}", t2L: "Composer mon Pack de 3 — {a}", t3L: "Tout obtenir + 2028 offert — {a}", t1N: "Choisir 1 Plateforme — {a}", t2N: "Composer mon Pack de 3 — {a}", t3N: "Tout obtenir + 2028 offert — {a}",
+    teamsL: "Vous équipez votre entreprise ? Tout Inclus 2027 + 2028 pour 10 leaders — {was} {now} (facture disponible)", teamsN: "Vous équipez votre entreprise ? Tout Inclus 2027 + 2028 pour 10 leaders — {now} (facture disponible)" },
+  it: { p1: "1 Piattaforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 gratis", plansL: "-60% da {a} ↓", plansN: "Piani da {a} ↓", buyL: "Suite -60% · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "FONDATORI · -60%", copy: "Edizione Fondatori 2027 (prezzo di lancio): Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -60% →",
+    heroL: "Ottieni la Suite 2027 — {a}", heroN: "Ottieni la Suite 2027 — {a}",
+    t1L: "Scegli 1 Piattaforma — {a}", t2L: "Crea il Pack da 3 — {a}", t3L: "Ottieni Tutto + 2028 gratis — {a}", t1N: "Scegli 1 Piattaforma — {a}", t2N: "Crea il mio Pack da 3 — {a}", t3N: "Ottieni Tutto + 2028 gratis — {a}",
+    teamsL: "Equipaggi la tua azienda? Tutto Incluso 2027 + 2028 per 10 leader — {was} {now} (fattura disponibile)", teamsN: "Equipaggi la tua azienda? Tutto Incluso 2027 + 2028 per 10 leader — {now} (fattura disponibile)" },
+};
+
 function syncDisplayedPrices(langOverride) {
   const c = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
   const isMxn = c === "mxn";
   const l50 = isLaunch50Active();
   const lang = langOverride || (typeof currentLang === "string" ? currentLang : "es");
-  const isEs = lang === "es";
+  const T = TBP_PRICE_I18N[lang] || TBP_PRICE_I18N.en;
   const p = getTbpPriceCatalog(c, l50);
   const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  const fill = (tpl, o) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] !== undefined ? o[k] : ""));
 
   const tierMap = {
     single: p.single.full,
@@ -113,40 +159,30 @@ function syncDisplayedPrices(langOverride) {
   });
 
   const tag = isMxn ? " MXN" : "";
-  setH("qpSingle", isEs
-    ? (l50 ? `1 Plataforma · <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>` : `1 Plataforma · <strong>${p.single.now}${tag}</strong>`)
-    : (l50 ? `1 Platform · <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>` : `1 Platform · <strong>${p.single.now}${tag}</strong>`));
-  setH("qpPack3", isEs
-    ? (l50 ? `Pack 3 · <s>${p.pack3.wasShort}</s> <strong>${p.pack3.now}${tag}</strong>` : `Pack 3 · <strong>${p.pack3.now}${tag}</strong>`)
-    : (l50 ? `3-Pack · <s>${p.pack3.wasShort}</s> <strong>${p.pack3.now}${tag}</strong>` : `3-Pack · <strong>${p.pack3.now}${tag}</strong>`));
-  setH("qpSuite", isEs
-    ? (l50 ? `★ Suite 5 + 2028 · <s>${p.suite.wasShort}</s> <strong>${p.suite.now}${tag}</strong>` : `★ Suite 5 + 2028 Gratis · <strong>${p.suite.now}${tag}</strong>`)
-    : (l50 ? `★ All-5 + Free 2028 · <s>${p.suite.wasShort}</s> <strong>${p.suite.now}${tag}</strong>` : `★ All-5 Suite + Free 2028 · <strong>${p.suite.now}${tag}</strong>`));
+  const qp = (label, tier) => (l50 ? `${label} · <s>${tier.wasShort}</s> <strong>${tier.now}${tag}</strong>` : `${label} · <strong>${tier.now}${tag}</strong>`);
+  setH("qpSingle", qp(T.p1, p.single));
+  setH("qpPack3", qp(T.p3, p.pack3));
+  setH("qpSuite", qp(l50 ? T.suiteL : T.suiteN, p.suite));
 
-  setT("mscPlansBtn", isEs
-    ? (l50 ? `60% OFF desde ${p.single.now}${tag} ↓` : `Planes desde ${p.single.now}${tag} ↓`)
-    : (l50 ? `60% OFF from ${p.single.now}${tag} ↓` : `Plans from ${p.single.now}${tag} ↓`));
-  setT("mscBuyBtn", isEs
-    ? (l50 ? `Suite 60% OFF · ${p.suite.now}${tag} →` : `Suite 2027+28 · ${p.suite.now}${tag} →`)
-    : (l50 ? `All-5 Suite 60% OFF · ${p.suite.now}${tag} →` : `All-5 Suite · ${p.suite.now}${tag} →`));
+  const from = p.single.now + tag;
+  const suiteNow = p.suite.now + tag;
+  setT("mscPlansBtn", fill(l50 ? T.plansL : T.plansN, { a: from }));
+  setT("mscBuyBtn", fill(l50 ? T.buyL : T.buyN, { a: suiteNow }));
 
   const l50Bar = document.getElementById("tbpLaunch50Bar");
   if (l50Bar) {
     l50Bar.style.display = l50 ? "flex" : "none";
     if (l50) {
-      setT("tbpL50Badge", isEs ? "FUNDADORES · -60%" : "FOUNDERS · -60%");
-      setH("tbpL50Copy", isEs
-        ? `Edición Fundadores 2027 (60% OFF hasta 10 Ene, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
-        : `2027 Founders Edition (60% OFF until Jan 10, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
-      setT("tbpL50Cta", isEs ? "Aprovechar -60% →" : "Claim 60% OFF →");
-      const clk = document.getElementById("tbpLaunch50Clock");
-      if (clk) clk.textContent = formatLaunch50Clock();
+      setT("tbpL50Badge", T.badge);
+      setH("tbpL50Copy", fill(T.copy, {
+        was: `<s>${p.suite.wasShort}</s>`, now: `<strong>${p.suite.full}</strong>`,
+        sw: `<s>${p.single.wasShort}</s>`, sn: `<strong>${p.single.now}${tag}</strong>`,
+      }));
+      setT("tbpL50Cta", T.cta);
     }
   }
 
-  setT("heroPrimaryCta", isEs
-    ? (l50 ? `Obtener Suite 2027 (-60% Fundadores) — ${p.suite.full}` : `Obtener Suite 2027 — ${p.suite.full}`)
-    : (l50 ? `Get All-5 Suite (60% OFF Founders) — ${p.suite.full}` : `Get Full 2027 Suite — ${p.suite.full}`));
+  setT("heroPrimaryCta", fill(l50 ? T.heroL : T.heroN, { a: p.suite.full }));
 
   ["t1PriceNow", "t2PriceNow", "t3PriceNow"].forEach((id) => {
     const el = document.getElementById(id);
@@ -159,21 +195,17 @@ function syncDisplayedPrices(langOverride) {
   setT("t3PriceNow", isMxn ? p.suite.full : p.suite.now);
   setT("t3PriceWas", p.suite.was);
 
-  if (l50) {
-    setT("t1Btn", isEs ? `Elegir 1 Plataforma (-60% Fundadores) — ${p.single.full}` : `Pick 1 Platform (60% OFF) — ${p.single.full}`);
-    setT("t2Btn", isEs ? `Armar Pack de 3 (-60% Fundadores) — ${p.pack3.full}` : `Build 3-Pack (60% OFF) — ${p.pack3.full}`);
-    setT("t3Btn", isEs ? `Obtener Todo + 2028 Gratis (-60%) — ${p.suite.full}` : `Get All-5 + Free 2028 (60% OFF) — ${p.suite.full}`);
-    setH("teamsTitleEl", isEs
-      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Fundadores hasta 10 Ene)`
-      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Founders until Jan 10)`);
-  } else {
-    setT("t1Btn", isEs ? `Elegir 1 Plataforma — ${p.single.full}` : `Pick 1 Platform — ${p.single.full}`);
-    setT("t2Btn", isEs ? `Armar mi Pack de 3 — ${p.pack3.full}` : `Build My Pack of 3 — ${p.pack3.full}`);
-    setT("t3Btn", isEs ? `Obtener Todo + Regalo 2028 — ${p.suite.full}` : `Get All-In + Free 2028 — ${p.suite.full}`);
-    setH("teamsTitleEl", isEs
-      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <strong>${p.teams.full}</strong> (factura disponible)`
-      : `Equipping your team? All-In 2027 + 2028 for 10 leaders — <strong>${p.teams.full}</strong> (invoice ready)`);
-  }
+  setT("t1Btn", fill(l50 ? T.t1L : T.t1N, { a: p.single.full }));
+  setT("t2Btn", fill(l50 ? T.t2L : T.t2N, { a: p.pack3.full }));
+  setT("t3Btn", fill(l50 ? T.t3L : T.t3N, { a: p.suite.full }));
+  setH("teamsTitleEl", fill(l50 ? T.teamsL : T.teamsN, { was: `<s>${p.teams.wasShort}</s>`, now: `<strong>${p.teams.full}</strong>` }));
+
+  // Dynamic "just +X more than Pack of 3" (replaces hardcoded "$10")
+  const diffTxt = "+" + formatTbpMoney(p.suite.num - p.pack3.num, c);
+  document.querySelectorAll('[data-i18n="t3_s"]').forEach((el) => {
+    const tpl = (getDict().t3_s || "");
+    if (tpl) el.textContent = tpl.replace("{diff}", diffTxt);
+  });
 }
 
 window.tbpSetPreferredCurrency = function (curr, persist = true) {
@@ -188,15 +220,6 @@ window.tbpSetPreferredCurrency = function (curr, persist = true) {
   }
   syncDisplayedPrices();
 };
-function formatLaunch50Clock() {
-  const diff = Math.max(0, TBP_LAUNCH50_END_MS - Date.now());
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  const p2 = (n) => String(n).padStart(2, "0");
-  return d > 0 ? `${d}d ${p2(h)}h ${p2(m)}m ${p2(s)}s` : `${p2(h)}h ${p2(m)}m ${p2(s)}s`;
-}
 
 const CHECKOUT_LINKS = {
   single: {
@@ -249,7 +272,7 @@ const CHECKOUT_LINKS = {
 
 const PICKABLE_PRODUCTS = [
   { id: "ipad", logo: "goodnotes", es: "iPad & Tablets V2 (50 PDFs: Vertical, Horizontal, Zurdos, Letra Grande +30%, iPad Mini + 390 Stickers)", en: "iPad & Tablets V2 (50 PDFs: Portrait, Landscape, Left-Handed, Large Print +30%, iPad Mini + 390 Stickers)" },
-  { id: "notion", logo: "notion", es: "Notion OS 2027 V2 (Duplicar en 1 Clic EN+ES · <250 bloques · 3 Temas + 5 Widgets en Vivo)", en: "Notion OS 2027 V2 (1-Click Duplicate EN+ES · <250 Blocks · 3 Themes + 5 Live Widgets)" },
+  { id: "notion", logo: "notion", es: "Notion OS 2027 V2 (Duplicar en 1 Clic EN+ES · ~750 bloques · 3 Temas + 5 Widgets en Vivo)", en: "Notion OS 2027 V2 (1-Click Duplicate EN+ES · ~750 Blocks · 3 Themes + 5 Live Widgets)" },
   { id: "m365", logo: "excel", es: "Excel & Google Sheets V2 (22 Hojas · 6,119 Fórmulas · 15 Monedas) + OneNote Ultimate (4 Ediciones)", en: "Excel & Google Sheets V2 (22 Tabs · 6,119 Formulas · 15 Currencies) + OneNote Ultimate (4 Editions)" },
   { id: "remarkable", logo: "remarkable", es: "E-Ink Pro Pack V2 (7 Dispositivos: Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)", en: "E-Ink Pro Pack V2 (7 Devices: Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)" },
   { id: "phone", logo: "apple", es: "Teléfono 9:16 Rellenable (Claro/OLED) + Imprimible Dúplex Carta/A4 (Letra Estándar y Grande +30%)", en: "Fillable Phone Pocket 9:16 (Light/OLED) + Duplex Printable Letter/A4 (Standard & Large Print +30%)" },
@@ -516,6 +539,15 @@ function applyLang(lang, syncInspector = true) {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
   });
+  // Muestra gratis: ES -> PDF en español; resto de idiomas -> versión inglesa
+  document.querySelectorAll('a[href*="Muestra_Gratis_7Dias"], a[href*="FREE_Interactive_Sampler_EN"]').forEach((a) => {
+    if (a.id === "tbpSampleOpenBtn") return;
+    a.setAttribute("href", lang === "es" ? "/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf" : "/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf");
+  });
+  // Sin elección explícita: idioma distinto de ES => USD; ES => detección por país/zona horaria
+  if (!tbpHasExplicitCurrency()) {
+    window.tbpPreferredCurrency = lang === "es" ? tbpDetectPreferredCurrency() : "usd";
+  }
   // Respect active currency (MXN or USD) across all pricing cards, buttons & banners
   syncDisplayedPrices(lang);
   // Pass ?lang= cleanly across ALL internal navigation, cards & footer links (runs AFTER data-i18n-html!)
@@ -551,6 +583,7 @@ function applyLang(lang, syncInspector = true) {
 function renderInspector() {
   const dict = getDict();
   const ed = EDITIONS[currentEdition];
+  if (!ed || !document.getElementById("inspectorBezel")) return; // evita TypeError (null) en páginas/estados sin inspector
   if (currentPageIdx >= ed.pages.length) currentPageIdx = 0;
   const page = ed.pages[currentPageIdx];
 
@@ -654,7 +687,7 @@ function initCurtain() {
 const MODAL_I18N = {
   es: {
     titles: { single: "Edición Individual 2027 V2 (1 Plataforma)", pack3: "Pack de 3 Plataformas V2 (-43%)", suite: "Suite Completa 2027 + Regalo 2028 Gratis", teams: "Licencia Corporativa Equipos (10 Líderes)" },
-    picks: { ipad: "iPad & Tablets V2 (GoodNotes, Noteful, Notability, Vertical/Zurdos/Letra Grande + 390 Stickers)", remarkable: "E-Ink Pro Pack V2 (Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)", notion: "Notion OS 2027 V2 (1-Clic EN+ES · <250 bloques · 3 Temas + 5 Widgets)", m365: "Excel & Google Sheets V2 (22 Hojas · 6,119 Fórmulas) + OneNote Ultimate (4 Ediciones)", phone: "Teléfono 9:16 Rellenable + Imprimible Dúplex Carta/A4 (Estándar y Letra Grande)" },
+    picks: { ipad: "iPad & Tablets V2 (GoodNotes, Noteful, Notability, Vertical/Zurdos/Letra Grande + 390 Stickers)", remarkable: "E-Ink Pro Pack V2 (Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)", notion: "Notion OS 2027 V2 (1-Clic EN+ES · ~750 bloques · 3 Temas + 5 Widgets)", m365: "Excel & Google Sheets V2 (22 Hojas · 6,119 Fórmulas) + OneNote Ultimate (4 Ediciones)", phone: "Teléfono 9:16 Rellenable + Imprimible Dúplex Carta/A4 (Estándar y Letra Grande)" },
     pick1: "Selecciona tu plataforma y accede al instante (descarga directa CDN).",
     pick3: "Arma tu combo eligiendo exactamente 3 plataformas completas.",
     lbl1: "Elige 1 plataforma:", lbl3: "Elige tus 3 plataformas:",
@@ -675,7 +708,7 @@ const MODAL_I18N = {
   },
   en: {
     titles: { single: "Single Edition 2027 V2 (1 Platform)", pack3: "Custom 3-Platform Pack V2 (-43%)", suite: "All-in-One Suite 2027 + Free 2028 Gift", teams: "Corporate Teams License (10 Leaders)" },
-    picks: { ipad: "iPad & Tablets V2 (GoodNotes, Noteful, Notability · Portrait/LH/Large Print + 390 Stickers)", remarkable: "E-Ink Pro Pack V2 (Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)", notion: "Notion OS 2027 V2 (1-Click EN+ES · <250 Blocks · 3 Themes + 5 Live Widgets)", m365: "Excel & Google Sheets V2 (22 Tabs · 6,119 Formulas) + OneNote Ultimate (4 Editions)", phone: "Fillable Phone Pocket 9:16 + Duplex Printable Letter/A4 (Standard & Large Print)" },
+    picks: { ipad: "iPad & Tablets V2 (GoodNotes, Noteful, Notability · Portrait/LH/Large Print + 390 Stickers)", remarkable: "E-Ink Pro Pack V2 (Paper Pro Color, Paper Pro Move 7.3\", rM2, Supernote, Kindle Scribe)", notion: "Notion OS 2027 V2 (1-Click EN+ES · ~750 Blocks · 3 Themes + 5 Live Widgets)", m365: "Excel & Google Sheets V2 (22 Tabs · 6,119 Formulas) + OneNote Ultimate (4 Editions)", phone: "Fillable Phone Pocket 9:16 + Duplex Printable Letter/A4 (Standard & Large Print)" },
     pick1: "Pick 1 complete V2 platform with instant direct CDN delivery (zero Google Drive).",
     pick3: "Build your custom bundle by choosing any 3 complete V2 platforms.",
     lbl1: "Pick 1 platform:", lbl3: "Pick your 3 platforms:",
@@ -774,6 +807,7 @@ function openCheckout(tierKey) {
   const shieldIco = (window.TBP_ICONS && window.TBP_ICONS.shield) || "";
 
   const modalTitleText = (m.titles && m.titles[tierKey]) || (isEs ? cfg.titleEs : cfg.titleEn);
+  if (!document.getElementById("modalKicker")) return;
   document.getElementById("modalKicker").textContent = dict.modal_kicker;
   document.getElementById("modalTitle").textContent = modalTitleText;
   document.getElementById("modalDesc").textContent =
@@ -814,7 +848,8 @@ function openCheckout(tierKey) {
     <div class="gift-banner">${m.gift}</div>
   ` : "");
 
-  const waMsg = `${modalTitleText} (${cfg.price}) — thebestplanner.app`;
+  const tbpWaMsg = (curr) => `${modalTitleText} (${getTbpPriceCatalog(curr, isLaunch50Active())[tierKey === 'single' || tierKey === 'pack3' || tierKey === 'teams' ? tierKey : 'suite'].full}) — thebestplanner.app`;
+  const tx6 = (o) => (o && (o[currentLang] || o.en)) || '';
 
   const ch = document.getElementById("checkoutChannels");
   let selectedCurrency = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
@@ -833,9 +868,13 @@ function openCheckout(tierKey) {
     it: "🛡️ Garanzia di Funzionamento (Supporto Tecnico 1-a-1 <24h) · Cambio piattaforma gratuito (7 giorni) · Garanzia tecnica 48h"
   }[currentLang] || "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform swap (7d) · 48h technical protection";
 
+  const tbpBannerTxt = () => {
+    const pr = selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`;
+    return tx6({ es: `Edición Fundadores 2027 (-60%: ${pr})`, en: `2027 Founders Edition (60% OFF: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (-60%: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (-60%: ${pr})` });
+  };
   const l50ModalBanner = l50 ? `
     <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">🔥 ${isEs ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 10 Ene 23:59` : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 10 23:59`}</span>
+      <span id="l50ModalBannerTxt">🔥 ${tbpBannerTxt()}</span>
       <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-60%</span>
     </div>
   ` : "";
@@ -846,12 +885,10 @@ function openCheckout(tierKey) {
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = isEs ? "📧 ¿A qué correo enviamos tu descarga inmediata?" : "📧 Where should we send your instant download?";
+  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga inmediata?", en: "📧 Where should we send your instant download?", de: "📧 An welche E-Mail senden wir deinen Sofort-Download?", pt: "📧 Para qual e-mail enviamos seu download imediato?", fr: "📧 À quelle adresse envoyer votre téléchargement immédiat ?", it: "📧 A quale email inviamo il tuo download immediato?" });
   const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
-  const emailErrTxt = isEs ? "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028." : "Enter a valid email so we can deliver your instant download & 2028 backup.";
-  const emailNudgeTxt = isEs
-    ? "📧 Escribe tu correo aquí para entregarte tus archivos al instante (requerido antes de ir a pago)."
-    : "📧 Enter your email so we can deliver your files immediately (required before checkout).";
+  const emailErrTxt = tx6({ es: "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028.", en: "Enter a valid email so we can deliver your instant download & 2028 backup.", de: "Bitte gib eine gültige E-Mail ein, damit wir dir Download und 2028-Backup senden können.", pt: "Informe um e-mail válido para enviarmos seu download imediato e backup 2028.", fr: "Saisissez un e-mail valide pour recevoir votre téléchargement et la sauvegarde 2028.", it: "Inserisci un'email valida per ricevere il download immediato e il backup 2028." });
+  const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo aquí para entregarte tus archivos al instante (requerido antes de ir a pago).", en: "📧 Enter your email so we can deliver your files immediately (required before checkout).", de: "📧 Gib hier deine E-Mail ein, damit wir dir die Dateien sofort liefern (vor der Zahlung erforderlich).", pt: "📧 Digite seu e-mail para entregarmos seus arquivos na hora (obrigatório antes do pagamento).", fr: "📧 Saisissez votre e-mail pour recevoir vos fichiers immédiatement (requis avant le paiement).", it: "📧 Inserisci la tua email per ricevere subito i file (richiesta prima del pagamento)." });
 
   const preEmailHtml = `
     <div style="margin:6px 0 8px;">
@@ -866,7 +903,7 @@ function openCheckout(tierKey) {
     </div>
   `;
   const orderBumpHtml = `
-    <label style="display:flex;align-items:flex-start;gap:8px;margin:4px 0 8px;padding:7px 10px;border-radius:9px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.74rem;color:#0d2540;line-height:1.3;">
+    <label id="tbpOrderBumpWrap" hidden style="display:none;align-items:flex-start;gap:8px;margin:4px 0 8px;padding:7px 10px;border-radius:9px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.74rem;color:#0d2540;line-height:1.3;">
       <input type="checkbox" id="tbpOrderBumpChk" style="margin-top:2px;accent-color:#ff7a00;" />
       <span><strong>${isEs ? "⚡ Oferta 1-Clic:" : "⚡ 1-Click Add-On:"}</strong> ${isEs
         ? `Kit Portada Personalizada con tu Nombre + Minutas B2B (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`
@@ -880,6 +917,23 @@ function openCheckout(tierKey) {
         : "💡 Inside FB/IG/TikTok? Pay with Apple/Google Pay or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>open in Safari/Chrome</button>."}
     </div>
   ` : "";
+
+  const teamsFieldsHtml = tierKey === "teams" ? `
+    <div id="tbpTeamsMeta" style="margin:4px 0 8px;padding:9px 11px;border-radius:10px;background:#f8fafc;border:1px solid #dce3ec;">
+      <div style="font-size:0.74rem;font-weight:800;color:#0d2540;margin-bottom:6px;">${tx6({ es: "Datos de tu equipo (opcionales, para tu factura)", en: "Your team details (optional, for your invoice)", de: "Teamdaten (optional, für Ihre Rechnung)", pt: "Dados da equipe (opcionais, para a nota fiscal)", fr: "Infos de votre équipe (facultatif, pour la facture)", it: "Dati del team (facoltativi, per la fattura)" })}</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;">
+        <input id="tbpTeamsSeats" type="number" min="1" max="500" inputmode="numeric" placeholder="${tx6({ es: "Nº de asientos (10)", en: "Seats (10)", de: "Anzahl Lizenzen (10)", pt: "Nº de assentos (10)", fr: "Nb de licences (10)", it: "N. licenze (10)" })}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.82rem;" />
+        <input id="tbpTeamsCompany" type="text" maxlength="120" autocomplete="organization" placeholder="${tx6({ es: "Empresa", en: "Company", de: "Firma", pt: "Empresa", fr: "Entreprise", it: "Azienda" })}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.82rem;" />
+      </div>
+      <input id="tbpTeamsRfc" type="text" maxlength="20" autocapitalize="characters" placeholder="${tx6({ es: "RFC / ID fiscal para factura (opcional)", en: "Tax ID / RFC for invoice (optional)", de: "Steuer-ID für Rechnung (optional)", pt: "ID fiscal / RFC para nota (opcional)", fr: "N° fiscal / RFC pour facture (facultatif)", it: "Partita IVA / RFC per fattura (facoltativo)" })}" style="width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.82rem;" />
+    </div>
+  ` : "";
+  const paypalBtnHtml = `
+    <button type="button" id="tbpPaypalBtn" hidden style="display:none;width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1.5px solid #0d2540;background:#ffffff;color:#0d2540;font-weight:800;font-size:0.92rem;cursor:pointer;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <span>${tx6({ es: "Pagar con PayPal", en: "Pay with PayPal", de: "Mit PayPal bezahlen", pt: "Pagar com PayPal", fr: "Payer avec PayPal", it: "Paga con PayPal" })}</span>
+      <small id="tbpPaypalAmt" style="font-weight:700;color:#475569;"></small>
+    </button>
+  `;
 
   const computeModalTotal = () => {
     const cat = getTbpPriceCatalog(selectedCurrency, l50);
@@ -905,6 +959,7 @@ function openCheckout(tierKey) {
       ${l50ModalBanner}
       ${currSwitchHtml}
       ${preEmailHtml}
+      ${teamsFieldsHtml}
       ${orderBumpHtml}
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
@@ -913,6 +968,7 @@ function openCheckout(tierKey) {
         </div>
         <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.96rem;white-space:nowrap;flex-shrink:0;margin-left:10px;">${initTotals.display} →</span>
       </button>
+      ${paypalBtnHtml}
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -922,7 +978,7 @@ function openCheckout(tierKey) {
       <span class="modal-help-label">${m.helpLbl}</span>
       <div class="modal-help-actions">
         <button type="button" class="modal-help-btn" id="modalAskSpecialistBtn">${m.askBtn}</button>
-        <a class="modal-help-btn wa" href="https://wa.me/524421812822?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${m.waBtn}</a>
+        <a class="modal-help-btn wa" id="tbpModalWa" href="https://wa.me/524421812822?text=${encodeURIComponent(tbpWaMsg(selectedCurrency))}" target="_blank" rel="noopener">${m.waBtn}</a>
       </div>
     </div>
   `;
@@ -932,13 +988,20 @@ function openCheckout(tierKey) {
     const totals = computeModalTotal();
     const amtEl = document.getElementById("stripePayAmt");
     if (amtEl) amtEl.textContent = totals.display + " →";
+    const waEl = document.getElementById("tbpModalWa");
+    if (waEl) waEl.href = "https://wa.me/524421812822?text=" + encodeURIComponent(tbpWaMsg(selectedCurrency));
+    const ppAmt = document.getElementById("tbpPaypalAmt");
+    if (ppAmt) {
+      const catU = getTbpPriceCatalog("usd", l50);
+      const eU = catU[tierKey] || catU.suite;
+      const bumpOn = Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden;
+      ppAmt.textContent = "(" + formatTbpMoney(eU.num + (bumpOn ? catU.bumpNum : 0), "usd") + ")";
+    }
     const bumpPriceEl = document.getElementById("tbpOrderBumpPrice");
     if (bumpPriceEl) bumpPriceEl.textContent = totals.bumpLbl;
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
-      bannerTxt.textContent = `🔥 ${isEs
-        ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 10 Ene 23:59`
-        : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 10 23:59`}`;
+      bannerTxt.textContent = `🔥 ${tbpBannerTxt()}`;
     }
     const upsellBtn = document.getElementById("upsellToSuiteBtn");
     if (upsellBtn) {
@@ -1042,8 +1105,17 @@ function openCheckout(tierKey) {
     }
   });
 
+  const collectTeamsMeta = () => {
+    if (tierKey !== "teams") return null;
+    const g = (id) => (document.getElementById(id)?.value || "").trim();
+    const seats = parseInt(g("tbpTeamsSeats"), 10);
+    const meta = { seats: Number.isFinite(seats) && seats > 0 ? seats : null, company: g("tbpTeamsCompany"), rfc: g("tbpTeamsRfc").toUpperCase() };
+    return (meta.seats || meta.company || meta.rfc) ? meta : null;
+  };
+
   async function createStripeCheckoutSession(emailVal, copyOnly) {
-    const orderBump = Boolean(document.getElementById("tbpOrderBumpChk")?.checked);
+    const orderBump = Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden;
+    const teamsMeta = collectTeamsMeta();
     let studioPrefs = null;
     try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
 
@@ -1058,6 +1130,7 @@ function openCheckout(tierKey) {
         email: emailVal,
         offer_code: isLaunch50Active() ? "founders60" : "",
         order_bump: orderBump,
+        ...(teamsMeta ? { teams_meta: teamsMeta } : {}),
         studio_prefs: studioPrefs || {},
         attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
       }),
@@ -1096,6 +1169,23 @@ function openCheckout(tierKey) {
       b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
     }
   });
+
+  // Capability probes: both controls stay hidden unless the server confirms them (fail-closed).
+  const TBP_API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
+  fetch(TBP_API_BASE + "/api/v1/tbp/order-bump/status").then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (j && j.enabled === true) {
+      const w = document.getElementById("tbpOrderBumpWrap");
+      if (w) { w.hidden = false; w.style.display = "flex"; }
+      syncModalPricing();
+    }
+  }).catch(() => {});
+  fetch(TBP_API_BASE + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (j && j.enabled === true) {
+      const b = document.getElementById("tbpPaypalBtn");
+      if (b) { b.hidden = false; b.style.display = "flex"; }
+      syncModalPricing();
+    }
+  }).catch(() => {});
 
   const payBtn = document.getElementById("stripePayBtn");
   const statusEl = document.getElementById("stripeStatusMsg");
@@ -1166,6 +1256,49 @@ function openCheckout(tierKey) {
       return;
     }
     payBtn.disabled = false;
+  });
+
+  // PayPal (redirect flow, no JS SDK): create order -> approve_url -> PayPal -> empezar.html?paypal=1&token=<order_id> -> capture
+  document.getElementById("tbpPaypalBtn")?.addEventListener("click", async () => {
+    if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
+      statusEl.style.display = "block";
+      statusEl.textContent = m.selErr;
+      return;
+    }
+    const check = validateCheckoutEmail();
+    if (!check.ok) { statusEl.style.display = "none"; return; }
+    const ppBtn = document.getElementById("tbpPaypalBtn");
+    ppBtn.disabled = true;
+    statusEl.style.display = "block";
+    statusEl.textContent = tx6({ es: "Abriendo PayPal...", en: "Opening PayPal...", de: "PayPal wird geöffnet...", pt: "Abrindo o PayPal...", fr: "Ouverture de PayPal...", it: "Apertura di PayPal..." });
+    let studioPrefs = null;
+    try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
+    try {
+      const resp = await fetch(TBP_API_BASE + "/api/v1/tbp/paypal/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plan_id: tierKey,
+          selected_platforms: selected.length ? selected : ["ipad", "remarkable", "notion", "m365", "phone"],
+          lang: currentLang,
+          email: check.email,
+          offer_code: isLaunch50Active() ? "founders60" : "",
+          order_bump: Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden,
+          ...(collectTeamsMeta() ? { teams_meta: collectTeamsMeta() } : {}),
+          studio_prefs: studioPrefs || {},
+          attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data && data.approve_url) {
+        try { window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, getTbpPriceCatalog("usd", l50)[tierKey]?.num || 0, "USD", { eventId: "ic_pp_" + (data.order_id || Date.now()), email: check.email }); } catch (_) {}
+        await new Promise((r) => setTimeout(r, 80));
+        window.location.href = data.approve_url;
+        return;
+      }
+    } catch (_) {}
+    ppBtn.disabled = false;
+    statusEl.textContent = tx6({ es: "No pudimos abrir PayPal. Intenta con tarjeta o escríbenos por WhatsApp.", en: "We couldn't open PayPal. Try card payment or message us on WhatsApp.", de: "PayPal konnte nicht geöffnet werden. Bitte Karte nutzen oder WhatsApp schreiben.", pt: "Não foi possível abrir o PayPal. Use cartão ou fale no WhatsApp.", fr: "Impossible d'ouvrir PayPal. Essayez la carte ou écrivez-nous sur WhatsApp.", it: "Impossibile aprire PayPal. Usa la carta o scrivici su WhatsApp." });
   });
 
   window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase(), { triggerSource: "checkout_modal_open" });
@@ -1328,6 +1461,8 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       let ed = btn.getAttribute("data-jump-edition");
       let pgIdx = 0;
+      const jumpPg = btn.getAttribute("data-jump-page");
+      if (jumpPg && EDITIONS[ed]) { const ix = EDITIONS[ed].pages.findIndex((pp) => pp.id === jumpPg); if (ix >= 0) pgIdx = ix; }
       if (btn.classList.contains("brand-chip-btn") && (ed === "cobalt_es" || ed === "midnight_es") && currentLang !== "es") {
         if (currentLang === "en") { pgIdx = (ed === "midnight_es") ? 3 : 0; ed = "obsidian_en"; }
         else {
@@ -1375,16 +1510,4 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => openCheckout(autoCheckout), 220);
   }
 
-  // Live 1-second countdown ticker that auto-reverts prices at Mon Dec 14 00:00 CST
-  if (isLaunch50Active()) {
-    const l50Timer = setInterval(() => {
-      const clk = document.getElementById("tbpLaunch50Clock");
-      if (!isLaunch50Active()) {
-        clearInterval(l50Timer);
-        applyLang(currentLang, false);
-        return;
-      }
-      if (clk) clk.textContent = formatLaunch50Clock();
-    }, 1000);
-  }
 });

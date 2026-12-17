@@ -40,7 +40,7 @@
 
   function isPromoActive() {
     if (typeof window.TBP_HAS_INTRO50_OVERRIDE === "function" && window.TBP_HAS_INTRO50_OVERRIDE()) return true;
-    return Date.now() < 1799647199000;
+    return Date.now() < (window.TBP_PROMO_END_MS || 0);
   }
 
   /* 2. HIGH-INTENT ONLY ViewContent (Meta + TikTok + GA4 + Clarity + CAPI)
