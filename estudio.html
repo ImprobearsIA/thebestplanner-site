@@ -1063,11 +1063,11 @@
       const errEl = document.getElementById("studioEmailErr");
       const emailVal = (emailEl ? emailEl.value : "").trim();
 
-      // Non-blocking optional email: blank proceeds straight to Stripe (Apple/Google Pay autofills email)
-      if (emailVal && !STUDIO_EMAIL_RE.test(emailVal)) {
+      // Require valid email before redirecting to Stripe (instant download + abandoned cart recovery)
+      if (!emailVal || !STUDIO_EMAIL_RE.test(emailVal)) {
         const msg = isEn
-          ? "Check your email format or leave it blank to continue directly to Stripe."
-          : "Revisa el formato de tu correo o déjalo vacío para continuar directo a Stripe.";
+          ? "Enter your email so we can send your custom 2027 planner & instant download."
+          : "Ingresa tu correo para enviarte tu agenda 2027 personalizada y descarga inmediata.";
         if (errEl) { errEl.textContent = msg; errEl.style.display = "block"; }
         if (emailEl) {
           emailEl.classList.add("is-invalid");
@@ -1084,14 +1084,17 @@
       lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
 
       const tier = cfg.device === "suite" ? "suite" : "single";
+      const sp = new URLSearchParams(window.location.search || "");
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const navLangs = [navigator.language || "", ...(navigator.languages || [])].map((x) => String(x || "").toLowerCase());
       const navLang = (navigator.language || "").toLowerCase();
       const tzOff = new Date().getTimezoneOffset();
-      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz)
-        || navLang === "es-mx"
-        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize/.test(tz));
+      const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz)
+        || navLangs.some((l) => l.endsWith("-mx") || l === "es-mx")
+        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz))
+        || /(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(`${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase());
       const savedPref = lsGetSafe("tbp_pref_currency");
-      const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref : ((cfg.language === "es" && isMx) ? "mxn" : "usd");
+      const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref : (isMx ? "mxn" : "usd");
       const val = curr === "mxn"
         ? (tier === "suite" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 169 : 339))
         : (tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17));

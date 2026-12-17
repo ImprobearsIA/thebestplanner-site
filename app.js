@@ -37,14 +37,17 @@ function tbpDetectPreferredCurrency() {
     }
     const saved = localStorage.getItem(storeKey);
     if (saved === "mxn" || saved === "usd") return saved;
-    if (tbpIsEnRoute()) return "usd";
     const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-    if (/mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas/.test(tz)) return "mxn";
+    const isMxTz = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz);
+    const navLangs = [navigator.language || "", ...(navigator.languages || [])].map((x) => String(x || "").toLowerCase());
+    const hasMxLocale = navLangs.some((l) => l.endsWith("-mx") || l === "es-mx");
+    if (isMxTz || hasMxLocale) return "mxn";
+    if (tbpIsEnRoute()) return "usd";
     const navLang = (navigator.language || "").toLowerCase();
-    if (navLang === "es-mx") return "mxn";
-    // iOS Facebook/Instagram In-App Browser often reports es-ES with UTC-6 / UTC-7 offset in Mexico
     const tzOff = new Date().getTimezoneOffset();
-    if (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize/.test(tz)) return "mxn";
+    if (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz)) return "mxn";
+    const utmBlob = `${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase();
+    if (/(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(utmBlob)) return "mxn";
   } catch (_) {}
   return "usd";
 }
@@ -844,10 +847,10 @@ function openCheckout(tierKey) {
   `;
   const emailLblTxt = isEs ? "📧 ¿A qué correo enviamos tu descarga inmediata?" : "📧 Where should we send your instant download?";
   const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
-  const emailErrTxt = isEs ? "Revisa el formato del correo o déjalo vacío para continuar con Apple/Google Pay." : "Check email format or leave blank to continue with Apple/Google Pay.";
+  const emailErrTxt = isEs ? "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028." : "Enter a valid email so we can deliver your instant download & 2028 backup.";
   const emailNudgeTxt = isEs
-    ? "✨ Te enviamos los archivos y tu acceso 2028 aquí (o toca Pagar de nuevo para ir directo con Apple/Google Pay)."
-    : "✨ We'll send your files & free 2028 bonus here (or tap Pay again to continue with Apple/Google Pay).";
+    ? "📧 Escribe tu correo aquí para entregarte tus archivos al instante (requerido antes de ir a pago)."
+    : "📧 Enter your email so we can deliver your files immediately (required before checkout).";
 
   const preEmailHtml = `
     <div style="margin:6px 0 8px;">
@@ -1003,15 +1006,10 @@ function openCheckout(tierKey) {
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
-  // Non-blocking optional email check: blank proceeds straight to Stripe (Apple/Google Pay autofills email)
+  // Require valid email before redirecting to Stripe (enables instant delivery + cart recovery)
   const validateCheckoutEmail = () => {
     const raw = (emailInputEl?.value || "").trim();
-    if (!raw) {
-      if (emailErrEl) { emailErrEl.style.display = "none"; emailErrEl.textContent = ""; }
-      if (emailInputEl) { emailInputEl.style.borderColor = "#cbd5e1"; emailInputEl.style.background = "#ffffff"; }
-      return { ok: true, email: "" };
-    }
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
+    const ok = Boolean(raw) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
     if (!ok) {
       if (emailInputEl) {
         emailInputEl.style.borderColor = "#dc2626";
@@ -1019,7 +1017,7 @@ function openCheckout(tierKey) {
         emailInputEl.focus();
       }
       if (emailErrEl) {
-        emailErrEl.textContent = emailErrTxt;
+        emailErrEl.textContent = raw ? emailErrTxt : emailNudgeTxt;
         emailErrEl.style.display = "block";
       }
       return { ok: false, email: "" };
