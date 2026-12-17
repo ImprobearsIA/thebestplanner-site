@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>
+    /* WebView JS & Media Shield (kills Android FB/IG postMessage & Script error noise before Clarity loads) + Instant TikTok Pixel Bootstrap */
+    (function(){
+      var _sh=/play\(\)|NotAllowedError|AbortError|interrupted|java object is gone|error invoking postmessage|Script error\.?|ResizeObserver loop/i;
+      window.addEventListener('error',function(e){var m=String((e&&(e.message||(e.error&&e.error.message)))||'');if(_sh.test(m)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return false;}},true);
+      window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(_sh.test(r)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}},true);
+      try{
+        if(window.ttq)return;
+        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();ttq._o=ttq._o||{};ttq._o[e]={};var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
+      }catch(_){}
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Notion Live Widgets Studio (7 Styles · 6 Languages · Cloud Sync) — TheBestPlanner 2027</title>
