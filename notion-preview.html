@@ -81,6 +81,9 @@
       flex-wrap: wrap;
     }
     .top-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+    .top-brand-link { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+    .top-brand-link:hover { opacity: .88; }
+    .top-brand-link:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .top-brand .badge {
       font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
       padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff;
@@ -318,9 +321,12 @@
 <body>
   <header class="top-bar">
     <div class="top-brand">
-      <span data-logo="notion"></span>
-      <span>TheBestPlanner Notion OS 2027</span>
-      <span class="badge">ULTIMATE · 18 BASES</span>
+      <a class="btn btn-ghost" id="backHomeLink" href="index.html">← Inicio</a>
+      <a class="top-brand-link" id="brandHomeLink" href="index.html" aria-label="Volver a TheBestPlanner 2027">
+        <span data-logo="notion"></span>
+        <span>TheBestPlanner Notion OS 2027</span>
+        <span class="badge">ULTIMATE · 18 BASES</span>
+      </a>
     </div>
     <div class="theme-pills" id="themePills" aria-label="Selector de 7 temas visuales"></div>
     <div class="top-actions">
@@ -1004,6 +1010,14 @@
           el.removeAttribute("rel");
         });
         const isEs = wLang === "es";
+        const homeUrl = wLang === "en" ? "/en/" : (isEs ? "index.html" : `index.html?lang=${wLang}`);
+        const backHome = document.getElementById("backHomeLink");
+        const brandHome = document.getElementById("brandHomeLink");
+        if (backHome) {
+          backHome.href = homeUrl;
+          backHome.textContent = { es: "← Inicio", en: "← Home", de: "← Start", pt: "← Início", fr: "← Accueil", it: "← Home" }[wLang] || "← Home";
+        }
+        if (brandHome) brandHome.href = homeUrl;
         const backP = document.getElementById("backPortalLink");
         if (backP) {
           backP.href = `empezar.html?lang=${wLang}#panel-notion`;
