@@ -40,7 +40,7 @@
 
   function isPromoActive() {
     if (typeof window.TBP_HAS_INTRO50_OVERRIDE === "function" && window.TBP_HAS_INTRO50_OVERRIDE()) return true;
-    return Date.now() < 1797314400000;
+    return Date.now() < 1798869599000;
   }
 
   /* 2. HIGH-INTENT ONLY ViewContent (Meta + TikTok + GA4 + Clarity + CAPI)
@@ -61,7 +61,7 @@
       var pref = window.tbpPreferredCurrency || (typeof window.tbpDetectPreferredCurrency === "function" ? window.tbpDetectPreferredCurrency() : "usd");
       var curr = pref === "mxn" ? "MXN" : "USD";
       var promo = isPromoActive();
-      var vcVal = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
+      var vcVal = curr === "MXN" ? (promo ? 299 : 779) : (promo ? 14.9 : 39);
       if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
         window.TBP_TRACK.viewContent("suite", "TheBestPlanner 2027 Complete Suite", vcVal, curr, { triggerSource: src });
       } else {
@@ -163,7 +163,7 @@
           var pref = window.tbpPreferredCurrency || "usd";
           var curr = pref === "mxn" ? "MXN" : "USD";
           var promo = isPromoActive();
-          var val = curr === "MXN" ? (promo ? 389 : 779) : (promo ? 19.5 : 39);
+          var val = curr === "MXN" ? (promo ? 299 : 779) : (promo ? 14.9 : 39);
           if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
             window.TBP_TRACK.initiateCheckout(tier, "TheBestPlanner 2027 · " + tier, val, curr);
           } else {

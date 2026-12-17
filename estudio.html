@@ -239,7 +239,7 @@
       <span>THEBESTPLANNER <span>STUDIO 2027</span> · Personaliza tu Planner Completo</span>
     </div>
     <div class="hdr-badges">
-      <span class="hdr-pill" id="hdrPricePill">🔥 50% OFF · Suite Completa $19.50 USD ($389 MXN)</span>
+      <span class="hdr-pill" id="hdrPricePill">🔥 -60% Fundadores · Suite Completa $299 MXN ($14.90 USD)</span>
       <button type="button" class="hdr-pill cta" onclick="proceedToCheckout()">Pagar →</button>
     </div>
   </header>
@@ -366,7 +366,7 @@
             <div class="cta-price-row">
               <strong id="priceTag">$19.50 USD</strong>
               <s id="priceOrig">$39 USD</s>
-              <span class="off-tag" id="priceOffTag">50% OFF</span>
+              <span class="off-tag" id="priceOffTag">-60% FUNDADORES</span>
             </div>
             <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($389 MXN con Tarjeta u OXXO) · Pago único</small>
           </div>
@@ -392,7 +392,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const LAUNCH50_END_MS = new Date("2026-12-14T23:59:59-06:00").getTime();
+    const LAUNCH50_END_MS = new Date("2027-01-01T23:59:59-06:00").getTime();
     function isLaunch50() { return Date.now() < LAUNCH50_END_MS; }
 
     const VIEWS = [
@@ -628,11 +628,11 @@
       const startMonday = start === "monday";
       const ctx = { dark, bg, surf, ink, muted, border, p, a, lg, scale, owner, org, quote, startMonday };
 
-      // Sync pricing with index.html & live Stripe Checkout (including 50% OFF weekend launch)
+      // Sync pricing with index.html & live Stripe Checkout (Edición Fundadores 60% OFF hasta 1 Ene)
       const l50 = isLaunch50();
       const isSuite = dev === "suite";
-      const priceUsd = isSuite ? (l50 ? "$19.50 USD" : "$39 USD") : (l50 ? "$8.50 USD" : "$17 USD");
-      const priceMxn = isSuite ? (l50 ? "$389 MXN" : "$779 MXN") : (l50 ? "$169 MXN" : "$339 MXN");
+      const priceUsd = isSuite ? (l50 ? "$14.90 USD" : "$39 USD") : (l50 ? "$7.50 USD" : "$17 USD");
+      const priceMxn = isSuite ? (l50 ? "$299 MXN" : "$779 MXN") : (l50 ? "$149 MXN" : "$339 MXN");
       const origUsd = isSuite ? "$39 USD" : "$17 USD";
       document.getElementById("priceTag").textContent = priceUsd;
       document.getElementById("priceOrig").textContent = origUsd;
@@ -642,7 +642,7 @@
         ? `Suite Todo Incluido 2027 + Regalo 2028 Gratis (${priceMxn} con Tarjeta u OXXO) · Pago único`
         : `Edición Individual 2027 V2 para tu dispositivo (${priceMxn} con Tarjeta u OXXO) · Pago único`;
       document.getElementById("hdrPricePill").textContent = l50
-        ? `🔥 50% OFF · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceUsd} (${priceMxn})`
+        ? `🔥 -60% Fundadores · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceMxn} (${priceUsd})`
         : `Pago único · ${isSuite ? 'Suite Completa' : 'Edición Individual'} ${priceUsd}`;
       document.getElementById("liveSummary").textContent =
         `${dark ? 'OLED Oscuro' : 'Modo Claro'} · ${lg ? 'Letra Grande +30%' : 'Estándar'} · ${startMonday ? 'Inicia Lunes' : 'Inicia Domingo'}`;
@@ -1096,8 +1096,8 @@
       const savedPref = lsGetSafe("tbp_pref_currency");
       const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref : (isMx ? "mxn" : "usd");
       const val = curr === "mxn"
-        ? (tier === "suite" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 169 : 339))
-        : (tier === "suite" ? (isLaunch50() ? 19.50 : 39) : (isLaunch50() ? 8.50 : 17));
+        ? (tier === "suite" ? (isLaunch50() ? 299 : 779) : (isLaunch50() ? 149 : 339))
+        : (tier === "suite" ? (isLaunch50() ? 14.90 : 39) : (isLaunch50() ? 7.50 : 17));
 
       const payBtn = document.getElementById("studioPayBtn");
       const origPayLabel = payBtn ? payBtn.textContent : "";
@@ -1119,7 +1119,7 @@
             lang: cfg.language || "es",
             currency: curr,
             email: emailVal,
-            offer_code: isLaunch50() ? "intro50" : "",
+            offer_code: isLaunch50() ? "founders60" : "",
             studio_prefs: cfg,
             attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
           }),
@@ -1250,7 +1250,7 @@
           const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || navLang === "es-mx";
           const savedPref = lsGetSafe("tbp_pref_currency");
           const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref.toUpperCase() : (isMx ? "MXN" : "USD");
-          const val = curr === "MXN" ? (isLaunch50() ? 389 : 779) : (isLaunch50() ? 19.50 : 39);
+          const val = curr === "MXN" ? (isLaunch50() ? 299 : 779) : (isLaunch50() ? 14.90 : 39);
           if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
             window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, curr, { triggerSource: src });
           } else if (typeof fbq === "function") {

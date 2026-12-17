@@ -2,12 +2,12 @@
    THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
    ========================================================================== */
 
-const TBP_LAUNCH50_END_MS = 1797314400000; // Tue Dec 15, 2026 00:00:00 CST (end of Mon Dec 14)
+const TBP_LAUNCH50_END_MS = 1798869599000; // Fri Jan 01, 2027 23:59:59 CST (Edición Fundadores 60% OFF)
 (function persistOfferParam() {
   try {
     const sp = new URLSearchParams(window.location.search || "");
     const ofr = (sp.get("offer") || sp.get("promo") || "").toLowerCase();
-    if (ofr === "intro50" || ofr === "launch50") {
+    if (ofr === "intro50" || ofr === "launch50" || ofr === "founders60" || ofr === "intro60") {
       localStorage.setItem("tbp_offer_override_exp", String(Date.now() + 7 * 86400000));
     }
   } catch (_) {}
@@ -60,20 +60,20 @@ function getTbpPriceCatalog(curr, l50) {
       code: "MXN",
       bumpNum: 99,
       bumpLbl: "$99 MXN",
-      single: { num: l50 ? 169 : 339, now: l50 ? "$169" : "$339", full: l50 ? "$169 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "$678 MXN", wasShort: "$339" },
-      pack3:  { num: l50 ? 289 : 579, now: l50 ? "$289" : "$579", full: l50 ? "$289 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "$1,019 MXN", wasShort: "$579" },
-      suite:  { num: l50 ? 389 : 779, now: l50 ? "$389" : "$779", full: l50 ? "$389 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "$2,980 MXN", wasShort: "$779" },
-      teams:  { num: l50 ? 989 : 1979, now: l50 ? "$989" : "$1,979", full: l50 ? "$989 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "$3,958 MXN", wasShort: "$1,979" },
+      single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "$678 MXN", wasShort: "$339" },
+      pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "$1,019 MXN", wasShort: "$579" },
+      suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "$2,980 MXN", wasShort: "$779" },
+      teams:  { num: l50 ? 789 : 1979, now: l50 ? "$789" : "$1,979", full: l50 ? "$789 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "$3,958 MXN", wasShort: "$1,979" },
     };
   }
   return {
     code: "USD",
     bumpNum: 5,
     bumpLbl: "$5 USD",
-    single: { num: l50 ? 8.5 : 17, now: l50 ? "$8.50" : "$17", full: l50 ? "$8.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "$34 USD", wasShort: "$17" },
-    pack3:  { num: l50 ? 14.5 : 29, now: l50 ? "$14.50" : "$29", full: l50 ? "$14.50 USD" : "$29 USD", was: l50 ? "$29 USD" : "$51 USD", wasShort: "$29" },
-    suite:  { num: l50 ? 19.5 : 39, now: l50 ? "$19.50" : "$39", full: l50 ? "$19.50 USD" : "$39 USD", was: l50 ? "$39 USD" : "$149 USD", wasShort: "$39" },
-    teams:  { num: l50 ? 49.5 : 99, now: l50 ? "$49.50" : "$99", full: l50 ? "$49.50 USD" : "$99 USD", was: l50 ? "$99 USD" : "$198 USD", wasShort: "$99" },
+    single: { num: l50 ? 7.5 : 17, now: l50 ? "$7.50" : "$17", full: l50 ? "$7.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "$34 USD", wasShort: "$17" },
+    pack3:  { num: l50 ? 11.9 : 29, now: l50 ? "$11.90" : "$29", full: l50 ? "$11.90 USD" : "$29 USD", was: l50 ? "$29 USD" : "$51 USD", wasShort: "$29" },
+    suite:  { num: l50 ? 14.9 : 39, now: l50 ? "$14.90" : "$39", full: l50 ? "$14.90 USD" : "$39 USD", was: l50 ? "$39 USD" : "$149 USD", wasShort: "$39" },
+    teams:  { num: l50 ? 39 : 99, now: l50 ? "$39" : "$99", full: l50 ? "$39 USD" : "$99 USD", was: l50 ? "$99 USD" : "$198 USD", wasShort: "$99" },
   };
 }
 
@@ -124,28 +124,29 @@ function syncDisplayedPrices(langOverride) {
     : (l50 ? `★ All-5 + Free 2028 · <s>${p.suite.wasShort}</s> <strong>${p.suite.now}${tag}</strong>` : `★ All-5 Suite + Free 2028 · <strong>${p.suite.now}${tag}</strong>`));
 
   setT("mscPlansBtn", isEs
-    ? (l50 ? `50% OFF desde ${p.single.now}${tag} ↓` : `Planes desde ${p.single.now}${tag} ↓`)
-    : (l50 ? `50% OFF from ${p.single.now}${tag} ↓` : `Plans from ${p.single.now}${tag} ↓`));
+    ? (l50 ? `60% OFF desde ${p.single.now}${tag} ↓` : `Planes desde ${p.single.now}${tag} ↓`)
+    : (l50 ? `60% OFF from ${p.single.now}${tag} ↓` : `Plans from ${p.single.now}${tag} ↓`));
   setT("mscBuyBtn", isEs
-    ? (l50 ? `Suite 50% OFF · ${p.suite.now}${tag} →` : `Suite 2027+28 · ${p.suite.now}${tag} →`)
-    : (l50 ? `All-5 Suite 50% OFF · ${p.suite.now}${tag} →` : `All-5 Suite · ${p.suite.now}${tag} →`));
+    ? (l50 ? `Suite 60% OFF · ${p.suite.now}${tag} →` : `Suite 2027+28 · ${p.suite.now}${tag} →`)
+    : (l50 ? `All-5 Suite 60% OFF · ${p.suite.now}${tag} →` : `All-5 Suite · ${p.suite.now}${tag} →`));
 
   const l50Bar = document.getElementById("tbpLaunch50Bar");
   if (l50Bar) {
     l50Bar.style.display = l50 ? "flex" : "none";
     if (l50) {
+      setT("tbpL50Badge", isEs ? "FUNDADORES · -60%" : "FOUNDERS · -60%");
       setH("tbpL50Copy", isEs
-        ? `Precio de Introducción Extendido (cierra Lunes 14 Dic, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
-        : `Intro Launch Extended (Ends Mon Dec 14, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
-      setT("tbpL50Cta", isEs ? "Aprovechar 50% →" : "Claim 50% OFF →");
+        ? `Edición Fundadores 2027 (60% OFF hasta 1 Ene, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
+        : `2027 Founders Edition (60% OFF until Jan 1, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
+      setT("tbpL50Cta", isEs ? "Aprovechar -60% →" : "Claim 60% OFF →");
       const clk = document.getElementById("tbpLaunch50Clock");
       if (clk) clk.textContent = formatLaunch50Clock();
     }
   }
 
   setT("heroPrimaryCta", isEs
-    ? (l50 ? `Obtener Suite 2027 (50% OFF) — ${p.suite.full}` : `Obtener Suite 2027 — ${p.suite.full}`)
-    : (l50 ? `Get All-5 Suite (50% OFF) — ${p.suite.full}` : `Get Full 2027 Suite — ${p.suite.full}`));
+    ? (l50 ? `Obtener Suite 2027 (-60% Fundadores) — ${p.suite.full}` : `Obtener Suite 2027 — ${p.suite.full}`)
+    : (l50 ? `Get All-5 Suite (60% OFF Founders) — ${p.suite.full}` : `Get Full 2027 Suite — ${p.suite.full}`));
 
   ["t1PriceNow", "t2PriceNow", "t3PriceNow"].forEach((id) => {
     const el = document.getElementById(id);
@@ -159,12 +160,12 @@ function syncDisplayedPrices(langOverride) {
   setT("t3PriceWas", p.suite.was);
 
   if (l50) {
-    setT("t1Btn", isEs ? `Elegir 1 Plataforma (50% OFF) — ${p.single.full}` : `Pick 1 Platform (50% OFF) — ${p.single.full}`);
-    setT("t2Btn", isEs ? `Armar Pack de 3 (50% OFF) — ${p.pack3.full}` : `Build 3-Pack (50% OFF) — ${p.pack3.full}`);
-    setT("t3Btn", isEs ? `Obtener Todo + 2028 Gratis (50% OFF) — ${p.suite.full}` : `Get All-5 + Free 2028 (50% OFF) — ${p.suite.full}`);
+    setT("t1Btn", isEs ? `Elegir 1 Plataforma (-60% Fundadores) — ${p.single.full}` : `Pick 1 Platform (60% OFF) — ${p.single.full}`);
+    setT("t2Btn", isEs ? `Armar Pack de 3 (-60% Fundadores) — ${p.pack3.full}` : `Build 3-Pack (60% OFF) — ${p.pack3.full}`);
+    setT("t3Btn", isEs ? `Obtener Todo + 2028 Gratis (-60%) — ${p.suite.full}` : `Get All-5 + Free 2028 (60% OFF) — ${p.suite.full}`);
     setH("teamsTitleEl", isEs
-      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (50% OFF extendido hasta Lun 14 Dic)`
-      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (50% OFF extended through Mon Dec 14)`);
+      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Fundadores hasta 1 Ene)`
+      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Founders until Jan 1)`);
   } else {
     setT("t1Btn", isEs ? `Elegir 1 Plataforma — ${p.single.full}` : `Pick 1 Platform — ${p.single.full}`);
     setT("t2Btn", isEs ? `Armar mi Pack de 3 — ${p.pack3.full}` : `Build My Pack of 3 — ${p.pack3.full}`);
@@ -201,8 +202,8 @@ const CHECKOUT_LINKS = {
   single: {
     price: "$17 USD",
     priceMxn: "$339 MXN",
-    priceL50: "$8.50 USD",
-    priceMxnL50: "$169 MXN",
+    priceL50: "$7.50 USD",
+    priceMxnL50: "$149 MXN",
     maxPick: 1,
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 V2 (Elige 1 Plataforma)",
@@ -213,8 +214,8 @@ const CHECKOUT_LINKS = {
   pack3: {
     price: "$29 USD",
     priceMxn: "$579 MXN",
-    priceL50: "$14.50 USD",
-    priceMxnL50: "$289 MXN",
+    priceL50: "$11.90 USD",
+    priceMxnL50: "$229 MXN",
     maxPick: 3,
     defaultPick: ["ipad", "notion", "m365"],
     titleEs: "Pack de 3 a tu Medida V2 (Ahorras 43%)",
@@ -225,8 +226,8 @@ const CHECKOUT_LINKS = {
   suite: {
     price: "$39 USD",
     priceMxn: "$779 MXN",
-    priceL50: "$19.50 USD",
-    priceMxnL50: "$389 MXN",
+    priceL50: "$14.90 USD",
+    priceMxnL50: "$299 MXN",
     maxPick: 0,
     titleEs: "Suite Completa Todo Incluido 2027 + Regalo 2028 Gratis",
     titleEn: "Complete All-in-One Suite 2027 + FREE 2028 Gift",
@@ -236,8 +237,8 @@ const CHECKOUT_LINKS = {
   teams: {
     price: "$99 USD",
     priceMxn: "$1,979 MXN",
-    priceL50: "$49.50 USD",
-    priceMxnL50: "$989 MXN",
+    priceL50: "$39 USD",
+    priceMxnL50: "$789 MXN",
     maxPick: 0,
     titleEs: "Licencia Corporativa Equipos (10 Personas)",
     titleEn: "Corporate Teams License (10 Users)",
@@ -834,8 +835,8 @@ function openCheckout(tierKey) {
 
   const l50ModalBanner = l50 ? `
     <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">🔥 ${isEs ? `50% OFF Lanzamiento extendido (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Cierra Lun 14 Dic 23:59` : `50% OFF Intro Launch extended (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Ends Mon Dec 14 23:59`}</span>
-      <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-50%</span>
+      <span id="l50ModalBannerTxt">🔥 ${isEs ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 1 Ene 23:59` : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 1 23:59`}</span>
+      <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-60%</span>
     </div>
   ` : "";
 
@@ -936,8 +937,8 @@ function openCheckout(tierKey) {
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
       bannerTxt.textContent = `🔥 ${isEs
-        ? `50% OFF Lanzamiento extendido (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Cierra Lun 14 Dic 23:59`
-        : `50% OFF Intro Launch extended (${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Ends Mon Dec 14 23:59`}`;
+        ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 1 Ene 23:59`
+        : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 1 23:59`}`;
     }
     const upsellBtn = document.getElementById("upsellToSuiteBtn");
     if (upsellBtn) {
@@ -1055,7 +1056,7 @@ function openCheckout(tierKey) {
         lang: currentLang,
         currency: selectedCurrency,
         email: emailVal,
-        offer_code: isLaunch50Active() ? "intro50" : "",
+        offer_code: isLaunch50Active() ? "founders60" : "",
         order_bump: orderBump,
         studio_prefs: studioPrefs || {},
         attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
