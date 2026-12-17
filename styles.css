@@ -2524,7 +2524,7 @@ a {
 
 /* ==========================================================================
    CRO V3 UPGRADES: MXN/USD TOGGLE, 100dvh MOBILE HERO, QUICK INSPECTOR TABS,
-   5 INSTANT DELIVERABLES, VERIFIED DEVICE SOCIAL PROOF, ORDER BUMP & GATED PDF
+   5 INSTANT DELIVERABLES, VERIFIED DEVICE SOCIAL PROOF & GATED PDF
    ========================================================================== */
 
 .tbp-curr-bar {
@@ -2745,7 +2745,7 @@ a {
   .deliv-5-grid { grid-template-columns: 1fr; }
 }
 
-/* Checkout Modal Pre-Capture Email, Order Bump & WebView Escape */
+/* Checkout Modal Pre-Capture Email & WebView Escape */
 .checkout-email-box {
   display: flex;
   flex-direction: column;
@@ -2759,44 +2759,6 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.order-bump-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1.5px dashed #FF7A00;
-  background: #FFF7ED;
-  cursor: pointer;
-  transition: background 0.16s ease;
-}
-
-.order-bump-card:hover {
-  background: #FFEDD5;
-}
-
-.order-bump-card input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  accent-color: #FF7A00;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.order-bump-copy {
-  font-size: 0.76rem;
-  line-height: 1.38;
-  color: #0D2540;
-}
-
-.order-bump-copy strong {
-  display: block;
-  font-weight: 800;
-  color: #9A3412;
-  margin-bottom: 2px;
 }
 
 .webview-escape-box {

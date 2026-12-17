@@ -17,8 +17,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download &amp; Setup Portal — TheBestPlanner 2027</title>
   <meta name="robots" content="noindex, nofollow" />
-  <script src="/promo-config.js?v=20261217p7"></script>
-  <script src="/pixel.js?v=20261217p7"></script>
+  <script src="/promo-config.js?v=20261217p8"></script>
+  <script src="/pixel.js?v=20261217p8"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -234,7 +234,7 @@
     </div>
   </div>
 
-  <script src="concierge.js?v=20261217p7" defer></script>
+  <script src="concierge.js?v=20261217p8" defer></script>
   <script>
     const API = "https://thebestbrand-api-studio-production.up.railway.app";
     const SUPPORTED_LANGS = ["es", "en", "de", "pt", "fr", "it"];
@@ -624,6 +624,8 @@
     const _hashPlat = (location.hash || "").replace(/^#panel-/, "").toLowerCase();
     let activePlat = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat) ? _hashPlat : "ipad";
     let activeStyle = "cobalt";
+    // Preset TDAH de Studio -> estilo Salvia (Papel & Salvia / Calm Sage) por defecto en el portal.
+    try { const _sp = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); if (_sp && _sp.preset === "tdah" && (lang === "es" || lang === "en")) activeStyle = "paper"; } catch (_) {}
     let activeOnTheme = "light";
     let handMode = "right"; // right | left
     let showFullLib = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat);
@@ -1627,7 +1629,7 @@
       }[lang] || "Direct Download Portal · TheBestPlanner 2027";
       const loadK = document.querySelector("#loadingBox .kicker");
       if (loadK) loadK.textContent = { es: "VERIFICACIÓN STRIPE", en: "STRIPE VERIFICATION", de: "STRIPE-PRÜFUNG", pt: "VERIFICAÇÃO STRIPE", fr: "VÉRIFICATION STRIPE", it: "VERIFICA STRIPE" }[lang] || "STRIPE VERIFICATION";
-      if (lang !== "es" && !["light", "midnight"].includes(activeStyle)) activeStyle = "light";
+      if (lang !== "es" && !["light", "midnight"].includes(activeStyle) && !(lang === "en" && activeStyle === "paper")) activeStyle = "light";
       if (lang === "es" && activeStyle === "light") activeStyle = "cobalt";
       if (sessionState) renderPortal();
     }
@@ -2141,12 +2143,12 @@
       none: ""
     };
     const TBP_COVER_COPY = {
-      es: { t: "Tu portada personalizada", d: "Generada en tu dispositivo con lo que elegiste en Studio (nombre, colores y logo). Es una imagen PNG: insértala como primera página en GoodNotes/Notability o úsala de fondo. Los PDF del planner no se modifican.", b: "Descargar portada (PNG)", x: "Entregables de tu complemento" },
-      en: { t: "Your personalized cover", d: "Generated on your device from what you chose in Studio (name, colors and logo). It is a PNG image: insert it as the first page in GoodNotes/Notability or use it as a wallpaper. The planner PDFs themselves are not modified.", b: "Download cover (PNG)", x: "Your add-on deliverables" },
-      de: { t: "Dein persönliches Cover", d: "Auf deinem Gerät aus deinen Studio-Einstellungen erstellt (Name, Farben, Logo). Es ist ein PNG-Bild: füge es in GoodNotes/Notability als erste Seite ein oder nutze es als Hintergrund. Die Planer-PDFs selbst bleiben unverändert.", b: "Cover herunterladen (PNG)", x: "Deine Zusatz-Downloads" },
-      pt: { t: "Sua capa personalizada", d: "Gerada no seu dispositivo com o que você escolheu no Studio (nome, cores e logo). É uma imagem PNG: insira como primeira página no GoodNotes/Notability ou use como fundo. Os PDFs do planner não são modificados.", b: "Baixar capa (PNG)", x: "Entregáveis do seu complemento" },
-      fr: { t: "Votre couverture personnalisée", d: "Générée sur votre appareil à partir de vos choix dans Studio (nom, couleurs et logo). C'est une image PNG : insérez-la comme première page dans GoodNotes/Notability ou utilisez-la en fond. Les PDF du planner ne sont pas modifiés.", b: "Télécharger la couverture (PNG)", x: "Livrables de votre option" },
-      it: { t: "La tua copertina personalizzata", d: "Generata sul tuo dispositivo con le scelte fatte in Studio (nome, colori e logo). È un'immagine PNG: inseriscila come prima pagina in GoodNotes/Notability o usala come sfondo. I PDF del planner non vengono modificati.", b: "Scarica copertina (PNG)", x: "Contenuti della tua opzione" }
+      es: { t: "Tu portada personalizada", d: "Generada en tu dispositivo con lo que elegiste en Studio (nombre, colores y logo). Es una imagen PNG: insértala como primera página en GoodNotes/Notability o úsala de fondo. Los PDF del planner no se modifican.", b: "Descargar portada (PNG)" },
+      en: { t: "Your personalized cover", d: "Generated on your device from what you chose in Studio (name, colors and logo). It is a PNG image: insert it as the first page in GoodNotes/Notability or use it as a wallpaper. The planner PDFs themselves are not modified.", b: "Download cover (PNG)" },
+      de: { t: "Dein persönliches Cover", d: "Auf deinem Gerät aus deinen Studio-Einstellungen erstellt (Name, Farben, Logo). Es ist ein PNG-Bild: füge es in GoodNotes/Notability als erste Seite ein oder nutze es als Hintergrund. Die Planer-PDFs selbst bleiben unverändert.", b: "Cover herunterladen (PNG)" },
+      pt: { t: "Sua capa personalizada", d: "Gerada no seu dispositivo com o que você escolheu no Studio (nome, cores e logo). É uma imagem PNG: insira como primeira página no GoodNotes/Notability ou use como fundo. Os PDFs do planner não são modificados.", b: "Baixar capa (PNG)" },
+      fr: { t: "Votre couverture personnalisée", d: "Générée sur votre appareil à partir de vos choix dans Studio (nom, couleurs et logo). C'est une image PNG : insérez-la comme première page dans GoodNotes/Notability ou utilisez-la en fond. Les PDF du planner ne sont pas modifiés.", b: "Télécharger la couverture (PNG)" },
+      it: { t: "La tua copertina personalizzata", d: "Generata sul tuo dispositivo con le scelte fatte in Studio (nome, colori e logo). È un'immagine PNG: inseriscila come prima pagina in GoodNotes/Notability o usala come sfondo. I PDF del planner non vengono modificati.", b: "Scarica copertina (PNG)" }
     };
     function tbpDrawCoverPng(prefs, logoUrl) {
       return new Promise((resolve) => {
@@ -2190,8 +2192,7 @@
         if (document.getElementById("customCoverCard")) return;
         let prefs = (j && j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) ? j.studio_prefs : null;
         if (!prefs) { try { prefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {} }
-        const bumpFiles = Object.entries((j && j.files) || {}).filter(([, m]) => m && m.bump);
-        if ((!prefs || !(prefs.owner_name || prefs.has_custom_image)) && !bumpFiles.length) return;
+        if (!prefs || !(prefs.owner_name || prefs.has_custom_image)) return;
         const cc = TBP_COVER_COPY[lang] || TBP_COVER_COPY.en;
         let logo = ""; try { logo = localStorage.getItem("tbp_studio_img") || ""; } catch (_) {}
         const host = document.getElementById("portalMain");
@@ -2204,9 +2205,6 @@
           html += `<h2 style="margin:0 0 6px;">${cc.t}</h2><p class="sub" style="margin-bottom:12px;">${cc.d}</p>
             <img alt="${cc.t}" src="${png}" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #dce3ec;display:block;margin-bottom:12px;" />
             <a class="btn btn-orange" download="TheBestPlanner_2027_Portada_Personalizada.png" href="${png}">↓ ${cc.b}</a>`;
-        }
-        if (bumpFiles.length) {
-          html += `<h3 style="margin:18px 0 8px;">${cc.x}</h3><div class="btn-row">` + bumpFiles.map(([k, m]) => `<a class="btn btn-navy btn-sm" href="${dlUrl(k)}">↓ ${(m.label || k).replace(/</g, "&lt;")}</a>`).join("") + `</div>`;
         }
         sec.innerHTML = html;
         host.insertBefore(sec, host.firstChild);
@@ -2321,6 +2319,7 @@
             sessionState = j;
             if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
               try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+              if (j.studio_prefs.preset === "tdah" && (lang === "es" || lang === "en") && !qs.get("style")) activeStyle = "paper";
             }
             if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
             sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));

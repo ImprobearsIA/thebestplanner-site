@@ -24,8 +24,8 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
-  <script src="/promo-config.js?v=20261217p7"></script>
-  <script src="/pixel.js?v=20261217p7" defer></script>
+  <script src="/promo-config.js?v=20261217p8"></script>
+  <script src="/pixel.js?v=20261217p8" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
   <link rel="canonical" href="https://thebestplanner.app/estudio.html" />
@@ -79,6 +79,11 @@
     .ctrl-block:last-child { border-bottom: none; padding-bottom: 0; }
     .ctrl-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
     .ctrl-label span.badge { color: var(--orange); font-size: 10.5px; }
+    .tdah-btn { display: block; width: 100%; text-align: left; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #1E4D3B; background: #EEF5F0; color: #14352A; cursor: pointer; font-family: inherit; }
+    .tdah-btn strong { display: block; font-size: 0.86rem; font-weight: 800; }
+    .tdah-btn small { display: block; margin-top: 2px; font-size: 0.72rem; font-weight: 600; opacity: 0.85; }
+    .tdah-btn.active { background: #1E4D3B; color: #ffffff; }
+    .tdah-note { margin: 0 0 8px; font-size: 0.7rem; line-height: 1.4; color: #4B5B54; }
     .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .swatch-btn {
       border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 5px; background: var(--surface);
@@ -284,6 +289,11 @@
     <div class="controls">
       <div class="ctrl-block">
         <div class="ctrl-label">1. Paleta de Colores y Modo <span class="badge">Color Hex libre</span></div>
+        <button type="button" class="tdah-btn" id="tdahPresetBtn" onclick="applyTdah(true)" aria-pressed="false">
+          <strong>Versión TDAH</strong>
+          <small>Salvia Calma · letra grande · Reinicia Hoy y 3 prioridades</small>
+        </button>
+        <p class="tdah-note" id="tdahNote">Aplica la paleta Salvia, letra grande, frases de calma y el Pack de 3 (iPad + Notion + Excel/Sheets en Salvia Calma). Es un ajuste de estilo: no es un tratamiento médico.</p>
         <div class="preset-row" id="palettePresets"></div>
         <div class="row-2">
           <label class="color-pick"><input type="color" id="pkPrimary" value="#0D2540" oninput="onHexChange()" /> Primario</label>
@@ -475,7 +485,7 @@
     const state = {
       primary: "#0D2540", accent: "#FF7A00", mode: "light",
       font: "sans", size: "standard", motif: "swiss",
-      view: "cover", customImg: ""
+      view: "cover", customImg: "", preset: ""
     };
 
     function esc(s) {
@@ -485,6 +495,9 @@
     /* ---------- Studio UI i18n (ES source -> EN/DE/PT/FR/IT). Key = exact Spanish text; value = [en, de, pt, fr, it] ---------- */
     const STUDIO_LANGS = ["en", "de", "pt", "fr", "it"];
     const STUDIO_T = {
+      "Versión TDAH": ["ADHD edition", "ADHS-Version", "Versão TDAH", "Version TDAH", "Versione ADHD"],
+      "Salvia Calma · letra grande · Reinicia Hoy y 3 prioridades": ["Calm Sage · large print · Reset Today and 3 priorities", "Ruhiges Salbeigrün · Großdruck · Neustart heute und 3 Prioritäten", "Sálvia Calma · letra grande · Reinicia Hoje e 3 prioridades", "Sauge Calme · gros caractères · Redémarrage et 3 priorités", "Salvia Calma · caratteri grandi · Riparti Oggi e 3 priorità"],
+      "Aplica la paleta Salvia, letra grande, frases de calma y el Pack de 3 (iPad + Notion + Excel/Sheets en Salvia Calma). Es un ajuste de estilo: no es un tratamiento médico.": ["Applies the Sage palette, large print, calm quotes and the 3-Pack (iPad + Notion + Excel/Sheets in Calm Sage). It is a style setting, not a medical treatment.", "Wendet die Salbei-Palette, Großdruck, ruhige Zitate und das 3er-Pack an (iPad + Notion + Excel/Sheets in Ruhigem Salbei). Eine Stileinstellung, keine medizinische Behandlung.", "Aplica a paleta Sálvia, letra grande, frases de calma e o Pack de 3 (iPad + Notion + Excel/Sheets em Sálvia Calma). É um ajuste de estilo, não um tratamento médico.", "Applique la palette Sauge, les gros caractères, des citations apaisantes et le Pack de 3 (iPad + Notion + Excel/Sheets en Sauge Calme). C'est un réglage de style, pas un traitement médical.", "Applica la palette Salvia, caratteri grandi, frasi di calma e il Pack da 3 (iPad + Notion + Excel/Sheets in Salvia Calma). È un'impostazione di stile, non un trattamento medico."],
       "← Inicio": ["← Home", "← Start", "← Início", "← Accueil", "← Home"],
       "· Personaliza tu Planner Completo": ["· Customize your complete planner", "· Gestalte deinen kompletten Planer", "· Personalize seu planner completo", "· Personnalisez votre planner complet", "· Personalizza il tuo planner completo"],
       "Pagar →": ["Pay →", "Bezahlen →", "Pagar →", "Payer →", "Paga →"],
@@ -640,10 +653,31 @@
     }
 
     function applyPreset(p, a, m) {
+      state.preset = ""; syncTdahBtn();
       state.primary = p; state.accent = a; state.mode = m;
       document.getElementById("pkPrimary").value = p;
       document.getElementById("pkAccent").value = a;
       updateModeBtns(); renderPresets(); render();
+    }
+    function syncTdahBtn() {
+      const b = document.getElementById("tdahPresetBtn");
+      if (b) { b.classList.toggle("active", state.preset === "tdah"); b.setAttribute("aria-pressed", state.preset === "tdah" ? "true" : "false"); }
+    }
+    // Preset TDAH: solo usa estilos/entregables que existen (Salvia Calma ADHD en iPad, Notion y Excel/Sheets).
+    function applyTdah(userClick) {
+      const sage = PRESETS.find(x => x.id === "sage");
+      state.primary = sage.p; state.accent = sage.a; state.mode = sage.m;
+      document.getElementById("pkPrimary").value = sage.p;
+      document.getElementById("pkAccent").value = sage.a;
+      setFont("sans");
+      setSize("large");
+      const mb = document.querySelector('[data-motif="nature"]');
+      if (mb) setMotif("nature", mb);
+      document.getElementById("selQuotes").value = "wellness";
+      document.getElementById("selDevice").value = "pack3";
+      state.preset = "tdah";
+      updateModeBtns(); renderPresets(); syncTdahBtn(); render();
+      if (userClick) showToast(L("Versión TDAH") + " ✓");
     }
     function onHexChange() {
       state.primary = document.getElementById("pkPrimary").value;
@@ -1237,7 +1271,8 @@
         device: document.getElementById("selDevice").value,
         language: document.getElementById("selLang").value,
         week_start: document.getElementById("selStart").value,
-        has_custom_image: Boolean(state.customImg)
+        has_custom_image: Boolean(state.customImg),
+        preset: state.preset || ""
       };
     }
 
@@ -1494,6 +1529,7 @@
     renderPresets();
     renderViewNav();
     render();
+    if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
   </script>
 </body>
 </html>

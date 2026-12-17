@@ -69,8 +69,6 @@ function getTbpPriceCatalog(curr, l50) {
   if (isMxn) {
     return {
       code: "MXN",
-      bumpNum: 99,
-      bumpLbl: "$99 MXN",
       single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "", wasShort: "$339" },
       pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "", wasShort: "$579" },
       suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "", wasShort: "$779" },
@@ -79,8 +77,6 @@ function getTbpPriceCatalog(curr, l50) {
   }
   return {
     code: "USD",
-    bumpNum: 5,
-    bumpLbl: "$5 USD",
     single: { num: l50 ? 7.5 : 17, now: l50 ? "$7.50" : "$17", full: l50 ? "$7.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "", wasShort: "$17" },
     pack3:  { num: l50 ? 11.9 : 29, now: l50 ? "$11.90" : "$29", full: l50 ? "$11.90 USD" : "$29 USD", was: l50 ? "$29 USD" : "", wasShort: "$29" },
     suite:  { num: l50 ? 14.9 : 39, now: l50 ? "$14.90" : "$39", full: l50 ? "$14.90 USD" : "$39 USD", was: l50 ? "$39 USD" : "", wasShort: "$39" },
@@ -355,7 +351,7 @@ const EDITIONS = {
     pages: [
       { id: "cover", num: "P.001", titleKey: "cover", src: "/assets/screens/style_paper_cover.jpg", hotspots: [] },
       { id: "daily", num: "P.106", titleKey: "daily", src: "/assets/screens/style_paper_daily.jpg", hotspots: [] },
-      { id: "jan", num: "P.016", titleKey: "jan", src: "/assets/screens/style_paper_jan.jpg", hotspots: [] },
+      { id: "jan", num: "P.017", titleKey: "jan", src: "/assets/screens/style_paper_jan.jpg", hotspots: [] },
       { id: "hub", num: "P.002", titleKey: "hub", src: "/assets/screens/style_paper_hub.jpg", hotspots: [] },
     ],
   },
@@ -552,8 +548,13 @@ function applyLang(lang, syncInspector = true) {
   syncDisplayedPrices(lang);
   // Pass ?lang= cleanly across ALL internal navigation, cards & footer links (runs AFTER data-i18n-html!)
   document.querySelectorAll('#footerLinks a, #notionDemoLink, #notionWidgetsLink, a[href^="ai-coach.html"], a[href^="/ai-coach.html"], a[href^="notion-preview.html"], a[href^="/notion-preview.html"], a[href^="soporte.html"], a[href^="/soporte.html"], a[href^="empezar.html"], a[href^="/empezar.html"], a[href^="estudio.html"], a[href^="/estudio.html"]').forEach((a) => {
-    const base = (a.getAttribute("href") || "").split("?")[0];
-    if (base && !base.startsWith("http") && !base.startsWith("#")) a.setAttribute("href", `${base}?lang=${lang}`);
+    const parts = (a.getAttribute("href") || "").split("?");
+    const base = parts[0];
+    if (base && !base.startsWith("http") && !base.startsWith("#")) {
+      const qp = new URLSearchParams(parts[1] || "");
+      qp.set("lang", lang);
+      a.setAttribute("href", `${base}?${qp.toString()}`);
+    }
   });
   document.querySelectorAll(".lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === lang);
@@ -902,14 +903,6 @@ function openCheckout(tierKey) {
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
     </div>
   `;
-  const orderBumpHtml = `
-    <label id="tbpOrderBumpWrap" hidden style="display:none;align-items:flex-start;gap:8px;margin:4px 0 8px;padding:7px 10px;border-radius:9px;background:#fff8f1;border:1.5px dashed #ff7a00;cursor:pointer;font-size:0.74rem;color:#0d2540;line-height:1.3;">
-      <input type="checkbox" id="tbpOrderBumpChk" style="margin-top:2px;accent-color:#ff7a00;" />
-      <span><strong>${isEs ? "⚡ Oferta 1-Clic:" : "⚡ 1-Click Add-On:"}</strong> ${isEs
-        ? `Kit Portada Personalizada con tu Nombre + Minutas B2B (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`
-        : `Custom Personalized Cover Kit + B2B Meeting Templates (+<span id="tbpOrderBumpPrice">${selectedCurrency === "mxn" ? "$99 MXN" : "$5 USD"}</span>)`}</span>
-    </label>
-  `;
   const webViewEscapeHtml = isWebViewUA ? `
     <div style="margin-top:6px;font-size:0.71rem;color:#475569;text-align:center;">
       ${isEs
@@ -938,9 +931,8 @@ function openCheckout(tierKey) {
   const computeModalTotal = () => {
     const cat = getTbpPriceCatalog(selectedCurrency, l50);
     const tierEntry = cat[tierKey] || cat.suite;
-    const bumpChecked = Boolean(document.getElementById("tbpOrderBumpChk")?.checked);
-    const totalNum = tierEntry.num + (bumpChecked ? cat.bumpNum : 0);
-    return { totalNum, display: formatTbpMoney(totalNum, selectedCurrency), bumpLbl: cat.bumpLbl, bumpChecked };
+    const totalNum = tierEntry.num;
+    return { totalNum, display: formatTbpMoney(totalNum, selectedCurrency) };
   };
 
   const initTotals = (() => {
@@ -960,7 +952,6 @@ function openCheckout(tierKey) {
       ${currSwitchHtml}
       ${preEmailHtml}
       ${teamsFieldsHtml}
-      ${orderBumpHtml}
       <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
         <div>
           <strong style="font-size:1.04rem;">${m.payBtn}</strong>
@@ -994,11 +985,8 @@ function openCheckout(tierKey) {
     if (ppAmt) {
       const catU = getTbpPriceCatalog("usd", l50);
       const eU = catU[tierKey] || catU.suite;
-      const bumpOn = Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden;
-      ppAmt.textContent = "(" + formatTbpMoney(eU.num + (bumpOn ? catU.bumpNum : 0), "usd") + ")";
+      ppAmt.textContent = "(" + formatTbpMoney(eU.num, "usd") + ")";
     }
-    const bumpPriceEl = document.getElementById("tbpOrderBumpPrice");
-    if (bumpPriceEl) bumpPriceEl.textContent = totals.bumpLbl;
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
       bannerTxt.textContent = `🔥 ${tbpBannerTxt()}`;
@@ -1065,7 +1053,6 @@ function openCheckout(tierKey) {
     });
   });
 
-  document.getElementById("tbpOrderBumpChk")?.addEventListener("change", syncModalPricing);
   syncModalPricing();
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
@@ -1114,7 +1101,6 @@ function openCheckout(tierKey) {
   };
 
   async function createStripeCheckoutSession(emailVal, copyOnly) {
-    const orderBump = Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden;
     const teamsMeta = collectTeamsMeta();
     let studioPrefs = null;
     try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
@@ -1129,7 +1115,6 @@ function openCheckout(tierKey) {
         currency: selectedCurrency,
         email: emailVal,
         offer_code: isLaunch50Active() ? "founders60" : "",
-        order_bump: orderBump,
         ...(teamsMeta ? { teams_meta: teamsMeta } : {}),
         studio_prefs: studioPrefs || {},
         attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
@@ -1170,15 +1155,8 @@ function openCheckout(tierKey) {
     }
   });
 
-  // Capability probes: both controls stay hidden unless the server confirms them (fail-closed).
+  // Capability probe: PayPal stays hidden unless the server confirms it (fail-closed).
   const TBP_API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
-  fetch(TBP_API_BASE + "/api/v1/tbp/order-bump/status").then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (j && j.enabled === true) {
-      const w = document.getElementById("tbpOrderBumpWrap");
-      if (w) { w.hidden = false; w.style.display = "flex"; }
-      syncModalPricing();
-    }
-  }).catch(() => {});
   fetch(TBP_API_BASE + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (j && j.enabled === true) {
       const b = document.getElementById("tbpPaypalBtn");
@@ -1283,7 +1261,6 @@ function openCheckout(tierKey) {
           lang: currentLang,
           email: check.email,
           offer_code: isLaunch50Active() ? "founders60" : "",
-          order_bump: Boolean(document.getElementById("tbpOrderBumpChk")?.checked) && !document.getElementById("tbpOrderBumpWrap")?.hidden,
           ...(collectTeamsMeta() ? { teams_meta: collectTeamsMeta() } : {}),
           studio_prefs: studioPrefs || {},
           attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
