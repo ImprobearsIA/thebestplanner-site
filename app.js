@@ -901,6 +901,7 @@ function openCheckout(tierKey) {
         placeholder="${emailPhTxt}"
         style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
+      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Lo usamos para guardar tu compra y recuperar tu acceso. No enviamos publicidad." : "We use it to save your purchase and recover your access. We send no advertising."}</p>
     </div>
   `;
   const webViewEscapeHtml = isWebViewUA ? `
@@ -1095,6 +1096,32 @@ function openCheckout(tierKey) {
     try { localStorage.setItem("tbp_buyer_email", raw); } catch (_) {}
     return { ok: true, email: raw };
   };
+  // Guardado de correo al salir del campo (una sola vez por correo; solo para recuperar compra/acceso, sin publicidad)
+  const saveCartEmail = () => {
+    const raw = (emailInputEl?.value || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw)) return;
+    try {
+      if (localStorage.getItem("tbp_cart_saved") === raw) return;
+      localStorage.setItem("tbp_cart_saved", raw);
+    } catch (_) {}
+    let utm = "";
+    try {
+      const q = new URLSearchParams(location.search);
+      utm = ["utm_source", "utm_medium", "utm_campaign"].filter((k) => q.get(k)).map((k) => k + "=" + encodeURIComponent(q.get(k))).join("&");
+    } catch (_) {}
+    try {
+      fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/capture", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: raw, plan_id: String(tierKey || "suite"), lang: (document.documentElement.lang || "es").slice(0, 2), utm }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+  };
+  emailInputEl?.addEventListener("blur", saveCartEmail);
+  emailInputEl?.addEventListener("change", saveCartEmail);
+  if (emailInputEl && emailInputEl.value) saveCartEmail();
+
   emailInputEl?.addEventListener("input", () => {
     if (emailErrEl && emailErrEl.style.display !== "none") {
       emailErrEl.style.display = "none";
