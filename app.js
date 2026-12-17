@@ -921,10 +921,22 @@ function openCheckout(tierKey) {
       <input id="tbpTeamsRfc" type="text" maxlength="20" autocapitalize="characters" placeholder="${tx6({ es: "RFC / ID fiscal para factura (opcional)", en: "Tax ID / RFC for invoice (optional)", de: "Steuer-ID für Rechnung (optional)", pt: "ID fiscal / RFC para nota (opcional)", fr: "N° fiscal / RFC pour facture (facultatif)", it: "Partita IVA / RFC per fattura (facoltativo)" })}" style="width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.82rem;" />
     </div>
   ` : "";
+  const tbpPayLogo = (name, label, cls) => `<img class="tbp-pay-logo ${cls || ""}" src="/assets/pay/${name}.svg" alt="${label}" loading="lazy" decoding="async" />`;
+  const TBP_LOGO_STRIPE = tbpPayLogo("stripe", "Stripe", "is-stripe");
+  const TBP_LOGO_PAYPAL = tbpPayLogo("paypal", "PayPal", "is-paypal");
+  const payWithLbl = tx6({ es: "Pagar con", en: "Pay with", de: "Zahlen mit", pt: "Pagar com", fr: "Payer avec", it: "Paga con" });
+  const payMethodsLbl = tx6({ es: "Paga con", en: "Pay with", de: "Zahle mit", pt: "Pague com", fr: "Payez avec", it: "Paga con" });
+  const payMethodsAria = tx6({ es: "Métodos de pago aceptados con Stripe", en: "Payment methods accepted through Stripe", de: "Mit Stripe akzeptierte Zahlungsmethoden", pt: "Métodos de pagamento aceitos com Stripe", fr: "Moyens de paiement acceptés via Stripe", it: "Metodi di pagamento accettati con Stripe" });
+  const payOrLbl = tx6({ es: "o", en: "or", de: "oder", pt: "ou", fr: "ou", it: "o" });
+  const paySecureLbl = tx6({ es: "Pago seguro · SSL 256-bit", en: "Secure payment · SSL 256-bit", de: "Sichere Zahlung · SSL 256-Bit", pt: "Pagamento seguro · SSL 256-bit", fr: "Paiement sécurisé · SSL 256-bit", it: "Pagamento sicuro · SSL 256-bit" });
+  const renderPayMethodLogos = (curr) =>
+    `${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}${tbpPayLogo("applepay", "Apple Pay")}${tbpPayLogo("googlepay", "Google Pay")}${curr === "mxn" ? tbpPayLogo("oxxo", "OXXO", "is-oxxo") : ""}`;
+  const lockSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
   const paypalBtnHtml = `
-    <button type="button" id="tbpPaypalBtn" hidden style="display:none;width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1.5px solid #0d2540;background:#ffffff;color:#0d2540;font-weight:800;font-size:0.92rem;cursor:pointer;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
-      <span>${tx6({ es: "Pagar con PayPal", en: "Pay with PayPal", de: "Mit PayPal bezahlen", pt: "Pagar com PayPal", fr: "Payer avec PayPal", it: "Paga con PayPal" })}</span>
-      <small id="tbpPaypalAmt" style="font-weight:700;color:#475569;"></small>
+    <div class="tbp-pay-or" id="tbpPaypalOr" hidden><span>${payOrLbl}</span></div>
+    <button type="button" class="tbp-pay-btn" id="tbpPaypalBtn" hidden aria-label="${payWithLbl} PayPal">
+      <span class="tbp-pay-lbl">${payWithLbl}</span>${TBP_LOGO_PAYPAL}<span class="tbp-pay-amt" id="tbpPaypalAmt"></span>
     </button>
   `;
 
@@ -944,26 +956,23 @@ function openCheckout(tierKey) {
   ch.innerHTML = `
     ${pickerHtml}
     <div class="stripe-box">
-      <div class="stripe-box-top">
-        <span class="stripe-brand-pill">${stripeLogo}</span>
-        <span class="stripe-sec-tag" id="tbpSecTag">Apple Pay · Google Pay · Tarjeta · OXXO</span>
-      </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
       ${preEmailHtml}
       ${teamsFieldsHtml}
-      <button type="button" class="channel-btn primary stripe-pay-btn" id="stripePayBtn">
-        <div>
-          <strong style="font-size:1.04rem;">${m.payBtn}</strong>
-          <small>${dict.ch_direct_s}</small>
-        </div>
-        <span id="stripePayAmt" style="font-family:var(--font-mono);color:#ffffff;background:rgba(13,37,64,0.22);padding:4px 10px;border-radius:999px;font-weight:800;font-size:0.96rem;white-space:nowrap;flex-shrink:0;margin-left:10px;">${initTotals.display} →</span>
+      <button type="button" class="tbp-pay-btn" id="stripePayBtn" aria-label="${payWithLbl} Stripe">
+        <span class="tbp-pay-lbl">${payWithLbl}</span>${TBP_LOGO_STRIPE}<span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-arrow" aria-hidden="true">→</span>
       </button>
+      <div class="tbp-pay-methods" aria-label="${payMethodsAria}">
+        <span>${payMethodsLbl}</span>
+        <span class="tbp-pay-logos" id="tbpPayLogos">${renderPayMethodLogos(selectedCurrency)}</span>
+      </div>
       ${paypalBtnHtml}
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
-      <p class="stripe-mxn-note">${isEs ? `Pago único (${activeMxn} Tarjeta MX / Apple Pay / OXXO · ${activeUsd} internacional · $0/mes). Descarga CDN inmediata.` : `One-time payment ${activeUsd} ($0/month). Instant CDN download.`}</p>
+      <div class="tbp-pay-secure">${lockSvg}<span>${paySecureLbl}</span></div>
+      <p class="stripe-mxn-note">${isEs ? `Pago único ($0/mes) · Descarga CDN inmediata.` : `One-time payment ($0/month) · Instant CDN download.`}</p>
     </div>
     <div class="modal-help-strip">
       <span class="modal-help-label">${m.helpLbl}</span>
@@ -978,14 +987,16 @@ function openCheckout(tierKey) {
   const syncModalPricing = () => {
     const totals = computeModalTotal();
     const amtEl = document.getElementById("stripePayAmt");
-    if (amtEl) amtEl.textContent = totals.display + " →";
+    if (amtEl) amtEl.textContent = totals.display;
+    const logosEl = document.getElementById("tbpPayLogos");
+    if (logosEl) logosEl.innerHTML = renderPayMethodLogos(selectedCurrency);
     const waEl = document.getElementById("tbpModalWa");
     if (waEl) waEl.href = "https://wa.me/524421812822?text=" + encodeURIComponent(tbpWaMsg(selectedCurrency));
     const ppAmt = document.getElementById("tbpPaypalAmt");
     if (ppAmt) {
       const catU = getTbpPriceCatalog("usd", l50);
       const eU = catU[tierKey] || catU.suite;
-      ppAmt.textContent = "(" + formatTbpMoney(eU.num, "usd") + ")";
+      ppAmt.textContent = formatTbpMoney(eU.num, "usd");
     }
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
@@ -1159,10 +1170,10 @@ function openCheckout(tierKey) {
   const TBP_API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
   fetch(TBP_API_BASE + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (j && j.enabled === true) {
+      const orEl = document.getElementById("tbpPaypalOr");
+      if (orEl) orEl.hidden = false;
       const b = document.getElementById("tbpPaypalBtn");
-      if (b) { b.hidden = false; b.style.display = "flex"; }
-      const tag = document.getElementById("tbpSecTag");
-      if (tag && !/PayPal/.test(tag.textContent)) tag.textContent += " · PayPal";
+      if (b) b.hidden = false;
       syncModalPricing();
     }
   }).catch(() => {});
@@ -1287,6 +1298,28 @@ function openCheckout(tierKey) {
 /* ---------- Init Everything on DOM Ready ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   window.tbpSetPreferredCurrency(window.tbpPreferredCurrency, false);
+  // Direct jump to plan cards (#planes) with lazy-image layout settle guard
+  document.querySelectorAll('a[href="#planes"], a[href="#precios"]').forEach((lnk) => {
+    lnk.addEventListener("click", (ev) => {
+      const target = document.getElementById("planes") || document.getElementById("precios");
+      if (!target) return;
+      ev.preventDefault();
+      let userMoved = false;
+      const cancel = () => { userMoved = true; };
+      ["wheel", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, cancel, { passive: true, once: true }));
+      const scrollToPlans = (behavior) => {
+        if (userMoved) return;
+        target.classList.add("in-view");
+        const nav = document.getElementById("mainNav");
+        const offset = (nav ? nav.getBoundingClientRect().height : 72) + 14;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior });
+      };
+      scrollToPlans("smooth");
+      setTimeout(() => scrollToPlans("auto"), 420);
+      setTimeout(() => scrollToPlans("auto"), 850);
+    });
+  });
   // 6-Language Switcher
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));

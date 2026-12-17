@@ -228,7 +228,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles.css?v=20261217p8" />
+  <link rel="stylesheet" href="/styles.css?v=20261217p9" />
   <script src="/promo-config.js?v=20261217p8"></script>
   <script src="/pixel.js?v=20261217p8" defer></script>
 </head>
@@ -247,7 +247,7 @@
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#galeria-2027">10 Slides</a>
       <a href="#benchmark" data-i18n="nav_bench">Compare</a>
-      <a href="#precios" data-i18n="nav_pricing">Pricing</a>
+      <a href="#planes" data-i18n="nav_pricing">Pricing</a>
       <a href="/estudio.html?lang=en" style="color:#FF7A00;font-weight:800;">Studio ↗</a>
       <a href="/academia-onenote.html?lang=en" style="color:#6D28D9;font-weight:700;">OneNote ↗</a>
       <a href="/notion-preview.html?lang=en" style="color:var(--blue);font-weight:700;">Notion ↗</a>
@@ -263,7 +263,7 @@
         <button type="button" class="lang-btn" data-lang="fr">FR</button>
         <button type="button" class="lang-btn" data-lang="it">IT</button>
       </div>
-      <a href="#precios" class="btn btn-primary btn-nav" data-i18n="nav_cta">Get 2027</a>
+      <a href="#planes" class="btn btn-primary btn-nav" data-i18n="nav_cta">Get 2027</a>
     </div>
   </header>
 
@@ -306,7 +306,7 @@
               <button type="button" class="hero-plan-pill" data-checkout="single" id="qpSingle">1 Platform · <strong>$17</strong></button>
               <button type="button" class="hero-plan-pill" data-checkout="pack3" id="qpPack3">Pick-3 Pack · <strong>$29</strong></button>
               <button type="button" class="hero-plan-pill is-best" data-checkout="suite" id="qpSuite">★ All 5 + Free 2028 · <strong>$39</strong></button>
-              <a href="#precios" class="hero-plan-pill is-jump" id="qpJump">See Plans ↓</a>
+              <a href="#planes" class="hero-plan-pill is-jump" id="qpJump">See Plans ↓</a>
             </div>
             <p class="hero-trust-strip" id="heroTrustStrip">
               ✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (&lt;24h) · ✓ Free 7-day platform switch · ✓ Card, Apple Pay &amp; Google Pay
@@ -898,7 +898,7 @@
           </p>
         </div>
 
-        <div class="pricing-grid reveal">
+        <div class="pricing-grid reveal" id="planes">
           <!-- TIER 1: SINGLE -->
           <div class="price-card">
             <div>
@@ -1114,7 +1114,7 @@
 
   <!-- MOBILE STICKY CONVERSION BAR (IG/FB IN-APP BROWSER READY — MUST BE BEFORE app.js!) -->
   <div class="mobile-sticky-cta" id="mobileStickyCta" aria-label="Quick plan access">
-    <a href="#precios" class="msc-plans" id="mscPlansBtn">Plans from $17 ↓</a>
+    <a href="#planes" class="msc-plans" id="mscPlansBtn">Plans from $17 ↓</a>
     <button type="button" class="msc-buy" data-checkout="suite" id="mscBuyBtn">Suite 2027+28 · $14.90 USD →</button>
   </div>
 
@@ -1145,7 +1145,7 @@
   <script src="/tbp-cro-boost.js?v=20261217p8" defer></script>
   <script src="/icons.js?v=20261217p8" defer></script>
   <script src="/i18n.js?v=20261217p8" defer></script>
-  <script src="/app.js?v=20261217p8" defer></script>
+  <script src="/app.js?v=20261217p9" defer></script>
   <script src="/concierge.js?v=20261217p8" defer></script>
 
   <script>
@@ -1278,7 +1278,7 @@
       });
     })();
   </script>
-<style>section[id],div[id^="ej-"]{scroll-margin-top:60px}</style>
+<style>section[id],div[id^="ej-"]{scroll-margin-top:60px}#planes{scroll-margin-top:88px}</style>
 <script>
 /* Anclas desde Reels/anuncios (#caminos, #ej-keep, #precios): la pagina crece mientras carga y el salto nativo cae corto o no ocurre.
    Reposiciona en load y unas veces mas; se detiene en cuanto la persona toca/desplaza. */
