@@ -1278,5 +1278,26 @@
       });
     })();
   </script>
+<style>section[id],div[id^="ej-"]{scroll-margin-top:60px}</style>
+<script>
+/* Anclas desde Reels/anuncios (#caminos, #ej-keep, #precios): la pagina crece mientras carga y el salto nativo cae corto o no ocurre.
+   Reposiciona en load y unas veces mas; se detiene en cuanto la persona toca/desplaza. */
+(function () {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id; try { id = decodeURIComponent(h.slice(1)); } catch (e) { return; }
+  var moved = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
+  });
+  function go() {
+    if (moved) return;
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
+  [600, 1500, 3000].forEach(function (t) { setTimeout(go, t); });
+})();
+</script>
 </body>
 </html>
