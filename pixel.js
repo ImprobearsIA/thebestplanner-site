@@ -309,6 +309,10 @@
         };
       };
       for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (t) {
+        for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+        return e;
+      };
       ttq.load = function (e) {
         var i = "https://analytics.tiktok.com/i18n/pixel/events.js";
         ttq._i = ttq._i || {};
@@ -316,6 +320,8 @@
         ttq._i[e]._u = i;
         ttq._t = ttq._t || {};
         ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[e] = {};
         var o = d.createElement("script");
         o.type = "text/javascript";
         o.async = true;
@@ -336,7 +342,7 @@
   function resolveValue(tierKey, amount, curr) {
     var num = Number(amount);
     if (!isNaN(num) && num > 0) return num;
-    return curr === "MXN" ? (TIER_VALUES_MXN[tierKey] || 389) : (TIER_VALUES_USD[tierKey] || 29);
+    return curr === "MXN" ? (TIER_VALUES_MXN[tierKey] || 299) : (TIER_VALUES_USD[tierKey] || 29);
   }
 
   function makeEventId(prefix) {

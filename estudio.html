@@ -9,18 +9,20 @@
       window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(_sh.test(r)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}},true);
       try{
         if(window.ttq)return;
-        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
+        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();ttq._o=ttq._o||{};ttq._o[e]={};var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
       }catch(_){}
     })();
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+  <link rel="preconnect" href="https://analytics.tiktok.com" crossorigin />
+  <link rel="dns-prefetch" href="https://analytics.tiktok.com" />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
   <script>
     !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     window.__TBP_FBQ_INLINE__=true;
-    fbq('init','1468937991987776');fbq('track','PageView');
+    fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
   <script src="/pixel.js?v=20261214p2" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
@@ -364,11 +366,11 @@
         <div class="cta-top-row">
           <div class="cta-price">
             <div class="cta-price-row">
-              <strong id="priceTag">$19.50 USD</strong>
+              <strong id="priceTag">$14.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
               <span class="off-tag" id="priceOffTag">-60% FUNDADORES</span>
             </div>
-            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($389 MXN con Tarjeta u OXXO) · Pago único</small>
+            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($299 MXN con Tarjeta u OXXO) · Pago único</small>
           </div>
           <div class="cta-btns">
             <button type="button" class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
@@ -392,7 +394,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const LAUNCH50_END_MS = new Date("2027-01-01T23:59:59-06:00").getTime();
+    const LAUNCH50_END_MS = new Date("2027-01-10T23:59:59-06:00").getTime();
     function isLaunch50() { return Date.now() < LAUNCH50_END_MS; }
 
     const VIEWS = [
@@ -628,7 +630,7 @@
       const startMonday = start === "monday";
       const ctx = { dark, bg, surf, ink, muted, border, p, a, lg, scale, owner, org, quote, startMonday };
 
-      // Sync pricing with index.html & live Stripe Checkout (Edición Fundadores 60% OFF hasta 1 Ene)
+      // Sync pricing with index.html & live Stripe Checkout (Edición Fundadores 60% OFF hasta 10 Ene)
       const l50 = isLaunch50();
       const isSuite = dev === "suite";
       const priceUsd = isSuite ? (l50 ? "$14.90 USD" : "$39 USD") : (l50 ? "$7.50 USD" : "$17 USD");

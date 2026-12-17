@@ -60,20 +60,20 @@ function getTbpPriceCatalog(curr, l50) {
       code: "MXN",
       bumpNum: 99,
       bumpLbl: "$99 MXN",
-      single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "$678 MXN", wasShort: "$339" },
-      pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "$1,019 MXN", wasShort: "$579" },
-      suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "$2,980 MXN", wasShort: "$779" },
-      teams:  { num: l50 ? 789 : 1979, now: l50 ? "$789" : "$1,979", full: l50 ? "$789 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "$3,958 MXN", wasShort: "$1,979" },
+      single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "", wasShort: "$339" },
+      pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "", wasShort: "$579" },
+      suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "", wasShort: "$779" },
+      teams:  { num: l50 ? 789 : 1979, now: l50 ? "$789" : "$1,979", full: l50 ? "$789 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "", wasShort: "$1,979" },
     };
   }
   return {
     code: "USD",
     bumpNum: 5,
     bumpLbl: "$5 USD",
-    single: { num: l50 ? 7.5 : 17, now: l50 ? "$7.50" : "$17", full: l50 ? "$7.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "$34 USD", wasShort: "$17" },
-    pack3:  { num: l50 ? 11.9 : 29, now: l50 ? "$11.90" : "$29", full: l50 ? "$11.90 USD" : "$29 USD", was: l50 ? "$29 USD" : "$51 USD", wasShort: "$29" },
-    suite:  { num: l50 ? 14.9 : 39, now: l50 ? "$14.90" : "$39", full: l50 ? "$14.90 USD" : "$39 USD", was: l50 ? "$39 USD" : "$149 USD", wasShort: "$39" },
-    teams:  { num: l50 ? 39 : 99, now: l50 ? "$39" : "$99", full: l50 ? "$39 USD" : "$99 USD", was: l50 ? "$99 USD" : "$198 USD", wasShort: "$99" },
+    single: { num: l50 ? 7.5 : 17, now: l50 ? "$7.50" : "$17", full: l50 ? "$7.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "", wasShort: "$17" },
+    pack3:  { num: l50 ? 11.9 : 29, now: l50 ? "$11.90" : "$29", full: l50 ? "$11.90 USD" : "$29 USD", was: l50 ? "$29 USD" : "", wasShort: "$29" },
+    suite:  { num: l50 ? 14.9 : 39, now: l50 ? "$14.90" : "$39", full: l50 ? "$14.90 USD" : "$39 USD", was: l50 ? "$39 USD" : "", wasShort: "$39" },
+    teams:  { num: l50 ? 39 : 99, now: l50 ? "$39" : "$99", full: l50 ? "$39 USD" : "$99 USD", was: l50 ? "$99 USD" : "", wasShort: "$99" },
   };
 }
 

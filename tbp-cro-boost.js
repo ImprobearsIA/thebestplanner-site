@@ -274,7 +274,9 @@
         var txt = (el.textContent || "").toLowerCase();
         if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
           var isEnPath = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;
-          window.location.href = isEnPath ? "/estudio.html?lang=en" : "/estudio.html";
+          var _q = (window.location.search || "").replace(/^\?/, "").replace(/(^|&)lang=[^&]*/g, "").replace(/^&/, "");
+          var _base = isEnPath ? "/estudio.html?lang=en" : "/estudio.html";
+          window.location.href = _base + (_q ? (isEnPath ? "&" : "?") + _q : "") + window.location.hash;
           return;
         }
         var img = el.querySelector("img");

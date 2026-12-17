@@ -9,18 +9,20 @@
       window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(_sh.test(r)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}},true);
       try{
         if(window.ttq)return;
-        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
+        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();ttq._o=ttq._o||{};ttq._o[e]={};var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
       }catch(_){}
     })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+  <link rel="preconnect" href="https://analytics.tiktok.com" crossorigin />
+  <link rel="dns-prefetch" href="https://analytics.tiktok.com" />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
   <script>
     /* Instant Meta Pixel LPV bootstrap (<150ms in IG/FB In-App Browser; pixel.js checks !window.fbq so zero double-fire) */
     !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init','1468937991987776');fbq('track','PageView');
+    fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
   <title>TheBestPlanner 2027 — Agenda Digital Ejecutiva para iPad, Notion y reMarkable</title>
   <meta name="description" content="Agenda Digital Ejecutiva 2027 de 486 páginas hipervinculadas (~5 MB) en 7 estilos ilustrados. Modo Claro y OLED, 6 idiomas, Notion OS Ultimate, Microsoft 365 (Excel Gantt, OneNote, Planner), AI Focus Coach y Triple Calendario en un solo pago." />
@@ -874,8 +876,8 @@
               <div class="price-tier" data-i18n="t1_k">INDIVIDUAL V2 · ELIGE 1 PLATAFORMA</div>
               <h3 class="price-name" data-i18n="t1_n">Edición Individual 2027</h3>
               <div class="price-figure">
-                <span class="price-now" id="t1PriceNow">$17</span>
-                <span class="price-was" id="t1PriceWas">$34 USD</span>
+                <span class="price-now" id="t1PriceNow">$7.50</span>
+                <span class="price-was" id="t1PriceWas">$17 USD</span>
               </div>
               <p class="price-sub" data-i18n="t1_s">Pago único · Elige tu plataforma favorita al comprar</p>
               <ul class="price-list">
@@ -894,8 +896,8 @@
               <div class="price-tier" data-i18n="t2_k">PACK DE 3 V2 · AHORRAS 43%</div>
               <h3 class="price-name" data-i18n="t2_n">Pack de 3 a tu Medida</h3>
               <div class="price-figure">
-                <span class="price-now" id="t2PriceNow">$29</span>
-                <span class="price-was" id="t2PriceWas">$51 USD</span>
+                <span class="price-now" id="t2PriceNow">$11.90</span>
+                <span class="price-was" id="t2PriceWas">$29 USD</span>
               </div>
               <p class="price-sub" data-i18n="t2_s">Pago único · Combina las 3 plataformas que realmente usas</p>
               <ul class="price-list">
@@ -914,8 +916,8 @@
               <div class="price-tier" data-i18n="t3_k">MEJOR VALOR · REGALO 2028 COMPLETO GRATIS</div>
               <h3 class="price-name" data-i18n="t3_n">Todo Incluido 2027 + 2028 Gratis</h3>
               <div class="price-figure">
-                <span class="price-now" id="t3PriceNow">$39</span>
-                <span class="price-was" id="t3PriceWas">$149 USD</span>
+                <span class="price-now" id="t3PriceNow">$14.90</span>
+                <span class="price-was" id="t3PriceWas">$39 USD</span>
               </div>
               <p class="price-sub" data-i18n="t3_s">Solo $10 más que el Pack de 3 · 118+ archivos V2 · 2 años completos + las 5 plataformas</p>
               <ul class="price-list">
@@ -1104,10 +1106,10 @@
     </div>
   </div>
 
-  <script src="/tbp-cro-boost.js?v=20261217p4" defer></script>
+  <script src="/tbp-cro-boost.js?v=20261217p5" defer></script>
   <script src="/icons.js?v=20261214p2" defer></script>
   <script src="/i18n.js?v=20261214p2" defer></script>
-  <script src="/app.js?v=20261217p4" defer></script>
+  <script src="/app.js?v=20261217p5" defer></script>
   <script src="/concierge.js?v=20261214p2" defer></script>
 
   <script>
