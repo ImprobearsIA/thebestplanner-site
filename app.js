@@ -2,7 +2,7 @@
    THEBESTPLANNER 2027 — Interactive 6-Language Executive Storefront Engine
    ========================================================================== */
 
-const TBP_LAUNCH50_END_MS = 1798869599000; // Fri Jan 01, 2027 23:59:59 CST (Edición Fundadores 60% OFF)
+const TBP_LAUNCH50_END_MS = 1799647199000; // Sun Jan 10, 2027 23:59:59 CST (Edición Fundadores 60% OFF)
 (function persistOfferParam() {
   try {
     const sp = new URLSearchParams(window.location.search || "");
@@ -136,8 +136,8 @@ function syncDisplayedPrices(langOverride) {
     if (l50) {
       setT("tbpL50Badge", isEs ? "FUNDADORES · -60%" : "FOUNDERS · -60%");
       setH("tbpL50Copy", isEs
-        ? `Edición Fundadores 2027 (60% OFF hasta 1 Ene, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
-        : `2027 Founders Edition (60% OFF until Jan 1, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
+        ? `Edición Fundadores 2027 (60% OFF hasta 10 Ene, 23:59): Suite 5 + 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Individual <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`
+        : `2027 Founders Edition (60% OFF until Jan 10, 23:59 CST): All-5 Suite + Free 2028 <s>${p.suite.wasShort}</s> <strong>${p.suite.full}</strong> · Single <s>${p.single.wasShort}</s> <strong>${p.single.now}${tag}</strong>`);
       setT("tbpL50Cta", isEs ? "Aprovechar -60% →" : "Claim 60% OFF →");
       const clk = document.getElementById("tbpLaunch50Clock");
       if (clk) clk.textContent = formatLaunch50Clock();
@@ -164,8 +164,8 @@ function syncDisplayedPrices(langOverride) {
     setT("t2Btn", isEs ? `Armar Pack de 3 (-60% Fundadores) — ${p.pack3.full}` : `Build 3-Pack (60% OFF) — ${p.pack3.full}`);
     setT("t3Btn", isEs ? `Obtener Todo + 2028 Gratis (-60%) — ${p.suite.full}` : `Get All-5 + Free 2028 (60% OFF) — ${p.suite.full}`);
     setH("teamsTitleEl", isEs
-      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Fundadores hasta 1 Ene)`
-      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Founders until Jan 1)`);
+      ? `¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Fundadores hasta 10 Ene)`
+      : `Equipping your team? All-In-One 2027 + 2028 for 10 leaders — <s>${p.teams.wasShort}</s> <strong>${p.teams.full}</strong> (60% OFF Founders until Jan 10)`);
   } else {
     setT("t1Btn", isEs ? `Elegir 1 Plataforma — ${p.single.full}` : `Pick 1 Platform — ${p.single.full}`);
     setT("t2Btn", isEs ? `Armar mi Pack de 3 — ${p.pack3.full}` : `Build My Pack of 3 — ${p.pack3.full}`);
@@ -835,7 +835,7 @@ function openCheckout(tierKey) {
 
   const l50ModalBanner = l50 ? `
     <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">🔥 ${isEs ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 1 Ene 23:59` : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 1 23:59`}</span>
+      <span id="l50ModalBannerTxt">🔥 ${isEs ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 10 Ene 23:59` : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 10 23:59`}</span>
       <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-60%</span>
     </div>
   ` : "";
@@ -937,8 +937,8 @@ function openCheckout(tierKey) {
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
       bannerTxt.textContent = `🔥 ${isEs
-        ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 1 Ene 23:59`
-        : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 1 23:59`}`;
+        ? `Edición Fundadores 2027 (-60%: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Hasta 10 Ene 23:59`
+        : `2027 Founders Edition (60% OFF: ${selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`}) · Until Jan 10 23:59`}`;
     }
     const upsellBtn = document.getElementById("upsellToSuiteBtn");
     if (upsellBtn) {
