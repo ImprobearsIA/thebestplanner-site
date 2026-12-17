@@ -35,10 +35,10 @@
 ## 3. Complete Pricing Matrix (One-Time Payment via Stripe — Card, Apple Pay, Google Pay)
 | Plan | Price (USD) | Regular Value | What Is Included |
 |---|---:|---:|---|
-| **Edición Individual 2027 V2** | **$17 USD** | — | Choose 1 complete V2 platform (iPad/Noteful 50 PDFs + 390 Stickers, Notion OS 1-Click EN+ES, Excel/Sheets 22 tabs + OneNote, E-Ink 7 devices incl. Paper Pro Move, or Phone+Printable Standard/Large Print) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
-| **Pack de 3 a tu Medida V2** | **$29 USD** | — | Combine any 3 platforms + 390+ GoodNotes/Noteful Stickers (`.collection` + PNG) + 32 Covers (Portrait & Landscape) + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
-| **Todo Incluido 2027 + Regalo 2028 Gratis V2** *(Best Value)* | **$39 USD** | — | **ALL 5 platforms (118+ V2 files)** + **Full Year 2028 Planner (497p EN & ES) + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 Notion Widgets + 5 regional `.ics` packs + AI Focus Coach (`$0/mo`). |
-| **Licencia Equipos (10 Líderes)** | **$99 USD** | — | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
+| **Edición Individual 2027 V2** | **$7.50 USD** ($149 MXN) until Jan 10, 2027 | $17 USD | Choose 1 complete V2 platform (iPad/Noteful 50 PDFs + 390 Stickers, Notion OS 1-Click EN+ES, Excel/Sheets 22 tabs + OneNote, E-Ink 7 devices incl. Paper Pro Move, or Phone+Printable Standard/Large Print) + Triple Calendar + `.ics` + 60s Visual Install Portal. |
+| **Pack de 3 a tu Medida V2** | **$11.90 USD** ($229 MXN) until Jan 10, 2027 | $29 USD | Combine any 3 platforms + 390+ GoodNotes/Noteful Stickers (`.collection` + PNG) + 32 Covers (Portrait & Landscape) + 5 Notion Widgets + Triple Calendar + AI Focus Coach (`$0/mo`). |
+| **Todo Incluido 2027 + Regalo 2028 Gratis V2** *(Best Value)* | **$14.90 USD** ($299 MXN) until Jan 10, 2027 | $39 USD | **ALL 5 platforms (118+ V2 files)** + **Full Year 2028 Planner (497p EN & ES) + Undated Lifetime Edition FREE** + **All 6 native languages** (ES, EN, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 Notion Widgets + 5 regional `.ics` packs + AI Focus Coach (`$0/mo`). |
+| **Licencia Equipos (10 Líderes)** | **$39 USD** ($789 MXN) until Jan 10, 2027 | $99 USD | Everything in Todo Incluido 2027 + 2028 for 10 executives/team members; corporate invoicing (CFDI / international invoice) available. |
 
 ---
 
@@ -55,7 +55,7 @@
 - **Website:** https://thebestplanner.app/
 - **Creator:** ImproBears AI — https://improbears.com
 - **Sibling SaaS Product:** The Best Brand — https://thebestbrand.app
-- **Direct Verified Support:** https://thebestplanner.app/soporte.html · soporte@thebestplanner.app · WhatsApp +52 442 131 1937
+- **Direct Verified Support:** https://thebestplanner.app/soporte.html · soporte@thebestplanner.app · WhatsApp +52 442 181 2822
 - **Support Email:** soporte@thebestplanner.app
 - **Support Page:** https://thebestplanner.app/soporte.html
 - **Privacy & Stripe Security:** https://thebestplanner.app/privacidad.html

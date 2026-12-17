@@ -1,13 +1,13 @@
 /* ==========================================================================
    TheBestPlanner 2027 — Technical-Commercial Brand Specialist Concierge
    Live Gemini Server-Side API (Railway) + Instant Deterministic Fallback
-   + Voluntary Lead Capture (Neon) + Direct WhatsApp Handoff (+52 442 131 1937)
+   + Voluntary Lead Capture (Neon) + Direct WhatsApp Handoff (+52 442 181 2822)
    ========================================================================== */
 (function () {
   "use strict";
 
   const API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
-  const WHATSAPP_NUM = "524421311937";
+  const WHATSAPP_NUM = "524421812822";
   const SESSION_KEY = "tbp_concierge_sid_v1";
 
   function getSessionId() {

@@ -510,7 +510,7 @@ function applyLang(lang, syncInspector = true) {
       fr: "Bonjour, je suis sur thebestplanner.app et j'ai une question avant d'acheter TheBestPlanner 2027.",
       it: "Ciao, sono su thebestplanner.app e ho una domanda prima di acquistare TheBestPlanner 2027."
     };
-    specWa.href = "https://wa.me/524421311937?text=" + encodeURIComponent(waPre[lang] || waPre.en);
+    specWa.href = "https://wa.me/524421812822?text=" + encodeURIComponent(waPre[lang] || waPre.en);
   }
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
