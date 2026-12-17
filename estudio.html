@@ -437,6 +437,7 @@
             <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" required placeholder="tu@correo.com" />
             <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar →</button>
           </div>
+          <button type="button" class="btn-sec" id="studioPaypalBtn" hidden style="display:none;width:100%;margin-top:8px" onclick="proceedToPaypal()">Pagar con PayPal (USD)</button>
           <div class="studio-email-err" id="studioEmailErr" role="alert"></div>
         </div>
       </div>
@@ -501,6 +502,7 @@
       "← Inicio": ["← Home", "← Start", "← Início", "← Accueil", "← Home"],
       "· Personaliza tu Planner Completo": ["· Customize your complete planner", "· Gestalte deinen kompletten Planer", "· Personalize seu planner completo", "· Personnalisez votre planner complet", "· Personalizza il tuo planner completo"],
       "Pagar →": ["Pay →", "Bezahlen →", "Pagar →", "Payer →", "Paga →"],
+      "Pagar con PayPal (USD)": ["Pay with PayPal (USD)", "Mit PayPal bezahlen (USD)", "Pagar com PayPal (USD)", "Payer avec PayPal (USD)", "Paga con PayPal (USD)"],
       "1. Paleta de Colores y Modo": ["1. Color palette & mode", "1. Farbpalette & Modus", "1. Paleta de cores e modo", "1. Palette de couleurs & mode", "1. Palette colori e modalità"],
       "Color Hex libre": ["Any Hex color", "Freie Hex-Farbe", "Cor Hex livre", "Couleur Hex libre", "Colore Hex libero"],
       "Primario": ["Primary", "Primär", "Primária", "Principale", "Primario"],
@@ -1304,9 +1306,7 @@
     function lsGetSafe(k) { try { return window.localStorage ? window.localStorage.getItem(k) : ""; } catch (_) { return ""; } }
     function lsSetSafe(k, v) { try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (_) {} }
 
-    async function proceedToCheckout() {
-      const cfg = collectStudioConfig();
-      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+    function studioReadEmail(cfg) {
       const msgNeedEmail = {
         es: "Ingresa tu correo para enviarte tu agenda 2027 personalizada y descarga inmediata.",
         en: "Enter your email so we can send your custom 2027 planner & instant download.",
@@ -1318,23 +1318,27 @@
       const emailEl = document.getElementById("studioCheckoutEmail");
       const errEl = document.getElementById("studioEmailErr");
       const emailVal = (emailEl ? emailEl.value : "").trim();
-
-      // Require valid email before redirecting to Stripe (instant download + abandoned cart recovery)
       if (!emailVal || !STUDIO_EMAIL_RE.test(emailVal)) {
-        const msg = msgNeedEmail;
-        if (errEl) { errEl.textContent = msg; errEl.style.display = "block"; }
+        if (errEl) { errEl.textContent = msgNeedEmail; errEl.style.display = "block"; }
         if (emailEl) {
           emailEl.classList.add("is-invalid");
           try { emailEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
           setTimeout(() => { try { emailEl.focus(); } catch (_) {} }, 180);
         }
-        return; // un solo aviso (inline); sin toast duplicado
+        return ""; // un solo aviso (inline); sin toast duplicado
       }
-
       if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
       if (emailEl) emailEl.classList.remove("is-invalid");
-      if (emailVal) lsSetSafe("tbp_buyer_email", emailVal);
+      lsSetSafe("tbp_buyer_email", emailVal);
       lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
+      return emailVal;
+    }
+
+    async function proceedToCheckout() {
+      const cfg = collectStudioConfig();
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const emailVal = studioReadEmail(cfg);
+      if (!emailVal) return;
 
       const tier = tierOfDevice(cfg.device);
       const curr = studioCurr();
@@ -1400,6 +1404,59 @@
         ? `/en/?checkout=${encodeURIComponent(tier)}#precios`
         : `/index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${encodeURIComponent(tier)}#precios`;
     }
+
+
+    // PayPal (USD, redirección): solo se muestra si el servidor lo confirma (fail-closed).
+    const STUDIO_API = "https://thebestbrand-api-studio-production.up.railway.app";
+    async function proceedToPaypal() {
+      const cfg = collectStudioConfig();
+      const lang = (cfg.language || "es").toLowerCase();
+      const isEn = lang !== "es";
+      const emailVal = studioReadEmail(cfg);
+      if (!emailVal) return;
+      const tier = tierOfDevice(cfg.device);
+      const val = studioPrice(tier, "usd", isLaunch50());
+      const ppBtn = document.getElementById("studioPaypalBtn");
+      const orig = ppBtn ? ppBtn.textContent : "";
+      if (ppBtn) { ppBtn.disabled = true; ppBtn.textContent = isEn ? "Opening PayPal..." : "Abriendo PayPal..."; }
+      const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
+      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
+      try {
+        const resp = await fetch(STUDIO_API + "/api/v1/tbp/paypal/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: tier,
+            selected_platforms: picked,
+            lang: cfg.language || "es",
+            email: emailVal,
+            offer_code: isLaunch50() ? "founders60" : "",
+            studio_prefs: cfg,
+            attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data && data.approve_url) {
+          try {
+            if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
+              window.TBP_TRACK.initiateCheckout("studio_" + tier, "TheBestPlanner Studio " + tier, val, "USD", { eventId: "ic_pp_" + (data.order_id || Date.now()), email: emailVal });
+            }
+            if (typeof window.clarity === "function") window.clarity("event", "studio_paypal_checkout_" + tier);
+          } catch (_) {}
+          await new Promise((r) => setTimeout(r, 100));
+          window.location.href = data.approve_url;
+          return;
+        }
+      } catch (_) {}
+      if (ppBtn) { ppBtn.disabled = false; ppBtn.textContent = orig; }
+      showToast(isEn ? "We couldn't open PayPal. Try card payment or message us on WhatsApp." : "No pudimos abrir PayPal. Intenta con tarjeta o escríbenos por WhatsApp.");
+    }
+    fetch(STUDIO_API + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (j && j.enabled === true) {
+        const b = document.getElementById("studioPaypalBtn");
+        if (b) { b.hidden = false; b.style.display = ""; }
+      }
+    }).catch(() => {});
 
     const EN_STUDIO_REPLACEMENTS = [
       ["497 PÁGS · 2027 + 2028", "497 PAGES · 2027 + 2028"],

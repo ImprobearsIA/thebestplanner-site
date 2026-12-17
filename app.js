@@ -946,7 +946,7 @@ function openCheckout(tierKey) {
     <div class="stripe-box">
       <div class="stripe-box-top">
         <span class="stripe-brand-pill">${stripeLogo}</span>
-        <span class="stripe-sec-tag">Apple Pay · Google Pay · Tarjeta · OXXO</span>
+        <span class="stripe-sec-tag" id="tbpSecTag">Apple Pay · Google Pay · Tarjeta · OXXO</span>
       </div>
       ${l50ModalBanner}
       ${currSwitchHtml}
@@ -1161,6 +1161,8 @@ function openCheckout(tierKey) {
     if (j && j.enabled === true) {
       const b = document.getElementById("tbpPaypalBtn");
       if (b) { b.hidden = false; b.style.display = "flex"; }
+      const tag = document.getElementById("tbpSecTag");
+      if (tag && !/PayPal/.test(tag.textContent)) tag.textContent += " · PayPal";
       syncModalPricing();
     }
   }).catch(() => {});
