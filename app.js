@@ -814,14 +814,15 @@ const MODAL_I18N = {
   const tbpMountWallet = async ({ box, secret, getEmail, onReady, onPay, onError }) => {
     const Stripe = await tbpLoadStripeJs();
     const checkout = Stripe(TBP_STRIPE_PK).initCheckoutElementsSdk({ clientSecret: secret });
-    const el = checkout.createExpressCheckoutElement({ buttonHeight: 50 });
+    const el = checkout.createExpressCheckoutElement({ buttonHeight: 50, paymentMethods: { link: "never" } });
+    // El boton propio solo se oculta cuando el de Stripe de verdad se ve (con altura); no contraer "box".
+    let has = false;
+    const sync = () => onReady(has && box.getBoundingClientRect().height >= 40);
     el.on("availablepaymentmethodschange", ({ paymentMethods }) => {
-      const has = !!(paymentMethods && ((paymentMethods.applePay && paymentMethods.applePay.available) || (paymentMethods.googlePay && paymentMethods.googlePay.available)));
-      box.style.height = has ? "" : "0";
-      onReady(has);
+      has = !!(paymentMethods && ((paymentMethods.applePay && paymentMethods.applePay.available) || (paymentMethods.googlePay && paymentMethods.googlePay.available)));
+      sync();
     });
-    box.style.height = "0";
-    box.style.overflow = "hidden";
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
     el.mount(box);
     const loaded = await checkout.loadActions();
     if (loaded.type !== "success") return;
