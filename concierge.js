@@ -56,7 +56,7 @@
 
   const COPY = {
     es: {
-      fab: "¿Dudas? Asesor de Marca",
+      fab: "¿Dudas? Asesor del Planner",
       kicker: "LÍDER DE MARCA · THEBESTPLANNER 2027",
       title: "Especialista Técnico-Comercial",
       sub: "Compatibilidad, arquitectura, metodología científica y elección de plan.",

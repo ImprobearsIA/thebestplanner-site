@@ -3366,3 +3366,15 @@ body { max-width: 100%; }
   #tdahGrid { grid-template-columns: minmax(0, 1fr) !important; }
   #tdah { padding: 28px 0 !important; }
 }
+
+/* Modal de compra en pantallas chicas (Android/TikTok 340x600, teclado abierto):
+   el boton de pago se queda a la vista, los avisos dejan de parecer botones. */
+.gift-banner, .stripe-guarantee-pill, .tbp-pay-secure, .stripe-mxn-note, #l50ModalBannerTxt { cursor: default; -webkit-user-select: none; user-select: none; }
+@media (max-width: 480px), (max-height: 700px) {
+  #checkoutModal .tbp-pay-btn#stripePayBtn { position: sticky; bottom: 6px; z-index: 5; box-shadow: 0 -8px 14px rgba(255,255,255,.95), 0 6px 16px rgba(13,37,64,.28); }
+  #checkoutModal .gift-banner { font-size: .72rem; line-height: 1.3; padding: 7px 10px; margin: 6px 0; }
+  #checkoutModal .stripe-guarantee-pill { font-size: .68rem; line-height: 1.3; padding: 6px 9px; }
+  #checkoutModal .stripe-mxn-note { display: none; }
+  #checkoutModal #modalDesc { display: none; }
+  #checkoutModal .modal-help-strip { margin-top: 8px; }
+}

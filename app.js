@@ -1206,6 +1206,8 @@ function openCheckout(tierKey) {
   }).catch(() => {});
 
   const payBtn = document.getElementById("stripePayBtn");
+  // Enter / "Ir" en el teclado movil del campo de correo = pagar (antes no hacia nada)
+  emailInputEl?.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); payBtn?.click(); } });
   const statusEl = document.getElementById("stripeStatusMsg");
   let emailNudgeShown = false;
   payBtn.addEventListener("click", async () => {
