@@ -1845,6 +1845,17 @@ a {
   height: 1px;
   background: #e2e8f0;
 }
+.tbp-pay-methods:empty { display: none; }
+.tbp-pay-methods { flex-direction: column; align-items: stretch; gap: inherit; }
+.tbp-pay-methods .tbp-pay-btn + .tbp-pay-btn { margin-top: 8px; }
+#tbpPaypalOr { display: none !important; }
+#stripePayBtn { gap: 6px; padding: 10px 6px; flex-wrap: nowrap; }
+#stripePayBtn .tbp-pay-lbl { font-size: 0.74rem; white-space: nowrap; }
+#stripePayBtn .tbp-pay-logo { height: 13px; width: auto; }
+#stripePayBtn img[alt="Mastercard"] { height: 20px; }
+#stripePayBtn .tbp-pay-amt { white-space: nowrap; font-size: 0.82rem; padding-left: 6px; }
+#stripePayBtn .tbp-pay-arrow { display: none; }
+.tbp-pay-note { margin: 2px 0 0; text-align: center; font-size: 0.72rem; font-weight: 600; color: #64748b; }
 .tbp-pay-or[hidden],
 .tbp-pay-btn[hidden] {
   display: none !important;

@@ -798,6 +798,43 @@ const MODAL_I18N = {
   }
 };
 
+  // Apple Pay / Google Pay dentro del sitio (Stripe Express Checkout Element). Clave publicable.
+  const TBP_STRIPE_PK = "pk_live_51UgA1CHo1Rg61Tm4J7St6QV1AN5KXOGgvxTk4L6CDRXNQKmtaqKAVNxr2qJqwlUk4eRJ7wxLHCPjYwlvvl2MWDA700Y9kvy0yj";
+  let tbpStripeJs = null;
+  let tbpExpressSeq = 0, tbpExpressTimer = null;
+  const tbpLoadStripeJs = () => tbpStripeJs || (tbpStripeJs = new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "https://js.stripe.com/endive/stripe.js";
+    s.onload = () => ok(window.Stripe);
+    s.onerror = () => { tbpStripeJs = null; fail(new Error("stripe_js")); };
+    document.head.appendChild(s);
+  }));
+  const tbpWalletPossible = () => !!window.ApplePaySession || !/iPhone|iPad|iPod/.test(navigator.userAgent);
+  // Monta el boton oficial en "box". Si algo falla, quedan los botones con redireccion.
+  const tbpMountWallet = async ({ box, secret, getEmail, onReady, onPay, onError }) => {
+    const Stripe = await tbpLoadStripeJs();
+    const checkout = Stripe(TBP_STRIPE_PK).initCheckoutElementsSdk({ clientSecret: secret });
+    const el = checkout.createExpressCheckoutElement({ buttonHeight: 50 });
+    el.on("availablepaymentmethodschange", ({ paymentMethods }) => {
+      const has = !!(paymentMethods && ((paymentMethods.applePay && paymentMethods.applePay.available) || (paymentMethods.googlePay && paymentMethods.googlePay.available)));
+      box.style.height = has ? "" : "0";
+      onReady(has);
+    });
+    box.style.height = "0";
+    box.style.overflow = "hidden";
+    el.mount(box);
+    const loaded = await checkout.loadActions();
+    if (loaded.type !== "success") return;
+    el.on("confirm", async (event) => {
+      onPay();
+      const opts = { expressCheckoutConfirmEvent: event };
+      const email = getEmail() || (event.billingDetails && event.billingDetails.email) || "";
+      if (email) opts.email = email;
+      const res = await loaded.actions.confirm(opts);
+      if (res && res.type === "error") onError(res.error && res.error.message);
+    });
+  };
+
 function openCheckout(tierKey) {
   const cfg = CHECKOUT_LINKS[tierKey];
   if (!cfg) return;
@@ -930,8 +967,15 @@ function openCheckout(tierKey) {
   const payMethodsAria = tx6({ es: "Métodos de pago aceptados con Stripe", en: "Payment methods accepted through Stripe", de: "Mit Stripe akzeptierte Zahlungsmethoden", pt: "Métodos de pagamento aceitos com Stripe", fr: "Moyens de paiement acceptés via Stripe", it: "Metodi di pagamento accettati con Stripe" });
   const payOrLbl = tx6({ es: "o", en: "or", de: "oder", pt: "ou", fr: "ou", it: "o" });
   const paySecureLbl = tx6({ es: "Pago seguro · SSL 256-bit", en: "Secure payment · SSL 256-bit", de: "Sichere Zahlung · SSL 256-Bit", pt: "Pagamento seguro · SSL 256-bit", fr: "Paiement sécurisé · SSL 256-bit", it: "Pagamento sicuro · SSL 256-bit" });
+  // Un boton por forma de pago (mismo nivel que PayPal). Apple Pay solo donde el dispositivo lo soporta.
+  const tbpHasApplePay = !!window.ApplePaySession;
+  const tbpHasGooglePay = !tbpHasApplePay && !/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const tbpPayMethodBtn = (name, label, cls) =>
+    `<button type="button" class="tbp-pay-btn tbp-pay-method" data-method="${name}" aria-label="${payWithLbl} ${label}"><span class="tbp-pay-lbl">${payWithLbl}</span>${tbpPayLogo(name, label, cls)}</button>`;
   const renderPayMethodLogos = (curr) =>
-    `${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}${tbpPayLogo("applepay", "Apple Pay")}${tbpPayLogo("googlepay", "Google Pay")}${curr === "mxn" ? tbpPayLogo("oxxo", "OXXO", "is-oxxo") : ""}`;
+    `${tbpHasApplePay ? tbpPayMethodBtn("applepay", "Apple Pay") : ""}${tbpHasGooglePay ? tbpPayMethodBtn("googlepay", "Google Pay") : ""}${curr === "mxn" ? tbpPayMethodBtn("oxxo", "OXXO", "is-oxxo") : ""}`;
+  const payCardLbl = tx6({ es: "Pagar con tarjeta", en: "Pay by card", de: "Mit Karte zahlen", pt: "Pagar com cartão", fr: "Payer par carte", it: "Paga con carta" });
+  const payStripeNote = tx6({ es: "Tarjeta y billeteras: pago procesado por Stripe", en: "Cards and wallets are processed by Stripe", de: "Karten und Wallets werden über Stripe abgewickelt", pt: "Cartões e carteiras processados pela Stripe", fr: "Cartes et portefeuilles traités par Stripe", it: "Carte e wallet elaborati da Stripe" });
   const lockSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
   const paypalBtnHtml = `
@@ -961,14 +1005,13 @@ function openCheckout(tierKey) {
       ${currSwitchHtml}
       ${preEmailHtml}
       ${teamsFieldsHtml}
-      <button type="button" class="tbp-pay-btn" id="stripePayBtn" aria-label="${payWithLbl} Stripe">
-        <span class="tbp-pay-lbl">${payWithLbl}</span>${TBP_LOGO_STRIPE}<span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-arrow" aria-hidden="true">→</span>
+      <button type="button" class="tbp-pay-btn" id="stripePayBtn" aria-label="${payCardLbl}">
+        <span class="tbp-pay-lbl">${payCardLbl}</span>${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}
       </button>
-      <div class="tbp-pay-methods" aria-label="${payMethodsAria}">
-        <span>${payMethodsLbl}</span>
-        <span class="tbp-pay-logos" id="tbpPayLogos">${renderPayMethodLogos(selectedCurrency)}</span>
-      </div>
+      <div id="tbpExpress"></div>
+      <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
       ${paypalBtnHtml}
+      <p class="tbp-pay-note">${payStripeNote}</p>
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -991,6 +1034,7 @@ function openCheckout(tierKey) {
     if (amtEl) amtEl.textContent = totals.display;
     const logosEl = document.getElementById("tbpPayLogos");
     if (logosEl) logosEl.innerHTML = renderPayMethodLogos(selectedCurrency);
+    scheduleExpress();
     const waEl = document.getElementById("tbpModalWa");
     if (waEl) waEl.href = "https://wa.me/524421812822?text=" + encodeURIComponent(tbpWaMsg(selectedCurrency));
     const ppAmt = document.getElementById("tbpPaypalAmt");
@@ -1138,7 +1182,7 @@ function openCheckout(tierKey) {
     return (meta.seats || meta.company || meta.rfc) ? meta : null;
   };
 
-  async function createStripeCheckoutSession(emailVal, copyOnly) {
+  async function createStripeCheckoutSession(emailVal, copyOnly, ui) {
     const teamsMeta = collectTeamsMeta();
     let studioPrefs = null;
     try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {}
@@ -1152,6 +1196,7 @@ function openCheckout(tierKey) {
         lang: currentLang,
         currency: selectedCurrency,
         email: emailVal,
+        ...(ui ? { ui } : {}),
         offer_code: isLaunch50Active() ? "founders60" : "",
         ...(teamsMeta ? { teams_meta: teamsMeta } : {}),
         studio_prefs: studioPrefs || {},
@@ -1159,6 +1204,7 @@ function openCheckout(tierKey) {
       }),
     });
     const data = await resp.json();
+    if (ui) return resp.ok && data.client_secret ? { clientSecret: data.client_secret, sessionId: data.session_id } : null;
     if (resp.ok && data.ok && data.url) {
       const urlMatch = String(data.url).match(/cs_(?:live|test)_[A-Za-z0-9]+/);
       const sessionId = String(data.session_id || data.id || (urlMatch ? urlMatch[0] : "")).trim();
@@ -1169,6 +1215,43 @@ function openCheckout(tierKey) {
     }
     return null;
   }
+
+  // Pago directo con Apple Pay / Google Pay. Solo planes sin seleccion de plataformas ni datos extra.
+  // Agrupa redibujos: una sola sesion de Stripe por cambio
+  function scheduleExpress() {
+    clearTimeout(tbpExpressTimer);
+    tbpExpressTimer = setTimeout(mountExpress, 60);
+  }
+  async function mountExpress() {
+    const host = document.getElementById("tbpExpress");
+    if (!host) return;
+    const seq = ++tbpExpressSeq;
+    host.innerHTML = "";
+    if (cfg.maxPick > 0 || tierKey === "teams" || tierKey === "suite_upgrade" || !tbpWalletPossible()) return;
+    try {
+      const session = await createStripeCheckoutSession("", false, "elements");
+      if (!session || !session.clientSecret || seq !== tbpExpressSeq) return;
+      const box = document.createElement("div");
+      host.appendChild(box);
+      await tbpMountWallet({
+        box,
+        secret: session.clientSecret,
+        getEmail: () => (validateCheckoutEmail().email || ""),
+        onReady: (has) => {
+          document.querySelectorAll('#tbpPayLogos [data-method="applepay"], #tbpPayLogos [data-method="googlepay"]').forEach((b) => { b.style.display = has ? "none" : ""; });
+          host.style.marginBottom = has ? "8px" : "";
+        },
+        onPay: () => {
+          saveCartEmail();
+          const totals = computeModalTotal();
+          try { window.clarity?.("event", "checkout_wallet_confirm"); } catch (_) {}
+          window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), { eventId: session.sessionId, email: validateCheckoutEmail().email || "" });
+        },
+        onError: (msg) => { statusEl.style.display = "block"; statusEl.textContent = msg || m.selErr; },
+      });
+    } catch (_) { /* quedan los botones con redireccion */ }
+  }
+  scheduleExpress();
 
   document.getElementById("tbpCopyCheckoutLinkBtn")?.addEventListener("click", async (ev) => {
     const check = validateCheckoutEmail();
@@ -1209,6 +1292,9 @@ function openCheckout(tierKey) {
   // Enter / "Ir" en el teclado movil del campo de correo = pagar (antes no hacia nada)
   emailInputEl?.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); payBtn?.click(); } });
   const statusEl = document.getElementById("stripeStatusMsg");
+  document.getElementById("tbpPayLogos")?.addEventListener("click", (ev) => {
+    if (ev.target.closest(".tbp-pay-method")) payBtn?.click();
+  });
   let emailNudgeShown = false;
   payBtn.addEventListener("click", async () => {
     if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
