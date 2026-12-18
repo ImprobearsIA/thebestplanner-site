@@ -2304,7 +2304,7 @@
         try {
           const r = await fetch(`${API}/api/v1/tbp/verify-session?session_id=${encodeURIComponent(sid)}`);
           const j = await r.json();
-          if (r.ok && j.ok && j.payment_status === "unpaid") {
+          if (r.ok && j && j.payment_status === "unpaid") {
             document.getElementById("loadingBox").classList.add("hidden");
             const gb = document.getElementById("gateBox");
             gb.classList.remove("hidden");

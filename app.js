@@ -809,7 +809,8 @@ const MODAL_I18N = {
     s.onerror = () => { tbpStripeJs = null; fail(new Error("stripe_js")); };
     document.head.appendChild(s);
   }));
-  const tbpWalletPossible = () => !!window.ApplePaySession || !/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const tbpIsSocialWebView = () => /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok/i.test(navigator.userAgent || "");
+  const tbpWalletPossible = () => !tbpIsSocialWebView() && (!!window.ApplePaySession || !/iPhone|iPad|iPod/.test(navigator.userAgent));
   // Monta el boton oficial en "box". Si algo falla, quedan los botones con redireccion.
   const tbpMountWallet = async ({ box, secret, getEmail, onReady, onPay, onError }) => {
     const Stripe = await tbpLoadStripeJs();
@@ -895,7 +896,7 @@ function openCheckout(tierKey) {
   const l50 = isLaunch50Active();
   const activeUsd = l50 ? cfg.priceL50 : cfg.price;
   const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
-  const isWebViewUA = /Instagram|FBAN|FBAV|BytedanceWebview|TikTok/i.test(navigator.userAgent || "");
+  const isWebViewUA = tbpIsSocialWebView();
   let savedBuyerEmail = "";
   try { savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || ""; } catch (_) {}
   const guaranteeTxt = {
@@ -924,7 +925,7 @@ function openCheckout(tierKey) {
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga inmediata?", en: "📧 Where should we send your instant download?", de: "📧 An welche E-Mail senden wir deinen Sofort-Download?", pt: "📧 Para qual e-mail enviamos seu download imediato?", fr: "📧 À quelle adresse envoyer votre téléchargement immédiat ?", it: "📧 A quale email inviamo il tuo download immediato?" });
+  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga? (opcional)", en: "📧 Where should we send your download? (optional)", de: "📧 E-Mail für deinen Sofort-Download (optional)", pt: "📧 E-mail para envio do download (opcional)", fr: "📧 E-mail pour votre téléchargement (facultatif)", it: "📧 Email per il tuo download (facoltativo)" });
   const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
   const emailErrTxt = tx6({ es: "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028.", en: "Enter a valid email so we can deliver your instant download & 2028 backup.", de: "Bitte gib eine gültige E-Mail ein, damit wir dir Download und 2028-Backup senden können.", pt: "Informe um e-mail válido para enviarmos seu download imediato e backup 2028.", fr: "Saisissez un e-mail valide pour recevoir votre téléchargement et la sauvegarde 2028.", it: "Inserisci un'email valida per ricevere il download immediato e il backup 2028." });
   const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo aquí para entregarte tus archivos al instante (requerido antes de ir a pago).", en: "📧 Enter your email so we can deliver your files immediately (required before checkout).", de: "📧 Gib hier deine E-Mail ein, damit wir dir die Dateien sofort liefern (vor der Zahlung erforderlich).", pt: "📧 Digite seu e-mail para entregarmos seus arquivos na hora (obrigatório antes do pagamento).", fr: "📧 Saisissez votre e-mail pour recevoir vos fichiers immédiatement (requis avant le paiement).", it: "📧 Inserisci la tua email per ricevere subito i file (richiesta prima del pagamento)." });
@@ -1114,10 +1115,21 @@ function openCheckout(tierKey) {
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
-  // Require valid email before redirecting to Stripe (enables instant delivery + cart recovery)
+  // Correo opcional: pago en 1 clic si queda vacío (Stripe y PayPal capturan correo verificado); solo bloquea si escribió un correo mal formado
   const validateCheckoutEmail = () => {
     const raw = (emailInputEl?.value || "").trim();
-    const ok = Boolean(raw) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
+    if (!raw) {
+      if (emailInputEl) {
+        emailInputEl.style.borderColor = "#93c5fd";
+        emailInputEl.style.background = "#f8fbff";
+      }
+      if (emailErrEl) {
+        emailErrEl.style.display = "none";
+        emailErrEl.textContent = "";
+      }
+      return { ok: true, email: "" };
+    }
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
     if (!ok) {
       if (emailInputEl) {
         emailInputEl.style.borderColor = "#dc2626";
@@ -1125,7 +1137,7 @@ function openCheckout(tierKey) {
         emailInputEl.focus();
       }
       if (emailErrEl) {
-        emailErrEl.textContent = raw ? emailErrTxt : emailNudgeTxt;
+        emailErrEl.textContent = emailErrTxt;
         emailErrEl.style.display = "block";
       }
       return { ok: false, email: "" };
@@ -1296,7 +1308,6 @@ function openCheckout(tierKey) {
   document.getElementById("tbpPayLogos")?.addEventListener("click", (ev) => {
     if (ev.target.closest(".tbp-pay-method")) payBtn?.click();
   });
-  let emailNudgeShown = false;
   payBtn.addEventListener("click", async () => {
     if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
       statusEl.style.display = "block";
@@ -1309,19 +1320,7 @@ function openCheckout(tierKey) {
       return;
     }
     const emailVal = check.email;
-    if (!emailVal && !emailNudgeShown && emailInputEl) {
-      emailNudgeShown = true;
-      emailInputEl.style.borderColor = "#ff7a00";
-      emailInputEl.style.background = "#fff8f1";
-      emailInputEl.focus();
-      if (emailErrEl) {
-        emailErrEl.style.color = "#b45309";
-        emailErrEl.textContent = emailNudgeTxt;
-        emailErrEl.style.display = "block";
-      }
-      try { window.clarity?.("event", "checkout_email_soft_nudge"); } catch (_) {}
-      return;
-    }
+    if (emailVal) saveCartEmail();
     try { window.clarity?.("event", emailVal ? "checkout_email_captured" : "checkout_express_blank_email"); } catch (_) {}
 
     payBtn.disabled = true;
@@ -1374,6 +1373,7 @@ function openCheckout(tierKey) {
     }
     const check = validateCheckoutEmail();
     if (!check.ok) { statusEl.style.display = "none"; return; }
+    if (check.email) saveCartEmail();
     const ppBtn = document.getElementById("tbpPaypalBtn");
     ppBtn.disabled = true;
     statusEl.style.display = "block";
