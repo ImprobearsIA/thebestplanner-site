@@ -452,6 +452,54 @@ a {
   border: 1px solid rgba(13, 37, 64, 0.12);
   aspect-ratio: 16 / 10;
   contain: layout size;
+  cursor: pointer;
+}
+
+.cinema-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(13, 37, 64, 0.84);
+  border: 2px solid #FF7A00;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+}
+
+.cinema-stage:hover .cinema-center-play {
+  background: #FF7A00;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.cinema-stage.is-playing .cinema-center-play {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.86);
+}
+
+.hero-subhook {
+  margin: 10px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: #1E293B;
+  font-weight: 600;
+  max-width: 54ch;
+}
+
+.hero-subhook strong {
+  color: #0D2540;
+  font-weight: 800;
 }
 
 .cinema-stage video {
@@ -3315,7 +3363,7 @@ a {
    P0-6 · MÓVIL SIN SCROLL HORIZONTAL (gauntlet 2026-12-17)
    Causa: columnas `1fr` (minmax(auto,1fr)) dejaban que tabla/rail/tarjetas ensancharan la página.
    ========================================================================== */
-html { overflow-x: clip; }
+html { overflow-x: clip; scroll-padding-bottom: 78px; }
 body { max-width: 100%; }
 @media (max-width: 1024px) {
   .hero-grid,
@@ -3345,21 +3393,25 @@ body { max-width: 100%; }
   .msc-plans { white-space: normal; max-width: 38%; text-align: center; line-height: 1.2; font-size: 0.72rem; }
   .msc-buy { min-width: 0; white-space: normal; line-height: 1.2; padding: 10px 10px; font-size: 0.78rem; }
 
-  /* Hero móvil: 1 titular + 1 vista + 1 CTA + 1 enlace secundario */
-  .hero { padding-top: 96px; }
-  .hero-cta-row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
-  .hero-cta-row .btn { width: 100%; padding: 15px 18px; font-size: 0.95rem; }
-  .hero-cta-row .btn-ghost[href*="estudio"] { display: none; }
-  .hero-cta-row .btn-ghost { border: none; background: transparent; text-decoration: underline; padding: 8px; font-size: 0.86rem; }
-  .hero-quick-plans,
+  /* Hero móvil: oferta + titular + subhook 5 plataformas + video 100% clicable + CTA + 3 planes rápidos */
+  .hero { padding: 62px 0 26px; min-height: auto; }
+  .hero-copy .hero-subhook { order: 2; margin-top: 2px; font-size: 0.81rem; line-height: 1.34; }
+  .cinema-stage { max-height: 174px; }
+  .cinema-center-play { width: 46px; height: 46px; font-size: 1rem; }
+  .cinema-controls { display: flex; bottom: 8px; right: 8px; gap: 6px; }
+  .hero-cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 4px; }
+  .hero-cta-row #heroPrimaryCta { grid-column: 1 / -1; width: 100%; padding: 13px 16px; min-height: 46px; font-size: 0.93rem; }
+  .hero-cta-row .btn-ghost[href*="estudio"] { display: inline-flex; }
+  .hero-cta-row .btn-ghost { width: 100%; min-height: 40px; border: 1px solid #CBD5E1 !important; border-radius: 10px; background: #F8FAFC; color: #0D2540 !important; text-decoration: none; font-weight: 700; padding: 8px 8px; font-size: 0.74rem; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; }
+  .hero-quick-plans { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+  .hero-quick-plans .hero-plan-pill { width: 100%; min-height: 38px; padding: 6px 8px; font-size: 0.71rem; line-height: 1.2; white-space: normal; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap; }
   .hero-why-box,
   .brand-logos-hint,
   .brand-logos-bar,
   .hero-compat { display: none !important; }
-  .hero-trust-strip { font-size: 0.74rem; line-height: 1.5; margin-top: 14px; }
-  .launch50-banner { padding: 8px 12px; }
+  .hero-trust-strip { font-size: 0.7rem; line-height: 1.38; margin-top: 4px; }
+  .launch50-banner { padding: 6px 10px; margin-bottom: 8px; }
   .launch50-right { display: none; }
-  .cinema-controls { display: none; }
 
   /* Modal de compra: cabe en 360-430 px */
   .modal-backdrop { padding-left: 8px; padding-right: 8px; }

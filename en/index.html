@@ -228,7 +228,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles.css?v=20261218p2" />
+  <link rel="preload" as="image" href="/assets/screens/cobalt_cover.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="/styles.css?v=20261219p1" />
   <script src="/promo-config.js?v=20261217p8"></script>
   <script src="/pixel.js?v=20261217p8" defer></script>
 </head>
@@ -285,6 +286,7 @@
           <div class="hero-copy">
             <p class="kicker" data-i18n="hero_kicker">THE BEST SUITE · 2027 + 2028 EDITION · 6 LANGUAGES</p>
             <h1 class="h1-hero" data-i18n-html="hero_title">Your 2027.<br /><em>Frictionless.</em></h1>
+            <p class="hero-subhook" id="heroSubhook">2027 + Free 2028 Digital Planner across <strong>All 5 Platforms</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Printable · One-time payment.</p>
             <p class="lead" data-i18n="hero_lead">
               497 hyperlinked pages crafted with Swiss editorial clarity in an ultralight file (5–9.8 MB) that opens instantly. Triple Calendar (Google, Outlook &amp; Apple), Light + OLED Dark Mode, AI Focus Coach, Notion OS and Microsoft 365 (Excel Gantt, OneNote &amp; Planner) in one payment.
             </p>
@@ -303,10 +305,10 @@
 
             <!-- ABOVE-THE-FOLD QUICK PLAN STRIP -->
             <div class="hero-quick-plans" id="heroQuickPlans" role="group" aria-label="Quick plan selector">
-              <button type="button" class="hero-plan-pill" data-checkout="single" id="qpSingle">1 Platform · <strong>$17</strong></button>
-              <button type="button" class="hero-plan-pill" data-checkout="pack3" id="qpPack3">Pick-3 Pack · <strong>$29</strong></button>
-              <button type="button" class="hero-plan-pill is-best" data-checkout="suite" id="qpSuite">★ All 5 + Free 2028 · <strong>$39</strong></button>
-              <a href="#planes" class="hero-plan-pill is-jump" id="qpJump">See Plans ↓</a>
+              <button type="button" class="hero-plan-pill" data-checkout="single" id="qpSingle">1 Platform · <s>$17</s> <strong>$7.50</strong></button>
+              <button type="button" class="hero-plan-pill" data-checkout="pack3" id="qpPack3">3-Pack · <s>$29</s> <strong>$11.90</strong></button>
+              <button type="button" class="hero-plan-pill is-best" data-checkout="suite" id="qpSuite">★ All-5 + Free 2028 · <s>$39</s> <strong>$14.90</strong></button>
+              <a href="#planes" class="hero-plan-pill is-jump" id="qpJump">Compare Plans ↓</a>
             </div>
             <p class="hero-trust-strip" id="heroTrustStrip">
               ✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (&lt;24h) · ✓ Free 7-day platform switch · ✓ Card, Apple Pay &amp; Google Pay
@@ -338,10 +340,11 @@
             </div>
           </div>
 
-          <div class="cinema-stage" aria-label="2027 Planner video tour">
+          <div class="cinema-stage" id="heroCinemaStage" aria-label="2027 Planner video tour" onclick="if(!event.target.closest('.cinema-controls'))document.getElementById('heroPlayToggle')?.click()">
             <video id="heroVideo" width="1280" height="800" muted loop playsinline preload="none" poster="/assets/screens/cobalt_cover.jpg">
               <source src="/media/hero-walkthrough.mp4" type="video/mp4" />
             </video>
+            <button type="button" class="cinema-center-play" id="heroCenterPlay" aria-label="Play video preview" onclick="event.stopPropagation();document.getElementById('heroPlayToggle')?.click()"><span aria-hidden="true">▶</span></button>
             <div class="cinema-controls">
               <button type="button" class="cinema-btn" id="heroPlayToggle">PLAY</button>
               <button type="button" class="cinema-btn" id="heroRestart">↺ 00:00</button>
@@ -1279,6 +1282,30 @@
     })();
   </script>
 <style>section[id],div[id^="ej-"]{scroll-margin-top:60px}#planes{scroll-margin-top:88px}</style>
+<script>
+(function(){
+  var v=document.getElementById("heroVideo"),st=document.getElementById("heroCinemaStage"),sh=document.getElementById("heroSubhook");
+  if(v&&st){
+    var sync=function(){st.classList.toggle("is-playing",!v.paused&&!v.ended)};
+    ["play","playing","pause","ended"].forEach(function(ev){v.addEventListener(ev,sync)});
+    sync();
+  }
+  var SUB={
+    es:"Agenda Digital 2027 + 2028 Gratis en <strong>5 Plataformas</strong>: iPad, Notion, OneNote/Excel, E-Ink e Imprimible · 1 solo pago.",
+    en:"2027 + Free 2028 Digital Planner across <strong>All 5 Platforms</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Printable · One-time payment.",
+    de:"Digitaler Planer 2027 + 2028 gratis für <strong>alle 5 Plattformen</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Druck · Einmalzahlung.",
+    pt:"Planner Digital 2027 + 2028 Grátis nas <strong>5 Plataformas</strong>: iPad, Notion, OneNote/Excel, E-Ink e Imprimível · Pagamento único.",
+    fr:"Agenda Numérique 2027 + 2028 Offert sur <strong>5 Plateformes</strong> : iPad, Notion, OneNote/Excel, E-Ink &amp; Imprimable · Paiement unique.",
+    it:"Agenda Digitale 2027 + 2028 Gratis su <strong>5 Piattaforme</strong>: iPad, Notion, OneNote/Excel, E-Ink e Stampabile · Pagamento unico."
+  };
+  function syncSub(lg){if(!sh)return;var k=(lg||"").slice(0,2).toLowerCase();if(SUB[k])sh.innerHTML=SUB[k];}
+  document.addEventListener("DOMContentLoaded",function(){
+    var act=document.querySelector(".lang-btn.active");
+    syncSub((act&&act.dataset.lang)||document.documentElement.lang||"en");
+    document.querySelectorAll(".lang-btn").forEach(function(b){b.addEventListener("click",function(){syncSub(b.dataset.lang)})});
+  });
+})();
+</script>
 <script>
 /* Anclas desde Reels/anuncios (#caminos, #ej-keep, #precios): la pagina crece mientras carga y el salto nativo cae corto o no ocurre.
    Reposiciona en load y unas veces mas; se detiene en cuanto la persona toca/desplaza. */
