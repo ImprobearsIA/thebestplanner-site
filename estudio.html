@@ -438,6 +438,7 @@
             <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar →</button>
           </div>
           <button type="button" class="btn-sec" id="studioPaypalBtn" hidden style="display:none;width:100%;margin-top:8px" onclick="proceedToPaypal()">Pagar con PayPal (USD)</button>
+          <p id="studioPaypalHint" style="display:none;margin:4px 0 0;font-size:0.72rem;color:#707070;">Si dejas vacío el correo, tu acceso llega al de tu cuenta PayPal.</p>
           <div class="studio-email-err" id="studioEmailErr" role="alert"></div>
         </div>
       </div>
@@ -502,6 +503,7 @@
       "← Inicio": ["← Home", "← Start", "← Início", "← Accueil", "← Home"],
       "· Personaliza tu Planner Completo": ["· Customize your complete planner", "· Gestalte deinen kompletten Planer", "· Personalize seu planner completo", "· Personnalisez votre planner complet", "· Personalizza il tuo planner completo"],
       "Pagar →": ["Pay →", "Bezahlen →", "Pagar →", "Payer →", "Paga →"],
+      "Si dejas vacío el correo, tu acceso llega al de tu cuenta PayPal.": ["If you leave the email empty, access goes to your PayPal account email.", "Ohne E-Mail kommt der Zugang an deine PayPal-E-Mail.", "Se deixar o e-mail vazio, o acesso chega ao da sua conta PayPal.", "Si l'e-mail est vide, l'accès arrive à celui de votre compte PayPal.", "Se lasci vuota l'email, l'accesso arriva a quella del tuo account PayPal."],
       "Pagar con PayPal (USD)": ["Pay with PayPal (USD)", "Mit PayPal bezahlen (USD)", "Pagar com PayPal (USD)", "Payer avec PayPal (USD)", "Paga con PayPal (USD)"],
       "1. Paleta de Colores y Modo": ["1. Color palette & mode", "1. Farbpalette & Modus", "1. Paleta de cores e modo", "1. Palette de couleurs & mode", "1. Palette colori e modalità"],
       "Color Hex libre": ["Any Hex color", "Freie Hex-Farbe", "Cor Hex livre", "Couleur Hex libre", "Colore Hex libero"],
@@ -1482,7 +1484,7 @@
     fetch(STUDIO_API + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
       if (j && j.enabled === true) {
         const b = document.getElementById("studioPaypalBtn");
-        if (b) { b.hidden = false; b.style.display = ""; }
+        if (b) { b.hidden = false; b.style.display = ""; const h = document.getElementById("studioPaypalHint"); if (h) h.style.display = "block"; }
       }
     }).catch(() => {});
 

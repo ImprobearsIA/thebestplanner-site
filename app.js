@@ -985,6 +985,7 @@ function openCheckout(tierKey) {
     <button type="button" class="tbp-pay-btn" id="tbpPaypalBtn" hidden aria-label="${payWithLbl} PayPal">
       <span class="tbp-pay-lbl">${payWithLbl}</span>${TBP_LOGO_PAYPAL}<span class="tbp-pay-amt" id="tbpPaypalAmt"></span>
     </button>
+    <p id="tbpPaypalHint" hidden style="margin:4px 0 0;text-align:center;font-size:0.68rem;color:#707070;line-height:1.3;">${tx6({ es: "Si dejas vacío el correo, tu acceso llega al de tu cuenta PayPal.", en: "If you leave the email empty, access goes to your PayPal account email.", de: "Ohne E-Mail kommt der Zugang an deine PayPal-E-Mail.", pt: "Se deixar o e-mail vazio, o acesso chega ao da sua conta PayPal.", fr: "Si l'e-mail est vide, l'accès arrive à celui de votre compte PayPal.", it: "Se lasci vuota l'email, l'accesso arriva a quella del tuo account PayPal." })}</p>
   `;
 
   const computeModalTotal = () => {
@@ -1297,6 +1298,8 @@ function openCheckout(tierKey) {
       if (orEl) orEl.hidden = false;
       const b = document.getElementById("tbpPaypalBtn");
       if (b) b.hidden = false;
+      const h = document.getElementById("tbpPaypalHint");
+      if (h) h.hidden = false;
       syncModalPricing();
     }
   }).catch(() => {});
