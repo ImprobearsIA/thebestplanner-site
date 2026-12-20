@@ -36,12 +36,49 @@
 </head>
 <body>
   <main class="wrap">
-    <span class="badge">🎁 VIP Buyer Bonus Vault · Regalo Exclusivo Compradores</span>
-    <h1>Welcome! Download Your Free 2027 Regional Holiday Sync &amp; Starter Guides</h1>
-    <p style="font-size:1.05rem;color:#475569;line-height:1.6;">Thank you for choosing <strong>TheBestPlanner 2027</strong>. Register your email below to unlock monthly sticker drops and free 2028 updates, and tap your country below to sync official 2027 holidays directly into Apple, Google, or Outlook Calendar.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <span class="badge">🎁 VIP Buyer Bonus Vault · Regalo Exclusivo Compradores</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/empezar.html" style="font-size:0.86rem;font-weight:800;color:#0D2540;text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid #CBD5E1;background:#F8FAFC;">🔐 Portal de Descargas / Buyer Portal →</a>
+        <a href="/" style="font-size:0.86rem;font-weight:700;color:#475569;text-decoration:none;padding:7px 12px;">← Home</a>
+      </div>
+    </div>
+    <h1>Welcome! Download Your Free 2027 Regional Holiday Sync &amp; Buyer Perks</h1>
+    <p style="font-size:1.05rem;color:#475569;line-height:1.6;">Thank you for choosing <strong>TheBestPlanner 2027</strong>! Below you can access your full cloud download portal, activate your Etsy order for 1-click multi-device downloads &amp; Free 2028 updates, and sync official 2027 holidays directly into Apple, Google, or Outlook Calendar.</p>
+
+    <div class="card" style="background:#EFF6FF;border-color:#93C5FD;">
+      <h2 style="margin:0 0 8px;color:#0D2540;font-size:1.2rem;">🛍️ Purchased on Etsy (ImproBearsAI) or Web? Access Your Full Planner Files</h2>
+      <p style="margin:0 0 12px;color:#1E3A8A;font-size:0.93rem;line-height:1.55;">
+        <strong>Web / Stripe / Activated Buyers:</strong> Open your <a href="/empezar.html" style="color:#0D2540;font-weight:800;">1-Click Download Portal (empezar.html)</a> and enter your email.<br/>
+        <strong>New Etsy Buyers:</strong> Your core planner files are ready right away in <em>Etsy → You → Purchases &amp; Reviews → Download Files</em>. Enter your email &amp; Etsy Order # below to also activate your <strong>1-Click Multi-Device Cloud Portal + Free 2028 Edition</strong> (or tap WhatsApp for instant activation):
+      </p>
+      <form id="etsyClaimForm" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+        <input id="etsyClaimEmail" type="email" required placeholder="your@email.com / tu-correo@ejemplo.com" style="flex:1;min-width:210px;padding:11px 15px;border-radius:999px;border:1.5px solid #93C5FD;font-size:0.92rem;background:#FFFFFF;" />
+        <input id="etsyOrderId" type="text" required placeholder="Etsy Order # (e.g. 3489123456)" style="flex:0.8;min-width:190px;padding:11px 15px;border-radius:999px;border:1.5px solid #93C5FD;font-size:0.92rem;background:#FFFFFF;" />
+        <button type="submit" class="btn" style="background:#0D2540;">Activate My Etsy Order →</button>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;">
+        <a class="dl" href="/empezar.html" style="display:inline-block;padding:9px 15px;border-radius:999px;font-size:0.85rem;">🔓 Open Full Download Portal (empezar.html) →</a>
+        <a id="etsyWaBtn" class="dl" href="https://wa.me/524421812822?text=Hi!%20I%20purchased%20TheBestPlanner%202027%20on%20Etsy%20and%20would%20like%20to%20activate%20my%201-click%20cloud%20portal%20%26%202028%20bonus.%20My%20Etsy%20Order%20%23%20is%3A%20" target="_blank" rel="noopener" style="display:inline-block;padding:9px 15px;border-radius:999px;font-size:0.85rem;">💬 Instant Activation via WhatsApp →</a>
+      </div>
+      <p id="etsyClaimMsg" style="display:none;color:#166534;font-weight:700;margin:10px 0 0;font-size:0.9rem;line-height:1.5;"></p>
+    </div>
 
     <div class="card">
-      <h2 style="margin:0 0 8px;color:#0D2540;font-size:1.2rem;">1. Activate Free Monthly Sticker Drops &amp; Updates</h2>
+      <h2 style="margin:0 0 6px;color:#0D2540;font-size:1.2rem;">1. Free 2027 Regional Holiday &amp; Executive Rituals Sync (.ICS)</h2>
+      <p style="margin:0 0 10px;color:#475569;font-size:0.92rem;">Tap your country to import official 2027 holidays + quarterly/weekly planning rituals into Apple Calendar, Google Calendar, or Outlook ($0/mo):</p>
+      <div class="grid">
+        <a class="dl" href="/downloads/tbp2027_holidays_rituals_US.ics" download>🇺🇸 United States · 2027 Holidays (.ics)</a>
+        <a class="dl" href="/downloads/tbp2027_holidays_rituals_UK.ics" download>🇬🇧 United Kingdom · 2027 Holidays (.ics)</a>
+        <a class="dl" href="/downloads/tbp2027_holidays_rituals_MX.ics" download>🇲🇽 México · Días Festivos 2027 (.ics)</a>
+        <a class="dl" href="/downloads/tbp2027_holidays_rituals_ES.ics" download>🇪🇸 España · Festivos 2027 (.ics)</a>
+        <a class="dl" href="/downloads/tbp2027_holidays_rituals_CO.ics" download>🇨🇴 Colombia · Festivos 2027 (.ics)</a>
+        <a class="dl" href="/cal.html?d=2027-01-04&amp;lang=en">📅 1-Tap Triple Calendar Bridge →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;color:#0D2540;font-size:1.2rem;">2. Register for Monthly Sticker Drops &amp; Free 2028 Updates</h2>
       <form id="vipForm" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
         <input id="vipEmail" type="email" required placeholder="your@email.com / tucorreo@ejemplo.com" style="flex:1;min-width:230px;padding:12px 16px;border-radius:999px;border:1.5px solid #CBD5E1;font-size:0.95rem;" />
         <button type="submit" class="btn">Unlock VIP Updates →</button>
@@ -50,12 +87,12 @@
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;color:#0D2540;font-size:1.2rem;">2. Instant Quick-Start Guides &amp; Interactive Samplers</h2>
+      <h2 style="margin:0 0 6px;color:#0D2540;font-size:1.2rem;">3. Instant 60-Second Setup Guides, Custom Cover Studio &amp; AI Focus Coach</h2>
       <div class="grid">
         <a class="dl" href="/downloads/00_START_HERE_60_Second_Guide_EN.pdf" download>📘 60-Second Setup Guide (English PDF)</a>
-        <a class="dl" href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download>✨ Extra Interactive Daily Sampler (EN)</a>
-        <a class="dl" href="/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf" download>🇲🇽 Guía y Muestra Interactiva 7 Días (ES)</a>
-        <a class="dl" href="/estudio.html">🎨 Open Live Custom Cover Studio →</a>
+        <a class="dl" href="/downloads/00_EMPIEZA_AQUI_Guia_60_Segundos.pdf" download>🇲🇽 Guía Rápida 60 Segundos (PDF Español)</a>
+        <a class="dl" href="/estudio.html">🎨 Custom Cover Studio (Live Preview) →</a>
+        <a class="dl" href="/ai-coach.html?lang=en">⚡ Free AI Focus Coach ($0/mo) →</a>
       </div>
     </div>
 
@@ -68,6 +105,42 @@
   </main>
   <script>
     var API='https://thebestbrand-api-studio-production.up.railway.app';
+    document.getElementById('etsyClaimForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var em = document.getElementById('etsyClaimEmail').value.trim();
+      var oid = document.getElementById('etsyOrderId').value.trim();
+      var msg = document.getElementById('etsyClaimMsg'), btn = e.target.querySelector('button');
+      document.getElementById('vipEmail').value = em;
+      msg.style.display='block'; msg.style.color='#166534'; msg.textContent='Checking & registering your Etsy order...'; btn.disabled=true;
+      var waText = 'Hi! Please activate my 1-click cloud portal & 2028 bonus for Etsy Order #' + oid + ' (email: ' + em + ')';
+      document.getElementById('etsyWaBtn').href = 'https://wa.me/524421812822?text=' + encodeURIComponent(waText);
+      // 1) Try instant unlock if already granted in unified ledger
+      fetch(API+'/api/v1/tbp/recover-access',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:em,lang:'en'})
+      }).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,j:j};});})
+      .then(function(rec){
+        if(rec.ok && rec.j && rec.j.download_token){
+          try{ sessionStorage.setItem('tbp_verified_portal_v3', JSON.stringify(rec.j)); localStorage.setItem('tbp_verified_portal_v3', JSON.stringify(rec.j)); }catch(_){}
+          msg.innerHTML='✓ Your Etsy account is already active! Redirecting you to your full 1-click download portal...';
+          setTimeout(function(){ window.location.href='/empezar.html?lang='+(rec.j.lang||'en'); }, 700);
+          return;
+        }
+        // 2) Otherwise log Etsy Order claim in planner leads + provide 1-click email/WhatsApp concierge
+        return fetch(API+'/api/v1/planner/lead',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:em,lang:'en',event_type:'etsy_order_claim_'+oid.replace(/[^A-Za-z0-9_-]/g,'').slice(0,24),tier:'etsy_order_'+oid.replace(/[^A-Za-z0-9_-]/g,'').slice(0,24)})
+        }).then(function(){
+          var mailHref='mailto:soporte@thebestplanner.app?subject='+encodeURIComponent('Activate Etsy Order #'+oid)+'&body='+encodeURIComponent(waText);
+          msg.innerHTML='✓ Request registered for Etsy Order <strong>#'+oid.replace(/[<>&"]/g,'')+'</strong>! We will email your 1-click magic portal link to <strong>'+em.replace(/[<>&"]/g,'')+'</strong> (&lt;12h). Need it in 2 minutes? Tap <a href="'+document.getElementById('etsyWaBtn').href+'" target="_blank" rel="noopener" style="color:#0D2540;text-decoration:underline;">WhatsApp Concierge</a> or <a href="'+mailHref+'" style="color:#0D2540;text-decoration:underline;">send 1-click email</a>.';
+          btn.disabled=false;
+        });
+      }).catch(function(){
+        msg.style.color='#B91C1C';
+        msg.innerHTML='Could not connect automatically — tap <a href="'+document.getElementById('etsyWaBtn').href+'" target="_blank" rel="noopener" style="color:#0D2540;">WhatsApp Concierge</a> or email soporte@thebestplanner.app with Order #'+oid.replace(/[<>&"]/g,'')+'.';
+        btn.disabled=false;
+      });
+    });
     document.getElementById('vipForm').addEventListener('submit', function(e){
       e.preventDefault();
       var em = document.getElementById('vipEmail').value.trim();

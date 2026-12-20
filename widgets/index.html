@@ -39,15 +39,18 @@
     .sub { margin: 10px 0 22px; font-size: 14.5px; color: var(--muted); max-width: 760px; }
     .theme-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .t-pill { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; padding: 9px 15px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-    .t-pill .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-    .t-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .t-pill .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .t-pill.active { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .w-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
     .w-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .w-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--ink); }
-    .copy-btn { border: 0; background: var(--accent); color: #fff; font-family: inherit; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
-    .copy-btn.ok { background: #10b981; }
-    .url-box { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; overflow-x: auto; white-space: nowrap; }
+    .copy-btn { border: 0; background: var(--accent); color: var(--on-accent, #fff); font-family: inherit; font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+    .copy-btn.ok { background: #10b981; color: #ffffff; }
+    .url-box { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .url-box::-webkit-scrollbar { height: 6px; }
+    .url-box::-webkit-scrollbar-track { background: transparent; }
+    .url-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
     iframe { width: 100%; border: 0; border-radius: 16px; background: transparent; }
     .how-box { margin-top: 24px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 18px 22px; font-size: 13.5px; color: var(--ink); line-height: 1.55; }
     .how-box strong { color: var(--accent); }
@@ -72,8 +75,8 @@
           <option value="fr">FR · Français</option>
           <option value="it">IT · Italiano</option>
         </select>
-        <input class="sync-in" id="syncIn" placeholder="Cloud Sync ID (ej. TBP-TEAM1)" style="width:175px;" />
-        <input class="sync-in" id="widIn" placeholder="OKR ID (ej. sales)" style="width:138px;" title="Optional unique ID for multiple OKR gauges on one page" />
+        <input class="sync-in" id="syncIn" placeholder="Cloud Sync ID (ej. TBP-TEAM1)" style="width:215px;" />
+        <input class="sync-in" id="widIn" placeholder="OKR ID (ej. sales)" style="width:168px;" title="Optional unique ID for multiple OKR gauges on one page" />
         <a class="back-link" id="backLink" href="../empezar.html">← Portal</a>
       </div>
     </div>
@@ -162,15 +165,24 @@
     };
 
     const WIDGETS = [
-      { id: "clock", file: "clock.html", h: 225 },
-      { id: "year", file: "year-progress.html", h: 255 },
-      { id: "track", file: "daily-tracker.html", h: 295 },
-      { id: "pomo", file: "pomodoro.html", h: 305 },
-      { id: "okr", file: "okr-gauge.html", h: 285 }
+      { id: "clock", file: "clock.html", h: 242 },
+      { id: "year", file: "year-progress.html", h: 278 },
+      { id: "track", file: "daily-tracker.html", h: 325 },
+      { id: "pomo", file: "pomodoro.html", h: 332 },
+      { id: "okr", file: "okr-gauge.html", h: 308 }
     ];
 
     function renderAll() {
       window.applyTBPTheme(activeTheme);
+      try { localStorage.setItem("tbp_lang", activeLang); } catch (_) {}
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set("theme", activeTheme);
+        u.searchParams.set("lang", activeLang);
+        if (activeSync.trim()) u.searchParams.set("sync", activeSync.trim()); else u.searchParams.delete("sync");
+        if (activeWid.trim()) u.searchParams.set("id", activeWid.trim()); else u.searchParams.delete("id");
+        history.replaceState(null, "", u.toString());
+      } catch (_) {}
       document.getElementById("backLink").href = `../empezar.html?lang=${activeLang}#panel-notion`;
       document.getElementById("backLink").textContent = ({ es: "← Portal", en: "← Portal", de: "← Portal", pt: "← Portal", fr: "← Portail", it: "← Portale" }[activeLang] || "← Portal");
       const brandL = document.querySelector(".brand");

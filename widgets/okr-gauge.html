@@ -27,6 +27,17 @@
     .cbtn { border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
     .cbtn:hover { border-color: var(--accent); color: var(--accent); }
     input[type=range] { width: 140px; accent-color: var(--accent); }
+    @media (max-width: 380px) {
+      body { padding: 4px; }
+      .card { padding: 12px 13px; border-radius: 16px; }
+      .goal-in { font-size: 12.5px; margin: 5px 0; }
+      .gauge { width: 184px; }
+      .gauge svg { width: 184px; height: 104px; }
+      .val { font-size: 29px; margin-top: -30px; }
+      .ctrls { gap: 6px; margin-top: 8px; }
+      .cbtn { padding: 5px 10px; font-size: 11px; flex-shrink: 0; }
+      input[type=range] { width: auto; flex: 1; min-width: 80px; max-width: 132px; }
+    }
   </style>
   <meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
   <meta name="twitter:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />

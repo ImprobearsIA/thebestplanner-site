@@ -195,7 +195,8 @@
     }
     textarea:focus, input:focus, select:focus { border-color: var(--orange); background: var(--surface); }
     textarea { min-height: 112px; resize: vertical; }
-    .field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .field-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.38fr) minmax(0, 0.78fr); gap: 10px; margin-top: 12px; }
+    .field-row select, .field-row input { font-size: 13px; padding: 10px 10px; text-overflow: ellipsis; }
     .presets-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
     .preset-chip {
       border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink);
@@ -296,7 +297,8 @@
       background: var(--orange); color: #fff; padding: 3px 8px; border-radius: 7px; flex-shrink: 0;
     }
     .key3-input {
-      border: 0 !important; background: transparent !important; padding: 4px !important; font-weight: 600;
+      flex: 1; min-width: 0; width: 100%; border: 0 !important; background: transparent !important;
+      padding: 6px 4px !important; font-weight: 600; font-size: 13.5px; text-overflow: ellipsis;
     }
     .reset-box {
       border: 1.5px solid var(--orange); background: var(--orange-soft); border-radius: 14px; padding: 16px; margin-top: 14px;
@@ -346,6 +348,7 @@
         <span class="brand-tag">AI FOCUS COACH</span>
       </a>
       <div class="top-controls">
+        <a class="theme-btn" id="portalBackBtn" href="empezar.html" style="text-decoration:none;">← Portal</a>
         <div class="lang-group" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="es">ES</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -486,7 +489,10 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title" data-t="k3_title">Daily Key 3 · Tus 3 Prioridades de Hoy</h2>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <h2 class="card-title" data-t="k3_title" style="margin:0;">Daily Key 3 · Tus 3 Prioridades de Hoy</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="syncAiK3Btn" style="display:none;">↻ IA → Key 3</button>
+          </div>
           <div id="key3Container">
             <div class="key3-item">
               <input type="checkbox" class="step-check k3-check" data-k="0" />
@@ -839,9 +845,11 @@
     };
 
     let state = {
-      lang: localStorage.getItem("tbp_coach_lang") || "es",
+      lang: localStorage.getItem("tbp_lang") || localStorage.getItem("tbp_coach_lang") || "es",
       theme: localStorage.getItem("tbp_coach_theme") || "light",
       steps: [],
+      key3UserEdited: localStorage.getItem("tbp_coach_k3_custom") === "1",
+      lastAiKey3: null,
       key3: JSON.parse(localStorage.getItem("tbp_coach_k3") || '[{"t":"","d":false},{"t":"","d":false},{"t":"","d":false}]')
     };
 
@@ -880,7 +888,17 @@
     function applyLang(lang) {
       state.lang = DICT[lang] ? lang : "es";
       localStorage.setItem("tbp_coach_lang", state.lang);
+      try { localStorage.setItem("tbp_lang", state.lang); } catch (_) {}
       document.documentElement.lang = state.lang;
+      const pBack = $("#portalBackBtn");
+      if (pBack) {
+        pBack.href = `empezar.html?lang=${state.lang}`;
+        pBack.textContent = { es: "← Portal", en: "← Portal", de: "← Portal", pt: "← Portal", fr: "← Portail", it: "← Portale" }[state.lang] || "← Portal";
+      }
+      const syncK3B = $("#syncAiK3Btn");
+      if (syncK3B) {
+        syncK3B.textContent = { es: "↻ Usar prioridades IA", en: "↻ Sync AI Key 3", de: "↻ KI-Key-3 laden", pt: "↻ Usar Key 3 da IA", fr: "↻ Sync Key 3 IA", it: "↻ Usa Key 3 IA" }[state.lang] || "↻ Sync AI Key 3";
+      }
       document.title = {
         es: "AI Focus Coach · TheBestPlanner 2027",
         en: "AI Focus Coach · TheBestPlanner 2027",
@@ -1062,11 +1080,16 @@
                 tip: aiSteps[i]?.tip || s.tip,
                 minutes: Number(aiSteps[i]?.minutes) || blockMin
               }));
-              const hasUserK3 = state.key3.some((k) => (k?.t || "").trim().length > 0);
-              if (!hasUserK3 && Array.isArray(data?.plan?.daily_key_3) && data.plan.daily_key_3.length >= 3) {
-                state.key3 = data.plan.daily_key_3.slice(0, 3).map((t) => ({ t: String(t), d: false }));
-                localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
-                syncKey3Dom();
+              if (Array.isArray(data?.plan?.daily_key_3) && data.plan.daily_key_3.length >= 3) {
+                state.lastAiKey3 = data.plan.daily_key_3.slice(0, 3).map((t) => String(t));
+                const syncK3B = $("#syncAiK3Btn");
+                if (syncK3B) syncK3B.style.display = "inline-flex";
+                const hasNonEmptyK3 = state.key3.some((k) => (k?.t || "").trim().length > 0);
+                if (!state.key3UserEdited || !hasNonEmptyK3) {
+                  state.key3 = state.lastAiKey3.map((t) => ({ t, d: false }));
+                  localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+                  syncKey3Dom();
+                }
               }
             }
           }
@@ -1288,11 +1311,26 @@
     $("#timerResetBtn").addEventListener("click", () => { clearInterval(timerId); timerId = null; timerEndAt = 0; timerLeft = timerTotal; updateTimerUI(); });
 
     // Key 3 persistence + Cloud Sync
+    $("#syncAiK3Btn")?.addEventListener("click", () => {
+      if (Array.isArray(state.lastAiKey3) && state.lastAiKey3.length >= 3) {
+        state.key3 = state.lastAiKey3.slice(0, 3).map((t) => ({ t: String(t), d: false }));
+        state.key3UserEdited = false;
+        localStorage.removeItem("tbp_coach_k3_custom");
+        localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
+        syncKey3Dom();
+        pushCoachCloud();
+        showToast(DICT[state.lang].toast_gen);
+      }
+    });
     $$(".k3-input").forEach((inp) => {
       const i = parseInt(inp.dataset.k, 10);
       inp.value = state.key3[i]?.t || "";
       inp.addEventListener("input", () => {
         state.key3[i].t = inp.value;
+        const anyTyped = state.key3.some((k) => (k?.t || "").trim().length > 0);
+        state.key3UserEdited = anyTyped;
+        if (anyTyped) localStorage.setItem("tbp_coach_k3_custom", "1");
+        else localStorage.removeItem("tbp_coach_k3_custom");
         localStorage.setItem("tbp_coach_k3", JSON.stringify(state.key3));
         pushCoachCloud();
       });
@@ -1324,10 +1362,12 @@
       generatePlan();
     });
 
-    // Cross-device Cloud Sync button in header + auto-detect URL/browser language
+    // Cross-device Cloud Sync button in header + auto-detect URL/portal/browser language
     const urlLang = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
+    const portalSavedLang = (localStorage.getItem("tbp_lang") || localStorage.getItem("tbp_coach_lang") || "").slice(0, 2).toLowerCase();
     if (urlLang && DICT[urlLang]) state.lang = urlLang;
-    else if (!localStorage.getItem("tbp_coach_lang")) {
+    else if (portalSavedLang && DICT[portalSavedLang]) state.lang = portalSavedLang;
+    else {
       const navL = (navigator.language || "es").slice(0, 2).toLowerCase();
       if (DICT[navL]) state.lang = navL;
     }
@@ -1411,9 +1451,14 @@
       if (!loadedFromCloud) {
         const saved = localStorage.getItem("tbp_coach_steps");
         if (saved) {
-          try { state.steps = JSON.parse(saved); renderSteps(); } catch (_) { generatePlan(); }
+          try { state.steps = JSON.parse(saved); renderSteps(); } catch (_) {
+            state.steps = buildLocalSteps(DICT[state.lang].presets[0], $("#deadlineInput").value, 30, "medium");
+            renderSteps();
+          }
         } else {
-          generatePlan();
+          // Instant zero-latency local preview on initial load (saves FinOps tokens & leaves Daily Key 3 unlocked for user's real goal!)
+          state.steps = buildLocalSteps(DICT[state.lang].presets[0], $("#deadlineInput").value, 30, "medium");
+          renderSteps();
         }
       }
     })();

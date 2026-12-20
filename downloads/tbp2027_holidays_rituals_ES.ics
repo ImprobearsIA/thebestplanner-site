@@ -1,0 +1,133 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TheBestPlanner 2027 V2//ES Holidays & Rituals//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:España 2027 — Festivos Nacionales y Rituales
+BEGIN:VEVENT
+UID:tbp2027-hol-es-01@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Año Nuevo (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-02@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Día de Reyes / Epifanía (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-03@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Viernes Santo (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-04@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Fiesta del Trabajo (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-05@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Asunción de la Virgen (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-06@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Fiesta Nacional de España (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-07@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Todos los Santos (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-08@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:Día de la Constitución Española (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-09@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:Inmaculada Concepción (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-es-10@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Navidad (Festivo ES)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-es-daily-top3@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270104T083000
+DTEND:20270104T084000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=260
+SUMMARY:Tus 3 Prioridades de Hoy (5 min)
+DESCRIPTION:Abre tu hoja diaria y elige solo las 3 cosas que sí o sí deben quedar listas hoy. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-es-weekly-plan@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270103T180000
+DTEND:20270103T182000
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Cierre y Planeación de la Semana (15 min)
+DESCRIPTION:Revisa lo avanzado, vacía pendientes y reparte tus 3 prioridades semanales en días reales. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-es-monthly-review@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270128T170000
+DTEND:20270128T174000
+RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=12
+SUMMARY:Revisión Mensual de Hábitos y Dinero Libre (30 min)
+DESCRIPTION:Cierra tus gastos del mes, revisa tus hábitos y prepara las fechas clave del mes que entra. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-es-quarterly-reset@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270328T160000
+DTEND:20270328T170000
+RRULE:FREQ=MONTHLY;INTERVAL=3;COUNT=4
+SUMMARY:Revisión Trimestral de Metas (60 min)
+DESCRIPTION:Celebra logros de los últimos 90 días y define tus 3 objetivos para el siguiente trimestre. — https://thebestplanner.app
+END:VEVENT
+END:VCALENDAR

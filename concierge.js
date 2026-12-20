@@ -224,8 +224,8 @@
     const isEn = l !== "es";
     if (/notion|widget|database|base|plantilla|template/.test(m)) {
       return isEn
-        ? "Notion OS Ultimate is included in Single ($17), Pack of 3 ($29), and All-In Suite ($39). Import the .zip directly on Notion's free plan (Settings -> Import -> Markdown & CSV, do not unzip) for 8 clean relational tables in 6 languages (+ 18-database 1-click Spanish template) and 5 live widgets. You can test the live simulator at thebestplanner.app/notion-preview.html."
-        : "Notion OS Ultimate viene incluido desde Individual ($17 USD), Pack de 3 ($29 USD) o Todo Incluido ($39 USD). Incluye plantilla oficial 1-clic en español (18 bases relacionales) y paquetes .zip en 6 idiomas (8 tablas ejecutivas listas para importar en Configuración -> Importar -> Markdown & CSV sin descomprimir) + 5 widgets en vivo. Prueba el simulador en thebestplanner.app/notion-preview.html.";
+        ? "Notion OS Ultimate V3.5 is included in Single ($17), Pack of 3 ($29), and All-In Suite ($39). Includes 1-click Notion templates in 5 themes (EN+ES · 10 relational databases + 8 Command Hubs, ~750 blocks, 100% Free-plan ready), 6-language .zip backups (8 CSV tables ready for Settings -> Import -> Markdown & CSV), and 5 live widgets. Test the simulator at thebestplanner.app/notion-preview.html."
+        : "Notion OS Ultimate V3.5 viene incluido desde Individual ($17 USD), Pack de 3 ($29 USD) o Todo Incluido ($39 USD). Incluye plantillas 1-clic en 5 temas (ES+EN · 10 bases relacionales + 8 Centros de Mando, ~750 bloques, compatible con Notion Gratis), respaldos .zip en 6 idiomas (8 tablas ejecutivas en Configuración -> Importar -> Markdown & CSV) y 5 widgets en vivo. Prueba el simulador en thebestplanner.app/notion-preview.html.";
     }
     if (/teor|metodolog|cienc|science|method|gtd|okr|deep work|cognit|adhd|tdah|fundament/.test(m)) {
       return isEn

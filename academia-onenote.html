@@ -161,6 +161,7 @@
   <header>
     <div class="brand-group">
       <a class="back-home" id="backHomeBtn" href="index.html">← Inicio</a>
+      <a class="back-home" id="backPortalBtn" href="empezar.html">Portal Clientes →</a>
       <a class="brand" id="brandHomeLink" href="index.html" aria-label="Volver a TheBestPlanner 2027">THEBESTPLANNER <span>2027</span> · Academia OneNote Ultimate</a>
     </div>
     <div class="nav-actions">
@@ -349,35 +350,35 @@
 
     const DEVICES = {
       mac: {
-        tip: "Importante en macOS (2026): Microsoft retiró la vieja web exportimport; ahora abres tu plantilla directo desde OneDrive o con el Instalador Cloud en 1 clic, y sincroniza automático en Mac, iPad y iPhone.",
+        tip: "Consejo macOS & pantallas de 13\": Los 14 Blocs Maestros viven en OneDrive listos para copiar en la app de escritorio (sin la vieja web exportimport). En laptops de 13\" usa Vista → Ajustar a la página o Zoom 75% para ver el spread completo sin barra lateral.",
         steps: [
-          { t: "Agrega el bloc a tu cuenta OneDrive", d: "Desde tu PDF de Bienvenida abre el <strong>Enlace Maestro de Plantilla OneDrive</strong> (clic en <em>Abrir en OneNote</em> → duplica/copia a tu bloc personal) o ejecuta el <strong>Instalador Cloud 1-Clic</strong> incluido." },
-          { t: "Abre en OneNote para Mac", d: "Abre <strong>Microsoft OneNote</strong> → menú <strong>Archivo → Abrir bloc de notas</strong> → elige <strong>TheBestPlanner 2027 · Ultimate</strong> y espera 60 segundos a que sincronice los 521 spreads." },
-          { t: "Optimiza tu experiencia", d: "Usa <strong>Cmd+1</strong> para tareas Outlook To-Do, <strong>Cmd+[</strong> para volver a la página anterior y evita renombrar las secciones para conservar los 20,069 hipervínculos." }
+          { t: "Abre tu Bloc Maestro 1-Clic en OneNote Mac", d: "Desde tu portal de clientes abre cualquiera de las <strong>14 Ediciones Maestras</strong> (7 temas × Normal y Letra Grande +30%, en español) y pulsa arriba <strong>Abrir en la aplicación de escritorio</strong>." },
+          { t: "Copia las secciones a tu OneDrive personal", d: "En <strong>OneNote para Mac</strong> crea un bloc nuevo en tu propio OneDrive; luego haz clic derecho en cada sección del Bloc Maestro → <strong>Copiar sección a…</strong> tu nuevo bloc para que sea 100% editable y privado." },
+          { t: "Optimiza tu experiencia (o usa PDF Directo)", d: "Usa <strong>Cmd+1</strong> para tareas Outlook To-Do, <strong>Cmd+[</strong> para regresar y evita renombrar secciones para conservar los 20,069 enlaces (también cuentas con el <strong>PDF Directo en 6 idiomas</strong> vía Insertar → Impresión PDF)." }
         ]
       },
       win: {
-        tip: "En Windows puedes instalar en 10 segundos con el Paquete oficial de OneNote (.onepkg) y sincronizarlo a tu OneDrive para verlo también en iPad y celular.",
+        tip: "En Windows 10 / 11 instalas sin archivos .ZIP ni paquetes locales bloqueados por IT: copias directo desde el Bloc Maestro 1-Clic en OneNote Desktop a tu OneDrive, o insertas el PDF Directo. En pantallas de 13\" usa Vista → Ancho de página (75%).",
         steps: [
-          { t: "Abre el paquete .onepkg (o enlace OneDrive)", d: "Haz doble clic en <code>TheBestPlanner_2027_Ultimate.onepkg</code> en tu PC; OneNote Desktop lo descomprime automáticamente con sus 4 Grupos Q1–Q4 y 23 secciones." },
-          { t: "Guárdalo en tu OneDrive", d: "En la ventana de creación elige tu ruta de <strong>OneDrive Personal o M365</strong> para sincronizar en tiempo real con iPad, Mac y celular." },
-          { t: "Sincroniza con Outlook Tasks y Loop", d: "Haz clic en cualquier tarea del panel lateral y presiona <strong>Ctrl+Shift+1</strong> para enviarla directo como tarea programada de Outlook / Microsoft To Do." }
+          { t: "Abre tu Bloc Maestro 1-Clic en Desktop", d: "En tu portal haz clic en tu tema favorito de las <strong>14 Ediciones Maestras</strong> (7 temas × Normal y Letra Grande +30%) y pulsa el botón superior <strong>Abrir en la aplicación de escritorio</strong>." },
+          { t: "Copia las secciones a tu propio OneDrive", d: "En OneNote Desktop crea un bloc nuevo en tu <strong>OneDrive Personal o M365</strong>; haz clic derecho sobre cada sección del Bloc Maestro → <strong>Mover o copiar… → Copiar</strong> hacia tu bloc personal." },
+          { t: "Sincroniza con Outlook Tasks y Loop", d: "Haz clic en cualquier tarea del panel lateral y presiona <strong>Ctrl+Shift+1</strong> para enviarla a Outlook / Microsoft To Do (si prefieres otro idioma, inserta el <strong>PDF Directo</strong> de tu portal en Insertar → Copia impresa)." }
         ]
       },
       ipad: {
-        tip: "La mejor experiencia con Apple Pencil: los spreads Retina 2x lucen nítidos al 200% de zoom, disponibles en Light Cobalt, Midnight OLED y Letra Grande (+30% WCAG AAA).",
+        tip: "La mejor experiencia con Apple Pencil: los spreads Retina 2x lucen nítidos al 200% de zoom en los 7 temas y Letra Grande (+30% WCAG AAA). También puedes insertar el PDF Directo desde iPad sin pasar por Mac/PC.",
         steps: [
-          { t: "Primero agrega el bloc a tu OneDrive", d: "Abre tu Enlace Maestro o instala una sola vez desde Mac/Windows/Cloud en tu cuenta Microsoft; aparecerá automáticamente en tu iPad." },
-          { t: "Abre y expande Q1–Q4", d: "En OneNote iPad toca <strong>Más blocs de notas</strong> → elige <strong>TheBestPlanner 2027 · Ultimate</strong>. Toca el grupo <strong>Q1 · Ene–Mar 2027</strong> para abrir tus meses y subpáginas diarias." },
-          { t: "Escribe con Apple Pencil + toca enlaces", d: "En la pestaña <strong>Dibujar</strong> escribe libremente sobre el spread o arrastra eTiles; toca el icono <strong>Texto / Mano</strong> para navegar con los 20,069 enlaces." }
+          { t: "Copia el bloc en Mac/PC o usa PDF Directo en iPad", d: "Para el bloc completo de 521 páginas con subpáginas, cópialo una sola vez a tu OneDrive desde OneNote Mac/Windows; si estás solo en iPad hoy, descarga el <strong>PDF Directo OneNote</strong> e insértalo con <strong>Insertar → Impresión (PDF)</strong>." },
+          { t: "Abre y expande Q1–Q4 en iPad", d: "En OneNote iPad toca <strong>Más blocs de notas</strong> → elige tu bloc en OneDrive. Toca el grupo <strong>Q1 · Ene–Mar 2027</strong> para desplegar meses y hojas diarias." },
+          { t: "Escribe con Apple Pencil + toca enlaces", d: "En la pestaña <strong>Dibujar</strong> escribe libremente sobre el spread o arrastra eTiles; toca el icono <strong>Texto / Mano</strong> para navegar con los hipervínculos." }
         ]
       },
       m365: {
-        tip: "Para cuentas empresariales Microsoft 365 (Work / School), incluimos el Instalador Cloud directo vía Microsoft Graph compatible con Copilot y Microsoft Loop.",
+        tip: "100% seguro para firewalls empresariales Microsoft 365 (Work / School): cero macros, cero scripts y cero ejecutables bloqueados por TI.",
         steps: [
-          { t: "Descarga el kit OneNote de tu portal", d: "Desde tu portal de descarga baja el kit de OneNote de tu idioma e impórtalo a tu cuenta de Microsoft 365. No necesitas instalar nada ni ejecutar scripts." },
-          { t: "Estructura lista con Checkpoint", d: "El kit incluye los 4 Grupos Q1–Q4, las 23 secciones, 365 hojas diarias indentadas y cablea los 20,069 hipervínculos nativos en tu cuenta M365." },
-          { t: "Listo con Microsoft Copilot + Loop", d: "Abre el bloc en OneNote de tu empresa, conecta tus 5 Hubs Loop en <code>04 · Suite Ejecutiva</code> y usa Copilot sobre tus Minutas y Daily Key 3." }
+          { t: "Copia secciones o usa el Kit OneNote sin scripts", d: "Abre el Bloc Maestro 1-Clic en OneNote Desktop y usa <strong>Mover o copiar → Copiar</strong> hacia tu bloc corporativo M365, o descarga el <strong>PDF Directo + Kit de 14 Plantillas PNG</strong> de tu idioma." },
+          { t: "Estructura Q1–Q4 limpia en tu cuenta", d: "Conserva tus notas 100% dentro del tenant de tu empresa con 23 secciones organizadas, modo Normal o Letra Grande +30% y ajuste de vista al 75% en laptops compactas." },
+          { t: "Listo con Microsoft Copilot + Loop", d: "Conecta tus Hubs de Microsoft Loop en <code>04 · Suite Ejecutiva</code> y usa Copilot sobre tus Minutas y prioridades Daily Key 3." }
         ]
       }
     };
@@ -520,16 +521,23 @@
     function toggleTheme() { setTheme(currentTheme === "light" ? "oled" : "light"); }
 
     (function syncHomeLinks() {
-      const lang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
-      if (lang === "en") {
+      const rawL = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("tbp_lang") || "es").slice(0, 2).toLowerCase();
+      const lang = ["es","en","de","pt","fr","it"].includes(rawL) ? rawL : "es";
+      const portalBtn = document.getElementById("backPortalBtn");
+      if (portalBtn) {
+        portalBtn.href = `/empezar.html?lang=${lang}`;
+        portalBtn.textContent = lang === "es" ? "Portal Clientes →" : "Customer Portal →";
+      }
+      if (lang !== "es") {
         const back = document.getElementById("backHomeBtn");
         const brand = document.getElementById("brandHomeLink");
         const fHome = document.getElementById("footerHomeBtn");
         const fPrice = document.getElementById("footerPricingBtn");
-        if (back) { back.href = "/en/"; back.textContent = "← Home"; }
-        if (brand) { brand.href = "/en/"; brand.setAttribute("aria-label", "Back to TheBestPlanner 2027"); }
-        if (fHome) { fHome.href = "/en/"; fHome.textContent = "← Back to TheBestPlanner 2027"; }
-        if (fPrice) { fPrice.href = "/en/#precios"; fPrice.textContent = "See pricing & get Suite 2027 →"; }
+        const homeHref = lang === "en" ? "/en/" : `/?lang=${lang}`;
+        if (back) { back.href = homeHref; back.textContent = "← Home"; }
+        if (brand) { brand.href = homeHref; brand.setAttribute("aria-label", "Back to TheBestPlanner 2027"); }
+        if (fHome) { fHome.href = homeHref; fHome.textContent = "← Back to TheBestPlanner 2027"; }
+        if (fPrice) { fPrice.href = `${homeHref}#precios`; fPrice.textContent = "See pricing & get Suite 2027 →"; }
       }
     })();
 

@@ -31,6 +31,17 @@
     .sync-bar input { flex: 1; min-width: 100px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
     .sync-bar button { border: 0; border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff; }
     .sync-bar button.alt { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    @media (max-width: 380px) {
+      body { padding: 4px; }
+      .card { padding: 12px 12px; border-radius: 16px; }
+      .sync-row { margin-bottom: 5px; }
+      .modes { gap: 4px; margin-bottom: 9px; flex-wrap: nowrap; }
+      .m-btn { font-size: 9.4px; padding: 4px 6px; white-space: nowrap; }
+      .ring-wrap, .ring-wrap svg { width: 124px; height: 124px; }
+      .ring-wrap { margin-bottom: 9px; }
+      .clock { font-size: 26px; }
+      .btn { padding: 7px 14px; font-size: 11.5px; }
+    }
   </style>
   <meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
   <meta name="twitter:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />

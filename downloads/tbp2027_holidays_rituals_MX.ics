@@ -1,0 +1,151 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TheBestPlanner 2027 V2//MX Holidays & Rituals//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:México 2027 — Festivos Oficiales y Rituales
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-01@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Año Nuevo (Festivo MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-02@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Día de la Constitución (Puente MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-03@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Natalicio de Benito Juárez (Puente MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-04@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Jueves Santo
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-05@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Viernes Santo
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-06@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Día del Trabajo (Festivo MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-07@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Día de las Madres (MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-08@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Día de la Independencia (Festivo MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-09@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:Día de Muertos (MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-10@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Revolución Mexicana (Puente MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-11@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Día de la Virgen de Guadalupe (MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-mx-12@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Navidad (Festivo MX)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-mx-daily-top3@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270104T083000
+DTEND:20270104T084000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=260
+SUMMARY:Tus 3 Prioridades de Hoy (5 min)
+DESCRIPTION:Abre tu hoja diaria y elige solo las 3 cosas que sí o sí deben quedar listas hoy. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-mx-weekly-plan@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270103T180000
+DTEND:20270103T182000
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Cierre y Planeación de la Semana (15 min)
+DESCRIPTION:Revisa lo avanzado, vacía pendientes y reparte tus 3 prioridades semanales en días reales. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-mx-monthly-review@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270128T170000
+DTEND:20270128T174000
+RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=12
+SUMMARY:Revisión Mensual de Hábitos y Dinero Libre (30 min)
+DESCRIPTION:Cierra tus gastos del mes, revisa tus hábitos y prepara las fechas clave del mes que entra. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-mx-quarterly-reset@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270328T160000
+DTEND:20270328T170000
+RRULE:FREQ=MONTHLY;INTERVAL=3;COUNT=4
+SUMMARY:Revisión Trimestral de Metas (60 min)
+DESCRIPTION:Celebra logros de los últimos 90 días y define tus 3 objetivos para el siguiente trimestre. — https://thebestplanner.app
+END:VEVENT
+END:VCALENDAR

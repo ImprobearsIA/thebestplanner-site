@@ -1,0 +1,133 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TheBestPlanner 2027 V2//UK Holidays & Rituals//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:United Kingdom 2027 — Bank Holidays & Planning Rituals
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-01@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:New Year's Day (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-02@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Good Friday (UK Bank Holiday)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-03@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Easter Monday (UK Bank Holiday)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-04@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Early May Bank Holiday (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-05@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Spring Bank Holiday (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-06@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:Summer Bank Holiday (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-07@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Christmas Day (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-08@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:Boxing Day (UK)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-09@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:Christmas Day Substitute (UK Bank Holiday)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-hol-uk-10@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:Boxing Day Substitute (UK Bank Holiday)
+DESCRIPTION:TheBestPlanner 2027 V2 — https://thebestplanner.app
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-uk-daily-top3@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270104T083000
+DTEND:20270104T084000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=260
+SUMMARY:Today's Top 3 Priorities (5 min)
+DESCRIPTION:Open your daily page and pick the 3 things that truly matter most today. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-uk-weekly-plan@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270103T180000
+DTEND:20270103T182000
+RRULE:FREQ=WEEKLY;COUNT=52
+SUMMARY:Weekly Review & Next Week Plan (15 min)
+DESCRIPTION:Celebrate this week's wins, clear your inbox, and place key tasks on real days. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-uk-monthly-review@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270128T170000
+DTEND:20270128T174000
+RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=12
+SUMMARY:Monthly Habits & Leftover Cash Check-In (30 min)
+DESCRIPTION:Wrap up your monthly budget, review habit consistency, and mark key dates ahead. — https://thebestplanner.app
+END:VEVENT
+BEGIN:VEVENT
+UID:tbp2027-rit-uk-quarterly-reset@thebestplanner.app
+DTSTAMP:20261208T120000Z
+DTSTART:20270328T160000
+DTEND:20270328T170000
+RRULE:FREQ=MONTHLY;INTERVAL=3;COUNT=4
+SUMMARY:90-Day Quarter Review & Plan (60 min)
+DESCRIPTION:Look back on wins from the last 90 days and choose your top 3 outcomes for next quarter. — https://thebestplanner.app
+END:VEVENT
+END:VCALENDAR

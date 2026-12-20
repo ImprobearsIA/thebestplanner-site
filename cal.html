@@ -68,7 +68,13 @@
   <main class="card">
     <div class="top">
       <span class="kicker" id="kicker">TRIPLE CALENDARIO · THEBESTPLANNER 2027</span>
-      <span class="date-pill" id="dateBadge">2027-01-01</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <select id="calLangSel" aria-label="Language" style="width:auto;padding:4px 8px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;">
+          <option value="es">ES</option><option value="en">EN</option><option value="de">DE</option>
+          <option value="pt">PT</option><option value="fr">FR</option><option value="it">IT</option>
+        </select>
+        <span class="date-pill" id="dateBadge">2027-01-01</span>
+      </div>
     </div>
     <h1 id="title">Agendar bloque en 1 toque</h1>
     <p class="sub" id="subtitle">Personaliza el título y horario de tu evento. Funciona directo en Apple Calendar (.ics nativo sin Atajos), Google Calendar y Outlook Corporativo (M365) o Personal.</p>
@@ -196,10 +202,25 @@
     };
 
     const q = new URLSearchParams(location.search);
-    const rawLang = (q.get("lang") || navigator.language || "es").slice(0, 2).toLowerCase();
-    const lang = I18N[rawLang] ? rawLang : "en";
-    const t = I18N[lang];
+    let _savedCalLang = "";
+    try { _savedCalLang = (localStorage.getItem("tbp_lang") || localStorage.getItem("tbp_coach_lang") || "").slice(0, 2).toLowerCase(); } catch (_) {}
+    const rawLang = (q.get("lang") || _savedCalLang || navigator.language || "es").slice(0, 2).toLowerCase();
+    let lang = I18N[rawLang] ? rawLang : "en";
+    if (q.get("lang") && I18N[lang]) { try { localStorage.setItem("tbp_lang", lang); } catch (_) {} }
+    let t = I18N[lang];
     document.documentElement.lang = lang;
+    const calLangSel = document.getElementById("calLangSel");
+    if (calLangSel) {
+      calLangSel.value = lang;
+      calLangSel.onchange = () => {
+        const nl = calLangSel.value;
+        if (!I18N[nl]) return;
+        try { localStorage.setItem("tbp_lang", nl); } catch (_) {}
+        const u = new URL(location.href);
+        u.searchParams.set("lang", nl);
+        location.href = u.toString();
+      };
+    }
 
     const _now = new Date();
     const todayIso = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;

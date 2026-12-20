@@ -140,6 +140,7 @@
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="folio-tag" id="folioBadge">FOLIO</span>
         <button type="button" class="btn btn-outline btn-sm" id="openCfdiBtn">Factura CFDI 4.0 / Invoice</button>
+        <button type="button" class="btn btn-outline btn-sm" id="switchAcctBtn" title="Cambiar cuenta">⇄</button>
       </div>
     </div>
 
@@ -260,8 +261,8 @@
         rightHand: "Diestros (Estándar)", leftHand: "Zurdos Vertical (Claro & OLED)",
         dlPdf: "Descargar PDF 2027", dlCol: "390+ Stickers GoodNotes (.collection)", dlPng: "390+ Stickers PNG (Noteful / Notability / Samsung)",
         dlCovers: "16 Portadas Horizontal (PDF)", dlIcons: "5 Íconos iPad HomeScreen",
-        tabletGuide: "<strong>Cómo activar los 17,124 hipervínculos en cada app:</strong> GoodNotes 5/6 → toca el <em>lápiz tachado</em> (Modo Lectura) · Notability → herramienta <em>Mano</em> · Samsung Notes → ícono de <em>Libro</em> (Modo Lectura) · Penly → modo <em>Navegación</em>. Para cambiar portada: abre <em>16 Portadas</em>, copia tu favorita y pégala como Página 1.",
-        rmGuide: "<strong>Instalación en reMarkable (30 segundos):</strong> Abre <code>my.remarkable.com</code> o la app de escritorio reMarkable → arrastra tu PDF (edición limpia e-Ink sin enlaces web muertos).",
+        tabletGuide: "<strong>Cómo activar los 17,880+ hipervínculos en cada app:</strong> GoodNotes 5/6 → toca el <em>lápiz tachado</em> (Modo Lectura) · Notability → herramienta <em>Mano</em> · Samsung Notes → ícono de <em>Libro</em> (Modo Lectura) · Penly → modo <em>Navegación</em>. <strong>Tip Outlook M365 Corporativo:</strong> toca el botón <em>+Apple/.ics</em> de cualquier día para abrir el Puente Universal (incluye Outlook M365 Work, Outlook Personal, Google y Apple).",
+        rmGuide: "<strong>Instalación en reMarkable (30 segundos):</strong> Abre <code>my.remarkable.com</code> o la app de escritorio reMarkable → arrastra tu PDF (edición limpia e-Ink sin enlaces web muertos). <strong>Tip Zurdos (LH):</strong> arrastra el botón circular flotante <code>(⊙)</code> de reMarkable a la esquina superior derecha para despejar al 100% la barra izquierda.",
         notionNote: "<strong>Nota transparente para Equipos:</strong> Notion Gratis es 100% ilimitado para uso individual ($0/mes). Para workspaces compartidos con 2+ editores simultáneos Notion limita a 1,000 bloques en prueba (requiere Notion Plus) — o usa el <strong>Excel / Google Sheets Team PMO</strong> incluido + 10 workspaces individuales a $0/mes.",
         phoneGuide: "<strong>Consejo clave para escribir con el pulgar en iPhone/Android:</strong> Este PDF incluye campos rellenables <strong>AcroForm</strong>. Ábrelo en <strong>PDF Expert, GoodNotes iOS, Xodo o Adobe Reader</strong> (evita Apple Books, que solo permite rayar sin teclado).",
         printGuide: "<strong>Impresión Dúplex perfecta para Carpeta de Argollas:</strong> Elige tu tamaño exacto (<strong>Carta US</strong> o <strong>A4</strong>). Incluye margen interior espejado (19 mm) para perforar sin cortar texto e <strong>Índice de Páginas por Mes en la Página 2</strong>. Imprime en Escala 100% · Voltear por borde largo.",
@@ -288,8 +289,8 @@
         rightHand: "Right-Handed (Standard)", leftHand: "Left-Handed Vertical (Light & OLED)",
         dlPdf: "Download 2027 PDF", dlCol: "390+ GoodNotes Stickers (.collection)", dlPng: "390+ Transparent PNGs (Noteful / Notability / Samsung)",
         dlCovers: "16 Landscape Covers (PDF)", dlIcons: "5 iPad HomeScreen Icons",
-        tabletGuide: "<strong>Activating 17,124 hyperlinks in every app:</strong> GoodNotes 5/6 → tap the <em>crossed-out Pencil</em> (Read-Only) · Notability → <em>Hand</em> tool · Samsung Notes → <em>Book</em> icon (Reading Mode) · Penly → <em>Link</em> mode. To swap covers: copy any page from <em>16 Luxury Covers</em> and paste as Page 1.",
-        rmGuide: "<strong>30-Second reMarkable Setup:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your clean link-free e-Ink PDF right in.",
+        tabletGuide: "<strong>Activating 17,880+ hyperlinks in every app:</strong> GoodNotes 5/6 → tap the <em>crossed-out Pencil</em> (Read-Only) · Notability → <em>Hand</em> tool · Samsung Notes → <em>Book</em> icon (Reading Mode) · Penly → <em>Link</em> mode. <strong>Outlook M365 Work Tip:</strong> tap <em>+Apple/.ics</em> on any daily page to open the 1-Tap Triple Calendar Bridge (supports Work M365, Personal Outlook, Google & Apple).",
+        rmGuide: "<strong>30-Second reMarkable Setup:</strong> Open <code>my.remarkable.com</code> or the reMarkable desktop app and drag your clean link-free e-Ink PDF right in. <strong>Left-Handed (LH) Tip:</strong> drag reMarkable's floating <code>(⊙)</code> menu dot to the top-right corner so the left rail stays 100% clear.",
         notionNote: "<strong>Transparent Teams Note:</strong> Notion Free has unlimited blocks for solo workspaces ($0/mo). Shared Notion Teamspaces with 2+ concurrent editors trigger Notion's 1,000-block team trial (Notion Plus recommended) — or use our included <strong>Team Excel / Google Sheets PMO</strong> + 10 solo Notion workspaces at $0/mo.",
         phoneGuide: "<strong>Thumb-Typing Tip (iPhone & Android):</strong> Includes fillable <strong>AcroForm</strong> text fields! Open in <strong>PDF Expert, GoodNotes iOS, Xodo, or Adobe Reader</strong> (avoid Apple Books, which disables keyboard text entry).",
         printGuide: "<strong>Perfect Duplex Ring-Binder Printing:</strong> Choose exact <strong>US Letter</strong> or <strong>ISO A4</strong>. Features mirrored inner binding gutter (19 mm) so 2, 3, or 4-ring punching never clips text, plus a <strong>Monthly Page-Range Index on Page 2</strong>. Print at 100% Scale · Flip on Long Edge.",
@@ -427,7 +428,7 @@
         gsBtn: "Hacer Copia en 1 Clic →", gsTeamBtn: "Copia Equipos B2B →",
         onTitle: "OneNote Master Kit (0 Scripts · Seguro IT/Mac)", onDesc: "Sin scripts ni macros: PDF listo para Copia Impresa + plantillas PNG nítidas en tu idioma.",
         onBtn: "↓ Descargar Kit OneNote (.zip)",
-        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV limpio + guía paso a paso conectada a la tabla real tbl_Kanban_Tasks del Excel PMO.",
+        mpTitle: "Kit Microsoft Planner + Power Automate", mpDesc: "CSV limpio + guía paso a paso conectada a tu libro Excel V2 (WITH_EXAMPLES / CON_EJEMPLOS o READY_TO_USE) y tabla tbl_Kanban_Tasks en OneDrive for Business.",
         mpBtn: "↓ Descargar Kit MS Planner (.zip)",
         phTitle: "Teléfono Pocket 9:16 (Rellenable · Claro y OLED)", phDesc: "Formato exacto 9:16 con campos rellenables AcroForm de alto contraste para escribir con el pulgar.",
         prTitle: "Imprimible Dúplex para Carpeta (Carta US y A4)", prDesc: "Margen interior espejado real de 19 mm + Índice Mensual exacto en Página 2 + ahorro de tinta.",
@@ -456,7 +457,7 @@
         gsBtn: "1-Click Make a Copy →", gsTeamBtn: "Team B2B Copy →",
         onTitle: "OneNote Master Kit (Zero Scripts · IT/Mac Safe)", onDesc: "Zero scripts/macros: Printout PDF (15s setup) + crisp native PNG templates in your language.",
         onBtn: "↓ Download OneNote Kit (.zip)",
-        mpTitle: "Microsoft Planner + Power Automate Kit", mpDesc: "Clean CSV + step-by-step Power Automate guide linked to Excel Table tbl_Kanban_Tasks.",
+        mpTitle: "Microsoft Planner + Power Automate Kit", mpDesc: "Clean CSV + step-by-step Power Automate guide compatible with your V2 22-Tab Excel workbook (WITH_EXAMPLES or READY_TO_USE) & tbl_Kanban_Tasks in OneDrive for Business.",
         mpBtn: "↓ Download MS Planner Kit (.zip)",
         phTitle: "Phone Pocket 9:16 (Fillable · Light & OLED)", phDesc: "True 9:16 portrait PDF with high-contrast fillable AcroForm fields for one-thumb typing.",
         prTitle: "Duplex Ring-Binder Printable (US Letter & A4)", prDesc: "True 19mm mirrored inner binding gutter + Exact Page 2 Monthly Index + Eco-Ink layout.",
@@ -618,8 +619,44 @@
     }
 
     const qs = new URLSearchParams(location.search);
-    let lang = (qs.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
+    let _savedLang = "";
+    try { _savedLang = (localStorage.getItem("tbp_lang") || "").slice(0, 2).toLowerCase(); } catch (_) {}
+    let lang = (qs.get("lang") || _savedLang || navigator.language || "en").slice(0, 2).toLowerCase();
     if (!SUPPORTED_LANGS.includes(lang)) lang = "en";
+    function mapWidgetTheme(sid) {
+      const m = { cobalt: "cobalt", light: "cobalt", midnight: "midnight", oled: "midnight", paper: "paper", sage: "paper", blush: "blush", beige: "beige", rainbow: "rainbow", moleskine: "moleskine" };
+      return m[sid] || "cobalt";
+    }
+    function savePortalSession(j) {
+      if (!j || !j.download_token) return;
+      const raw = JSON.stringify(j);
+      try { sessionStorage.setItem("tbp_verified_portal_v3", raw); } catch (_) {}
+      try { localStorage.setItem("tbp_verified_portal_v3", raw); } catch (_) {}
+    }
+    function clearPortalSession() {
+      try { sessionStorage.removeItem("tbp_verified_portal_v3"); } catch (_) {}
+      try { localStorage.removeItem("tbp_verified_portal_v3"); } catch (_) {}
+    }
+    function loadPortalSession() {
+      let raw = "";
+      try { raw = sessionStorage.getItem("tbp_verified_portal_v3") || ""; } catch (_) {}
+      if (!raw) { try { raw = localStorage.getItem("tbp_verified_portal_v3") || ""; } catch (_) {} }
+      if (!raw) return null;
+      try {
+        const j = JSON.parse(raw);
+        if (!j || !j.download_token) return null;
+        const tok = String(j.download_token);
+        const pad = "=".repeat((4 - (tok.length % 4)) % 4);
+        const claims = JSON.parse(atob((tok + pad).replace(/-/g, "+").replace(/_/g, "/")));
+        if (claims && claims.x && Number(claims.x) < Math.floor(Date.now() / 1000) + 60) {
+          clearPortalSession();
+          return null;
+        }
+        return j;
+      } catch (_) {
+        return null;
+      }
+    }
     let sessionState = null;
     const _hashPlat = (location.hash || "").replace(/^#panel-/, "").toLowerCase();
     let activePlat = ["ipad", "remarkable", "notion", "m365", "phone"].includes(_hashPlat) ? _hashPlat : "ipad";
@@ -658,7 +695,7 @@
         safariTip: "💡 <strong>Tip iPad / iPhone:</strong> Si abriste este correo dentro de otra app, toca <strong>Abrir en Safari</strong> para descargar directo a tu carpeta <em>Descargas</em> sin bloqueos.",
         libOpen: "Ocultar biblioteca completa ▴",
         libClosed: "Ver todos los archivos ▾",
-        libTitle: "Explorar biblioteca completa (los 5 ecosistemas y 125 archivos)",
+        libTitle: "Explorar biblioteca completa (los 5 ecosistemas y 260+ archivos)",
         libSub: "También puedes cambiar de idioma arriba (ES · EN · DE · PT · FR · IT) y descargar cualquier formato incluido en tu plan.",
         notIncluded: "Esta app no está incluida en tu plan actual.",
         noZipBadge: "PDF DIRECTO · SIN DESCOMPRIMIR ZIP",
@@ -681,7 +718,7 @@
         safariTip: "💡 <strong>iPad / iPhone Tip:</strong> If you opened this link inside an in-app browser, tap <strong>Open in Safari</strong> so downloads save straight to your <em>Downloads</em> folder.",
         libOpen: "Hide full library ▴",
         libClosed: "Browse all files ▾",
-        libTitle: "Browse complete library (all 5 ecosystems & 125 files)",
+        libTitle: "Browse complete library (all 5 ecosystems & 260+ files)",
         libSub: "Switch languages anytime at the top (ES · EN · DE · PT · FR · IT) or browse every format in your plan.",
         notIncluded: "This app is not included in your current plan.",
         noZipBadge: "DIRECT PDF · NO ZIP UNPACKING NEEDED",
@@ -704,7 +741,7 @@
         safariTip: "💡 <strong>iPad / iPhone Tipp:</strong> Öffne diesen Link in <strong>Safari</strong>, damit Downloads direkt in deinem Ordner <em>Downloads</em> landen.",
         libOpen: "Vollständige Bibliothek ausblenden ▴",
         libClosed: "Alle Dateien anzeigen ▾",
-        libTitle: "Vollständige Bibliothek öffnen (alle 5 Ökosysteme & 125 Dateien)",
+        libTitle: "Vollständige Bibliothek öffnen (alle 5 Ökosysteme & 260+ Dateien)",
         libSub: "Sprache jederzeit oben wechseln (ES · EN · DE · PT · FR · IT).",
         notIncluded: "Diese App ist in deinem aktuellen Plan nicht enthalten.",
         noZipBadge: "DIREKTES PDF · KEIN ZIP ENTPACKEN",
@@ -727,7 +764,7 @@
         safariTip: "💡 <strong>Dica iPad / iPhone:</strong> Se abriu dentro de outro app, toque em <strong>Abrir no Safari</strong> para baixar direto para <em>Downloads</em>.",
         libOpen: "Ocultar biblioteca completa ▴",
         libClosed: "Ver todos os arquivos ▾",
-        libTitle: "Explorar biblioteca completa (5 ecossistemas e 125 arquivos)",
+        libTitle: "Explorar biblioteca completa (5 ecossistemas e 260+ arquivos)",
         libSub: "Troque de idioma acima (ES · EN · DE · PT · FR · IT) a qualquer momento.",
         notIncluded: "Este app não está incluído no seu plano atual.",
         noZipBadge: "PDF DIRETO · SEM DESCOMPACTAR ZIP",
@@ -750,7 +787,7 @@
         safariTip: "💡 <strong>Astuce iPad / iPhone :</strong> Ouvrez ce lien dans <strong>Safari</strong> pour enregistrer directement dans <em>Téléchargements</em>.",
         libOpen: "Masquer la bibliothèque complète ▴",
         libClosed: "Voir tous les fichiers ▾",
-        libTitle: "Explorer la bibliothèque complète (5 écosystèmes et 125 fichiers)",
+        libTitle: "Explorer la bibliothèque complète (5 écosystèmes et 260+ fichiers)",
         libSub: "Changez de langue en haut (ES · EN · DE · PT · FR · IT) à tout moment.",
         notIncluded: "Cette application n'est pas incluse dans votre forfait.",
         noZipBadge: "PDF DIRECT · SANS DÉCOMPRESSER DE ZIP",
@@ -773,7 +810,7 @@
         safariTip: "💡 <strong>Consiglio iPad / iPhone:</strong> Apri questo link in <strong>Safari</strong> per salvare direttamente in <em>Download</em>.",
         libOpen: "Nascondi libreria completa ▴",
         libClosed: "Vedi tutti i file ▾",
-        libTitle: "Esplora libreria completa (5 ecosistemi e 125 file)",
+        libTitle: "Esplora libreria completa (5 ecosistemi e 260+ file)",
         libSub: "Cambia lingua in alto (ES · EN · DE · PT · FR · IT) in qualsiasi momento.",
         notIncluded: "Questa app non è inclusa nel tuo piano attuale.",
         noZipBadge: "PDF DIRETTO · ZERO ZIP DA ESTRARRE",
@@ -924,11 +961,43 @@
           "<strong>Attiva i 17.124 link:</strong> In Samsung Notes tocca l'icona <strong>Libro</strong> (Modalità Lettura) · in Penly attiva la modalità <strong>Link</strong>."
         ]
       },
+      onenote_cloud: {
+        es: [
+          "<strong>Abre tu Bloc Maestro 1-Clic:</strong> Elige cualquiera de los 7 temas (Normal o Letra Grande +30%, 521 págs en español) para verlo en OneNote Web.",
+          "<strong>Pásalo a tu propio OneDrive:</strong> Haz clic arriba en <strong>Abrir en la aplicación de escritorio</strong> (Mac o Windows) → clic derecho sobre cada sección → <strong>Mover o copiar… → Copiar</strong> hacia un bloc nuevo en tu OneDrive.",
+          "<strong>Tip pantallas 13\" y opción PDF:</strong> En OneNote Web/Laptop usa <em>Vista → Ajustar a la página / 75%</em>, o descarga abajo el <strong>PDF Directo sin ZIP</strong> para <em>Insertar → Impresión (PDF)</em> en iPad."
+        ],
+        en: [
+          "<strong>Choose Direct PDF (EN) or 1-Click Master Notebook (ES):</strong> For instant English pages on iPad/Mac/PC, download the <strong>Direct OneNote PDF (EN)</strong> below; the 14 1-Click Master Notebooks contain the 521-page Spanish edition.",
+          "<strong>To copy a 1-Click Master Notebook into your OneDrive:</strong> Open the link → click <strong>Open in Desktop App</strong> at the top → right-click sections → <strong>Move or Copy → Copy</strong> into a new notebook in your own OneDrive.",
+          "<strong>13\" Screen & iPad Tip:</strong> In OneNote Web use <em>View → Page Width / 75% zoom</em>; on iPad insert the Direct PDF via <em>Insert → Printout</em> and tap <em>Set Picture as Background</em>."
+        ],
+        de: [
+          "<strong>Direktes PDF (DE) oder 1-Klick Master-Notizbuch (ES):</strong> Lade für Deutsch direkt das <strong>OneNote PDF (DE)</strong>; die 14 Live-Notizbücher sind die 521-seitige ES-Master-Edition.",
+          "<strong>Sektionen in eigenes OneDrive kopieren:</strong> Im Browser oben auf <strong>In Desktop-App öffnen</strong> klicken → Rechtsklick auf Abschnitt → <strong>Verschieben/Kopieren → Kopieren</strong> (Tipp 13\": Ansicht 75%).",
+          "<strong>Auf iPad / Tablet:</strong> Direktes PDF über <strong>Einfügen → Ausdruck (PDF)</strong> laden und <em>Bild als Hintergrund festlegen</em> wählen."
+        ],
+        pt: [
+          "<strong>PDF Direto (PT) ou Bloco Mestre 1-Clic (ES):</strong> Para Português imediato baixe o <strong>PDF Direto (PT)</strong>; os 14 Blocos Mestres 1-Clic trazem a edição de 521 págs em Espanhol.",
+          "<strong>Copiar para seu OneDrive:</strong> Clique no topo em <strong>Abrir no aplicativo para computador</strong> → botão direito na seção → <strong>Mover ou copiar → Copiar</strong> para seu bloco pessoal (Dica 13\": Zoom 75%).",
+          "<strong>No iPad / Tablet:</strong> Use o PDF Direto em <strong>Inserir → Impressão (PDF)</strong> → <em>Definir imagem como plano de fundo</em>."
+        ],
+        fr: [
+          "<strong>PDF Direct (FR) ou Bloc Maître 1-Clic (ES) :</strong> Pour le Français immédiat téléchargez le <strong>PDF Direct (FR)</strong> ; les 14 Blocs Maîtres 1-Clic sont l'édition 521p en Espagnol.",
+          "<strong>Copier vers votre OneDrive :</strong> Cliquez en haut sur <strong>Ouvrir dans l'application de bureau</strong> → clic droit sur une section → <strong>Déplacer ou copier → Copier</strong> vers votre bloc personnel (Astuce 13\" : Zoom 75%).",
+          "<strong>Sur iPad / Tablette :</strong> Insérez le PDF Direct via <strong>Insérer → Impression (PDF)</strong> → <em>Définir l'image comme arrière-plan</em>."
+        ],
+        it: [
+          "<strong>PDF Diretto (IT) o Blocco Master 1-Clic (ES):</strong> Per l'Italiano immediato scarica il <strong>PDF Diretto (IT)</strong>; i 14 Blocchi Master 1-Clic sono l'edizione 521p in Spagnolo.",
+          "<strong>Copiare nel tuo OneDrive:</strong> Clicca in alto su <strong>Apri nell'app desktop</strong> → tasto destro sulla sezione → <strong>Sposta o copia → Copia</strong> nel tuo blocco personale (Tip 13\": Zoom 75%).",
+          "<strong>Su iPad / Tablet:</strong> Inserisci il PDF Diretto tramite <strong>Inserisci → Stampa (PDF)</strong> → <em>Imposta immagine come sfondo</em>."
+        ]
+      },
       onenote: {
         es: [
           "<strong>Descarga el PDF directo (sin descomprimir):</strong> Toca el botón naranja. Ya viene listo como archivo <code>.pdf</code> — no necesitas abrir ningún .ZIP en tu iPad ni PC.",
           "<strong>Inserta en OneNote:</strong> Abre <strong>Microsoft OneNote</strong> → crea una página nueva → menú <strong>Insertar</strong> → <strong>Impresión (PDF)</strong> → elige el archivo en <em>Descargas</em>.",
-          "<strong>Fija como fondo (tip pro):</strong> Toca una hoja insertada → <strong>Establecer imagen como fondo</strong> para escribir encima con tu Apple Pencil o teclado sin que se mueva."
+          "<strong>Fija como fondo (tip pro):</strong> Toca una hoja insertada → <strong>Establecer imagen como fondo</strong> (en laptops de 13\" usa <em>Vista → 75%</em>)."
         ],
         en: [
           "<strong>Download the direct PDF (zero ZIP):</strong> Tap the orange button. It arrives as a ready-to-insert <code>.pdf</code> file — no unzipping needed on iPad or PC.",
@@ -958,14 +1027,34 @@
       },
       notion_dup: {
         es: [
-          "<strong>Duplica en 1 clic (Español o Inglés):</strong> Toca el botón naranja y luego <strong>Duplicar</strong> en la esquina superior derecha de Notion (usa tu cuenta gratuita $0/mes · menos de 250 bloques).",
-          "<strong>Lenguaje claro desde el día 1:</strong> Ya viene en <strong>Ancho Completo</strong> con 3 temas (Claro, Modo Oscuro OLED y Salvia Calma TDAH) y guía rápida móvil en PDF.",
-          "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace y pégalo en Notion como <code>/embed</code>."
+          "<strong>Duplica en 1 clic (ícono ⧉):</strong> Abre tu tema favorito y haz clic en el ícono de <strong>dos cuadros superpuestos (⧉ Duplicar)</strong> arriba a la derecha junto a <em>Comienza ahora</em> (compatible con Notion Gratis $0/mes · ~750 bloques).",
+          "<strong>10 bases relacionales + 8 Centros de Mando:</strong> Ya viene en <strong>Ancho Completo</strong> con 5 temas (Claro, OLED, Salvia Calma TDAH, Rosa Pastel y Beige) y 69 revisiones 2027.",
+          "<strong>Agrega tus 5 Widgets en vivo:</strong> Abre el <em>Estudio de Widgets</em>, copia el enlace de tu tema y pégalo en Notion como <code>/embed</code>."
         ],
         en: [
-          "<strong>1-Click Duplicate (English or Spanish):</strong> Tap the orange button and click <strong>Duplicate</strong> at the top-right in Notion (100% Free-plan compatible · under 250 blocks).",
-          "<strong>Plain everyday language from Day 1:</strong> Pre-styled in <strong>Full Width</strong> across 3 themes (Executive Light, Midnight OLED & Calm Sage ADHD) + Mobile QuickStart PDF.",
-          "<strong>Embed 5 Live Widgets:</strong> Open <em>Widgets Studio</em>, copy any link, and paste it in Notion via <code>/embed</code>."
+          "<strong>1-Click Duplicate (⧉ icon):</strong> Open your chosen theme and click the <strong>two overlapping squares icon (⧉ Duplicate)</strong> at the top-right bar next to <em>Get started</em> (100% Free-plan ready · ~750 blocks).",
+          "<strong>10 relational databases + 8 Command Hubs:</strong> Pre-styled in <strong>Full Width</strong> across 5 themes (Light, Midnight OLED, Calm Sage ADHD, Soft Blush & Beige) + 69 pre-scheduled 2027 reviews.",
+          "<strong>Embed 5 Live Widgets:</strong> Open <em>Widgets Studio</em>, copy any matching theme link, and paste it in Notion via <code>/embed</code>."
+        ],
+        de: [
+          "<strong>1-Klick Duplizieren (⧉ Symbol):</strong> Öffne dein Design (EN/ES) und klicke oben rechts neben <em>Jetzt loslegen</em> auf das <strong>Doppelquadrat-Symbol (⧉ Duplizieren)</strong> (~750 Blöcke · Notion Gratis) — oder lade unten dein deutsches <code>.ZIP (DE)</code>.",
+          "<strong>10 Datenbanken + 8 Command Hubs:</strong> Komplett eingerichtet in voller Breite inkl. Mobile-Guide PDF.",
+          "<strong>5 Live-Widgets einbinden:</strong> Öffne das <em>Widgets Studio</em>, kopiere den Link und füge ihn per <code>/embed</code> ein."
+        ],
+        pt: [
+          "<strong>Duplicar em 1 clique (ícone ⧉):</strong> Abra seu tema (EN/ES) e clique no ícone de <strong>dois quadrados sobrepostos (⧉ Duplicar)</strong> no topo direito ao lado de <em>Começar</em> (~750 blocos · Notion Grátis) — ou baixe abaixo seu <code>.ZIP (PT)</code>.",
+          "<strong>10 bases relacionais + 8 Centros de Comando:</strong> Pré-configurado em largura total + Guia Móvel PDF.",
+          "<strong>Adicione 5 Widgets ao vivo:</strong> Abra o <em>Estúdio de Widgets</em>, copie o link e cole via <code>/embed</code>."
+        ],
+        fr: [
+          "<strong>Dupliquer en 1 clic (icône ⧉) :</strong> Ouvrez votre thème (EN/ES) et cliquez sur l'icône des <strong>deux carrés superposés (⧉ Dupliquer)</strong> en haut à droite (~750 blocs · Notion Gratuit) — ou téléchargez votre <code>.ZIP (FR)</code> ci-dessous.",
+          "<strong>10 bases relationnelles + 8 Centres de Commande :</strong> Pré-configuré en pleine largeur + Guide Mobile PDF.",
+          "<strong>Ajoutez 5 Widgets en direct :</strong> Ouvrez le <em>Studio Widgets</em>, copiez le lien et collez-le via <code>/embed</code>."
+        ],
+        it: [
+          "<strong>Duplica in 1 clic (icona ⧉):</strong> Apri il tema scelto (EN/ES) e clicca sull'icona dei <strong>due quadrati sovrapposti (⧉ Duplica)</strong> in alto a destra (~750 blocchi · Notion Gratis) — oppure scarica sotto il tuo <code>.ZIP (IT)</code>.",
+          "<strong>10 database relazionali + 8 Command Hub:</strong> Già formattato a larghezza intera + Guida Mobile PDF.",
+          "<strong>Aggiungi 5 Widget live:</strong> Apri lo <em>Studio Widget</em>, copia il link e incollalo con <code>/embed</code>."
         ]
       },
       notion_zip: {
@@ -1002,66 +1091,66 @@
       },
       excel: {
         es: [
-          "<strong>Descarga tu libro Excel:</strong> Toca el botón naranja (100% libre de macros y errores <code>#REF!</code>).",
+          "<strong>Descarga tu libro Excel V2 (22 hojas):</strong> Toca el botón naranja (6,119 fórmulas universales sin macros y 0 errores <code>#REF!</code>).",
           "<strong>Abre en Excel 365 / Desktop / Web:</strong> Si aparece la barra amarilla, haz clic en <strong>Habilitar edición</strong>.",
-          "<strong>Empieza en <code>01_Dashboard</code>:</strong> Usa la pestaña <code>00_Mobile_Quick_View</code> cuando lo abras desde el celular."
+          "<strong>Empieza en <code>00_Empieza_Aqui</code> y <code>01_Resumen_General</code>:</strong> Desde el celular usa la pestaña rápida <code>02_Registro_Movil</code>."
         ],
         en: [
-          "<strong>Download your Excel workbook:</strong> Tap the orange button (zero macros, zero <code>#REF!</code> errors in any locale).",
+          "<strong>Download your V2 22-Tab Excel workbook:</strong> Tap the orange button (6,119 macro-free formulas, zero <code>#REF!</code> errors in any locale).",
           "<strong>Open in Excel 365 / Desktop / Web:</strong> Click <strong>Enable Editing</strong> if Excel shows the yellow banner.",
-          "<strong>Start on <code>01_Dashboard</code>:</strong> Use the dedicated <code>00_Mobile_Quick_View</code> tab whenever viewing on mobile."
+          "<strong>Start on <code>00_Start_Here</code> & <code>01_Main_Dashboard</code>:</strong> Use the dedicated <code>02_Mobile_Quick_Log</code> tab whenever logging on mobile."
         ],
         de: [
-          "<strong>Excel-Datei laden:</strong> Tippe auf den orangen Button (keine Makros, 0 <code>#REF!</code>-Fehler in jeder Sprache).",
+          "<strong>Excel-Datei laden (DE oder V2 22-Tabs EN):</strong> Keine Makros, 0 <code>#REF!</code>-Fehler in jeder Sprache.",
           "<strong>In Excel 365 / Desktop öffnen:</strong> Klicke oben auf <strong>Bearbeitung aktivieren</strong>, falls die gelbe Leiste erscheint.",
-          "<strong>Starte im <code>01_Dashboard</code>:</strong> Nutze unterwegs den Tab <code>00_Mobile_Quick_View</code> auf dem Smartphone."
+          "<strong>Start-Tabs:</strong> In der DE-Edition <code>00_Executive_Dashboard</code> & <code>00_Mobile_Quick_View</code> · in der V2 22-Tab Edition (EN) <code>00_Start_Here</code>, <code>01_Main_Dashboard</code> & <code>02_Mobile_Quick_Log</code>."
         ],
         pt: [
-          "<strong>Baixe sua planilha Excel:</strong> Toque no botão laranja (sem macros e 0 erros <code>#REF!</code>).",
+          "<strong>Baixe sua planilha Excel (PT ou V2 22 Abas EN):</strong> Sem macros e 0 erros <code>#REF!</code>.",
           "<strong>Abra no Excel 365 / Desktop / Web:</strong> Clique em <strong>Habilitar Edição</strong> se aparecer a barra amarela.",
-          "<strong>Comece em <code>01_Dashboard</code>:</strong> Use a aba <code>00_Mobile_Quick_View</code> ao abrir no celular."
+          "<strong>Abas iniciais:</strong> Na edição PT use <code>00_Executive_Dashboard</code> e <code>00_Mobile_Quick_View</code> · na edição V2 22 Abas (EN) use <code>00_Start_Here</code>, <code>01_Main_Dashboard</code> e <code>02_Mobile_Quick_Log</code>."
         ],
         fr: [
-          "<strong>Téléchargez votre classeur Excel :</strong> Touchez le bouton orange (zéro macro, zéro erreur <code>#REF!</code>).",
+          "<strong>Téléchargez votre classeur Excel (FR ou V2 22 Onglets EN) :</strong> Zéro macro, zéro erreur <code>#REF!</code>.",
           "<strong>Ouvrez dans Excel 365 / Bureau :</strong> Cliquez sur <strong>Activer la modification</strong> si la barre jaune apparaît.",
-          "<strong>Commencez sur <code>01_Dashboard</code> :</strong> Utilisez l'onglet <code>00_Mobile_Quick_View</code> sur mobile."
+          "<strong>Onglets de départ :</strong> Édition FR : <code>00_Executive_Dashboard</code> et <code>00_Mobile_Quick_View</code> · Édition V2 22 Onglets (EN) : <code>00_Start_Here</code>, <code>01_Main_Dashboard</code> et <code>02_Mobile_Quick_Log</code>."
         ],
         it: [
-          "<strong>Scarica il file Excel:</strong> Tocca il pulsante arancione (zero macro, zero errori <code>#REF!</code>).",
+          "<strong>Scarica il file Excel (IT o V2 22 Schede EN):</strong> Zero macro, zero errori <code>#REF!</code>.",
           "<strong>Apri in Excel 365 / Desktop / Web:</strong> Clicca <strong>Abilita modifica</strong> se appare la barra gialla.",
-          "<strong>Inizia da <code>01_Dashboard</code>:</strong> Usa la scheda <code>00_Mobile_Quick_View</code> quando lo apri da telefono."
+          "<strong>Schede iniziali:</strong> Edizione IT: <code>00_Executive_Dashboard</code> e <code>00_Mobile_Quick_View</code> · Edizione V2 22 Schede (EN): <code>00_Start_Here</code>, <code>01_Main_Dashboard</code> e <code>02_Mobile_Quick_Log</code>."
         ]
       },
       gsheets: {
         es: [
-          "<strong>Copia en 1 clic:</strong> Toca el botón verde y pulsa <strong>Hacer una copia</strong> en tu Google Drive.",
-          "<strong>Privacidad total:</strong> La copia se guarda 100% privada en tu cuenta de Google — nadie más puede ver tus datos.",
-          "<strong>Acceso móvil rápido:</strong> Abre la app Google Sheets en tu celular y entra directo a <code>00_Mobile_Quick_View</code>."
+          "<strong>Copia V2 (22 Hojas) en 1 clic:</strong> Toca el botón verde y pulsa <strong>Hacer una copia</strong> en tu Google Drive.",
+          "<strong>Privacidad total:</strong> Tu copia de 22 pestañas y 6,119 fórmulas queda 100% privada en tu cuenta de Google.",
+          "<strong>Acceso móvil rápido:</strong> Abre la app Google Sheets en tu celular y entra a <code>00_Empieza_Aqui</code>, <code>01_Resumen_General</code> o <code>02_Registro_Movil</code>."
         ],
         en: [
-          "<strong>1-Click Native Copy:</strong> Tap the green button and press <strong>Make a copy</strong> into your Google Drive.",
-          "<strong>100% Private:</strong> The copy lives exclusively in your own Google account.",
-          "<strong>Fast Mobile View:</strong> Open in the Google Sheets app and jump to <code>00_Mobile_Quick_View</code>."
+          "<strong>1-Click V2 (22-Tab) Native Copy:</strong> Tap the green button and press <strong>Make a copy</strong> into your Google Drive.",
+          "<strong>100% Private:</strong> All 22 tabs and 6,119 live formulas live exclusively in your own Google account.",
+          "<strong>Fast Mobile View:</strong> Open in the Google Sheets app and jump to <code>00_Start_Here</code>, <code>01_Main_Dashboard</code>, or <code>02_Mobile_Quick_Log</code>."
         ],
         de: [
           "<strong>1-Klick-Kopie:</strong> Tippe auf den grünen Button und klicke auf <strong>Kopie erstellen</strong> in deinem Google Drive.",
           "<strong>100% Privat:</strong> Deine Kopie bleibt ausschließlich in deinem eigenen Google-Konto.",
-          "<strong>Schnelle Mobilansicht:</strong> Öffne die Google Sheets App und wechsle zu <code>00_Mobile_Quick_View</code>."
+          "<strong>Schnelle Mobilansicht:</strong> Öffne die Google Sheets App auf <code>00_Executive_Dashboard</code> / <code>00_Mobile_Quick_View</code> (DE) bzw. <code>02_Mobile_Quick_Log</code> (V2 EN)."
         ],
         pt: [
           "<strong>Cópia em 1 clique:</strong> Toque no botão verde e clique em <strong>Fazer uma cópia</strong> no seu Google Drive.",
           "<strong>100% Privado:</strong> A cópia fica exclusiva na sua própria conta Google.",
-          "<strong>Acesso rápido no celular:</strong> Abra no app Google Sheets e acesse <code>00_Mobile_Quick_View</code>."
+          "<strong>Acesso rápido no celular:</strong> Abra no app Google Sheets em <code>00_Executive_Dashboard</code> / <code>00_Mobile_Quick_View</code> (PT) ou <code>02_Mobile_Quick_Log</code> (V2 EN)."
         ],
         fr: [
           "<strong>Copie en 1 clic :</strong> Touchez le bouton vert puis cliquez sur <strong>Créer une copie</strong> dans votre Google Drive.",
           "<strong>100% Privé :</strong> La copie appartient exclusivement à votre compte Google.",
-          "<strong>Vue mobile rapide :</strong> Ouvrez l'app Google Sheets et accédez à <code>00_Mobile_Quick_View</code>."
+          "<strong>Vue mobile rapide :</strong> Ouvrez l'app Google Sheets sur <code>00_Executive_Dashboard</code> / <code>00_Mobile_Quick_View</code> (FR) ou <code>02_Mobile_Quick_Log</code> (V2 EN)."
         ],
         it: [
           "<strong>Copia in 1 clic:</strong> Tocca il pulsante verde e premi <strong>Crea una copia</strong> nel tuo Google Drive.",
           "<strong>100% Privato:</strong> La copia risiede esclusivamente nel tuo account Google.",
-          "<strong>Vista mobile rapida:</strong> Apri l'app Google Sheets e vai subito su <code>00_Mobile_Quick_View</code>."
+          "<strong>Vista mobile rapida:</strong> Apri l'app Google Sheets su <code>00_Executive_Dashboard</code> / <code>00_Mobile_Quick_View</code> (IT) o <code>02_Mobile_Quick_Log</code> (V2 EN)."
         ]
       },
       printable: {
@@ -1194,33 +1283,33 @@
       },
       rm_left: {
         es: [
-          "<strong>Descarga la edición Zurdos Vertical:</strong> Pestañas a la izquierda para evitar toques accidentales con la palma.",
-          "<strong>Importa en tu dispositivo:</strong> Funciona tanto en reMarkable como en iPad (Notability / GoodNotes).",
+          "<strong>Descarga la edición Zurdos (LH):</strong> Pestañas a la izquierda para evitar toques accidentales con la palma.",
+          "<strong>Despeja el botón flotante <code>(⊙)</code> en reMarkable:</strong> Arrastra el círculo de menú <code>(⊙)</code> de la esquina superior izquierda hacia la esquina superior derecha; también funciona directo en iPad.",
           "<strong>Navega sin fricción:</strong> +14,500 enlaces internos listos desde el día 1."
         ],
         en: [
-          "<strong>Download Left-Handed Vertical:</strong> Left-aligned tabs for zero accidental palm touches.",
-          "<strong>Import anywhere:</strong> Works cleanly on reMarkable and iPad (Notability / GoodNotes).",
+          "<strong>Download Left-Handed (LH):</strong> Left-aligned tabs for zero accidental palm touches.",
+          "<strong>Clear reMarkable's <code>(⊙)</code> menu circle:</strong> Drag the floating top-left <code>(⊙)</code> toolbar dot to the top-right corner so the left rail stays 100% unobstructed (also works great on iPad).",
           "<strong>Frictionless jumps:</strong> 14,500+ internal hyperlinks ready from day 1."
         ],
         de: [
-          "<strong>Linkshänder-Edition laden:</strong> Linksseitige Tabs verhindern versehentliche Handballen-Berührungen.",
-          "<strong>Überall nutzbar:</strong> Funktioniert perfekt auf reMarkable und iPad (Notability / GoodNotes).",
+          "<strong>Linkshänder-Edition (LH) laden:</strong> Linksseitige Tabs verhindern versehentliche Handballen-Berührungen.",
+          "<strong>reMarkable-Menüpunkt <code>(⊙)</code> verschieben:</strong> Ziehe den runden Button oben links in die obere rechte Ecke (auch ideal auf iPad).",
           "<strong>Schnelle Sprünge:</strong> Über 14.500 interne Hyperlinks sofort einsatzbereit."
         ],
         pt: [
-          "<strong>Baixe a edição Canhotos Vertical:</strong> Abas à esquerda para zero toques acidentais com a palma.",
-          "<strong>Importe onde quiser:</strong> Funciona no reMarkable e no iPad (Notability / GoodNotes).",
+          "<strong>Baixe a edição Canhotos (LH):</strong> Abas à esquerda para zero toques acidentais com a palma.",
+          "<strong>Mova o botão <code>(⊙)</code> no reMarkable:</strong> Arraste o círculo flutuante do canto superior esquerdo para o canto superior direito (funciona também no iPad).",
           "<strong>Navegação fluida:</strong> Mais de 14.500 links internos prontos desde o dia 1."
         ],
         fr: [
-          "<strong>Téléchargez l'édition Gauchers :</strong> Onglets à gauche pour zéro appui accidentel de la paume.",
-          "<strong>Importez partout :</strong> Compatible reMarkable et iPad (Notability / GoodNotes).",
+          "<strong>Téléchargez l'édition Gauchers (LH) :</strong> Onglets à gauche pour zéro appui accidentel de la paume.",
+          "<strong>Déplacez le bouton <code>(⊙)</code> sur reMarkable :</strong> Glissez le bouton flottant du coin supérieur gauche vers le coin supérieur droit (compatible iPad).",
           "<strong>Navigation fluide :</strong> Plus de 14 500 liens internes prêts dès le 1er jour."
         ],
         it: [
-          "<strong>Scarica l'edizione Mancini:</strong> Schede a sinistra per zero tocchi involontari del palmo.",
-          "<strong>Importa ovunque:</strong> Perfetto su reMarkable e iPad (Notability / GoodNotes).",
+          "<strong>Scarica l'edizione Mancini (LH):</strong> Schede a sinistra per zero tocchi involontari del palmo.",
+          "<strong>Sposta il pulsante <code>(⊙)</code> su reMarkable:</strong> Trascina il cerchio menu dall'angolo in alto a sinistra verso destra (perfetto anche su iPad).",
           "<strong>Navigazione fluida:</strong> Oltre 14.500 collegamenti interni pronti subito."
         ]
       }
@@ -1282,6 +1371,8 @@
         let steps = [];
 
         if (["notability", "goodnotes", "samsung"].includes(wizApp)) {
+          const iLw = isEs ? "es" : "en";
+          const isIntlIpad = !["es", "en"].includes(lang);
           const styleOpts = handMode === "left"
             ? [{id: isEs?"cobalt":"light", name: isEs?"Claro":"Light"}, {id:"midnight", name:"Midnight OLED"}]
             : styles;
@@ -1297,20 +1388,36 @@
             </div>`;
           const appTitle = getAppName(curApp);
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} · ${appTitle} (${curStyleObj.name})</a>`;
+          const portCand = `v12_ipad_ipad_2027_${iLw}_${activeStyle}_portrait_pdf`;
+          const portFallback = `v12_ipad_ipad_2027_${iLw}_${isDark?'midnight':'cobalt'}_portrait_pdf`;
+          const portKey = hasFile(portCand) ? portCand : (hasFile(portFallback) ? portFallback : "");
+          const lpCand = `v12_ipad_ipad_2027_${iLw}_${mapLargePrintTheme(activeStyle)}_large_print_pdf`;
+          const lpFallback = `v12_ipad_ipad_2027_${iLw}_${isDark?'midnight':'cobalt'}_large_print_pdf`;
+          const lpKeyW = hasFile(lpCand) ? lpCand : (hasFile(lpFallback) ? lpFallback : "");
+          const miniKeyW = `v12_ipad_ipad_2027_${iLw}_${isDark?'midnight':'cobalt'}_ipad_mini_pdf`;
+          const extraFmtBtns = `
+            ${portKey ? `<a class="btn btn-outline btn-sm" href="${dlUrl(portKey)}">↓ ${isEs ? 'Vertical 3:4' : 'Portrait 3:4'} (${iLw.toUpperCase()})</a>` : ''}
+            ${lpKeyW ? `<a class="btn btn-outline btn-sm" href="${dlUrl(lpKeyW)}">↓ ${isEs ? 'Letra Grande +30%' : 'Large Print +30%'} (${iLw.toUpperCase()})</a>` : ''}
+            ${hasFile(miniKeyW) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(miniKeyW)}">↓ iPad Mini 8.3"</a>` : ''}
+            <a class="btn btn-outline btn-sm" href="${dlUrl(hasFile('v12_ipad_assets_covers_landscape_16_pdf') ? 'v12_ipad_assets_covers_landscape_16_pdf' : 'luxury_covers_16')}">↓ ${t.dlCovers}</a>
+            ${hasFile('v12_ipad_assets_covers_portrait_16_pdf') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('v12_ipad_assets_covers_portrait_16_pdf')}">↓ ${isEs ? '16 Portadas Vertical' : '16 Portrait Covers'}</a>` : ''}`;
           if (wizApp === "goodnotes") {
             secondaryBtns = `
               <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
-              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+              ${isIntlIpad && hasFile(`stickers_en_${mode}`) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(`stickers_en_${mode}`)}">↓ 390+ V2 Stickers (.collection · EN)</a>` : ''}
+              ${extraFmtBtns}`;
             steps = getWizSteps("goodnotes");
           } else if (wizApp === "notability") {
             secondaryBtns = `
               <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
-              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+              ${isIntlIpad && hasFile(`stickers_en_${mode}_png`) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(`stickers_en_${mode}_png`)}">↓ 390+ V2 Stickers PNG (EN)</a>` : ''}
+              ${extraFmtBtns}`;
             steps = getWizSteps("notability");
           } else {
             secondaryBtns = `
               <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
-              <a class="btn btn-outline btn-sm" href="${dlUrl('luxury_covers_16')}">↓ ${t.dlCovers}</a>`;
+              ${isIntlIpad && hasFile(`stickers_en_${mode}_png`) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(`stickers_en_${mode}_png`)}">↓ 390+ V2 Stickers PNG (EN)</a>` : ''}
+              ${extraFmtBtns}`;
             steps = getWizSteps("samsung");
           }
         } else if (wizApp === "onenote") {
@@ -1338,21 +1445,34 @@
           const curOn = onThemes.find(x => x.id === activeOnTheme) || onThemes[0];
           const stdUrl = onUrls[`${curOn.id}_std`] || onUrls.light_std || "";
           const lgUrl = onUrls[`${curOn.id}_large`] || onUrls.light_large || "";
-          badgeTxt = hasOn ? (isEs ? "14 EDICIONES MAESTRAS EN 1 CLIC · 7 TEMAS · 521 PÁGS C/U" : "14 MASTER EDITIONS IN 1 CLICK · 7 THEMES · 521P EACH") : w.noZipBadge;
+          badgeTxt = hasOn
+            ? (isEs ? "14 EDICIONES MAESTRAS EN 1 CLIC · 7 TEMAS · 521 PÁGS (ES)" : `DIRECT PDF (${lang.toUpperCase()}) + 14 LIVE MASTER NOTEBOOKS (ES · 521P)`)
+            : w.noZipBadge;
           styleControls = hasOn ? `<div class="style-pills" style="margin:0 0 12px;">${onThemes.map(ot =>
-            `<button type="button" class="spill ${curOn.id===ot.id?'active':''}" data-onid="${ot.id}">${ot.n}</button>`
+            `<button type="button" class="spill ${curOn.id===ot.id?'active':''}" data-onid="${ot.id}">${ot.n}${isEs ? '' : ' (ES)'}</button>`
           ).join("")}</div>` : "";
-          primaryBtn = (hasOn && stdUrl)
-            ? `<a class="btn btn-orange wiz-cta" href="${stdUrl}" target="_blank" rel="noopener">${isEs ? `1-Clic: OneNote ${curOn.n} (Normal) →` : `1-Click: OneNote ${curOn.n} (Standard) →`}</a>`
-            : `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
-          secondaryBtns = `
-            ${(hasOn && lgUrl) ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">${isEs ? `1-Clic: ${curOn.n} · Letra Grande (+30%) →` : `1-Click: ${curOn.n} · Large Print (+30%) →`}</a>` : ''}
-            <a class="btn btn-outline btn-sm" href="academia-onenote.html" target="_blank">${isEs ? 'Academia OneNote 2026 →' : 'OneNote 2026 Academy →'}</a>
-            <a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
-          steps = getWizSteps("onenote");
+          if (isEs && hasOn && stdUrl) {
+            primaryBtn = `<a class="btn btn-orange wiz-cta" href="${stdUrl}" target="_blank" rel="noopener">1-Clic: OneNote ${curOn.n} (Normal · ES) →</a>`;
+            secondaryBtns = `
+              ${lgUrl ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">1-Clic: ${curOn.n} · Letra Grande (+30% · ES) →</a>` : ''}
+              <a class="btn btn-navy btn-sm" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (ES)</a>
+              ${hasFile(onKitKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip}</a>` : ''}
+              <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">Academia OneNote 2027 →</a>`;
+            steps = getWizSteps("onenote_cloud");
+          } else {
+            primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
+            secondaryBtns = `
+              ${hasFile(onKitKey) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip} (${lang.toUpperCase()})</a>` : ''}
+              ${(hasOn && stdUrl) ? `<a class="btn btn-cobalt btn-sm" href="${stdUrl}" target="_blank" rel="noopener">1-Click Master Notebook: ${curOn.n} (ES · 521p) →</a>` : ''}
+              ${(hasOn && lgUrl) ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">1-Click Master +30%: ${curOn.n} (ES) →</a>` : ''}
+              <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">OneNote 2027 Academy →</a>`;
+            steps = hasOn ? getWizSteps("onenote_cloud") : getWizSteps("onenote");
+          }
         } else if (wizApp === "notion") {
           const dupUrls = sessionState.notion_duplicate_urls || {};
           const nLang = isEs ? "es" : "en";
+          const isIntlN = !["es", "en"].includes(lang);
+          const nativeNotionZip = `notion_${lang}_ultimate`;
           const hasDup = Boolean(dupUrls[`${nLang}_light`] || dupUrls.es_light || dupUrls.en_light);
           const nThemes = isEs
             ? [{id:"light", n:"Ejecutivo Claro"}, {id:"oled", n:"Modo Oscuro OLED"}, {id:"sage", n:"Salvia Calma TDAH"}, {id:"blush", n:"Rosa Pastel"}, {id:"beige", n:"Aesthetic Beige"}]
@@ -1360,41 +1480,59 @@
           const curNTheme = activeStyle === "midnight" ? "oled" : (activeStyle === "blush" ? "blush" : (activeStyle === "beige" ? "beige" : (["sage","paper"].includes(activeStyle) ? "sage" : "light")));
           const curNUrl = dupUrls[`${nLang}_${curNTheme}`] || dupUrls[`${nLang}_light`] || dupUrls.en_light || "";
           const v2ZipKey = `v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_${["light","oled","sage"].includes(curNTheme)?curNTheme:"light"}_zip`;
-          const zipKey = hasFile(v2ZipKey) ? v2ZipKey : (isEs ? "notion_es_cobalt" : `notion_${lang}_ultimate`);
+          const zipKey = hasFile(v2ZipKey) ? v2ZipKey : (isEs ? "notion_es_cobalt" : (hasFile(nativeNotionZip) ? nativeNotionZip : "notion_en_ultimate"));
+          const wTheme = mapWidgetTheme(curNTheme);
           styleControls = `<div class="style-pills" style="margin:0 0 12px;">${nThemes.map(nt => {
             const mappedStyle = nt.id === "oled" ? "midnight" : (nt.id === "sage" ? "paper" : (nt.id === "blush" ? "blush" : (nt.id === "beige" ? "beige" : (isEs ? "cobalt" : "light"))));
             return `<button type="button" class="spill ${curNTheme===nt.id?'active':''}" data-wsid="${mappedStyle}">${nt.n}</button>`;
           }).join("")}</div>`;
-          primaryBtn = (hasDup && curNUrl)
-            ? `<a class="btn btn-orange wiz-cta" href="${curNUrl}" target="_blank" rel="noopener">${isEs ? 'Duplicar 1-Clic en Notion V3' : '1-Click Duplicate in Notion V3'} (${nThemes.find(x=>x.id===curNTheme).n} · ${nLang.toUpperCase()}) →</a>`
-            : `<a class="btn btn-orange wiz-cta" href="${dlUrl(zipKey)}">${c.nBtn} (${lang.toUpperCase()})</a>`;
-          secondaryBtns = `
-            <a class="btn btn-navy btn-sm" href="${dlUrl(zipKey)}">↓ ${isEs ? 'Respaldo .ZIP V2' : 'V2 .ZIP Backup'}</a>
-            ${hasFile('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf') ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf')}">↓ ${isEs ? 'Guía Móvil 60s (PDF)' : '60s Mobile Guide (PDF)'}</a>` : ''}
-            <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${curNTheme==='oled'?'midnight':'cobalt'}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>`;
-          steps = (hasDup && curNUrl) ? getWizSteps("notion_dup") : getWizSteps("notion_zip");
+          if (isIntlN && hasFile(nativeNotionZip)) {
+            primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(nativeNotionZip)}">${c.nBtn} (${lang.toUpperCase()})</a>`;
+            secondaryBtns = `
+              ${(hasDup && curNUrl) ? `<a class="btn btn-navy btn-sm" href="${curNUrl}" target="_blank" rel="noopener">1-Click Notion V3.5 (${nThemes.find(x=>x.id===curNTheme).n} · EN) →</a>` : ''}
+              ${hasFile(v2ZipKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(v2ZipKey)}">↓ V2 .ZIP (EN)</a>` : ''}
+              ${hasFile('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf') ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf')}">↓ 60s Mobile Guide (PDF)</a>` : ''}
+              <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${wTheme}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>`;
+            steps = getWizSteps("notion_zip");
+          } else {
+            primaryBtn = (hasDup && curNUrl)
+              ? `<a class="btn btn-orange wiz-cta" href="${curNUrl}" target="_blank" rel="noopener">${isEs ? 'Duplicar 1-Clic en Notion V3.5' : '1-Click Duplicate in Notion V3.5'} (${nThemes.find(x=>x.id===curNTheme).n} · ${nLang.toUpperCase()}) →</a>`
+              : `<a class="btn btn-orange wiz-cta" href="${dlUrl(zipKey)}">${c.nBtn} (${lang.toUpperCase()})</a>`;
+            secondaryBtns = `
+              <a class="btn btn-navy btn-sm" href="${dlUrl(zipKey)}">↓ ${isEs ? 'Respaldo .ZIP V2' : 'V2 .ZIP Backup'}</a>
+              ${hasFile('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf') ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf')}">↓ ${isEs ? 'Guía Móvil 60s (PDF)' : '60s Mobile Guide (PDF)'}</a>` : ''}
+              <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${wTheme}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>`;
+            steps = (hasDup && curNUrl) ? getWizSteps("notion_dup") : getWizSteps("notion_zip");
+          }
         } else if (wizApp === "excel") {
+          const isIntlXl = !["es", "en"].includes(lang);
+          const nativeXlKey = `excel_${lang}_executive`;
           const v2XlEx = isEs ? "v12_excel_sheets_thebestplanner_2027_es_ejecutivo_claro_con_ejemplos_xlsx" : "v12_excel_sheets_thebestplanner_2027_en_executive_light_with_examples_xlsx";
           const v2XlCl = isEs ? "v12_excel_sheets_thebestplanner_2027_es_ejecutivo_claro_listo_para_usar_xlsx" : "v12_excel_sheets_thebestplanner_2027_en_executive_light_ready_to_use_xlsx";
           const v2XlOled = isEs ? "v12_excel_sheets_thebestplanner_2027_es_modo_oscuro_oled_listo_para_usar_xlsx" : "v12_excel_sheets_thebestplanner_2027_en_dark_mode_oled_ready_to_use_xlsx";
           const v2XlSage = isEs ? "v12_excel_sheets_thebestplanner_2027_es_salvia_calma_adhd_listo_para_usar_xlsx" : "v12_excel_sheets_thebestplanner_2027_en_calm_sage_adhd_ready_to_use_xlsx";
-          const excelKey = hasFile(v2XlEx) ? v2XlEx : (isEs ? `excel_es_cobalt` : `excel_${lang}_executive`);
+          const excelKey = (isIntlXl && hasFile(nativeXlKey)) ? nativeXlKey : (hasFile(v2XlEx) ? v2XlEx : (isEs ? "excel_es_cobalt" : nativeXlKey));
           const teamExcelKey = isEs ? "excel_team_es" : "excel_team_en";
-          primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(excelKey)}">↓ ${isEs ? 'Excel & Sheets V2 (22 Hojas · Con Ejemplos)' : 'Excel & Sheets V2 (22 Tabs · With Examples)'}</a>`;
+          primaryBtn = (isIntlXl && hasFile(nativeXlKey))
+            ? `<a class="btn btn-orange wiz-cta" href="${dlUrl(nativeXlKey)}">${c.xlBtn} (${lang.toUpperCase()})</a>`
+            : `<a class="btn btn-orange wiz-cta" href="${dlUrl(excelKey)}">↓ ${isEs ? 'Excel & Sheets V2 (22 Hojas · Con Ejemplos)' : 'Excel & Sheets V2 (22 Tabs · With Examples)'}</a>`;
           secondaryBtns = `
-            ${hasFile(v2XlCl) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(v2XlCl)}">↓ ${isEs ? 'Versión Limpia (Lista para Usar)' : 'Clean Version (Ready to Use)'}</a>` : ''}
-            ${hasFile(v2XlOled) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(v2XlOled)}">↓ OLED</a>` : ''}
-            ${hasFile(v2XlSage) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(v2XlSage)}">↓ Calm Sage</a>` : ''}
-            <a class="btn btn-outline btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>`;
+            ${(isIntlXl && hasFile(v2XlEx)) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(v2XlEx)}">↓ V2 22-Tabs (EN · Examples)</a>` : ''}
+            ${hasFile(v2XlCl) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(v2XlCl)}">↓ ${isEs ? 'Versión Limpia (Lista para Usar)' : (isIntlXl ? 'V2 22-Tabs Clean (EN)' : 'Clean Version (Ready to Use)')}</a>` : ''}
+            ${hasFile(v2XlOled) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(v2XlOled)}">↓ OLED${isIntlXl ? ' (EN)' : ''}</a>` : ''}
+            ${hasFile(v2XlSage) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(v2XlSage)}">↓ Calm Sage${isIntlXl ? ' (EN)' : ''}</a>` : ''}
+            ${hasFile(teamExcelKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>` : ''}`;
           steps = getWizSteps("excel");
         } else if (wizApp === "gsheets") {
           const gs = sessionState.gsheets_copy_urls || {};
           const gsUrl = gs[lang] || gs.en || "";
+          const isIntlGs = !["es", "en"].includes(lang);
           const gsTeamUrl = gs[isEs ? "team_es" : "team_en"] || "";
           const v2Xl = isEs ? "v12_excel_sheets_thebestplanner_2027_es_ejecutivo_claro_con_ejemplos_xlsx" : "v12_excel_sheets_thebestplanner_2027_en_executive_light_with_examples_xlsx";
-          primaryBtn = gsUrl ? `<a class="btn btn-green wiz-cta" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()})</a>` : "";
+          primaryBtn = gsUrl ? `<a class="btn btn-green wiz-cta" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()}${!isIntlGs ? ' · 22 Tabs' : ''})</a>` : "";
           secondaryBtns = `
-            ${hasFile(v2Xl) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(v2Xl)}">↓ ${isEs ? 'Archivo V2 22 Hojas (Importar a Sheets)' : 'V2 22-Tab Workbook (Upload to Sheets)'}</a>` : ''}
+            ${(isIntlGs && gs.en) ? `<a class="btn btn-cobalt btn-sm" href="${gs.en}" target="_blank" rel="noopener">1-Click V2 22-Tab Copy (EN) →</a>` : ''}
+            ${hasFile(v2Xl) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(v2Xl)}">↓ ${isEs ? 'Archivo V2 22 Hojas (.xlsx)' : 'V2 22-Tab Workbook (.xlsx · EN)'}</a>` : ''}
             ${gsTeamUrl ? `<a class="btn btn-outline btn-sm" href="${gsTeamUrl}" target="_blank" rel="noopener">${c.gsTeamBtn}</a>` : ''}`;
           steps = getWizSteps("gsheets");
         } else if (wizApp === "printable") {
@@ -1411,7 +1549,9 @@
           steps = getWizSteps("pocket");
         } else if (wizApp === "calendars") {
           primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl('ics_' + lang)}">${c.icsBtn} (${lang.toUpperCase()})</a>`;
-          secondaryBtns = `<a class="btn btn-cobalt btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">${c.calBtn}</a>`;
+          secondaryBtns = `
+            <a class="btn btn-cobalt btn-sm" href="cal.html?d=2027-01-04&lang=${lang}" target="_blank">${c.calBtn}</a>
+            ${['mx','us','es','co','uk'].map(cc => hasFile(`v12_ipad_assets_ics_packs_tbp2027_holidays_rituals_${cc}_ics`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_ipad_assets_ics_packs_tbp2027_holidays_rituals_${cc}_ics`)}">↓ .ics ${cc.toUpperCase()}</a>` : '').join('')}`;
           steps = getWizSteps("calendars");
         } else if (wizApp === "rm_std") {
           const eL = isEs ? "es" : "en";
@@ -1547,6 +1687,7 @@
       const t = I18N[lang] || I18N.en;
       const c = PORTAL_COPY[lang] || PORTAL_COPY.en;
       document.documentElement.lang = lang;
+      try { localStorage.setItem("tbp_lang", lang); } catch (_) {}
       document.querySelectorAll(".lp").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("verifiedTitle").textContent = t.verifiedTitle;
       document.getElementById("verifiedSub").textContent = t.verifiedSub;
@@ -1629,9 +1770,16 @@
       }[lang] || "Direct Download Portal · TheBestPlanner 2027";
       const loadK = document.querySelector("#loadingBox .kicker");
       if (loadK) loadK.textContent = { es: "VERIFICACIÓN STRIPE", en: "STRIPE VERIFICATION", de: "STRIPE-PRÜFUNG", pt: "VERIFICAÇÃO STRIPE", fr: "VÉRIFICATION STRIPE", it: "VERIFICA STRIPE" }[lang] || "STRIPE VERIFICATION";
-      if (lang !== "es" && !["light", "midnight"].includes(activeStyle) && !(lang === "en" && activeStyle === "paper")) activeStyle = "light";
       if (lang === "es" && activeStyle === "light") activeStyle = "cobalt";
-      if (sessionState) renderPortal();
+      if (lang !== "es" && activeStyle === "cobalt") activeStyle = "light";
+      const validIds = getIpadStyles(lang).map(s => s.id);
+      if (!validIds.includes(activeStyle)) activeStyle = lang === "es" ? "cobalt" : "light";
+      const swBtn = document.getElementById("switchAcctBtn");
+      if (swBtn) swBtn.title = { es: "Cambiar correo / Cerrar sesión", en: "Switch email / Sign out", de: "Konto wechseln", pt: "Trocar e-mail", fr: "Changer de compte", it: "Cambia account" }[lang] || "Switch account";
+      if (sessionState) {
+        renderPortal();
+        if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(sessionState, true);
+      }
     }
 
     function renderPortal() {
@@ -1653,10 +1801,14 @@
       if (sessionState.bonus_2028) {
         bonusBar.classList.add("show");
         const bBtns = [];
-        const b28Key = hasFile(`bonus_2028_${lang}_ipad`) ? `bonus_2028_${lang}_ipad` : "bonus_2028_es_ipad";
-        if (hasFile(b28Key)) bBtns.push(`<a class="btn btn-gold btn-sm" href="${dlUrl(b28Key)}">${c.bonus28} (Light)</a>`);
+        const isIntlB28 = !["es", "en"].includes(lang);
+        const b28Key = hasFile(`bonus_2028_${lang}_ipad`) ? `bonus_2028_${lang}_ipad` : "bonus_2028_en_ipad";
+        if (hasFile(b28Key)) bBtns.push(`<a class="btn btn-gold btn-sm" href="${dlUrl(b28Key)}">${c.bonus28} (${isIntlB28 ? "18p" : "498p Light"})</a>`);
+        if (isIntlB28 && hasFile("bonus_2028_en_ipad")) {
+          bBtns.push(`<a class="btn btn-orange btn-sm" href="${dlUrl("bonus_2028_en_ipad")}">↓ Bonus 2028 Complete 498p (EN Light)</a>`);
+        }
         const b28Oled = lang === "es" ? "v12_ipad_bonus_2028_es_midnight_pdf" : "v12_ipad_bonus_2028_en_midnight_pdf";
-        if (hasFile(b28Oled)) bBtns.push(`<a class="btn btn-navy btn-sm" href="${dlUrl(b28Oled)}">↓ Bonus 2028 OLED (${lang === "es" ? "ES" : "EN"})</a>`);
+        if (hasFile(b28Oled)) bBtns.push(`<a class="btn btn-navy btn-sm" href="${dlUrl(b28Oled)}">↓ Bonus 2028 498p OLED (${lang === "es" ? "ES" : "EN"})</a>`);
         const uLight = lang === "es" ? "undated_es_light" : "undated_en_light";
         const uDark = lang === "es" ? "undated_es_midnight" : "undated_en_midnight";
         if (hasFile(uLight)) bBtns.push(`<a class="btn btn-outline btn-sm" href="${dlUrl(uLight)}">${c.undL}</a>`);
@@ -1756,7 +1908,12 @@
               <p>${c.ipadDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-orange" href="${dlUrl(pdfKey)}">↓ ${t.dlPdf} (${pdfLangBadge})</a>
-                ${hasFile(`v12_ipad_ipad_2027_${iL}_cobalt_portrait_pdf`) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(`v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_portrait_pdf`)}">↓ ${isEsP ? 'Vertical 3:4' : 'Portrait 3:4'} (${iL.toUpperCase()})</a>` : ''}
+                ${(() => {
+                  const pCand = `v12_ipad_ipad_2027_${iL}_${activeStyle}_portrait_pdf`;
+                  const pFb = `v12_ipad_ipad_2027_${iL}_${isDark?'midnight':'cobalt'}_portrait_pdf`;
+                  const pKey = hasFile(pCand) ? pCand : (hasFile(pFb) ? pFb : '');
+                  return pKey ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(pKey)}">↓ ${isEsP ? 'Vertical 3:4' : 'Portrait 3:4'} (${iL.toUpperCase()})</a>` : '';
+                })()}
               </div>
             </div>
             <div class="dl-box">
@@ -1776,11 +1933,13 @@
               </div>
             </div>
             <div class="dl-box">
-              <h3>${isEsP ? '390+ Stickers Inteligentes V2' : '390+ Smart Tiles Stickers V2'} (${isDark ? "Midnight OLED" : "Light"} · ${lang.toUpperCase()})</h3>
+              <h3>${["es","en"].includes(lang) ? (isEsP ? '390+ Stickers Inteligentes V2' : '390+ Smart Tiles Stickers V2') : `84 Stickers (${lang.toUpperCase()}) + 390+ Smart Tiles V2 (EN)`} (${isDark ? "Midnight OLED" : "Light"})</h3>
               <p>${c.stkDesc}</p>
               <div class="btn-row">
                 <a class="btn btn-navy btn-sm" href="${dlUrl(colKey)}">↓ ${t.dlCol}</a>
                 <a class="btn btn-cobalt btn-sm" href="${dlUrl(pngKey)}">↓ ${t.dlPng}</a>
+                ${(!["es","en"].includes(lang) && hasFile(`stickers_en_${mode}`)) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`stickers_en_${mode}`)}">↓ 390+ V2 .collection (EN)</a>` : ''}
+                ${(!["es","en"].includes(lang) && hasFile(`stickers_en_${mode}_png`)) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`stickers_en_${mode}_png`)}">↓ 390+ V2 PNG (EN)</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
@@ -1871,20 +2030,21 @@
               <h3>${isEsN ? 'Respaldos .ZIP V2 · Guía Móvil 60s · Prompts IA' : 'V2 .ZIP Backups · 60s Mobile Guide · AI Prompts'}</h3>
               <p>${c.nZipDesc}</p>
               <div class="btn-row">
-                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_light_zip`) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_light_zip`)}">↓ .ZIP Claro</a>` : ''}
-                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_oled_zip`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_oled_zip`)}">↓ .ZIP OLED</a>` : ''}
-                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_sage_zip`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_sage_zip`)}">↓ .ZIP Sage</a>` : ''}
+                ${(!["es","en"].includes(lang) && hasFile(`notion_${lang}_ultimate`)) ? `<a class="btn btn-orange btn-sm" href="${dlUrl(`notion_${lang}_ultimate`)}">↓ .ZIP (${lang.toUpperCase()})</a>` : ''}
+                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_light_zip`) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_light_zip`)}">↓ .ZIP ${{es:"Claro",en:"Light",de:"Light (EN)",pt:"Light (EN)",fr:"Light (EN)",it:"Light (EN)"}[lang]||"Light"}</a>` : ''}
+                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_oled_zip`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_oled_zip`)}">↓ .ZIP OLED${!["es","en"].includes(lang) ? " (EN)" : ""}</a>` : ''}
+                ${hasFile(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_sage_zip`) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(`v12_notion_thebestplanner_2027_notion_os_v2_${nLang}_sage_zip`)}">↓ .ZIP ${{es:"Salvia TDAH",en:"Calm Sage",de:"Calm Sage (EN)",pt:"Calm Sage (EN)",fr:"Calm Sage (EN)",it:"Calm Sage (EN)"}[lang]||"Calm Sage"}</a>` : ''}
                 ${hasFile('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf') ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl('v12_notion_guia_rapida_notion_os_v2_movil_y_5000_bloques_es_en_pdf')}">↓ ${isEsN ? 'Guía 60s PDF' : '60s Guide PDF'}</a>` : ''}
-                ${hasFile('v12_notion_prompts_ia_notion_3_chatgpt_claude_es_en_md') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('v12_notion_prompts_ia_notion_3_chatgpt_claude_es_en_md')}">↓ Prompts IA</a>` : ''}
+                ${hasFile('v12_notion_prompts_ia_notion_3_chatgpt_claude_es_en_md') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('v12_notion_prompts_ia_notion_3_chatgpt_claude_es_en_md')}">↓ ${{es:"Prompts IA",en:"AI Prompts",de:"KI-Prompts",pt:"Prompts IA",fr:"Prompts IA",it:"Prompt IA"}[lang]||"AI Prompts"}</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
               <h3>${c.nTeamTitle}</h3>
               <p>${c.nTeamDesc}</p>
               <div class="btn-row">
-                <a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">${{ es: "↓ Notion Equipos B2B (.zip)", en: "↓ Notion B2B Team (.zip)", de: "↓ Notion B2B Team (.zip · EN)", pt: "↓ Notion Equipes B2B (.zip · EN)", fr: "↓ Notion Équipes B2B (.zip · EN)", it: "↓ Notion Team B2B (.zip · EN)" }[lang] || "↓ Notion B2B Team (.zip)"}</a>
-                <a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">${{ es: "↓ 330 Íconos/Portadas HD", en: "↓ 330 HD Icons/Covers", de: "↓ 330 HD-Icons & Cover", pt: "↓ 330 Ícones/Capas HD", fr: "↓ 330 Icônes/Couvertures HD", it: "↓ 330 Icone/Copertine HD" }[lang] || "↓ 330 HD Icons/Covers"}</a>
-                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${activeStyle==='light'?'cobalt':activeStyle}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>
+                ${hasFile(teamKey) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(teamKey)}">${{ es: "↓ Notion Equipos B2B (.zip)", en: "↓ Notion B2B Team (.zip)", de: "↓ Notion B2B Team (.zip · EN)", pt: "↓ Notion Equipes B2B (.zip · EN)", fr: "↓ Notion Équipes B2B (.zip · EN)", it: "↓ Notion Team B2B (.zip · EN)" }[lang] || "↓ Notion B2B Team (.zip)"}</a>` : ''}
+                ${hasFile('notion_330_hd_pack') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('notion_330_hd_pack')}">${{ es: "↓ 330 Íconos/Portadas HD", en: "↓ 330 HD Icons/Covers", de: "↓ 330 HD-Icons & Cover", pt: "↓ 330 Ícones/Capas HD", fr: "↓ 330 Icônes/Couvertures HD", it: "↓ 330 Icone/Copertine HD" }[lang] || "↓ 330 HD Icons/Covers"}</a>` : ''}
+                <a class="btn btn-green btn-sm" href="widgets/index.html?theme=${mapWidgetTheme(activeStyle)}&lang=${lang}${isTeam && privateSync ? `&sync=${encodeURIComponent(privateSync)}&id=team` : ''}" target="_blank">${c.nStudio}</a>
               </div>
             </div>
           </div>
@@ -1914,9 +2074,10 @@
               <h3>${isEsM ? 'Excel & Google Sheets V2 — Con Ejemplos (Aprende en 2 min)' : 'Excel & Google Sheets V2 — With Examples (Learn in 2 min)'}</h3>
               <p>${isEsM ? '22 hojas en lenguaje común, 6,119 fórmulas sin macros, 15 monedas, 5 gráficas y Gantt automático de 52 semanas.' : '22 plain-language tabs, 6,119 macro-free universal formulas, 15 currencies, 5 charts & 52-week auto Gantt.'}</p>
               <div class="btn-row">
-                <a class="btn btn-orange btn-sm" href="${dlUrl(hasFile(xlLightEx) ? xlLightEx : (isEsM?'excel_es_cobalt':`excel_${lang}_executive`))}">↓ ${isEsM ? 'Claro (Ejemplos)' : 'Light (Examples)'}</a>
-                ${hasFile(xlOledEx) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(xlOledEx)}">↓ OLED</a>` : ''}
-                ${hasFile(xlSageEx) ? `<a class="btn btn-green btn-sm" href="${dlUrl(xlSageEx)}">↓ Calm Sage</a>` : ''}
+                ${(!["es","en"].includes(lang) && hasFile(`excel_${lang}_executive`)) ? `<a class="btn btn-orange btn-sm" href="${dlUrl(`excel_${lang}_executive`)}">${c.xlBtn} (${lang.toUpperCase()})</a>` : ''}
+                <a class="btn ${!["es","en"].includes(lang) ? 'btn-cobalt' : 'btn-orange'} btn-sm" href="${dlUrl(hasFile(xlLightEx) ? xlLightEx : (isEsM?'excel_es_cobalt':`excel_${lang}_executive`))}">↓ ${isEsM ? 'Claro (Ejemplos)' : (!["es","en"].includes(lang) ? 'V2 22-Tabs Light (EN)' : 'Light (Examples)')}</a>
+                ${hasFile(xlOledEx) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(xlOledEx)}">↓ OLED${!["es","en"].includes(lang) ? ' (EN)' : ''}</a>` : ''}
+                ${hasFile(xlSageEx) ? `<a class="btn btn-green btn-sm" href="${dlUrl(xlSageEx)}">↓ Calm Sage${!["es","en"].includes(lang) ? ' (EN)' : ''}</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
@@ -1926,24 +2087,26 @@
                 ${hasFile(xlLightCl) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(xlLightCl)}">↓ ${isEsM ? 'Claro (Limpio)' : 'Light (Clean)'}</a>` : ''}
                 ${hasFile(xlOledCl) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(xlOledCl)}">↓ OLED (Clean)</a>` : ''}
                 ${hasFile(xlSageCl) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(xlSageCl)}">↓ Sage (Clean)</a>` : ''}
-                ${gsUrl ? `<a class="btn btn-green btn-sm" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn}</a>` : ''}
-                <a class="btn btn-outline btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>
+                ${gsUrl ? `<a class="btn btn-green btn-sm" href="${gsUrl}" target="_blank" rel="noopener">${c.gsBtn} (${lang.toUpperCase()})</a>` : ''}
+                ${(!["es","en"].includes(lang) && gs.en) ? `<a class="btn btn-outline btn-sm" href="${gs.en}" target="_blank" rel="noopener">Google Sheets V2 22-Tabs (EN) →</a>` : ''}
+                ${hasFile(teamExcelKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(teamExcelKey)}">${c.xlTeamBtn}</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
-              <h3>Microsoft OneNote Ultimate 2027 V2 (14 Editions · 7 Themes · 521p)</h3>
-              <p>${isEsM ? 'Abre cualquiera de tus 14 Blocs Maestros en 1 clic (7 temas de diseño × Normal y Letra Grande +30%, solo lectura) y copia las secciones a tu OneNote personal.' : 'Open any of your 14 Master Notebooks in 1 click (7 designer themes × Standard & +30% Large Print, read-only) and copy sections into your own OneNote.'}</p>
+              <h3>Microsoft OneNote Ultimate 2027 V2 (${isEsM ? '14 Ediciones · 7 Temas · 521p' : `Direct PDF (${lang.toUpperCase()}) + 14 Master Editions (ES · 521p)`})</h3>
+              <p>${isEsM ? 'Abre cualquiera de tus 14 Blocs Maestros en 1 clic (7 temas × Normal y Letra Grande +30%) → pulsa Abrir en la aplicación de escritorio → clic derecho en secciones → Mover o copiar a tu OneDrive (en 13\" usa Vista 75%).' : `Download your localized Direct OneNote PDF (${lang.toUpperCase()}) below, or open any of the 14 Spanish Master Notebooks (521p) via Open in Desktop App → right-click section → Move or Copy to your OneDrive.`}</p>
               <div class="btn-row">
+                ${!isEsM ? `<a class="btn btn-orange btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect} (${lang.toUpperCase()})</a><a class="btn btn-navy btn-sm" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>` : ''}
                 ${(() => {
                   const u = sessionState.onenote_master_urls || {};
                   const list = [
-                    {k:"light", es:"Claro", en:"Light", cls:"btn-orange"},
-                    {k:"oled", es:"OLED", en:"OLED", cls:"btn-navy"},
-                    {k:"blush", es:"Rosa Pastel", en:"Soft Blush", cls:"btn-cobalt"},
-                    {k:"beige", es:"Aesthetic Beige", en:"Beige", cls:"btn-cobalt"},
-                    {k:"sage", es:"Salvia Calma", en:"Calm Sage", cls:"btn-green"},
-                    {k:"rainbow", es:"Multicolor", en:"Multicolor", cls:"btn-cobalt"},
-                    {k:"moleskine", es:"Moleskine", en:"Moleskine", cls:"btn-navy"}
+                    {k:"light", es:"Claro", en:"Light (ES)", cls: isEsM ? "btn-orange" : "btn-outline"},
+                    {k:"oled", es:"OLED", en:"OLED (ES)", cls:"btn-navy"},
+                    {k:"blush", es:"Rosa Pastel", en:"Soft Blush (ES)", cls:"btn-cobalt"},
+                    {k:"beige", es:"Aesthetic Beige", en:"Beige (ES)", cls:"btn-cobalt"},
+                    {k:"sage", es:"Salvia Calma", en:"Calm Sage (ES)", cls:"btn-green"},
+                    {k:"rainbow", es:"Multicolor", en:"Multicolor (ES)", cls:"btn-cobalt"},
+                    {k:"moleskine", es:"Moleskine", en:"Moleskine (ES)", cls:"btn-navy"}
                   ];
                   return list.map(item => {
                     const nm = isEsM ? item.es : item.en;
@@ -1953,9 +2116,8 @@
                            (l ? `<a class="btn btn-outline btn-sm" href="${l}" target="_blank" rel="noopener">${nm} +30% →</a>` : '');
                   }).join('');
                 })()}
-                <a class="btn btn-outline btn-sm" href="academia-onenote.html" target="_blank">${isEsM ? 'Academia OneNote 2026 →' : 'OneNote Academy →'}</a>
-                <a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect}</a>
-                <a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn}</a>
+                <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">${isEsM ? 'Academia OneNote 2027 →' : 'OneNote 2027 Academy →'}</a>
+                ${isEsM ? `<a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect}</a><a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn}</a>` : ''}
               </div>
             </div>
             <div class="dl-box">
@@ -2000,8 +2162,11 @@
         `;
       }
 
-      // Utility cards (100% localized + 5 Regional .ics Holiday Packs MX/US/ES/CO/UK!)
+      // Utility cards (100% localized + 5 Regional .ics Holiday Packs MX/US/ES/CO/UK + Pack 3 Bonus Stickers/Covers when iPad not selected!)
       const qsKey = hasFile(`quickstart_${lang}`) ? `quickstart_${lang}` : "quickstart_en";
+      const pack3BonusCol = hasFile(`stickers_${lang}_light`) ? `stickers_${lang}_light` : (hasFile(`stickers_${lang}_light_col`) ? `stickers_${lang}_light_col` : "stickers_en_light");
+      const pack3BonusPng = hasFile(`stickers_${lang}_light_png`) ? `stickers_${lang}_light_png` : "stickers_en_light_png";
+      const showPack3BonusCard = !allowed.has("ipad") && (hasFile(pack3BonusCol) || hasFile("luxury_covers_16"));
       document.getElementById("utilGrid").innerHTML = `
         <div class="dl-box">
           <h3>${c.aiTitle}</h3>
@@ -2020,6 +2185,17 @@
             <a class="btn btn-outline btn-sm" href="${dlUrl(qsKey)}">${c.qsBtn} (${lang.toUpperCase()})</a>
           </div>
         </div>
+        ${showPack3BonusCard ? `
+        <div class="dl-box" style="grid-column:1 / -1;">
+          <h3>🎨 ${lang === "es" ? "Bonus Incluido en tu Pack: 390+ Stickers + 32 Portadas HD" : "Included Pack Bonus: 390+ Stickers + 32 Editorial Covers"}</h3>
+          <p>${c.stkDesc}</p>
+          <div class="btn-row">
+            ${hasFile(pack3BonusCol) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(pack3BonusCol)}">↓ ${t.dlCol}</a>` : ''}
+            ${hasFile(pack3BonusPng) ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(pack3BonusPng)}">↓ ${t.dlPng}</a>` : ''}
+            ${hasFile('v12_ipad_assets_covers_landscape_16_pdf') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('v12_ipad_assets_covers_landscape_16_pdf')}">↓ ${t.dlCovers}</a>` : ''}
+            ${hasFile('v12_ipad_assets_covers_portrait_16_pdf') ? `<a class="btn btn-outline btn-sm" href="${dlUrl('v12_ipad_assets_covers_portrait_16_pdf')}">↓ ${lang === "es" ? "16 Portadas Vertical" : "16 Portrait Covers"}</a>` : ''}
+          </div>
+        </div>` : ""}
       `;
     }
 
@@ -2052,9 +2228,13 @@
         const j = await r.json();
         if (r.ok && j.ok && j.download_token) {
           sessionState = j;
-          sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+          if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
+            try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+          }
+          savePortalSession(j);
           msg.textContent = "";
           renderPortal();
+          if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j, true);
         } else {
           msg.style.color = "#DC2626";
           msg.textContent = (I18N[lang] || I18N.en).notFound;
@@ -2143,70 +2323,84 @@
       none: ""
     };
     const TBP_COVER_COPY = {
-      es: { t: "Tu portada personalizada", d: "Generada en tu dispositivo con lo que elegiste en Studio (nombre, colores y logo). Es una imagen PNG: insértala como primera página en GoodNotes/Notability o úsala de fondo. Los PDF del planner no se modifican.", b: "Descargar portada (PNG)" },
-      en: { t: "Your personalized cover", d: "Generated on your device from what you chose in Studio (name, colors and logo). It is a PNG image: insert it as the first page in GoodNotes/Notability or use it as a wallpaper. The planner PDFs themselves are not modified.", b: "Download cover (PNG)" },
-      de: { t: "Dein persönliches Cover", d: "Auf deinem Gerät aus deinen Studio-Einstellungen erstellt (Name, Farben, Logo). Es ist ein PNG-Bild: füge es in GoodNotes/Notability als erste Seite ein oder nutze es als Hintergrund. Die Planer-PDFs selbst bleiben unverändert.", b: "Cover herunterladen (PNG)" },
-      pt: { t: "Sua capa personalizada", d: "Gerada no seu dispositivo com o que você escolheu no Studio (nome, cores e logo). É uma imagem PNG: insira como primeira página no GoodNotes/Notability ou use como fundo. Os PDFs do planner não são modificados.", b: "Baixar capa (PNG)" },
-      fr: { t: "Votre couverture personnalisée", d: "Générée sur votre appareil à partir de vos choix dans Studio (nom, couleurs et logo). C'est une image PNG : insérez-la comme première page dans GoodNotes/Notability ou utilisez-la en fond. Les PDF du planner ne sont pas modifiés.", b: "Télécharger la couverture (PNG)" },
-      it: { t: "La tua copertina personalizzata", d: "Generata sul tuo dispositivo con le scelte fatte in Studio (nome, colori e logo). È un'immagine PNG: inseriscila come prima pagina in GoodNotes/Notability o usala come sfondo. I PDF del planner non vengono modificati.", b: "Scarica copertina (PNG)" }
+      es: { t: "Tu portada personalizada HD", d: "Generada con tu configuración de Studio (nombre, empresa, colores y logo). Descárgala en formato Horizontal (iPad Landscape) o Vertical (Portrait / reMarkable / Móvil) e insértala como Página 1 en GoodNotes/Notability.", bL: "Descargar Horizontal (16:10 PNG)", bP: "Descargar Vertical (3:4 PNG)" },
+      en: { t: "Your personalized HD cover", d: "Generated from your Studio preferences (name, organization, colors and logo). Download in Landscape (iPad) or Portrait (3:4 / reMarkable / Phone) and insert as Page 1 in GoodNotes/Notability.", bL: "Download Landscape (16:10 PNG)", bP: "Download Portrait (3:4 PNG)" },
+      de: { t: "Dein persönliches HD-Cover", d: "Erstellt aus deinen Studio-Einstellungen (Name, Farben, Logo). Lade Quer- oder Hochformat (PNG) herunter und füge es als Seite 1 in GoodNotes/Notability ein.", bL: "Querformat laden (PNG)", bP: "Hochformat laden (PNG)" },
+      pt: { t: "Sua capa personalizada HD", d: "Gerada com suas escolhas do Studio (nome, cores e logo). Baixe em Horizontal ou Vertical (PNG) e insira como Página 1 no GoodNotes/Notability.", bL: "Baixar Horizontal (PNG)", bP: "Baixar Vertical (PNG)" },
+      fr: { t: "Votre couverture personnalisée HD", d: "Générée selon vos choix Studio (nom, couleurs et logo). Téléchargez en Paysage ou Portrait (PNG) et insérez-la en Page 1 dans GoodNotes/Notability.", bL: "Télécharger Paysage (PNG)", bP: "Télécharger Portrait (PNG)" },
+      it: { t: "La tua copertina personalizzata HD", d: "Generata con le tue scelte Studio (nome, colori e logo). Scarica in Orizzontale o Verticale (PNG) e inseriscila come Pagina 1 in GoodNotes/Notability.", bL: "Scarica Orizzontale (PNG)", bP: "Scarica Verticale (PNG)" }
     };
-    function tbpDrawCoverPng(prefs, logoUrl) {
+    function tbpDrawCoverPng(prefs, logoUrl, forcePortrait) {
       return new Promise((resolve) => {
-        const W = 1600, H = 1045;
+        const isPort = typeof forcePortrait === "boolean"
+          ? forcePortrait
+          : (prefs.orientation === "portrait" || ["eink", "phone", "ipad_portrait"].includes(String(prefs.device || "").toLowerCase()));
+        const W = isPort ? 1200 : 1600, H = isPort ? 1600 : 1045;
         const c = document.createElement("canvas"); c.width = W; c.height = H;
         const g = c.getContext("2d");
-        const dark = prefs.theme === "oled";
+        const dark = prefs.theme === "oled" || prefs.preset === "oled";
         const bg = dark ? "#080D18" : "#FFFFFF", ink = dark ? "#F8FAFC" : "#0D2540", muted = dark ? "#94A3B8" : "#64748B";
         const pri = /^#[0-9a-fA-F]{6}$/.test(prefs.primary_hex || "") ? prefs.primary_hex : "#0D2540";
         const acc = /^#[0-9a-fA-F]{6}$/.test(prefs.accent_hex || "") ? prefs.accent_hex : "#FF7A00";
-        const lg = prefs.font_size === "large" ? 1.18 : 1;
+        const lg = prefs.font_size === "large" ? 1.14 : 1;
         const fam = prefs.font_family === "serif" ? "Georgia, 'Playfair Display', serif" : (prefs.font_family === "round" ? "'Quicksand', 'Trebuchet MS', sans-serif" : "'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif");
         g.fillStyle = bg; g.fillRect(0, 0, W, H);
         g.fillStyle = acc; g.fillRect(0, 0, 28, H);
         const draw = (img) => {
+          const padX = isPort ? 96 : 110;
           g.textBaseline = "alphabetic";
-          g.fillStyle = acc; g.font = `800 ${24 * lg}px ${fam}`; g.fillText("THEBESTPLANNER · 2027", 110, 120);
-          let y = 330;
+          g.fillStyle = acc; g.font = `800 ${Math.round(24 * lg)}px ${fam}`; g.fillText("THEBESTPLANNER · 2027", padX, 120);
+          let y = isPort ? 390 : 330;
           if (img) {
-            const k = Math.min(420 / img.width, 220 / img.height, 1.6);
+            const k = Math.min(380 / img.width, 210 / img.height, 1.6);
             const w = img.width * k, h = img.height * k;
-            g.drawImage(img, 110, 190, w, h);
-            y = 190 + h + 150;
+            g.drawImage(img, padX, 185, w, h);
+            y = 185 + h + (isPort ? 180 : 145);
           }
-          g.fillStyle = dark ? "#FFFFFF" : pri; g.font = `800 ${220 * Math.min(lg, 1.1)}px ${fam}`; g.fillText("2027", 100, y + 120);
-          g.fillStyle = ink; g.font = `800 ${64 * lg}px ${fam}`; g.fillText((prefs.owner_name || "").slice(0, 38), 110, y + 230);
-          g.fillStyle = muted; g.font = `600 ${34 * lg}px ${fam}`; g.fillText((prefs.organization || "").slice(0, 60), 110, y + 290);
+          g.fillStyle = dark ? "#FFFFFF" : pri; g.font = `800 ${Math.round((isPort ? 205 : 220) * Math.min(lg, 1.08))}px ${fam}`; g.fillText("2027", padX - 8, y + 120);
+          const ownerTxt = (prefs.owner_name || "").trim() || (lang === "es" ? "Edición Personalizada" : "Custom Edition");
+          g.fillStyle = ink; g.font = `800 ${Math.round((isPort ? 56 : 64) * lg)}px ${fam}`; g.fillText(ownerTxt.slice(0, 38), padX, y + 230);
+          if (prefs.organization) {
+            g.fillStyle = muted; g.font = `600 ${Math.round(32 * lg)}px ${fam}`; g.fillText(String(prefs.organization).slice(0, 56), padX, y + 290);
+          }
           const q = TBP_COVER_QUOTES[prefs.quotes_pack] || "";
           if (q) {
-            g.fillStyle = acc; g.fillRect(110, y + 340, 8, 72);
-            g.fillStyle = ink; g.font = `italic 500 ${28 * lg}px ${fam}`; g.fillText(q.slice(0, 80), 138, y + 385);
+            const qy = prefs.organization ? (y + 340) : (y + 285);
+            g.fillStyle = acc; g.fillRect(padX, qy, 8, 72);
+            g.fillStyle = ink; g.font = `italic 500 ${Math.round((isPort ? 25 : 28) * lg)}px ${fam}`; g.fillText(q.slice(0, isPort ? 64 : 80), padX + 26, qy + 45);
           }
-          g.fillStyle = muted; g.font = `700 22px ${fam}`; g.fillText("thebestplanner.app", 110, H - 70);
+          g.fillStyle = muted; g.font = `700 22px ${fam}`; g.fillText("thebestplanner.app", padX, H - 70);
           resolve(c.toDataURL("image/png"));
         };
         if (logoUrl) { const im = new Image(); im.onload = () => draw(im); im.onerror = () => draw(null); im.src = logoUrl; } else draw(null);
       });
     }
-    window.tbpMountCustomCoverCard = async function (j) {
+    window.tbpMountCustomCoverCard = async function (j, forceRefresh) {
       try {
-        if (document.getElementById("customCoverCard")) return;
+        const existing = document.getElementById("customCoverCard");
+        if (existing) {
+          if (!forceRefresh) return;
+          existing.remove();
+        }
         let prefs = (j && j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) ? j.studio_prefs : null;
         if (!prefs) { try { prefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "null"); } catch (_) {} }
-        if (!prefs || !(prefs.owner_name || prefs.has_custom_image)) return;
+        const hasAnyPref = prefs && Boolean(prefs.owner_name || prefs.organization || prefs.has_custom_image || prefs.primary_hex || prefs.accent_hex || prefs.quotes_pack || prefs.preset);
+        if (!hasAnyPref) return;
         const cc = TBP_COVER_COPY[lang] || TBP_COVER_COPY.en;
         let logo = ""; try { logo = localStorage.getItem("tbp_studio_img") || ""; } catch (_) {}
         const host = document.getElementById("portalMain");
         if (!host) return;
+        const preferPort = prefs.orientation === "portrait" || ["eink", "phone", "ipad_portrait"].includes(String(prefs.device || "").toLowerCase());
+        const [pngL, pngP] = await Promise.all([tbpDrawCoverPng(prefs, logo, false), tbpDrawCoverPng(prefs, logo, true)]);
         const sec = document.createElement("section");
         sec.className = "card"; sec.id = "customCoverCard";
-        let html = "";
-        if (prefs && (prefs.owner_name || prefs.has_custom_image)) {
-          const png = await tbpDrawCoverPng(prefs, logo);
-          html += `<h2 style="margin:0 0 6px;">${cc.t}</h2><p class="sub" style="margin-bottom:12px;">${cc.d}</p>
-            <img alt="${cc.t}" src="${png}" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #dce3ec;display:block;margin-bottom:12px;" />
-            <a class="btn btn-orange" download="TheBestPlanner_2027_Portada_Personalizada.png" href="${png}">↓ ${cc.b}</a>`;
-        }
-        sec.innerHTML = html;
+        const previewPng = preferPort ? pngP : pngL;
+        sec.innerHTML = `<h2 style="margin:0 0 6px;">${cc.t}</h2><p class="sub" style="margin-bottom:12px;">${cc.d}</p>
+          <img alt="${cc.t}" src="${previewPng}" style="max-width:${preferPort ? '340px' : '540px'};width:100%;height:auto;border-radius:12px;border:1px solid #dce3ec;display:block;margin-bottom:12px;" />
+          <div class="btn-row">
+            <a class="btn ${preferPort ? 'btn-navy' : 'btn-orange'}" download="TheBestPlanner_2027_Cover_Landscape.png" href="${pngL}">↓ ${cc.bL}</a>
+            <a class="btn ${preferPort ? 'btn-orange' : 'btn-navy'}" download="TheBestPlanner_2027_Cover_Portrait.png" href="${pngP}">↓ ${cc.bP}</a>
+          </div>`;
         host.insertBefore(sec, host.firstChild);
       } catch (_) {}
     };
@@ -2233,7 +2427,21 @@
       return false;
     };
 
-    // Boot: verify 1-click magic link (?t=), else Stripe session_id, else restore sessionStorage
+    const swAcctEl = document.getElementById("switchAcctBtn");
+    if (swAcctEl) {
+      swAcctEl.onclick = () => {
+        clearPortalSession();
+        sessionState = null;
+        const ccCard = document.getElementById("customCoverCard");
+        if (ccCard) ccCard.remove();
+        document.getElementById("portalMain").classList.add("hidden");
+        document.getElementById("verifiedBanner").classList.remove("show");
+        document.getElementById("gateBox").classList.remove("hidden");
+        try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang)); } catch (_) {}
+      };
+    }
+
+    // Boot: verify 1-click magic link (?t=), else Stripe session_id, else restore sessionStorage / localStorage
     async function boot() {
       renderLangUI();
       const magicT = qs.get("t");
@@ -2252,15 +2460,18 @@
           const j = await r.json().catch(() => ({}));
           if (r.ok && j.ok && j.download_token) {
             sessionState = j;
+            if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
+              try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+            }
             if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
-            sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+            savePortalSession(j);
             if (!sessionStorage.getItem("tbp_purch_fired_pp_" + ppToken)) {
               sessionStorage.setItem("tbp_purch_fired_pp_" + ppToken, "1");
               window.TBP_TRACK?.purchase?.(j.plan_id, j.amount_paid || j.amount_usd, "pp_" + ppToken, j.currency || "USD");
             }
             try { history.replaceState(null, "", location.pathname + "?lang=" + encodeURIComponent(lang)); } catch (_) {}
             renderLangUI();
-            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j);
+            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j, true);
             return;
           }
           document.getElementById("loadingBox").classList.add("hidden");
@@ -2289,10 +2500,16 @@
           const j = await r.json();
           if (r.ok && j.ok && j.download_token) {
             sessionState = j;
-            sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+            if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
+              try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+              if (j.studio_prefs.preset === "tdah" && (lang === "es" || lang === "en") && !qs.get("style")) activeStyle = "paper";
+            }
+            savePortalSession(j);
             renderLangUI();
+            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j, true);
             return;
           }
+          if (r.status === 401 || r.status === 403) clearPortalSession();
         } catch (_) {}
         document.getElementById("loadingBox").classList.add("hidden");
         document.getElementById("gateBox").classList.remove("hidden");
@@ -2305,13 +2522,42 @@
           const r = await fetch(`${API}/api/v1/tbp/verify-session?session_id=${encodeURIComponent(sid)}`);
           const j = await r.json();
           if (r.ok && j && j.payment_status === "unpaid") {
+            if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
             document.getElementById("loadingBox").classList.add("hidden");
             const gb = document.getElementById("gateBox");
             gb.classList.remove("hidden");
+            const oxCopy = {
+              es: {
+                t: "🧾 ¡Tu ficha de pago OXXO / pendiente está lista!",
+                d: "En cuanto realices tu pago en caja OXXO, Stripe nos notificará automáticamente y <strong>recibirás tu enlace mágico de descarga instantánea en tu correo</strong>.",
+                vBtn: "🧾 Ver / Descargar ficha OXXO →",
+                rBtn: "↻ Ya pagué: verificar ahora",
+                exp: "Vence el:",
+                wa: "¿Dudas? Soporte directo en WhatsApp →"
+              },
+              en: {
+                t: "🧾 Your OXXO / pending payment voucher is ready!",
+                d: "As soon as your payment clears at OXXO or your bank, Stripe automatically emails your <strong>instant 1-click magic download link</strong>.",
+                vBtn: "🧾 View / Download OXXO Voucher →",
+                rBtn: "↻ I already paid: verify now",
+                exp: "Expires:",
+                wa: "Questions? Direct WhatsApp Support →"
+              },
+              de: { t: "🧾 Dein Zahlungsbeleg ist bereit!", d: "Sobald die Zahlung bestätigt ist, erhältst du automatisch deinen 1-Klick-Download-Link per E-Mail.", vBtn: "🧾 Zahlungsbeleg öffnen →", rBtn: "↻ Zahlung jetzt prüfen", exp: "Gültig bis:", wa: "WhatsApp Support →" },
+              pt: { t: "🧾 Seu boleto / comprovante está pronto!", d: "Assim que o pagamento for confirmado, você receberá automaticamente seu link mágico de download por e-mail.", vBtn: "🧾 Abrir comprovante →", rBtn: "↻ Já paguei: verificar agora", exp: "Vence em:", wa: "Suporte via WhatsApp →" },
+              fr: { t: "🧾 Votre bon de paiement est prêt !", d: "Dès confirmation du paiement, vous recevrez automatiquement votre lien de téléchargement en 1 clic par e-mail.", vBtn: "🧾 Ouvrir le bon →", rBtn: "↻ J'ai payé : vérifier", exp: "Expire le :", wa: "Support WhatsApp →" },
+              it: { t: "🧾 Il tuo voucher di pagamento è pronto!", d: "Non appena il pagamento viene confermato, riceverai via email il tuo link di download in 1 clic.", vBtn: "🧾 Apri voucher →", rBtn: "↻ Ho già pagato: verifica", exp: "Scade il:", wa: "Supporto WhatsApp →" }
+            }[lang] || { t: "🧾 Payment voucher ready", d: "Once paid, your download link arrives automatically by email.", vBtn: "View Voucher →", rBtn: "↻ Verify payment now", exp: "Expires:", wa: "WhatsApp Support →" };
+            const expStr = j.voucher_expires_at ? new Date(Number(j.voucher_expires_at) * 1000).toLocaleString(lang) : "";
             gb.innerHTML = `<div style="padding:22px;border-radius:18px;background:#fff8f1;border:2px solid #ff7a00;color:#0d2540;text-align:center;">
-              <h2 style="margin:0 0 8px;">🧾 ¡Tu ficha de pago OXXO está lista!</h2>
-              <p style="margin:0 0 12px;font-size:0.95rem;">En cuanto realices tu pago en cualquier caja OXXO, Stripe nos notificará automáticamente y <strong>recibirás tu enlace mágico de descarga instantánea en tu correo</strong>.</p>
-              <a href="https://wa.me/524421812822?text=${encodeURIComponent('Hola, generé mi ficha OXXO para TheBestPlanner 2027 (' + sid.slice(0, 18) + ')')}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#0d2540;color:#fff;text-decoration:none;font-weight:800;">¿Dudas? Soporte directo en WhatsApp →</a>
+              <h2 style="margin:0 0 8px;">${oxCopy.t}</h2>
+              <p style="margin:0 0 12px;font-size:0.95rem;">${oxCopy.d}${j.customer_email ? ` (<strong>${String(j.customer_email).replace(/[<>&"]/g, "")}</strong>)` : ""}</p>
+              ${expStr ? `<p style="margin:0 0 14px;font-size:0.84rem;color:#9a3412;font-weight:700;">${oxCopy.exp} ${expStr}</p>` : ""}
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                ${j.voucher_url ? `<a href="${String(j.voucher_url).replace(/"/g, "")}" target="_blank" rel="noopener" class="btn btn-orange">${oxCopy.vBtn}</a>` : ""}
+                <button type="button" class="btn btn-navy" onclick="location.reload()">${oxCopy.rBtn}</button>
+                <a href="https://wa.me/524421812822?text=${encodeURIComponent('Hola, generé mi ficha OXXO para TheBestPlanner 2027 (' + sid.slice(0, 18) + ')')}" target="_blank" rel="noopener" class="btn btn-outline">${oxCopy.wa}</a>
+              </div>
             </div>`;
             return;
           }
@@ -2322,25 +2568,28 @@
               if (j.studio_prefs.preset === "tdah" && (lang === "es" || lang === "en") && !qs.get("style")) activeStyle = "paper";
             }
             if (j.lang && SUPPORTED_LANGS.includes(j.lang) && !qs.get("lang")) lang = j.lang;
-            sessionStorage.setItem("tbp_verified_portal_v3", JSON.stringify(j));
+            savePortalSession(j);
             if (!sessionStorage.getItem("tbp_purch_fired_" + sid)) {
               sessionStorage.setItem("tbp_purch_fired_" + sid, "1");
               window.TBP_TRACK?.purchase?.(j.plan_id, j.amount_paid || j.amount_usd, sid, j.currency || "USD");
             }
             renderLangUI();
-            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j);
+            if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j, true);
             return;
           }
         } catch (_) {}
         document.getElementById("loadingBox").classList.add("hidden");
         document.getElementById("gateBox").classList.remove("hidden");
       } else {
-        const cached = sessionStorage.getItem("tbp_verified_portal_v3");
-        if (cached) {
-          try {
-            const j = JSON.parse(cached);
-            if (j && j.download_token) { sessionState = j; renderLangUI(); if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j); return; }
-          } catch (_) {}
+        const j = loadPortalSession();
+        if (j && j.download_token) {
+          sessionState = j;
+          if (j.studio_prefs && typeof j.studio_prefs === "object" && Object.keys(j.studio_prefs).length) {
+            try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(j.studio_prefs)); } catch (_) {}
+          }
+          renderLangUI();
+          if (typeof window.tbpMountCustomCoverCard === "function") window.tbpMountCustomCoverCard(j, true);
+          return;
         }
       }
     }
