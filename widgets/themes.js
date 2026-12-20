@@ -173,6 +173,7 @@ window.applyTBPTheme = function (forcedKey) {
   r.setProperty("--bar", t.rainbow || ("linear-gradient(90deg," + t.secondary + "," + t.accent + ")"));
   document.documentElement.dataset.theme = key;
   document.documentElement.dataset.dark = t.dark ? "1" : "0";
+  document.documentElement.style.colorScheme = t.dark ? "dark" : "light";
   document.documentElement.lang = lang;
   return { key, theme: t, lang };
 };

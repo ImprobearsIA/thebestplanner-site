@@ -93,7 +93,7 @@
     </div>
   </main>
 
-  <script src="themes.js?v=2"></script>
+  <script src="themes.js?v=20261220"></script>
   <script>
     const BASE = "https://thebestplanner.app/widgets";
     const SWATCHES = { cobalt: "#0D2540", midnight: "#FF8C1A", blush: "#D96B8C", beige: "#C27A54", rainbow: "#2563EB", paper: "#2E433A", moleskine: "#B3261E" };
@@ -165,11 +165,11 @@
     };
 
     const WIDGETS = [
-      { id: "clock", file: "clock.html", h: 242 },
-      { id: "year", file: "year-progress.html", h: 278 },
-      { id: "track", file: "daily-tracker.html", h: 325 },
-      { id: "pomo", file: "pomodoro.html", h: 332 },
-      { id: "okr", file: "okr-gauge.html", h: 308 }
+      { id: "clock", file: "clock.html", h: 252 },
+      { id: "year", file: "year-progress.html", h: 304 },
+      { id: "track", file: "daily-tracker.html", h: 348 },
+      { id: "pomo", file: "pomodoro.html", h: 352 },
+      { id: "okr", file: "okr-gauge.html", h: 326 }
     ];
 
     function renderAll() {
@@ -236,7 +236,7 @@
               <div class="w-title">${title}</div>
               <button type="button" class="copy-btn" data-url="${liveUrl}">${L.copy}</button>
             </div>
-            <iframe src="${localSrc}" height="${w.h}" title="${title}"></iframe>
+            <iframe src="${localSrc}" height="${w.h}" scrolling="no" title="${title}"></iframe>
             <div class="url-box">${liveUrl}</div>
           </div>
         `;
