@@ -54,19 +54,37 @@
     }
   }
 
+  function isPromoActive() {
+    return typeof window.TBP_PROMO_END_MS === "number" ? Date.now() < window.TBP_PROMO_END_MS : true;
+  }
+
+  function isPostPurchasePage() {
+    try {
+      return /(empezar|vip-welcome|academia-onenote|widgets|ai-coach|cal\.html)/i.test(window.location.pathname || "");
+    } catch (_) {
+      return false;
+    }
+  }
+
   const COPY = {
     es: {
       fab: "¿Dudas? Asesor del Planner",
       kicker: "LÍDER DE MARCA · THEBESTPLANNER 2027",
       title: "Especialista Técnico-Comercial",
-      sub: "Compatibilidad, arquitectura, metodología científica y elección de plan.",
+      sub: "Compatibilidad V2, soporte de instalación en 60s, metodología y elección de plan.",
       welcome:
-        "Hola. Soy el Especialista Técnico-Comercial de TheBestPlanner 2027. Puedo resolver dudas sobre compatibilidad (iPad, GoodNotes, Notion, reMarkable, Excel), la teoría científica detrás del sistema, precios o instalación en 60 segundos. ¿Qué te gustaría saber?",
+        "Hola. Soy el Especialista Técnico-Comercial de TheBestPlanner 2027 V2. Puedo ayudarte con compatibilidad (iPad, GoodNotes, Notion V3.5, reMarkable, Excel/Sheets, OneNote), activar hipervínculos, órdenes de Etsy, precios o instalación en 60 segundos. ¿Qué te gustaría resolver?",
       chips: [
         "¿Funciona en mi iPad, Notion o reMarkable?",
         "¿En qué teoría científica se fundamenta?",
-        Date.now() < (window.TBP_PROMO_END_MS || 0) ? "¿Qué plan me conviene (oferta de lanzamiento: $149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?",
+        isPromoActive() ? "¿Qué plan me conviene (precio Fundadores: $149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?",
         "¿Cómo recibo e instalo al pagar?",
+      ],
+      postChips: [
+        "¿Cómo toco los hipervínculos sin rayar encima en GoodNotes?",
+        "¿Cómo duplico la plantilla de Notion V3.5 en 1 clic?",
+        "¿Cómo copio el bloc de OneNote a mi cuenta (sin .onepkg)?",
+        "Compré en Etsy, ¿cómo activo mi portal y bono 2028?",
       ],
       placeholder: "Escribe tu pregunta técnica o comercial...",
       send: "Enviar",
@@ -85,14 +103,20 @@
       fab: "Questions? Brand Specialist",
       kicker: "BRAND LEAD · THEBESTPLANNER 2027",
       title: "Technical & Product Specialist",
-      sub: "Compatibility, 5–9.8 MB vector architecture, productivity science & plan guidance.",
+      sub: "V2 compatibility, 60-second setup support, productivity science & plan guidance.",
       welcome:
-        "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027. Ask me anything about device compatibility (iPad, GoodNotes, Notion, reMarkable, Excel), the cognitive science behind the system, pricing, or 60-second setup. How can I help?",
+        "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027 V2. Ask me anything about device compatibility (iPad, GoodNotes, Notion V3.5, reMarkable, Excel/Sheets, OneNote), hyperlink mode, Etsy orders, pricing, or 60-second setup. How can I help?",
       chips: [
         "Does it work on iPad, Notion or reMarkable?",
         "What productivity science backs this system?",
-        Date.now() < (window.TBP_PROMO_END_MS || 0) ? "Which plan fits me (launch offer: $7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?",
+        isPromoActive() ? "Which plan fits me (Founders price: $7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?",
         "How do I download and install after paying?",
+      ],
+      postChips: [
+        "How do I tap hyperlinks in GoodNotes / Notability?",
+        "How do I duplicate the Notion V3.5 template?",
+        "How do I copy the OneNote notebook to OneDrive?",
+        "I bought on Etsy — how do I activate my portal & 2028 bonus?",
       ],
       placeholder: "Ask a technical or product question...",
       send: "Send",
@@ -111,12 +135,12 @@
       fab: "Fragen? Produktspezialist",
       kicker: "PRODUKTBERATUNG · THEBESTPLANNER 2027",
       title: "Technik- & Produktspezialist",
-      sub: "Kompatibilität (iPad, reMarkable, Notion, Excel), 60-Sek.-Setup & Planberatung.",
+      sub: "Kompatibilität (iPad, reMarkable, Notion, Excel, OneNote), 60-Sek.-Setup & Planberatung.",
       welcome:
-        "Hallo! Ich bin dein Technik- & Produktspezialist für TheBestPlanner 2027. Frag mich alles zu Kompatibilität (iPad, GoodNotes, Notion, reMarkable, Excel), Preisen oder dem direkten CDN-Download. Wie kann ich helfen?",
+        "Hallo! Ich bin dein Technik- & Produktspezialist für TheBestPlanner 2027 V2. Frag mich alles zu Kompatibilität (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), Preisen oder dem direkten CDN-Download. Wie kann ich helfen?",
       chips: [
         "Funktioniert es auf iPad, Notion oder reMarkable?",
-        "Welcher Plan passt zu mir ($17, $29 oder $39)?",
+        isPromoActive() ? "Welcher Plan passt zu mir ($7.50–$14.90 Founders)?" : "Welcher Plan passt zu mir ($17, $29 oder $39)?",
         "Wie lade ich nach dem Kauf herunter?",
       ],
       placeholder: "Stelle eine technische oder Produktfrage...",
@@ -136,12 +160,12 @@
       fab: "Dúvidas? Especialista",
       kicker: "CONSULTORIA · THEBESTPLANNER 2027",
       title: "Especialista Técnico e de Produto",
-      sub: "Compatibilidade (iPad, reMarkable, Notion, Excel), instalação em 60s e planos.",
+      sub: "Compatibilidade (iPad, reMarkable, Notion, Excel, OneNote), instalação em 60s e planos.",
       welcome:
-        "Olá! Sou o Especialista Técnico do TheBestPlanner 2027. Posso tirar dúvidas sobre compatibilidade (iPad, GoodNotes, Notion, reMarkable, Excel), planos ($17–$39) ou download direto CDN. Como posso ajudar?",
+        "Olá! Sou o Especialista Técnico do TheBestPlanner 2027 V2. Posso tirar dúvidas sobre compatibilidade (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), planos ou download direto CDN. Como posso ajudar?",
       chips: [
         "Funciona no iPad, Notion ou reMarkable?",
-        "Qual plano vale mais a pena ($17, $29 ou $39)?",
+        isPromoActive() ? "Qual plano vale mais a pena ($7.50–$14.90 Founders)?" : "Qual plano vale mais a pena ($17, $29 ou $39)?",
         "Como recebo e instalo após pagar?",
       ],
       placeholder: "Digite sua dúvida técnica ou comercial...",
@@ -161,12 +185,12 @@
       fab: "Questions ? Spécialiste",
       kicker: "CONSEIL PRODUIT · THEBESTPLANNER 2027",
       title: "Spécialiste Technique & Produit",
-      sub: "Compatibilité (iPad, reMarkable, Notion, Excel), installation 60s et offres.",
+      sub: "Compatibilité (iPad, reMarkable, Notion, Excel, OneNote), installation 60s et offres.",
       welcome:
-        "Bonjour ! Je suis le Spécialiste Produit TheBestPlanner 2027. Posez vos questions sur la compatibilité (iPad, GoodNotes, Notion, reMarkable, Excel), les tarifs ($17–$39) ou le téléchargement direct CDN. Comment puis-je vous aider ?",
+        "Bonjour ! Je suis le Spécialiste Produit TheBestPlanner 2027 V2. Posez vos questions sur la compatibilité (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), les tarifs ou le téléchargement direct CDN. Comment puis-je vous aider ?",
       chips: [
         "Est-ce compatible iPad, Notion ou reMarkable ?",
-        "Quelle formule choisir ($17, $29 ou $39) ?",
+        isPromoActive() ? "Quelle formule choisir ($7.50–$14.90 Founders) ?" : "Quelle formule choisir ($17, $29 ou $39) ?",
         "Comment télécharger après le paiement ?",
       ],
       placeholder: "Posez votre question technique ou produit...",
@@ -186,12 +210,12 @@
       fab: "Domande? Specialista",
       kicker: "CONSULENZA PRODOTTO · THEBESTPLANNER 2027",
       title: "Specialista Tecnico & Prodotto",
-      sub: "Compatibilità (iPad, reMarkable, Notion, Excel), setup 60s e piani.",
+      sub: "Compatibilità (iPad, reMarkable, Notion, Excel, OneNote), setup 60s e piani.",
       welcome:
-        "Ciao! Sono lo Specialista Prodotto di TheBestPlanner 2027. Chiedimi qualsiasi cosa su compatibilità (iPad, GoodNotes, Notion, reMarkable, Excel), prezzi ($17–$39) o download diretto CDN. Come posso aiutarti?",
+        "Ciao! Sono lo Specialista Prodotto di TheBestPlanner 2027 V2. Chiedimi qualsiasi cosa su compatibilità (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), prezzi o download diretto CDN. Come posso aiutarti?",
       chips: [
         "Funziona su iPad, Notion o reMarkable?",
-        "Quale piano conviene ($17, $29 o $39)?",
+        isPromoActive() ? "Quale piano conviene ($7.50–$14.90 Founders)?" : "Quale piano conviene ($17, $29 o $39)?",
         "Come scarico e installo dopo il pagamento?",
       ],
       placeholder: "Scrivi la tua domanda tecnica o commerciale...",
@@ -217,39 +241,60 @@
   function localExpertFallback(msg, lang) {
     const m = (msg || "").toLowerCase();
     const l = ["es", "en", "de", "pt", "fr", "it"].includes(lang) ? lang : "en";
-    if (l === "de") return "TheBestPlanner 2027 läuft auf iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (960×720 Landscape · 0 URIs), Notion OS (ohne Skripte), Excel/Google Sheets/OneNote (DE, EUR, ohne Makros) & Handy/Druck (19mm Duplex). Einmalzahlung $17–$39 USD (0 €/Mo) mit direktem CDN-Portal & Stripe PDF-Rechnung.";
-    if (l === "pt") return "O TheBestPlanner 2027 funciona no iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (960×720 Landscape · 0 URIs), Notion OS (PT sem scripts), Excel/Google Sheets/OneNote (PT, BRL, sem macros) e Celular/Imprimível. Pagamento único $17–$39 USD (R$0/mês) com portal CDN direto e recibo Stripe.";
-    if (l === "fr") return "TheBestPlanner 2027 fonctionne sur iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (960×720 Paysage · 0 URI), Notion OS (FR sans scripts), Excel/Google Sheets/OneNote (FR, EUR, sans macros) et Téléphone/Imprimable. Paiement unique $17–$39 USD (0 €/mois) avec portail CDN direct et facture Stripe.";
-    if (l === "it") return "TheBestPlanner 2027 funziona su iPad (GoodNotes, Notability, Samsung Notes, Penly), reMarkable Paper Pro (960×720 Orizzontale · 0 URI), Notion OS (IT senza script), Excel/Google Sheets/OneNote (IT, EUR, senza macro) e Telefono/Stampabile. Pagamento unico $17–$39 USD (0 €/mese) con portale CDN diretto e fattura Stripe.";
+    const pRange = isPromoActive() ? "$7.50–$14.90 USD (reg. $17–$39)" : "$17–$39 USD";
+    if (l === "de") return `TheBestPlanner 2027 V2 läuft auf iPad (GoodNotes, Notability, Samsung Notes — 496 Seiten, 17.880+ Links), 7 E-Ink-Geräten (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 Datenbanken + 8 Hubs), Excel/Google Sheets V2 (22 Blätter, 6.119 Formeln) + OneNote & Handy/Druck. Einmalzahlung ${pRange} (0 €/Mo, Stripe & PayPal) mit direktem CDN-Portal (empezar.html).`;
+    if (l === "pt") return `O TheBestPlanner 2027 V2 funciona no iPad (GoodNotes, Notability, Samsung Notes — 496 págs, 17.880+ links), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Centros), Excel/Google Sheets V2 (22 abas, 6.119 fórmulas) + OneNote e Celular/Imprimível. Pagamento único ${pRange} (R$0/mês, Stripe & PayPal) com portal CDN direto (empezar.html).`;
+    if (l === "fr") return `TheBestPlanner 2027 V2 fonctionne sur iPad (GoodNotes, Notability, Samsung Notes — 496 pages, 17 880+ liens), 7 appareils E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Hubs), Excel/Google Sheets V2 (22 onglets, 6 119 formules) + OneNote et Mobile/Imprimable. Paiement unique ${pRange} (0 €/mois, Stripe & PayPal) avec portail CDN direct (empezar.html).`;
+    if (l === "it") return `TheBestPlanner 2027 V2 funziona su iPad (GoodNotes, Notability, Samsung Notes — 496 pagine, 17.880+ link), 7 dispositivi E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 database + 8 Hub), Excel/Google Sheets V2 (22 fogli, 6.119 formule) + OneNote e Mobile/Stampabile. Pagamento unico ${pRange} (0 €/mese, Stripe & PayPal) con portale CDN diretto (empezar.html).`;
     const isEn = l !== "es";
-    if (/notion|widget|database|base|plantilla|template/.test(m)) {
+    if (/etsy|improbearsai|vip-welcome/.test(m)) {
       return isEn
-        ? "Notion OS Ultimate V3.5 is included in Single ($17), Pack of 3 ($29), and All-In Suite ($39). Includes 1-click Notion templates in 5 themes (EN+ES · 10 relational databases + 8 Command Hubs, ~750 blocks, 100% Free-plan ready), 6-language .zip backups (8 CSV tables ready for Settings -> Import -> Markdown & CSV), and 5 live widgets. Test the simulator at thebestplanner.app/notion-preview.html."
-        : "Notion OS Ultimate V3.5 viene incluido desde Individual ($17 USD), Pack de 3 ($29 USD) o Todo Incluido ($39 USD). Incluye plantillas 1-clic en 5 temas (ES+EN · 10 bases relacionales + 8 Centros de Mando, ~750 bloques, compatible con Notion Gratis), respaldos .zip en 6 idiomas (8 tablas ejecutivas en Configuración -> Importar -> Markdown & CSV) y 5 widgets en vivo. Prueba el simulador en thebestplanner.app/notion-preview.html.";
+        ? "If you bought on Etsy (ImproBearsAI), your starter files are in Etsy -> Purchases & reviews, and you can activate your 1-Click Multi-Device Download Portal + Free 2028 Bonus by entering your email and Etsy Order # at https://thebestplanner.app/vip-welcome.html."
+        : "Si compraste en Etsy (ImproBearsAI), tus archivos iniciales están en Etsy -> Compras y reseñas, y puedes activar tu Portal 1-Clic multi-dispositivo + Bono Año 2028 Gratis ingresando tu correo y número de orden de Etsy en https://thebestplanner.app/vip-welcome.html.";
+    }
+    if (/onenote|one note|onepkg|etiles|academia-onenote/.test(m)) {
+      return isEn
+        ? "OneNote Ultimate V2 (521 pages, 365 daily sheets, Standard & Large Print +30%, Light & OLED) needs zero .onepkg files: open your 1-Click Master Notebook -> click 'Open in Desktop App' -> right-click each section -> 'Move or Copy' into your own OneDrive notebook (use 75% View on 13\" screens), or download the Direct PDF (no ZIP). Guide: https://thebestplanner.app/academia-onenote.html."
+        : "OneNote Ultimate V2 (521 páginas reales, 365 hojas diarias, Letra Estándar y Grande +30%, Claro y OLED) no requiere archivos .onepkg: abre tu Bloc Maestro 1-Clic -> pulsa 'Abrir en la aplicación de escritorio' -> clic derecho en cada sección -> 'Mover o copiar' a tu bloc en OneDrive (usa Vista 75% en 13\"), o descarga el PDF Directo sin ZIP. Guía: https://thebestplanner.app/academia-onenote.html.";
+    }
+    if (/excel|sheets|f[oó]rmula|formula|22 hojas/.test(m)) {
+      return isEn
+        ? "Excel & Google Sheets V2 includes 22 connected plain-language tabs and 6,119 macro-free formulas (starting at 00_Start_Here, 01_Main_Dashboard, and 02_Mobile_Quick_Log) in 3 themes (Light, Midnight OLED, Calm Sage ADHD), With Examples & Clean editions, plus 1-Click Google Sheets Make a Copy."
+        : "Excel y Google Sheets V2 incluye 22 hojas conectadas en lenguaje natural con 6,119 fórmulas automáticas sin macros (empezando en 00_Empieza_Aqui, 01_Resumen_General y 02_Registro_Movil) en 3 temas (Claro, Midnight OLED y Salvia Calma), versión Con Ejemplos y Limpia, más copia en 1 clic a Google Sheets.";
+    }
+    if (/notion|widget|database|base|plantilla|template|duplic/.test(m)) {
+      return isEn
+        ? "Notion OS Ultimate V3.5 runs 100% on the Free Notion plan ($0/mo) with 10 relational databases + 8 Command Hubs (~750 blocks) in 5 1-click themes (click the overlapping-squares Duplicate icon ⧉ at the top-right), 6-language .zip backups (8 CSV tables), and 5 live widgets. Simulator: https://thebestplanner.app/notion-preview.html."
+        : "Notion OS Ultimate V3.5 funciona al 100% en Notion Gratis ($0/mes) con 10 bases relacionales + 8 Centros de Mando (~750 bloques) en 5 temas 1-clic (pulsa el ícono de dos cuadros superpuestos ⧉ arriba a la derecha para duplicar), respaldos .zip en 6 idiomas (8 tablas CSV) y 5 widgets en vivo. Simulador: https://thebestplanner.app/notion-preview.html.";
+    }
+    if (/hiperv|hyperlink|raya encima|no salta|modo lectura|l[aá]piz tachado/.test(m)) {
+      return isEn
+        ? "To tap any of the 17,880+ hyperlinks without drawing over them: in GoodNotes 5/6 tap the crossed-out pen icon at the top-right (Read-Only mode); in Notability select the Hand/Finger tool; in Samsung Notes tap the Book icon."
+        : "Para tocar cualquiera de los 17,880+ hipervínculos sin rayar encima: en GoodNotes 5/6 pulsa el ícono de lápiz tachado arriba a la derecha (Modo Lectura); en Notability elige la herramienta Mano/Dedo; en Samsung Notes toca el ícono de Libro.";
     }
     if (/teor|metodolog|cienc|science|method|gtd|okr|deep work|cognit|adhd|tdah|fundament/.test(m)) {
       return isEn
         ? "TheBestPlanner 2027 combines five evidence-based frameworks: Cognitive Load Theory (Sweller) with a Swiss grid to remove visual noise, Rule of 3 / Daily Key 3 to prevent 40-task paralysis, Cal Newport's Time Blocking & Deep Work (25-min blocks + 2-day buffer), David Allen's GTD Guilt-Free Reset to prevent abandonment after missed days, and OKRs + Atomic Habits tracking."
         : "TheBestPlanner 2027 integra cinco fundamentos científicos: Teoría de la Carga Cognitiva (Sweller) con retícula suiza sin ruido visual, Regla de 3 / Daily Key 3 (elimina parálisis por listas interminables), Deep Work y Time Blocking (Cal Newport, bloques de 25 min + colchón de 2 días), GTD con Reinicio Hoy sin Culpa (David Allen) para no abandonar tras un día difícil, y OKRs + Hábitos Atómicos (James Clear).";
     }
-    if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team/.test(m)) {
-      if (Date.now() < (window.TBP_PROMO_END_MS || 0)) {
+    if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team|paypal/.test(m)) {
+      if (isPromoActive()) {
         return isEn
-          ? "Founders launch pricing (one-time payment, $0/month forever, auto-applied in Stripe): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
-          : "Precios de lanzamiento Fundadores (pago único, $0/mes para siempre, automático en Stripe con Tarjeta, Apple/Google Pay y OXXO): Individual $7.50 USD / $149 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+          ? "Founders launch pricing (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29 — includes 390+ V2 stickers & 32 covers), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+          : "Precios de lanzamiento Fundadores (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal y OXXO en MXN): Individual $7.50 USD / $149 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579 — incluye 390+ stickers V2 y 32 portadas), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
       }
       return isEn
-        ? "One-time payment ($0/month forever): Single Platform $17 USD, Custom Pack of 3 $29 USD (save 43%), All-In Suite 2027 + Free 2028 + Undated Lifetime $39 USD (all 5 platforms & 6 languages for +$10 more), or Corporate Teams (10 users) $99 USD with instant tax invoice / CFDI request inside the portal. Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
-        : "Pago único sin suscripciones ($0/mes para siempre): Individual $17 USD (~$339 MXN, 1 plataforma), Pack de 3 $29 USD (~$579 MXN, -43%), Todo Incluido 2027 + Regalo 2028 + Atemporal $39 USD (~$779 MXN, las 5 plataformas y 6 idiomas por solo +$10 USD), y Licencia Equipos (10 personas) $99 USD con solicitud de factura CFDI 4.0 directo en tu portal. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+        ? "One-time payment ($0/month forever, Card, Apple/Google Pay, or PayPal): Single Platform $17 USD, Custom Pack of 3 $29 USD, All-In Suite 2027 + Free 2028 + Undated Lifetime $39 USD (all 5 platforms & 6 languages), or Corporate Teams (10 users) $99 USD with instant tax invoice / CFDI request inside the portal. Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+        : "Pago único sin suscripciones ($0/mes para siempre, Tarjeta, Apple/Google Pay, PayPal y OXXO): Individual $17 USD (~$339 MXN), Pack de 3 $29 USD (~$579 MXN), Todo Incluido 2027 + Regalo 2028 + Atemporal $39 USD (~$779 MXN, las 5 plataformas y 6 idiomas), y Licencia Equipos (10 personas) $99 USD con Factura CFDI 4.0 directo en el portal. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
     }
-    if (/recib|descarg|instal|pagar|stripe|airdrop|download|deliver|install|link|hiperv/.test(m)) {
+    if (/recib|descarg|instal|pagar|stripe|airdrop|download|deliver|install|link|oxxo/.test(m)) {
       return isEn
-        ? "Immediately after secure Stripe checkout (Card, Apple Pay, or Google Pay), you land on your verified Direct Download Portal (empezar.html) with instant CDN links (no Google Drive login needed) and email recovery anytime. Includes GoodNotes .collection AND universal transparent PNG stickers for Notability, Samsung Notes & Penly, plus 1-click Google Sheets Make a Copy and zero-script OneNote."
-        : "Justo al completar tu pago en Stripe (tarjeta, Apple Pay o Google Pay) entras al instante a tu Portal Verificado de Descarga Directa (empezar.html) con enlaces directos CDN (cero login de Google Drive) y recuperación por correo en cualquier momento. Incluye stickers .collection para GoodNotes y ZIP de 84 PNGs transparentes para Notability, Samsung Notes y Penly, Google Sheets Make a Copy en 1 clic y OneNote 100% sin scripts.";
+        ? "Immediately after checkout via Stripe (Card, Apple/Google Pay, OXXO) or PayPal, you enter your Direct CDN Download Portal (https://thebestplanner.app/empezar.html) with instant links (no Google Drive login needed), email recovery on any device, 390+ V2 stickers (.collection + PNG) & 32 covers, 1-click Google Sheets Make a Copy, and 1-click OneNote Master Notebooks."
+        : "Justo al completar tu pago en Stripe (Tarjeta, Apple/Google Pay u OXXO en MXN) o PayPal entras al instante a tu Portal de Descarga Directa CDN (https://thebestplanner.app/empezar.html) sin Google Drive, con recuperación por correo en cualquier dispositivo, 390+ stickers V2 (.collection y PNG) + 32 portadas, Google Sheets en 1 clic y Blocs Maestros OneNote 1-clic.";
     }
     return isEn
-      ? "TheBestPlanner 2027 runs on iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable 2/Paper Pro & Left-Handed, Notion OS (free plan), Excel/Google Sheets/OneNote/Planner, and Phone/Printable — 497 vector pages in 5–9.8 MB with 7 styles (Light + Midnight OLED) for $17–$39 USD one-time. Tell me your device and goal and I will recommend the ideal plan."
-      : "TheBestPlanner 2027 funciona en iPad (GoodNotes 5/6, Notability, Samsung Notes), reMarkable Paper Pro y Zurdos, Notion OS (plan gratis), Excel/Sheets/OneNote y Teléfono/Imprimible: 497 páginas vectoriales en 5–9.8 MB, 7 estilos (Claro + Midnight OLED) y pago único ($17–$39 USD). Cuéntame qué dispositivo usas y te digo exactamente qué edición te conviene.";
+      ? `TheBestPlanner 2027 V2 runs on iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 vector pages, 17,880+ hyperlinks), 7 E-Ink devices (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (free plan), Excel/Google Sheets V2 (22 tabs, 6,119 formulas) + OneNote (521p), and Mobile/Printable for ${pRange} one-time. Tell me your device and goal and I will recommend the ideal plan.`
+      : `TheBestPlanner 2027 V2 funciona en iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 páginas vectoriales, 17,880+ hipervínculos), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (plan gratis), Excel/Sheets V2 (22 hojas, 6,119 fórmulas) + OneNote (521 págs) y Móvil/Imprimible en pago único (${isPromoActive() ? "$149–$299 MXN / $7.50–$14.90 USD" : "$17–$39 USD"}). Cuéntame qué dispositivo usas y te recomiendo la edición ideal.`;
   }
 
   function track(evName, params) {
@@ -264,6 +309,7 @@
       const body = JSON.stringify(Object.assign({
         session_id: getSessionId(),
         lang: getUiLang(),
+        page_path: window.location.pathname || "/",
         utm: getUtmPayload(),
       }, payload));
       fetch(API_BASE + "/api/v1/planner/lead", {
@@ -471,7 +517,8 @@
         msgBox.innerHTML = "";
         appendMsg("assistant", c.welcome, false);
         chipsBox.innerHTML = "";
-        c.chips.forEach((q) => {
+        const activeChips = (isPostPurchasePage() && Array.isArray(c.postChips) && c.postChips.length) ? c.postChips : c.chips;
+        activeChips.forEach((q) => {
           const b = document.createElement("button");
           b.type = "button";
           b.className = "tbp-c-chip";
@@ -522,6 +569,7 @@
             lang,
             context_tier: currentTierContext,
             session_id: getSessionId(),
+            page_path: window.location.pathname || "/",
             utm: getUtmPayload(),
           }),
           signal: controller.signal,
