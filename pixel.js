@@ -349,6 +349,14 @@
     return String(prefix || "tbp") + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
   }
 
+  function afterPaint(fn) {
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(function () { setTimeout(fn, 0); });
+    } else {
+      setTimeout(fn, 0);
+    }
+  }
+
   function getStoredBuyerEmail() {
     try {
       return String(localStorage.getItem("tbp_buyer_email") || "").trim();
@@ -411,42 +419,45 @@
       var evId = String(opts.eventId || opts.event_id || makeEventId("vc_" + tier));
       window.__TBP_VC_SENT__[tier] = evId;
       var cName = name || tier;
-      if (window.fbq) {
-        window.fbq("track", "ViewContent", {
-          content_ids: [tier],
-          content_name: cName,
-          content_type: "product",
+      var emailSnap = opts.email || "";
+      afterPaint(function () {
+        if (window.fbq) {
+          window.fbq("track", "ViewContent", {
+            content_ids: [tier],
+            content_name: cName,
+            content_type: "product",
+            value: val,
+            currency: curr
+          }, { eventID: evId });
+        }
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "view_item", Object.assign({
+            currency: curr,
+            value: val,
+            trigger_source: triggerSrc || "engaged",
+            items: [{ item_id: tier, item_name: cName, price: val, quantity: 1 }]
+          }, getUtmEventParams()));
+        }
+        if (typeof window.clarity === "function") {
+          window.clarity("event", "view_item_" + tier);
+        }
+        if (window.ttq && typeof window.ttq.track === "function") {
+          window.ttq.track("ViewContent", {
+            content_id: tier,
+            content_type: "product",
+            content_name: cName,
+            value: val,
+            currency: curr
+          }, { event_id: evId });
+        }
+        sendServerEvent("ViewContent", {
+          event_id: evId,
           value: val,
-          currency: curr
-        }, { eventID: evId });
-      }
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "view_item", Object.assign({
           currency: curr,
-          value: val,
-          trigger_source: triggerSrc || "engaged",
-          items: [{ item_id: tier, item_name: cName, price: val, quantity: 1 }]
-        }, getUtmEventParams()));
-      }
-      if (typeof window.clarity === "function") {
-        window.clarity("event", "view_item_" + tier);
-      }
-      if (window.ttq && typeof window.ttq.track === "function") {
-        window.ttq.track("ViewContent", {
-          content_id: tier,
-          content_type: "product",
-          content_name: cName,
-          value: val,
-          currency: curr
-        }, { event_id: evId });
-      }
-      sendServerEvent("ViewContent", {
-        event_id: evId,
-        value: val,
-        currency: curr,
-        email: opts.email || "",
-        content_ids: [tier],
-        content_name: cName
+          email: emailSnap,
+          content_ids: [tier],
+          content_name: cName
+        });
       });
       return evId;
     },

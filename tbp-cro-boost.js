@@ -43,6 +43,14 @@
     return Date.now() < (window.TBP_PROMO_END_MS || 0);
   }
 
+  function afterPaint(fn) {
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(function () { setTimeout(fn, 0); });
+    } else {
+      setTimeout(fn, 0);
+    }
+  }
+
   /* 2. HIGH-INTENT ONLY ViewContent (Meta + TikTok + GA4 + Clarity + CAPI)
         NO passive timer auto-fire! Requires genuine buying signal:
         (a) Scroll >= 25% AND >= 8s visible dwell, OR
@@ -150,14 +158,14 @@
   /* Delegated InitiateCheckout & Clarity signal for direct Stripe payment links or checkout buttons */
   document.addEventListener("click", function (ev) {
     var chip = ev.target && ev.target.closest ? ev.target.closest("[data-jump-edition], [data-jump-target], .edition-pill, .cover-btn") : null;
-    if (chip && !vcFired) fireViewContent("product_explorer_tap");
+    if (chip && !vcFired) afterPaint(function () { fireViewContent("product_explorer_tap"); });
 
     var t = ev.target && ev.target.closest ? ev.target.closest("[data-checkout], a[href*='buy.stripe.com']") : null;
     if (!t) return;
     try {
       var tier = t.getAttribute("data-checkout") || "suite";
-      window.clarity?.("event", "open_checkout_modal_" + tier);
       if (t.tagName === "A" && /buy\.stripe\.com/i.test(t.getAttribute("href") || "")) {
+        window.clarity?.("event", "open_checkout_modal_" + tier);
         if (!window.__TBP_LAST_IC_TS__ || (Date.now() - window.__TBP_LAST_IC_TS__ > 2500)) {
           window.__TBP_LAST_IC_TS__ = Date.now();
           var pref = window.tbpPreferredCurrency || "usd";
@@ -178,6 +186,8 @@
           }
           window.clarity?.("event", "direct_stripe_link_checkout");
         }
+      } else {
+        afterPaint(function () { window.clarity?.("event", "open_checkout_modal_" + tier); });
       }
     } catch (_) {}
   });
@@ -199,13 +209,16 @@
 
   /* 4. Interactive Image Lightbox + Dead-Click Card-to-Button Converter */
   function openZoomLightbox(imgSrc, caption) {
-    fireViewContent("image_zoom_lightbox");
-    window.clarity?.("event", "image_zoom_lightbox");
+    afterPaint(function () {
+      fireViewContent("image_zoom_lightbox");
+      window.clarity?.("event", "image_zoom_lightbox");
+    });
     var existing = document.getElementById("tbpCroLightbox");
     if (existing) existing.remove();
     var ov = document.createElement("div");
     ov.id = "tbpCroLightbox";
-    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(13,37,64,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;backdrop-filter:blur(8px);";
+    var blurCss = window.innerWidth <= 768 ? "" : "backdrop-filter:blur(8px);";
+    ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(13,37,64,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;" + blurCss;
     var isEnPage = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;
     ov.innerHTML =
       '<button type="button" aria-label="' + (isEnPage ? "Close" : "Cerrar") + '" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:20px;cursor:pointer;">×</button>' +
@@ -269,16 +282,20 @@
       el.setAttribute("tabindex", "0");
       el.style.cursor = "pointer";
       el.addEventListener("click", function () {
-        fireViewContent("card_tap");
-        window.clarity?.("event", "cro_card_tap");
         var txt = (el.textContent || "").toLowerCase();
         if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
+          fireViewContent("card_tap");
+          window.clarity?.("event", "cro_card_tap");
           var isEnPath = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;
           var _q = (window.location.search || "").replace(/^\?/, "").replace(/(^|&)lang=[^&]*/g, "").replace(/^&/, "");
           var _base = isEnPath ? "/estudio.html?lang=en" : "/estudio.html";
           window.location.href = _base + (_q ? (isEnPath ? "&" : "?") + _q : "") + window.location.hash;
           return;
         }
+        afterPaint(function () {
+          fireViewContent("card_tap");
+          window.clarity?.("event", "cro_card_tap");
+        });
         var img = el.querySelector("img");
         if (img && (img.currentSrc || img.src)) {
           openZoomLightbox(img.currentSrc || img.src, img.alt || (el.textContent || "").trim().slice(0, 90));

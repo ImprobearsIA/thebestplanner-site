@@ -3432,6 +3432,17 @@ body { max-width: 100%; }
 
 /* Modal de compra en pantallas chicas (Android/TikTok 340x600, teclado abierto):
    el boton de pago se queda a la vista, los avisos dejan de parecer botones. */
+a, button, input, select, textarea, label, summary, [role="button"], .faq-q, .picker-opt, .edition-pill, .cover-btn, .curr-opt {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 768px) {
+  .sample-modal-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(13, 37, 64, 0.78);
+  }
+}
 .gift-banner, .stripe-guarantee-pill, .tbp-pay-secure, .stripe-mxn-note, #l50ModalBannerTxt { cursor: default; -webkit-user-select: none; user-select: none; }
 @media (max-width: 480px), (max-height: 700px) {
   #checkoutModal .tbp-pay-btn#stripePayBtn { position: sticky; bottom: 6px; z-index: 5; box-shadow: 0 -8px 14px rgba(255,255,255,.95), 0 6px 16px rgba(13,37,64,.28); }

@@ -207,14 +207,16 @@ function syncDisplayedPrices(langOverride) {
 window.tbpSetPreferredCurrency = function (curr, persist = true) {
   const c = curr === "mxn" ? "mxn" : "usd";
   window.tbpPreferredCurrency = c;
-  if (persist) {
-    try {
-      const storeKey = tbpIsEnRoute() ? "tbp_pref_currency_en" : "tbp_pref_currency";
-      localStorage.setItem(storeKey, c);
-    } catch (_) {}
-    try { if (typeof window.clarity === "function") window.clarity("event", "tbp_currency_" + c); } catch (_) {}
-  }
   syncDisplayedPrices();
+  if (persist) {
+    setTimeout(() => {
+      try {
+        const storeKey = tbpIsEnRoute() ? "tbp_pref_currency_en" : "tbp_pref_currency";
+        localStorage.setItem(storeKey, c);
+      } catch (_) {}
+      try { if (typeof window.clarity === "function") window.clarity("event", "tbp_currency_" + c); } catch (_) {}
+    }, 0);
+  }
 };
 
 const CHECKOUT_LINKS = {
@@ -1038,7 +1040,8 @@ function openCheckout(tierKey) {
       </div>
     </div>
   `;
-  window.hydrateTBPIcons?.();
+  const cModalEl = document.getElementById("checkoutModal");
+  window.hydrateTBPIcons?.(cModalEl || ch);
 
   const syncModalPricing = () => {
     const totals = computeModalTotal();
@@ -1243,10 +1246,10 @@ function openCheckout(tierKey) {
   }
 
   // Pago directo con Apple Pay / Google Pay. Solo planes sin seleccion de plataformas ni datos extra.
-  // Agrupa redibujos: una sola sesion de Stripe por cambio
+  // Agrupa redibujos y espera al siguiente frame pintado del modal para no penalizar INP
   function scheduleExpress() {
     clearTimeout(tbpExpressTimer);
-    tbpExpressTimer = setTimeout(mountExpress, 60);
+    tbpExpressTimer = setTimeout(mountExpress, 180);
   }
   async function mountExpress() {
     const host = document.getElementById("tbpExpress");
@@ -1290,7 +1293,7 @@ function openCheckout(tierKey) {
         checkout_url: checkoutUrl,
         product: "thebestplanner_2027",
         plan_id: String(tierKey || "suite"),
-        amount_label: totals.totalFormatted || "",
+        amount_label: totals.display || "",
         lang: currentLang,
       }),
       keepalive: true,
@@ -1401,19 +1404,22 @@ function openCheckout(tierKey) {
     }
   });
 
-  // Capability probe: PayPal stays hidden unless the server confirms it (fail-closed).
+  // Capability probe: PayPal stays hidden unless the server confirms it (fail-closed); deferred post-paint for crisp INP.
   const TBP_API_BASE = "https://thebestbrand-api-studio-production.up.railway.app";
-  fetch(TBP_API_BASE + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (j && j.enabled === true) {
-      const orEl = document.getElementById("tbpPaypalOr");
-      if (orEl) orEl.hidden = false;
-      const b = document.getElementById("tbpPaypalBtn");
-      if (b) b.hidden = false;
-      const h = document.getElementById("tbpPaypalHint");
-      if (h) h.hidden = false;
-      syncModalPricing();
-    }
-  }).catch(() => {});
+  const runPostModalPaintTasks = () => {
+    fetch(TBP_API_BASE + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (j && j.enabled === true) {
+        const orEl = document.getElementById("tbpPaypalOr");
+        if (orEl) orEl.hidden = false;
+        const b = document.getElementById("tbpPaypalBtn");
+        if (b) b.hidden = false;
+        const h = document.getElementById("tbpPaypalHint");
+        if (h) h.hidden = false;
+        syncModalPricing();
+      }
+    }).catch(() => {});
+    window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase(), { triggerSource: "checkout_modal_open" });
+  };
 
   const payBtn = document.getElementById("stripePayBtn");
   // Enter / "Ir" en el teclado movil del campo de correo = pagar (antes no hacia nada)
@@ -1523,8 +1529,12 @@ function openCheckout(tierKey) {
     statusEl.textContent = tx6({ es: "No pudimos abrir PayPal. Intenta con tarjeta o escríbenos por WhatsApp.", en: "We couldn't open PayPal. Try card payment or message us on WhatsApp.", de: "PayPal konnte nicht geöffnet werden. Bitte Karte nutzen oder WhatsApp schreiben.", pt: "Não foi possível abrir o PayPal. Use cartão ou fale no WhatsApp.", fr: "Impossible d'ouvrir PayPal. Essayez la carte ou écrivez-nous sur WhatsApp.", it: "Impossibile aprire PayPal. Usa la carta o scrivici su WhatsApp." });
   });
 
-  window.TBP_TRACK?.viewContent(tierKey, cfg.titleEn || cfg.titleEs, initTotals.totalNum, selectedCurrency.toUpperCase(), { triggerSource: "checkout_modal_open" });
-  document.getElementById("checkoutModal").classList.add("open");
+  if (cModalEl) cModalEl.classList.add("open");
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => setTimeout(runPostModalPaintTasks, 0));
+  } else {
+    setTimeout(runPostModalPaintTasks, 0);
+  }
 }
 
 /* ---------- Init Everything on DOM Ready ---------- */
@@ -1730,8 +1740,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
         target.classList.remove("tbp-focus-pulse");
-        void target.offsetWidth;
-        target.classList.add("tbp-focus-pulse");
+        requestAnimationFrame(() => target.classList.add("tbp-focus-pulse"));
       }
     });
   });

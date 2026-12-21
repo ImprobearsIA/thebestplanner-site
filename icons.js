@@ -59,12 +59,13 @@
   window.TBP_LOGOS = LOGOS;
   window.TBP_ICONS = ICONS;
 
-  function hydrateIcons() {
-    document.querySelectorAll("[data-logo]").forEach((el) => {
+  function hydrateIcons(root) {
+    const scope = root && typeof root.querySelectorAll === "function" ? root : document;
+    scope.querySelectorAll("[data-logo]").forEach((el) => {
       const k = el.getAttribute("data-logo");
       if (LOGOS[k]) el.innerHTML = LOGOS[k];
     });
-    document.querySelectorAll("[data-icon]").forEach((el) => {
+    scope.querySelectorAll("[data-icon]").forEach((el) => {
       const k = el.getAttribute("data-icon");
       if (ICONS[k]) el.innerHTML = ICONS[k];
     });
