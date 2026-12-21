@@ -925,29 +925,38 @@ function openCheckout(tierKey) {
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga? (opcional)", en: "📧 Where should we send your download? (optional)", de: "📧 E-Mail für deinen Sofort-Download (optional)", pt: "📧 E-mail para envio do download (opcional)", fr: "📧 E-mail pour votre téléchargement (facultatif)", it: "📧 Email per il tuo download (facoltativo)" });
+  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga inmediata y Bono 2028?", en: "📧 Email for instant download & Free 2028 Bonus", de: "📧 E-Mail für deinen Sofort-Download & 2028-Bonus", pt: "📧 E-mail para download imediato e Bônus 2028", fr: "📧 E-mail pour téléchargement immédiat et Bonus 2028", it: "📧 Email per download immediato e Bonus 2028" });
   const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
   const emailErrTxt = tx6({ es: "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028.", en: "Enter a valid email so we can deliver your instant download & 2028 backup.", de: "Bitte gib eine gültige E-Mail ein, damit wir dir Download und 2028-Backup senden können.", pt: "Informe um e-mail válido para enviarmos seu download imediato e backup 2028.", fr: "Saisissez un e-mail valide pour recevoir votre téléchargement et la sauvegarde 2028.", it: "Inserisci un'email valida per ricevere il download immediato e il backup 2028." });
-  const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo aquí para entregarte tus archivos al instante (requerido antes de ir a pago).", en: "📧 Enter your email so we can deliver your files immediately (required before checkout).", de: "📧 Gib hier deine E-Mail ein, damit wir dir die Dateien sofort liefern (vor der Zahlung erforderlich).", pt: "📧 Digite seu e-mail para entregarmos seus arquivos na hora (obrigatório antes do pagamento).", fr: "📧 Saisissez votre e-mail pour recevoir vos fichiers immédiatement (requis avant le paiement).", it: "📧 Inserisci la tua email per ricevere subito i file (richiesta prima del pagamento)." });
+  const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo arriba para entregarte tus archivos al instante y guardar tu enlace de pago.", en: "📧 Enter your email above so we can deliver your files immediately & save your checkout link.", de: "📧 Gib oben deine E-Mail ein, damit wir dir die Dateien sofort senden.", pt: "📧 Digite seu e-mail acima para entregarmos seus arquivos na hora.", fr: "📧 Saisissez votre e-mail ci-dessus pour recevoir vos fichiers immédiatement.", it: "📧 Inserisci la tua email qui sopra per ricevere subito i file." });
 
   const preEmailHtml = `
     <div style="margin:6px 0 8px;">
       <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
-        ${emailLblTxt}
+        ${emailLblTxt} <span style="color:#ff7a00;">*</span>
       </label>
-      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
+      <input id="tbpCheckoutEmail" type="email" required autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
         style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
-      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Lo usamos para guardar tu compra y recuperar tu acceso. No enviamos publicidad." : "We use it to save your purchase and recover your access. We send no advertising."}</p>
+      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Aquí recibes tus archivos al instante y tu enlace de acceso. Cero spam." : "We send your instant files & recovery link here. Zero spam."}</p>
     </div>
   `;
+  const isAndroidWV = isWebViewUA && /Android/i.test(navigator.userAgent || "");
   const webViewEscapeHtml = isWebViewUA ? `
-    <div style="margin-top:6px;font-size:0.71rem;color:#475569;text-align:center;">
-      ${isEs
-        ? "💡 En FB/IG/TikTok puedes pagar con Apple/Google Pay o <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>abrir en Safari/Chrome</button>."
-        : "💡 Inside FB/IG/TikTok? Pay with Apple/Google Pay or <button type='button' id='tbpCopyCheckoutLinkBtn' style='background:none;border:none;color:#426eae;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;'>open in Safari/Chrome</button>."}
+    <div id="tbpWebViewPinza" style="margin:8px 0 6px;padding:10px 12px;border-radius:12px;background:#f4f8fc;border:1px solid #cbd5e1;text-align:left;">
+      <div style="font-size:0.73rem;font-weight:800;color:#0d2540;margin-bottom:6px;">
+        ${isEs ? "⚡ ¿No tienes tu tarjeta a la mano en TikTok/IG? Abre con tus tarjetas guardadas:" : "⚡ Inside TikTok/IG without saved cards? Pay in 1 tap with autofill:"}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${isAndroidWV ? `<button type="button" id="tbpChromeBreakoutBtn" style="width:100%;padding:9px 12px;border-radius:9px;border:1.5px solid #0d2540;background:#0d2540;color:#ffffff;font-size:0.78rem;font-weight:800;cursor:pointer;text-align:center;">🌐 ${isEs ? "Abrir pago en Google Chrome (Google Pay / Autorelleno)" : "Open Checkout in Google Chrome (Google Pay / Autofill)"} →</button>` : ""}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" id="tbpEmailLinkBtn" style="padding:8px 10px;border-radius:9px;border:1px solid #426eae;background:#ffffff;color:#0d2540;font-size:0.73rem;font-weight:800;cursor:pointer;">📩 ${isEs ? "Enviarme link al correo" : "Email me payment link"}</button>
+          <button type="button" id="tbpCopyCheckoutLinkBtn" style="padding:8px 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#426eae;font-size:0.73rem;font-weight:800;cursor:pointer;">💬 ${isEs ? "Abrir vía WhatsApp" : "Send via WhatsApp"}</button>
+        </div>
+      </div>
+      <p id="tbpWebViewPinzaMsg" style="display:none;margin:6px 0 0;font-size:0.72rem;font-weight:700;color:#166534;line-height:1.35;"></p>
     </div>
   ` : "";
 
@@ -1116,25 +1125,28 @@ function openCheckout(tierKey) {
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
-  // Correo opcional: pago en 1 clic si queda vacío (Stripe y PayPal capturan correo verificado); solo bloquea si escribió un correo mal formado
+  // Correo obligatorio antes de saltar a Stripe/PayPal: asegura entrega inmediata y rescate de carrito fuera de WebView
   const validateCheckoutEmail = () => {
     const raw = (emailInputEl?.value || "").trim();
     if (!raw) {
       if (emailInputEl) {
-        emailInputEl.style.borderColor = "#93c5fd";
-        emailInputEl.style.background = "#f8fbff";
+        emailInputEl.style.borderColor = "#ff7a00";
+        emailInputEl.style.background = "#fff8f1";
+        try { emailInputEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
+        emailInputEl.focus();
       }
       if (emailErrEl) {
-        emailErrEl.style.display = "none";
-        emailErrEl.textContent = "";
+        emailErrEl.textContent = emailNudgeTxt;
+        emailErrEl.style.display = "block";
       }
-      return { ok: true, email: "" };
+      return { ok: false, email: "" };
     }
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
     if (!ok) {
       if (emailInputEl) {
         emailInputEl.style.borderColor = "#dc2626";
         emailInputEl.style.background = "#fef2f2";
+        try { emailInputEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
         emailInputEl.focus();
       }
       if (emailErrEl) {
@@ -1250,7 +1262,7 @@ function openCheckout(tierKey) {
       await tbpMountWallet({
         box,
         secret: session.clientSecret,
-        getEmail: () => (validateCheckoutEmail().email || ""),
+        getEmail: () => ((emailInputEl?.value || "").trim()),
         onReady: (has) => {
           document.querySelectorAll('#tbpPayLogos [data-method="applepay"], #tbpPayLogos [data-method="googlepay"]').forEach((b) => { b.style.display = has ? "none" : ""; });
           host.style.marginBottom = has ? "8px" : "";
@@ -1259,7 +1271,7 @@ function openCheckout(tierKey) {
           saveCartEmail();
           const totals = computeModalTotal();
           try { window.clarity?.("event", "checkout_wallet_confirm"); } catch (_) {}
-          window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), { eventId: session.sessionId, email: validateCheckoutEmail().email || "" });
+          window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), { eventId: session.sessionId, email: (emailInputEl?.value || "").trim() });
         },
         onError: (msg) => { statusEl.style.display = "block"; statusEl.textContent = msg || m.selErr; },
       });
@@ -1267,26 +1279,125 @@ function openCheckout(tierKey) {
   }
   scheduleExpress();
 
+  const dispatchEmailCheckoutLinkBg = (emailVal, checkoutUrl) => {
+    if (!emailVal || !checkoutUrl || !checkoutUrl.startsWith("https://checkout.stripe.com/")) return Promise.resolve(false);
+    const totals = computeModalTotal();
+    return fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/email-checkout-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: emailVal,
+        checkout_url: checkoutUrl,
+        product: "thebestplanner_2027",
+        plan_id: String(tierKey || "suite"),
+        amount_label: totals.totalFormatted || "",
+        lang: currentLang,
+      }),
+      keepalive: true,
+    }).then((r) => r.ok).catch(() => false);
+  };
+
+  const launchAndroidChromeIntent = (httpsUrl) => {
+    const clean = String(httpsUrl || "").replace(/^https:\/\//i, "");
+    const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(httpsUrl)};end`;
+    let leftPage = false;
+    const onVis = () => { if (document.hidden) leftPage = true; };
+    document.addEventListener("visibilitychange", onVis, { once: true });
+    window.location.href = intentUrl;
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", onVis);
+      if (!leftPage) window.location.href = httpsUrl;
+    }, 950);
+  };
+
+  const pinzaMsgEl = document.getElementById("tbpWebViewPinzaMsg");
+
+  document.getElementById("tbpChromeBreakoutBtn")?.addEventListener("click", async (ev) => {
+    if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
+      statusEl.style.display = "block";
+      statusEl.textContent = m.selErr;
+      return;
+    }
+    const check = validateCheckoutEmail();
+    if (!check.ok) return;
+    saveCartEmail();
+    const b = ev.currentTarget;
+    b.disabled = true;
+    b.textContent = isEs ? "Abriendo Google Chrome..." : "Opening Google Chrome...";
+    try {
+      const session = await createStripeCheckoutSession(check.email, true);
+      if (session && session.url) {
+        dispatchEmailCheckoutLinkBg(check.email, session.url);
+        try { window.clarity?.("event", "webview_chrome_intent"); } catch (_) {}
+        launchAndroidChromeIntent(session.url);
+        return;
+      }
+    } catch (_) {}
+    b.disabled = false;
+    payBtn?.click();
+  });
+
+  document.getElementById("tbpEmailLinkBtn")?.addEventListener("click", async (ev) => {
+    if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
+      statusEl.style.display = "block";
+      statusEl.textContent = m.selErr;
+      return;
+    }
+    const check = validateCheckoutEmail();
+    if (!check.ok) return;
+    saveCartEmail();
+    const b = ev.currentTarget;
+    b.disabled = true;
+    b.textContent = isEs ? "Enviando..." : "Sending...";
+    try {
+      const session = await createStripeCheckoutSession(check.email, true);
+      if (session && session.url) {
+        await dispatchEmailCheckoutLinkBg(check.email, session.url);
+        try { window.clarity?.("event", "webview_email_link_sent"); } catch (_) {}
+        b.textContent = isEs ? "✓ Enviado a tu correo" : "✓ Sent to your email";
+        if (pinzaMsgEl) {
+          pinzaMsgEl.style.display = "block";
+          pinzaMsgEl.textContent = isEs
+            ? `✓ Te enviamos el enlace a ${check.email}. Ábrelo desde tu app de Correo para pagar en Safari/Chrome con Apple Pay, Google Pay o tarjetas guardadas.`
+            : `✓ Payment link sent to ${check.email}. Open it from your Mail app to pay in Safari/Chrome with Apple Pay, Google Pay or saved cards.`;
+        }
+        return;
+      }
+    } catch (_) {}
+    b.disabled = false;
+    b.textContent = isEs ? "📩 Enviarme link al correo" : "📩 Email me payment link";
+  });
+
   document.getElementById("tbpCopyCheckoutLinkBtn")?.addEventListener("click", async (ev) => {
+    if (cfg.maxPick > 0 && selected.length < cfg.maxPick) {
+      statusEl.style.display = "block";
+      statusEl.textContent = m.selErr;
+      return;
+    }
     const check = validateCheckoutEmail();
     if (!check.ok) return;
     const emailVal = check.email;
+    saveCartEmail();
     const b = ev.currentTarget;
     b.textContent = isEs ? "Generando enlace..." : "Generating link...";
     try {
       const session = await createStripeCheckoutSession(emailVal, true);
       if (session && session.url) {
+        dispatchEmailCheckoutLinkBg(emailVal, session.url);
         try {
           window.clarity?.("event", "copy_checkout_link");
           if (typeof window.gtag === "function") window.gtag("event", "copy_checkout_link", { tier: tierKey });
         } catch (_) {}
-        b.textContent = isEs ? "✓ Enlace copiado — pégalo en Safari/Chrome" : "✓ Link copied — paste in Safari/Chrome";
-        window.open(session.url, "_blank", "noopener");
+        const waMsg = isEs
+          ? `Hola, quiero completar mi compra de TheBestPlanner 2027 (${emailVal}). Aquí está mi enlace de pago para abrirlo en Safari/Chrome: ${session.url}`
+          : `Hi! Completing my TheBestPlanner 2027 order (${emailVal}). Direct Safari/Chrome payment link: ${session.url}`;
+        b.textContent = isEs ? "✓ Abriendo WhatsApp..." : "✓ Opening WhatsApp...";
+        window.location.href = "https://wa.me/524421812822?text=" + encodeURIComponent(waMsg);
       } else {
-        b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
+        b.textContent = isEs ? "Usa el botón naranja abajo" : "Use main button below";
       }
     } catch (_) {
-      b.textContent = isEs ? "Usa el botón naranja principal arriba" : "Use main button above";
+      b.textContent = isEs ? "Usa el botón naranja abajo" : "Use main button below";
     }
   });
 
@@ -1335,13 +1446,15 @@ function openCheckout(tierKey) {
     try {
       const session = await createStripeCheckoutSession(emailVal, false);
       if (session && session.url) {
+        if (isWebViewUA && emailVal) dispatchEmailCheckoutLinkBg(emailVal, session.url);
         const evId = session.sessionId || window.TBP_TRACK?.makeEventId?.("ic_" + tierKey) || ("ic_" + tierKey + "_" + Date.now());
         window.TBP_TRACK?.initiateCheckout(tierKey, cfg.titleEn || cfg.titleEs, totals.totalNum, selectedCurrency.toUpperCase(), {
           eventId: evId,
           email: emailVal,
         });
-        await new Promise((r) => setTimeout(r, 80));
-        window.location.href = session.url;
+        await new Promise((r) => setTimeout(r, 90));
+        if (isAndroidWV) launchAndroidChromeIntent(session.url);
+        else window.location.href = session.url;
         return;
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
