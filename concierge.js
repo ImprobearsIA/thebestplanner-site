@@ -1036,9 +1036,110 @@
     syncCopy();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountConcierge);
-  } else {
+  /* --------------------------------------------------------------------------
+     Non-blocking Top-Right "Open in Chrome / Safari ↗" Arrow Pill
+     ONLY visible inside TikTok / Instagram / Facebook in-app WebViews
+     (or when ?preview_wv=1 is present for QA). Zero CLS (position: fixed).
+     -------------------------------------------------------------------------- */
+  function mountWebViewBrowserPill() {
+    if (document.getElementById("tbpWvArrowPill")) return;
+    const ua = navigator.userAgent || "";
+    const forcePreview = /[?&]preview_wv=1/i.test(window.location.search || "");
+    const isSocialWV = /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|LinkedInApp/i.test(ua);
+    if (!isSocialWV && !forcePreview) return;
+    try {
+      if (!forcePreview && sessionStorage.getItem("tbp_wv_pill_closed") === "1") return;
+    } catch (_) {}
+
+    const isAndroid = /Android/i.test(ua);
+    const isEn = getUiLang() !== "es";
+
+    if (!document.getElementById("tbpWvPillCss")) {
+      const st = document.createElement("style");
+      st.id = "tbpWvPillCss";
+      st.textContent = `
+        @keyframes tbpWvArrowBounce{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+        .tbp-wv-pill{position:fixed;top:8px;right:10px;z-index:9998;max-width:calc(100vw - 20px);display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:14px;background:rgba(13,37,64,.96);color:#fff;border:1.5px solid #ff7a00;box-shadow:0 12px 30px rgba(13,37,64,.36);font-family:var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+        .tbp-wv-pill-btn{display:flex;align-items:center;gap:8px;background:transparent;border:none;color:#fff;padding:0;margin:0;text-align:left;cursor:pointer;font-family:inherit;font-size:.74rem;line-height:1.28}
+        .tbp-wv-pill-btn strong{font-weight:800;color:#fff}
+        .tbp-wv-pill-sub{display:block;font-size:.67rem;color:#cbd5e1;font-weight:600;margin-top:1px}
+        .tbp-wv-pill-arrow{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:#ff7a00;color:#fff;font-size:1rem;font-weight:900;flex-shrink:0;animation:tbpWvArrowBounce 1.2s ease-in-out infinite}
+        .tbp-wv-pill-close{border:none;background:rgba(255,255,255,.12);color:#cbd5e1;width:22px;height:22px;border-radius:7px;font-size:.72rem;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+        .tbp-wv-pill-close:hover{background:rgba(255,255,255,.22);color:#fff}
+      `;
+      document.head.appendChild(st);
+    }
+
+    const pill = document.createElement("div");
+    pill.id = "tbpWvArrowPill";
+    pill.className = "tbp-wv-pill";
+    pill.setAttribute("role", "region");
+    pill.setAttribute("aria-label", isEn ? "Open in browser" : "Abrir en navegador");
+
+    const mainTitle = isAndroid
+      ? (isEn ? "Open in Chrome (1-tap payment)" : "Abrir en Chrome (pago en 1 toque)")
+      : (isEn ? "Tap ⋯ top-right → Open in Safari" : "Toca ⋯ arriba → Abrir en Safari");
+    const subTitle = isAndroid
+      ? (isEn ? "Activates Google Pay & saved cards" : "Activa Google Pay y tarjetas guardadas")
+      : (isEn ? "Activates Apple Pay & saved cards" : "Activa Apple Pay y tarjetas guardadas");
+
+    pill.innerHTML = `
+      <button type="button" class="tbp-wv-pill-btn" id="tbpWvPillAction">
+        <div>
+          <strong id="tbpWvPillMain"></strong>
+          <span class="tbp-wv-pill-sub" id="tbpWvPillSub"></span>
+        </div>
+        <span class="tbp-wv-pill-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button type="button" class="tbp-wv-pill-close" id="tbpWvPillClose" aria-label="${isEn ? "Close" : "Cerrar"}">✕</button>
+    `;
+    document.body.appendChild(pill);
+
+    const mainEl = document.getElementById("tbpWvPillMain");
+    const subEl = document.getElementById("tbpWvPillSub");
+    mainEl.textContent = mainTitle;
+    subEl.textContent = subTitle;
+
+    track("wv_browser_pill_shown", { os: isAndroid ? "android" : "ios" });
+
+    document.getElementById("tbpWvPillAction").addEventListener("click", () => {
+      track("wv_browser_pill_tap", { os: isAndroid ? "android" : "ios" });
+      if (isAndroid) {
+        const currentUrl = window.location.href;
+        const clean = currentUrl.replace(/^https?:\/\//i, "");
+        const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
+        let left = false;
+        const onVis = () => { if (document.hidden) left = true; };
+        document.addEventListener("visibilitychange", onVis, { once: true });
+        window.location.href = intentUrl;
+        setTimeout(() => {
+          document.removeEventListener("visibilitychange", onVis);
+          if (!left) {
+            mainEl.textContent = isEn ? "Tap ⋯ / ⋮ top-right → Open in browser" : "Toca ⋯ / ⋮ arriba → Abrir en navegador";
+            subEl.textContent = isEn ? "Or ask chat for your Email/WhatsApp link" : "O pide tu enlace por Correo/WhatsApp en el chat";
+          }
+        }, 850);
+      } else {
+        mainEl.textContent = isEn ? "Look top-right ↗ tap ⋯ → Open in Safari" : "Mira arriba a la derecha ↗ toca ⋯ → Abrir en Safari";
+        subEl.textContent = isEn ? "Or tap the chat below to receive the link by WhatsApp" : "O abre el chat abajo para recibir el enlace por WhatsApp";
+      }
+    });
+
+    document.getElementById("tbpWvPillClose").addEventListener("click", () => {
+      pill.remove();
+      try { sessionStorage.setItem("tbp_wv_pill_closed", "1"); } catch (_) {}
+      track("wv_browser_pill_close", { os: isAndroid ? "android" : "ios" });
+    });
+  }
+
+  function bootAll() {
     mountConcierge();
+    mountWebViewBrowserPill();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootAll);
+  } else {
+    bootAll();
   }
 })();
