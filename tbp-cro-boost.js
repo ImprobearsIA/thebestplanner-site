@@ -69,7 +69,8 @@
       var pref = window.tbpPreferredCurrency || (typeof window.tbpDetectPreferredCurrency === "function" ? window.tbpDetectPreferredCurrency() : "usd");
       var curr = pref === "mxn" ? "MXN" : "USD";
       var promo = isPromoActive();
-      var vcVal = curr === "MXN" ? (promo ? 299 : 779) : (promo ? 14.9 : 39);
+      var x90 = Date.now() < (Number(window.TBP_XMAS90_END_MS) || 0);
+      var vcVal = curr === "MXN" ? (x90 ? 79 : (promo ? 299 : 779)) : (x90 ? 3.9 : (promo ? 14.9 : 39));
       if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
         window.TBP_TRACK.viewContent("suite", "TheBestPlanner 2027 Complete Suite", vcVal, curr, { triggerSource: src });
       } else {
@@ -171,7 +172,8 @@
           var pref = window.tbpPreferredCurrency || "usd";
           var curr = pref === "mxn" ? "MXN" : "USD";
           var promo = isPromoActive();
-          var val = curr === "MXN" ? (promo ? 299 : 779) : (promo ? 14.9 : 39);
+          var x90 = Date.now() < (Number(window.TBP_XMAS90_END_MS) || 0);
+          var val = curr === "MXN" ? (x90 ? 79 : (promo ? 299 : 779)) : (x90 ? 3.9 : (promo ? 14.9 : 39));
           if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
             window.TBP_TRACK.initiateCheckout(tier, "TheBestPlanner 2027 · " + tier, val, curr);
           } else {

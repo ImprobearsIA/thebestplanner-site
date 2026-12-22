@@ -24,7 +24,7 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
-  <script src="/promo-config.js?v=20261217p8"></script>
+  <script src="/promo-config.js?v=20261222p13"></script>
   <script src="/pixel.js?v=20261217p8" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
@@ -296,7 +296,7 @@
       <span>THEBESTPLANNER <span>STUDIO 2027</span> · Personaliza tu Planner Completo</span>
     </div>
     <div class="hdr-badges">
-      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="proceedToCheckout()" style="cursor:pointer;">🔥 -60% Fundadores · Suite Completa $299 MXN ($14.90 USD)</button>
+      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="proceedToCheckout()" style="cursor:pointer;">🎄 -90% Navidad (hasta 26 dic) · Suite Completa $79 MXN ($3.90 USD)</button>
       <button type="button" class="hdr-pill cta" onclick="proceedToCheckout()">Pagar →</button>
     </div>
   </header>
@@ -434,11 +434,11 @@
         <div class="cta-top-row">
           <div class="cta-price">
             <button type="button" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
-              <strong id="priceTag">$14.90 USD</strong>
+              <strong id="priceTag">$3.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
-              <span class="off-tag" id="priceOffTag">-60% FUNDADORES</span>
+              <span class="off-tag" id="priceOffTag">-90% NAVIDAD</span>
             </button>
-            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($299 MXN con Tarjeta u OXXO) · Pago único</small>
+            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($79 MXN con Tarjeta u OXXO) · Pago único</small>
             <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
               <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">🇲🇽 MXN</button>
               <button type="button" id="cuUsd" onclick="setStudioCurr('usd')">🌎 USD</button>
@@ -469,6 +469,7 @@
 
   <script>
     function isLaunch50() { return Date.now() < (Number(window.TBP_PROMO_END_MS) || 0); } // fin interno: /promo-config.js
+    function isXmas90() { return Date.now() < (Number(window.TBP_XMAS90_END_MS) || 0); }
 
     const VIEWS = [
       { id: "cover",    num: "01", short: "Portada",      title: "Portada 2027",           pages: "1 pág · Logo + Nombre" },
@@ -839,8 +840,15 @@
       mxn: { single: [149, 339], pack3: [229, 579], suite: [299, 779] },
       usd: { single: [7.5, 17], pack3: [11.9, 29], suite: [14.9, 39] }
     };
+    const STUDIO_PRICES_XMAS90 = {
+      mxn: { single: 39, pack3: 59, suite: 79 },
+      usd: { single: 1.9, pack3: 2.9, suite: 3.9 }
+    };
     function tierOfDevice(dev) { return dev === "suite" ? "suite" : (dev === "pack3" ? "pack3" : "single"); }
-    function studioPrice(tier, curr, l50) { return STUDIO_PRICES[curr][tier][l50 ? 0 : 1]; }
+    function studioPrice(tier, curr, l50) {
+      if (l50 && isXmas90()) return STUDIO_PRICES_XMAS90[curr][tier];
+      return STUDIO_PRICES[curr][tier][l50 ? 0 : 1];
+    }
     function fmtStudioMoney(n, curr) {
       return curr === "mxn" ? "$" + Math.round(n).toLocaleString("en-US") + " MXN" : "$" + (Number.isInteger(n) ? n : n.toFixed(2)) + " USD";
     }
@@ -886,6 +894,7 @@
 
       // Precios sincronizados con index (promo Fundadores sin vigencia visible; fin interno en /promo-config.js)
       const l50 = isLaunch50();
+      const x90 = isXmas90();
       const curr = studioCurr();
       const tierK = tierOfDevice(dev);
       const pr = studioPrice(tierK, curr, l50);
@@ -894,7 +903,11 @@
       document.getElementById("priceTag").textContent = fmtStudioMoney(pr, curr);
       document.getElementById("priceOrig").textContent = origTxt;
       document.getElementById("priceOrig").style.display = l50 ? "inline" : "none";
-      document.getElementById("priceOffTag").style.display = l50 ? "inline-block" : "none";
+      const offEl = document.getElementById("priceOffTag");
+      if (offEl) {
+        offEl.style.display = l50 ? "inline-block" : "none";
+        offEl.textContent = x90 ? (studioLangIdx() === -1 ? "-90% NAVIDAD" : "-90% XMAS") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
+      }
       const tierNames = {
         suite: ["Suite Todo Incluido 2027 + Regalo 2028 Gratis", "All-in-One Suite 2027 + Free 2028 Gift", "All-in-One-Suite 2027 + 2028 gratis", "Suíte Tudo Incluído 2027 + 2028 grátis", "Suite Tout Inclus 2027 + 2028 offert", "Suite Tutto Incluso 2027 + 2028 gratis"],
         pack3: ["Pack de 3 a tu Medida 2027", "Custom 3-Pack 2027", "3er-Pack nach Maß 2027", "Pack de 3 sob medida 2027", "Pack de 3 sur mesure 2027", "Pack da 3 su misura 2027"],
@@ -912,8 +925,9 @@
         single: ["Edición Individual", "Single Edition", "Einzel-Edition", "Edição Individual", "Édition Individuelle", "Edizione Singola"]
       }[tierK][lix];
       const founders = ["Fundadores", "Founders", "Gründer", "Fundadores", "Fondateurs", "Fondatori"][lix];
+      const xmasLbl = ["Navidad (hasta 26 dic)", "Christmas (thru Dec 26)", "Weihnachten (bis 26.12.)", "Natal (até 26 dez)", "Noël (jusqu'au 26 déc)", "Natale (fino al 26 dic)"][lix];
       document.getElementById("hdrPricePill").textContent = l50
-        ? `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`
+        ? (x90 ? `🎄 -90% ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
         : `${onePay} · ${pillTier} ${fmtStudioMoney(pr, curr)}`;
       document.getElementById("liveSummary").textContent =
         `${dark ? 'OLED' : L('Modo Claro')} · ${lg ? L('Letra Grande (+30%)') : L('Letra Estándar')} · ${startMonday ? L('Semana inicia Lunes') : L('Semana inicia Domingo')}`;
@@ -1635,7 +1649,7 @@
           const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || navLang === "es-mx";
           const savedPref = lsGetSafe("tbp_pref_currency");
           const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref.toUpperCase() : (isMx ? "MXN" : "USD");
-          const val = curr === "MXN" ? (isLaunch50() ? 299 : 779) : (isLaunch50() ? 14.90 : 39);
+          const val = curr === "MXN" ? (isXmas90() ? 79 : (isLaunch50() ? 299 : 779)) : (isXmas90() ? 3.90 : (isLaunch50() ? 14.90 : 39));
           if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
             window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, curr, { triggerSource: src });
           } else if (typeof fbq === "function") {
@@ -1659,7 +1673,7 @@
   </script>
   <div class="studio-mobile-sticky" id="studioMobileStickyCta" role="region" aria-label="Compra rápida del Planner Studio">
     <div class="sms-price">
-      <strong id="smsPriceNow">$299 MXN</strong>
+      <strong id="smsPriceNow">$79 MXN</strong>
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
     </div>
     <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar y Descargar →</button>

@@ -4,6 +4,10 @@
 
 /* Fin INTERNO de la promo (no se muestra): ver /promo-config.js (única fuente). */
 const TBP_LAUNCH50_END_MS = Number(window.TBP_PROMO_END_MS) || 0;
+const TBP_XMAS90_END_MS = Number(window.TBP_XMAS90_END_MS) || 0;
+function isXmas90Active() {
+  return Date.now() < TBP_XMAS90_END_MS;
+}
 (function persistOfferParam() {
   try {
     const sp = new URLSearchParams(window.location.search || "");
@@ -66,13 +70,32 @@ function tbpHasExplicitCurrency() {
 
 function getTbpPriceCatalog(curr, l50) {
   const isMxn = curr === "mxn";
+  const x90 = isXmas90Active();
   if (isMxn) {
+    if (x90) {
+      return {
+        code: "MXN",
+        single: { num: 39, now: "$39", full: "$39 MXN", was: "$339 MXN", wasShort: "$339" },
+        pack3:  { num: 59, now: "$59", full: "$59 MXN", was: "$579 MXN", wasShort: "$579" },
+        suite:  { num: 79, now: "$79", full: "$79 MXN", was: "$779 MXN", wasShort: "$779" },
+        teams:  { num: 199, now: "$199", full: "$199 MXN", was: "$1,979 MXN", wasShort: "$1,979" },
+      };
+    }
     return {
       code: "MXN",
       single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "", wasShort: "$339" },
       pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "", wasShort: "$579" },
       suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "", wasShort: "$779" },
       teams:  { num: l50 ? 789 : 1979, now: l50 ? "$789" : "$1,979", full: l50 ? "$789 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "", wasShort: "$1,979" },
+    };
+  }
+  if (x90) {
+    return {
+      code: "USD",
+      single: { num: 1.9, now: "$1.90", full: "$1.90 USD", was: "$17 USD", wasShort: "$17" },
+      pack3:  { num: 2.9, now: "$2.90", full: "$2.90 USD", was: "$29 USD", wasShort: "$29" },
+      suite:  { num: 3.9, now: "$3.90", full: "$3.90 USD", was: "$39 USD", wasShort: "$39" },
+      teams:  { num: 9.9, now: "$9.90", full: "$9.90 USD", was: "$99 USD", wasShort: "$99" },
     };
   }
   return {
@@ -130,8 +153,18 @@ function syncDisplayedPrices(langOverride) {
   const c = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
   const isMxn = c === "mxn";
   const l50 = isLaunch50Active();
+  const x90 = isXmas90Active();
   const lang = langOverride || (typeof currentLang === "string" ? currentLang : "es");
-  const T = TBP_PRICE_I18N[lang] || TBP_PRICE_I18N.en;
+  const baseT = TBP_PRICE_I18N[lang] || TBP_PRICE_I18N.en;
+  const x90Map = {
+    es: { plansL: "🎄 90% OFF desde {a} ↓", buyL: "🎄 Suite -90% · {a} →", badge: "🎄 NAVIDAD · -90%", copy: "Especial Navidad (solo hasta el 26 dic): Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -90% →" },
+    en: { plansL: "🎄 90% OFF from {a} ↓", buyL: "🎄 Suite 90% OFF · {a} →", badge: "🎄 CHRISTMAS · -90%", copy: "Christmas Flash Sale (through Dec 26 only): All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 90% OFF →" },
+    de: { plansL: "🎄 -90 % ab {a} ↓", buyL: "🎄 Suite -90 % · {a} →", badge: "🎄 WEIHNACHTEN · -90 %", copy: "Weihnachts-Special (nur bis 26. Dez.): Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-90 % sichern →" },
+    pt: { plansL: "🎄 90% OFF desde {a} ↓", buyL: "🎄 Suíte -90% · {a} →", badge: "🎄 NATAL · -90%", copy: "Especial de Natal (só até 26 dez): Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -90% →" },
+    fr: { plansL: "🎄 -90 % dès {a} ↓", buyL: "🎄 Suite -90 % · {a} →", badge: "🎄 NOËL · -90 %", copy: "Spécial Noël (jusqu'au 26 déc.) : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -90 % →" },
+    it: { plansL: "🎄 -90% da {a} ↓", buyL: "🎄 Suite -90% · {a} →", badge: "🎄 NATALE · -90%", copy: "Speciale Natale (solo fino al 26 dic): Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -90% →" },
+  };
+  const T = x90 ? { ...baseT, ...(x90Map[lang] || x90Map.en) } : baseT;
   const p = getTbpPriceCatalog(c, l50);
   const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -910,14 +943,18 @@ function openCheckout(tierKey) {
     it: "🛡️ Garanzia di Funzionamento (Supporto Tecnico 1-a-1 <24h) · Cambio piattaforma gratuito (7 giorni) · Garanzia tecnica 48h"
   }[currentLang] || "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform swap (7d) · 48h technical protection";
 
+  const x90 = isXmas90Active();
   const tbpBannerTxt = () => {
     const pr = selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`;
+    if (x90) {
+      return tx6({ es: `Especial Navidad hasta 26 dic (-90%: ${pr})`, en: `Christmas Sale through Dec 26 (90% OFF: ${pr})`, de: `Weihnachts-Special bis 26. Dez. (-90 %: ${pr})`, pt: `Especial de Natal até 26 dez (-90%: ${pr})`, fr: `Spécial Noël jusqu'au 26 déc. (-90 % : ${pr})`, it: `Speciale Natale fino al 26 dic (-90%: ${pr})` });
+    }
     return tx6({ es: `Edición Fundadores 2027 (-60%: ${pr})`, en: `2027 Founders Edition (60% OFF: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (-60%: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (-60%: ${pr})` });
   };
   const l50ModalBanner = l50 ? `
     <div id="l50ModalBanner" role="note" style="margin-bottom:10px;padding:7px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dce6f2;color:#0d2540;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">🔥 ${tbpBannerTxt()}</span>
-      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">-60%</span>
+      <span id="l50ModalBannerTxt">${x90 ? "🎄" : "🔥"} ${tbpBannerTxt()}</span>
+      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">${x90 ? "-90%" : "-60%"}</span>
     </div>
   ` : "";
 
@@ -1065,7 +1102,7 @@ function openCheckout(tierKey) {
     }
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
-      bannerTxt.textContent = `🔥 ${tbpBannerTxt()}`;
+      bannerTxt.textContent = `${x90 ? "🎄" : "🔥"} ${tbpBannerTxt()}`;
     }
     const upsellBtn = document.getElementById("upsellToSuiteBtn");
     if (upsellBtn) {
