@@ -244,17 +244,34 @@
     .curr-toggle button.active { background: #FFF; color: #0D2540; }
     .cv-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
     .shell > *, .controls, .stage-wrap, .stage-top, .device-frame, .cta-panel { min-width: 0; }
+    .studio-mobile-sticky {
+      display: none;
+    }
     @media (max-width: 1080px) {
-      .shell { grid-template-columns: minmax(0, 1fr); }
-      /* Móvil/tablet: vista previa compacta, luego los controles, y al final CTA + módulos */
+      .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 78px; }
+      /* Móvil/tablet: vista previa compacta sin empalmarse bajo header, controles y barra sticky fija de pago */
       .stage-wrap { display: contents; }
-      .stage-top { order: 1; position: sticky; top: 58px; z-index: 20; }
+      .stage-top { order: 1; position: static; }
       .device-frame { order: 2; }
       .controls { order: 3; }
       .filmstrip-wrap { order: 4; }
       .cta-panel { order: 5; }
       .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .view-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .studio-mobile-sticky {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: #0D2540; color: #FFFFFF; border-top: 2px solid #FF7A00;
+        box-shadow: 0 -8px 24px rgba(13, 37, 64, 0.28);
+      }
+      .studio-mobile-sticky .sms-price { display: flex; flex-direction: column; line-height: 1.15; }
+      .studio-mobile-sticky .sms-price strong { font-size: 16px; font-weight: 900; color: #FFFFFF; }
+      .studio-mobile-sticky .sms-price small { font-size: 10.5px; color: #CBD5E1; font-weight: 600; }
+      .studio-mobile-sticky .sms-btn {
+        background: #FF7A00; color: #FFFFFF; border: none; border-radius: 11px;
+        padding: 11px 16px; font-size: 13.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
+      }
     }
     @media (max-width: 640px) {
       header { padding: 8px 12px; gap: 8px; }
@@ -279,7 +296,7 @@
       <span>THEBESTPLANNER <span>STUDIO 2027</span> · Personaliza tu Planner Completo</span>
     </div>
     <div class="hdr-badges">
-      <span class="hdr-pill" id="hdrPricePill">🔥 -60% Fundadores · Suite Completa $299 MXN ($14.90 USD)</span>
+      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="proceedToCheckout()" style="cursor:pointer;">🔥 -60% Fundadores · Suite Completa $299 MXN ($14.90 USD)</button>
       <button type="button" class="hdr-pill cta" onclick="proceedToCheckout()">Pagar →</button>
     </div>
   </header>
@@ -293,7 +310,7 @@
           <strong>Versión TDAH</strong>
           <small>Salvia Calma · letra grande · Reinicia Hoy y 3 prioridades</small>
         </button>
-        <p class="tdah-note" id="tdahNote">Aplica la paleta Salvia, letra grande, frases de calma y el Pack de 3 (iPad + Notion + Excel/Sheets en Salvia Calma). Es un ajuste de estilo: no es un tratamiento médico.</p>
+        <p class="tdah-note" id="tdahNote" onclick="applyTdah(true)" style="cursor:pointer;">Aplica la paleta Salvia, letra grande, frases de calma y el Pack de 3 (iPad + Notion + Excel/Sheets en Salvia Calma). Es un ajuste de estilo: no es un tratamiento médico.</p>
         <div class="preset-row" id="palettePresets"></div>
         <div class="row-2">
           <label class="color-pick"><input type="color" id="pkPrimary" value="#0D2540" oninput="onHexChange()" /> Primario</label>
@@ -416,11 +433,11 @@
       <div class="cta-panel">
         <div class="cta-top-row">
           <div class="cta-price">
-            <div class="cta-price-row">
+            <button type="button" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
               <strong id="priceTag">$14.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
               <span class="off-tag" id="priceOffTag">-60% FUNDADORES</span>
-            </div>
+            </button>
             <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($299 MXN con Tarjeta u OXXO) · Pago único</small>
             <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
               <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">🇲🇽 MXN</button>
@@ -784,7 +801,7 @@
       return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:6px;border-bottom:1.5px solid ${ctx.border};flex-shrink:0;">
         <div style="display:flex;gap:4px;flex-wrap:wrap;">
           ${tabs.map(([id, lbl]) => `
-            <span onclick="setView('${id}')" style="cursor:pointer;font-size:${8.5*ctx.scale}px;font-weight:800;padding:3px 7px;border-radius:5px;letter-spacing:.04em;background:${activeId===id ? ctx.p : ctx.surf};color:${activeId===id ? '#FFF' : ctx.muted};border:1px solid ${activeId===id ? ctx.p : ctx.border};">${lbl}</span>
+            <button type="button" onclick="setView('${id}')" style="cursor:pointer;font-family:inherit;font-size:${9.2*ctx.scale}px;font-weight:800;padding:5px 9px;border-radius:6px;letter-spacing:.04em;background:${activeId===id ? ctx.p : ctx.surf};color:${activeId===id ? '#FFF' : ctx.muted};border:1px solid ${activeId===id ? ctx.p : ctx.border};">${lbl}</button>
           `).join("")}
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
@@ -1522,17 +1539,25 @@
         const cv = document.getElementById("previewCanvas");
         let h = cv.innerHTML;
         for (const [es, en] of EN_STUDIO_REPLACEMENTS) h = h.split(es).join(en);
+        h = h.replace(/>MES<\/button>/g, ">MON</button>").replace(/>SEM<\/button>/g, ">WK</button>").replace(/>DÍA<\/button>/g, ">DAY</button>").replace(/>HÁBITOS<\/button>/g, ">HABITS</button>").replace(/>FINANZAS<\/button>/g, ">FINANCE</button>").replace(/>PROYECTOS<\/button>/g, ">PROJECTS</button>");
         cv.innerHTML = h;
       }
       translateStudioControls();
-      // El correo es opcional en todos los idiomas (Stripe y PayPal capturan correo verificado si va vacío)
       const emailInp = document.getElementById("studioCheckoutEmail");
       if (emailInp) emailInp.required = false;
+      const smsPrice = document.getElementById("smsPriceNow");
+      const smsSub = document.getElementById("smsPriceSub");
+      const smsBtn = document.getElementById("smsPayBtn");
+      const pt = document.getElementById("priceTag");
+      if (smsPrice && pt) smsPrice.textContent = pt.textContent;
+      if (smsSub) smsSub.textContent = isEn ? "5 Platforms + Free 2028 · One-time" : "5 Plataformas + 2028 Gratis · 1 pago";
+      if (smsBtn) smsBtn.textContent = isEn ? "Pay & Download →" : "Pagar y Descargar →";
       fitStudioCanvas();
     }
 
     /* Escala el lienzo lógico (1000 px) al ancho real: la vista previa nunca se corta en móvil */
-    function fitStudioCanvas() {
+    let _cachedCvWidth = 0;
+    function fitStudioCanvas(forceMeasure) {
       const cv = document.getElementById("previewCanvas");
       if (!cv) return;
       let inner = cv.querySelector(":scope > .cv-inner");
@@ -1544,12 +1569,13 @@
       }
       const LW = 1000;
       const LH = Math.round(LW * 940 / 1440);
-      const k = cv.clientWidth / LW;
+      if (forceMeasure || !_cachedCvWidth) _cachedCvWidth = cv.clientWidth || 360;
+      const k = _cachedCvWidth / LW;
       inner.style.width = LW + "px";
       inner.style.height = LH + "px";
       inner.style.transform = "scale(" + k + ")";
     }
-    window.addEventListener("resize", fitStudioCanvas);
+    window.addEventListener("resize", () => fitStudioCanvas(true), { passive: true });
 
     const _origRender = render;
     render = function() {
@@ -1620,7 +1646,7 @@
       }
       document.addEventListener("change", () => fireStudioVC("studio_control_change"), { passive: true });
       document.addEventListener("click", (ev) => {
-        if (ev.target && ev.target.closest && ev.target.closest(".preset-btn, .view-tab, .swatch, #studioPayBtn, .hdr-pill.cta, .btn-main")) {
+        if (ev.target && ev.target.closest && ev.target.closest(".swatch-btn, .vtab, .fthumb, .seg-btn, .tdah-btn, .nav-btn, #studioPayBtn, .hdr-pill, .btn-main, #smsPayBtn")) {
           fireStudioVC("studio_interactive_tap");
         }
       }, { passive: true });
@@ -1631,5 +1657,12 @@
     render();
     if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
   </script>
+  <div class="studio-mobile-sticky" id="studioMobileStickyCta" role="region" aria-label="Compra rápida del Planner Studio">
+    <div class="sms-price">
+      <strong id="smsPriceNow">$299 MXN</strong>
+      <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
+    </div>
+    <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar y Descargar →</button>
+  </div>
 </body>
 </html>

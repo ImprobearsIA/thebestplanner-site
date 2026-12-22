@@ -283,7 +283,7 @@
       el.style.cursor = "pointer";
       el.addEventListener("click", function () {
         var txt = (el.textContent || "").toLowerCase();
-        if (/personaliz|studio|custom|color|oled|tipograf|logo/.test(txt)) {
+        if (/personaliz|studio|custom|oled|tipograf|logo/.test(txt)) {
           fireViewContent("card_tap");
           window.clarity?.("event", "cro_card_tap");
           var isEnPath = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 || window.location.pathname.indexOf("/en") === 0;

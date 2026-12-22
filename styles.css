@@ -1819,6 +1819,36 @@ a {
   opacity: 0.7;
   cursor: progress;
 }
+.tbp-pay-btn.tbp-pay-btn-primary {
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #ffffff;
+  min-height: 54px;
+  box-shadow: 0 10px 24px -8px rgba(255, 122, 0, 0.58);
+}
+.tbp-pay-btn.tbp-pay-btn-primary:hover {
+  background: #e56d00;
+  border-color: #e56d00;
+  box-shadow: 0 12px 26px -6px rgba(255, 122, 0, 0.65);
+}
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-lbl,
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-amt,
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-arrow {
+  color: #ffffff;
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-lbl {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.tbp-pay-card-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  padding: 3px 7px;
+  border-radius: 7px;
+}
 .tbp-pay-lbl {
   color: #475569;
   font-size: 0.9rem;
@@ -1898,7 +1928,37 @@ a {
 .tbp-pay-methods .tbp-pay-btn + .tbp-pay-btn { margin-top: 8px; }
 #tbpPaypalOr { display: none !important; }
 #stripePayBtn { gap: 6px; padding: 10px 6px; flex-wrap: nowrap; }
-#stripePayBtn .tbp-pay-lbl { font-size: 0.74rem; white-space: nowrap; }
+#stripePayBtn .tbp-pay-btn.tbp-pay-btn-primary {
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #ffffff;
+  min-height: 54px;
+  box-shadow: 0 10px 24px -8px rgba(255, 122, 0, 0.58);
+}
+.tbp-pay-btn.tbp-pay-btn-primary:hover {
+  background: #e56d00;
+  border-color: #e56d00;
+  box-shadow: 0 12px 26px -6px rgba(255, 122, 0, 0.65);
+}
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-lbl,
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-amt,
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-arrow {
+  color: #ffffff;
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+.tbp-pay-btn.tbp-pay-btn-primary .tbp-pay-lbl {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.tbp-pay-card-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  padding: 3px 7px;
+  border-radius: 7px;
+}
+.tbp-pay-lbl { font-size: 0.74rem; white-space: nowrap; }
 #stripePayBtn .tbp-pay-logo { height: 13px; width: auto; }
 #stripePayBtn img[alt="Mastercard"] { height: 20px; }
 #stripePayBtn .tbp-pay-amt { white-space: nowrap; font-size: 0.82rem; padding-left: 6px; }
@@ -2493,9 +2553,10 @@ a {
   transition: all 0.16s ease;
 }
 .curr-opt.active {
-  background: #0d2540;
-  border-color: #0d2540;
-  color: #ffffff;
+  background: #eef4fc;
+  border-color: #426eae;
+  color: #0d2540;
+  box-shadow: inset 0 0 0 1px #426eae;
 }
 .stripe-guarantee-pill {
   margin-top: 10px;
@@ -3410,8 +3471,9 @@ body { max-width: 100%; }
   .brand-logos-bar,
   .hero-compat { display: none !important; }
   .hero-trust-strip { font-size: 0.7rem; line-height: 1.38; margin-top: 4px; }
-  .launch50-banner { padding: 6px 10px; margin-bottom: 8px; }
-  .launch50-right { display: none; }
+  .launch50-banner { padding: 7px 10px; margin-bottom: 8px; cursor: pointer; }
+  .launch50-right { display: flex; flex-shrink: 0; }
+  .launch50-btn { padding: 6px 10px; font-size: 0.72rem; white-space: nowrap; }
 
   /* Modal de compra: cabe en 360-430 px */
   .modal-backdrop { padding-left: 8px; padding-right: 8px; }
@@ -3437,9 +3499,11 @@ a, button, input, select, textarea, label, summary, [role="button"], .faq-q, .pi
   -webkit-tap-highlight-color: transparent;
 }
 @media (max-width: 768px) {
-  .sample-modal-backdrop {
+  .sample-modal-backdrop, .cinema-btn, .hotspot-tooltip, .modal-backdrop, .nav {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+  .sample-modal-backdrop {
     background: rgba(13, 37, 64, 0.78);
   }
 }

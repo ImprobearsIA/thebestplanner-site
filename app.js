@@ -935,14 +935,14 @@ function openCheckout(tierKey) {
   const preEmailHtml = `
     <div style="margin:6px 0 8px;">
       <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
-        ${emailLblTxt} <span style="color:#ff7a00;">*</span>
+        ${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>
       </label>
-      <input id="tbpCheckoutEmail" type="email" required autocomplete="email" inputmode="email"
+      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
         style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
-      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Aquí recibes tus archivos al instante y tu enlace de acceso. Cero spam." : "We send your instant files & recovery link here. Zero spam."}</p>
+      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Opcional aquí (Stripe también lo pide al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe also collects it at checkout) · Instant download, zero spam."}</p>
     </div>
   `;
   const isAndroidWV = isWebViewUA && /Android/i.test(navigator.userAgent || "");
@@ -1019,8 +1019,8 @@ function openCheckout(tierKey) {
       ${currSwitchHtml}
       ${preEmailHtml}
       ${teamsFieldsHtml}
-      <button type="button" class="tbp-pay-btn" id="stripePayBtn" aria-label="${payCardLbl}">
-        <span class="tbp-pay-lbl">${payCardLbl}</span>${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}
+      <button type="button" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
+        <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
       </button>
       <div id="tbpExpress"></div>
       <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
@@ -1043,13 +1043,18 @@ function openCheckout(tierKey) {
   const cModalEl = document.getElementById("checkoutModal");
   window.hydrateTBPIcons?.(cModalEl || ch);
 
-  const syncModalPricing = () => {
+  let _lastModalCurr = selectedCurrency;
+  const syncModalPricing = (forceExpress = false) => {
     const totals = computeModalTotal();
     const amtEl = document.getElementById("stripePayAmt");
     if (amtEl) amtEl.textContent = totals.display;
-    const logosEl = document.getElementById("tbpPayLogos");
-    if (logosEl) logosEl.innerHTML = renderPayMethodLogos(selectedCurrency);
-    scheduleExpress();
+    const currChanged = _lastModalCurr !== selectedCurrency;
+    if (currChanged || forceExpress) {
+      _lastModalCurr = selectedCurrency;
+      const logosEl = document.getElementById("tbpPayLogos");
+      if (logosEl) logosEl.innerHTML = renderPayMethodLogos(selectedCurrency);
+      scheduleExpress();
+    }
     const waEl = document.getElementById("tbpModalWa");
     if (waEl) waEl.href = "https://wa.me/524421812822?text=" + encodeURIComponent(tbpWaMsg(selectedCurrency));
     const ppAmt = document.getElementById("tbpPaypalAmt");
@@ -1117,32 +1122,28 @@ function openCheckout(tierKey) {
 
   ch.querySelectorAll(".curr-opt").forEach((cBtn) => {
     cBtn.addEventListener("click", () => {
-      selectedCurrency = cBtn.dataset.curr === "mxn" ? "mxn" : "usd";
+      const nextCurr = cBtn.dataset.curr === "mxn" ? "mxn" : "usd";
+      if (nextCurr === selectedCurrency) return;
+      selectedCurrency = nextCurr;
       window.tbpSetPreferredCurrency(selectedCurrency, true);
       ch.querySelectorAll(".curr-opt").forEach((b) => b.classList.toggle("active", b === cBtn));
-      syncModalPricing();
+      syncModalPricing(true);
     });
   });
 
-  syncModalPricing();
+  syncModalPricing(false);
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
-  // Correo obligatorio antes de saltar a Stripe/PayPal: asegura entrega inmediata y rescate de carrito fuera de WebView
+  // Correo opcional para 1-tap sin fricción (Stripe Checkout captura correo verificado si va vacío; si escriben correo, se valida formato y se guarda para recuperación).
   const validateCheckoutEmail = () => {
     const raw = (emailInputEl?.value || "").trim();
     if (!raw) {
-      if (emailInputEl) {
-        emailInputEl.style.borderColor = "#ff7a00";
-        emailInputEl.style.background = "#fff8f1";
-        try { emailInputEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
-        emailInputEl.focus();
-      }
       if (emailErrEl) {
-        emailErrEl.textContent = emailNudgeTxt;
-        emailErrEl.style.display = "block";
+        emailErrEl.style.display = "none";
+        emailErrEl.textContent = "";
       }
-      return { ok: false, email: "" };
+      return { ok: true, email: "" };
     }
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
     if (!ok) {

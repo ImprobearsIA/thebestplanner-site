@@ -273,7 +273,7 @@
     <section class="hero">
       <div class="wrap">
         <!-- FUNDADORES -60% (fin interno en app.js: TBP_LAUNCH50_END_MS; sin vigencia visible) -->
-        <div class="launch50-banner" id="tbpLaunch50Bar" role="region" aria-label="60% OFF Founders Launch Offer">
+        <div class="launch50-banner" id="tbpLaunch50Bar" role="button" tabindex="0" data-checkout="suite" style="cursor:pointer;" aria-label="60% OFF Founders Launch Offer — Open Checkout">
           <div class="launch50-left">
             <span class="launch50-pill" id="tbpL50Badge">FOUNDERS · -60%</span>
             <span class="launch50-copy" id="tbpL50Copy">2027 Founders Edition (launch price): All-in-One Suite + Free 2028 <s>$39</s> <strong>$14.90 USD</strong> · Single <s>$17</s> <strong>$7.50</strong></span>
@@ -615,14 +615,11 @@
 
         <div class="studio-grid reveal">
           <div>
-            <div class="studio-video-wrap">
-              <video id="studioVideo" muted loop playsinline preload="none" poster="/assets/screens/tiles_mid_p1.jpg">
+            <div class="studio-video-wrap" aria-label="Demo video of 84 executive blocks and 16 covers">
+              <video id="studioVideo" muted loop playsinline preload="none" poster="/assets/screens/tiles_mid_p1.jpg" aria-label="84 executive blocks demo">
                 <source src="/media/studio-tiles-covers.mp4" type="video/mp4" />
               </video>
             </div>
-            <script>
-              (function(){function sp(v){try{var p=v&&v.play&&v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}var v=document.getElementById('studioVideo');if(!v)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting){sp(v);io.disconnect();}},{rootMargin:'200px'});io.observe(v);}else{sp(v);}})();
-            </script>
             <div class="tiles-strip" id="tilesStrip">
               <button type="button" class="tile-thumb" data-lightbox="/assets/screens/tiles_mid_p1.jpg">
                 <img loading="lazy" decoding="async" src="/assets/screens/tiles_mid_p1.jpg" alt="Executive Focus Blocks" />
@@ -1325,6 +1322,7 @@
   if (document.readyState === "complete") go(); else addEventListener("load", go);
   [600, 1500, 3000].forEach(function (t) { setTimeout(go, t); });
 })();
+(function(){function sp(v){try{var p=v&&v.play&&v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}var v=document.getElementById('studioVideo');if(!v)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting){sp(v);io.disconnect();}},{rootMargin:'200px'});io.observe(v);}else{sp(v);}})();
 </script>
 </body>
 </html>
