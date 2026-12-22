@@ -58,6 +58,41 @@
     return typeof window.TBP_PROMO_END_MS === "number" ? Date.now() < window.TBP_PROMO_END_MS : true;
   }
 
+  function isXmas90Active() {
+    const end = typeof window.TBP_XMAS90_END_MS === "number" ? window.TBP_XMAS90_END_MS : 1798351199000;
+    return Date.now() < end;
+  }
+
+  function getDefaultCurrency() {
+    try {
+      const saved = (localStorage.getItem("tbp_currency") || "").toLowerCase();
+      if (saved === "mxn" || saved === "usd") return saved;
+    } catch (_) {}
+    const l = getUiLang();
+    if (l === "es") {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (/Mexico|Monterrey|Merida|Tijuana|Cancun|Chihuahua|Hermosillo|Mazatlan|Bahia_Banderas|Matamoros|Ojinaga/i.test(tz)) return "mxn";
+      } catch (_) {}
+      return "mxn";
+    }
+    return "usd";
+  }
+
+  function getSuiteDisplayPrice(curr) {
+    const c = (curr || "mxn").toLowerCase();
+    if (isXmas90Active()) return c === "mxn" ? "$79 MXN" : "$3.90 USD";
+    if (isPromoActive()) return c === "mxn" ? "$299 MXN" : "$14.90 USD";
+    return c === "mxn" ? "$779 MXN" : "$39 USD";
+  }
+
+  function getSuiteNumericPrice(curr) {
+    const c = (curr || "mxn").toLowerCase();
+    if (isXmas90Active()) return c === "mxn" ? 79 : 3.9;
+    if (isPromoActive()) return c === "mxn" ? 299 : 14.9;
+    return c === "mxn" ? 779 : 39;
+  }
+
   function isPostPurchasePage() {
     try {
       return /(empezar|vip-welcome|academia-onenote|widgets|ai-coach|cal\.html)/i.test(window.location.pathname || "");
@@ -66,182 +101,276 @@
     }
   }
 
-  const COPY = {
-    es: {
-      fab: "¿Dudas? Asesor del Planner",
-      kicker: "LÍDER DE MARCA · THEBESTPLANNER 2027",
-      title: "Especialista Técnico-Comercial",
-      sub: "Compatibilidad V2, soporte de instalación en 60s, metodología y elección de plan.",
-      welcome:
-        "Hola. Soy el Especialista Técnico-Comercial de TheBestPlanner 2027 V2. Puedo ayudarte con compatibilidad (iPad, GoodNotes, Notion V3.5, reMarkable, Excel/Sheets, OneNote), activar hipervínculos, órdenes de Etsy, precios o instalación en 60 segundos. ¿Qué te gustaría resolver?",
-      chips: [
-        "¿Funciona en mi iPad, Notion o reMarkable?",
-        "¿En qué teoría científica se fundamenta?",
-        isPromoActive() ? "¿Qué plan me conviene (precio Fundadores: $149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?",
-        "¿Cómo recibo e instalo al pagar?",
-      ],
-      postChips: [
-        "¿Cómo toco los hipervínculos sin rayar encima en GoodNotes?",
-        "¿Cómo duplico la plantilla de Notion V3.5 en 1 clic?",
-        "¿Cómo copio el bloc de OneNote a mi cuenta (sin .onepkg)?",
-        "Compré en Etsy, ¿cómo activo mi portal y bono 2028?",
-      ],
-      placeholder: "Escribe tu pregunta técnica o comercial...",
-      send: "Enviar",
-      thinking: "Consultando especificaciones...",
-      waBtn: "WhatsApp directo",
-      plansBtn: "Ver planes",
-      leadToggle: "¿Quieres recibir la Muestra Gratis 2027 por correo?",
-      leadPlaceholder: "Tu correo o WhatsApp (te la enviamos al instante)",
-      leadSend: "Enviar muestra",
-      leadOk: "Listo. Si dejaste tu correo, ya te enviamos la Muestra Gratis PDF (revisa bandeja o spam) y avisamos a nuestro equipo.",
-      leadErr: "Ingresa un correo o WhatsApp válido.",
-      waPrefix: "Hola, estoy en thebestplanner.app y tengo una duda sobre TheBestPlanner 2027",
-      ctxPrefix: "Estoy viendo el plan",
-    },
-    en: {
-      fab: "Questions? Brand Specialist",
-      kicker: "BRAND LEAD · THEBESTPLANNER 2027",
-      title: "Technical & Product Specialist",
-      sub: "V2 compatibility, 60-second setup support, productivity science & plan guidance.",
-      welcome:
-        "Hello. I am the Technical & Product Specialist for TheBestPlanner 2027 V2. Ask me anything about device compatibility (iPad, GoodNotes, Notion V3.5, reMarkable, Excel/Sheets, OneNote), hyperlink mode, Etsy orders, pricing, or 60-second setup. How can I help?",
-      chips: [
-        "Does it work on iPad, Notion or reMarkable?",
-        "What productivity science backs this system?",
-        isPromoActive() ? "Which plan fits me (Founders price: $7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?",
-        "How do I download and install after paying?",
-      ],
-      postChips: [
-        "How do I tap hyperlinks in GoodNotes / Notability?",
-        "How do I duplicate the Notion V3.5 template?",
-        "How do I copy the OneNote notebook to OneDrive?",
-        "I bought on Etsy — how do I activate my portal & 2028 bonus?",
-      ],
-      placeholder: "Ask a technical or product question...",
-      send: "Send",
-      thinking: "Reviewing specifications...",
-      waBtn: "Direct WhatsApp",
-      plansBtn: "View plans",
-      leadToggle: "Want the Free 2027 PDF Sampler by email?",
-      leadPlaceholder: "Your email or WhatsApp (sent instantly)",
-      leadSend: "Send sampler",
-      leadOk: "Done. If you entered an email, we just sent the Free 2027 PDF Sampler (check inbox or spam) and alerted our team.",
-      leadErr: "Please enter a valid email or WhatsApp number.",
-      waPrefix: "Hi, I am on thebestplanner.app and have a question about TheBestPlanner 2027",
-      ctxPrefix: "I am looking at the plan",
-    },
-    de: {
-      fab: "Fragen? Produktspezialist",
-      kicker: "PRODUKTBERATUNG · THEBESTPLANNER 2027",
-      title: "Technik- & Produktspezialist",
-      sub: "Kompatibilität (iPad, reMarkable, Notion, Excel, OneNote), 60-Sek.-Setup & Planberatung.",
-      welcome:
-        "Hallo! Ich bin dein Technik- & Produktspezialist für TheBestPlanner 2027 V2. Frag mich alles zu Kompatibilität (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), Preisen oder dem direkten CDN-Download. Wie kann ich helfen?",
-      chips: [
-        "Funktioniert es auf iPad, Notion oder reMarkable?",
-        isPromoActive() ? "Welcher Plan passt zu mir ($7.50–$14.90 Founders)?" : "Welcher Plan passt zu mir ($17, $29 oder $39)?",
-        "Wie lade ich nach dem Kauf herunter?",
-      ],
-      placeholder: "Stelle eine technische oder Produktfrage...",
-      send: "Senden",
-      thinking: "Prüfe Spezifikationen...",
-      waBtn: "Direkt per WhatsApp",
-      plansBtn: "Pläne ansehen",
-      leadToggle: "Möchtest du eine Zusammenfassung per E-Mail?",
-      leadPlaceholder: "Deine E-Mail oder WhatsApp (optional)",
-      leadSend: "Kontakt speichern",
-      leadOk: "Gespeichert! Unser Team meldet sich bei dir.",
-      leadErr: "Bitte gib eine gültige E-Mail oder WhatsApp-Nummer ein.",
-      waPrefix: "Hallo, ich bin auf thebestplanner.app und habe eine Frage zu TheBestPlanner 2027",
-      ctxPrefix: "Ich schaue mir den Plan an",
-    },
-    pt: {
-      fab: "Dúvidas? Especialista",
-      kicker: "CONSULTORIA · THEBESTPLANNER 2027",
-      title: "Especialista Técnico e de Produto",
-      sub: "Compatibilidade (iPad, reMarkable, Notion, Excel, OneNote), instalação em 60s e planos.",
-      welcome:
-        "Olá! Sou o Especialista Técnico do TheBestPlanner 2027 V2. Posso tirar dúvidas sobre compatibilidade (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), planos ou download direto CDN. Como posso ajudar?",
-      chips: [
-        "Funciona no iPad, Notion ou reMarkable?",
-        isPromoActive() ? "Qual plano vale mais a pena ($7.50–$14.90 Founders)?" : "Qual plano vale mais a pena ($17, $29 ou $39)?",
-        "Como recebo e instalo após pagar?",
-      ],
-      placeholder: "Digite sua dúvida técnica ou comercial...",
-      send: "Enviar",
-      thinking: "Consultando especificações...",
-      waBtn: "WhatsApp direto",
-      plansBtn: "Ver planos",
-      leadToggle: "Quer receber um resumo por e-mail ou WhatsApp?",
-      leadPlaceholder: "Seu e-mail ou WhatsApp (opcional)",
-      leadSend: "Salvar contato",
-      leadOk: "Salvo! Nossa equipe pode te orientar diretamente.",
-      leadErr: "Digite um e-mail ou WhatsApp válido.",
-      waPrefix: "Olá, estou em thebestplanner.app e tenho uma dúvida sobre o TheBestPlanner 2027",
-      ctxPrefix: "Estou vendo o plano",
-    },
-    fr: {
-      fab: "Questions ? Spécialiste",
-      kicker: "CONSEIL PRODUIT · THEBESTPLANNER 2027",
-      title: "Spécialiste Technique & Produit",
-      sub: "Compatibilité (iPad, reMarkable, Notion, Excel, OneNote), installation 60s et offres.",
-      welcome:
-        "Bonjour ! Je suis le Spécialiste Produit TheBestPlanner 2027 V2. Posez vos questions sur la compatibilité (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), les tarifs ou le téléchargement direct CDN. Comment puis-je vous aider ?",
-      chips: [
-        "Est-ce compatible iPad, Notion ou reMarkable ?",
-        isPromoActive() ? "Quelle formule choisir ($7.50–$14.90 Founders) ?" : "Quelle formule choisir ($17, $29 ou $39) ?",
-        "Comment télécharger après le paiement ?",
-      ],
-      placeholder: "Posez votre question technique ou produit...",
-      send: "Envoyer",
-      thinking: "Vérification des spécifications...",
-      waBtn: "WhatsApp direct",
-      plansBtn: "Voir les offres",
-      leadToggle: "Souhaitez-vous recevoir un résumé par e-mail ?",
-      leadPlaceholder: "Votre e-mail ou WhatsApp (optionnel)",
-      leadSend: "Enregistrer",
-      leadOk: "Enregistré ! Notre équipe reste à votre écoute.",
-      leadErr: "Veuillez saisir un e-mail ou WhatsApp valide.",
-      waPrefix: "Bonjour, je suis sur thebestplanner.app et j'ai une question sur TheBestPlanner 2027",
-      ctxPrefix: "Je consulte l'offre",
-    },
-    it: {
-      fab: "Domande? Specialista",
-      kicker: "CONSULENZA PRODOTTO · THEBESTPLANNER 2027",
-      title: "Specialista Tecnico & Prodotto",
-      sub: "Compatibilità (iPad, reMarkable, Notion, Excel, OneNote), setup 60s e piani.",
-      welcome:
-        "Ciao! Sono lo Specialista Prodotto di TheBestPlanner 2027 V2. Chiedimi qualsiasi cosa su compatibilità (iPad, GoodNotes, Notion, reMarkable, Excel/Sheets, OneNote), prezzi o download diretto CDN. Come posso aiutarti?",
-      chips: [
-        "Funziona su iPad, Notion o reMarkable?",
-        isPromoActive() ? "Quale piano conviene ($7.50–$14.90 Founders)?" : "Quale piano conviene ($17, $29 o $39)?",
-        "Come scarico e installo dopo il pagamento?",
-      ],
-      placeholder: "Scrivi la tua domanda tecnica o commerciale...",
-      send: "Invia",
-      thinking: "Controllo specifiche...",
-      waBtn: "WhatsApp diretto",
-      plansBtn: "Vedi i piani",
-      leadToggle: "Vuoi ricevere un riepilogo via email?",
-      leadPlaceholder: "La tua email o WhatsApp (opzionale)",
-      leadSend: "Salva contatto",
-      leadOk: "Salvato! Il nostro team può ricontattarti.",
-      leadErr: "Inserisci un'email o WhatsApp valido.",
-      waPrefix: "Ciao, sono su thebestplanner.app e ho una domanda su TheBestPlanner 2027",
-      ctxPrefix: "Sto guardando il piano",
-    },
-  };
+  function buildCopy() {
+    const x90 = isXmas90Active();
+    const promo = isPromoActive();
+    return {
+      es: {
+        fab: "¿Dudas? Asesor del Planner",
+        kicker: "ASISTENTE · THEBESTPLANNER 2027",
+        title: "Especialista Técnico-Comercial",
+        sub: "Enlace de pago por correo/WhatsApp, compatibilidad V2 e instalación en 60s.",
+        welcome:
+          "Hola. Soy el Especialista de TheBestPlanner 2027. ¿Quieres que te envíe el enlace de pago (Tarjeta, Apple/Google Pay u OXXO) a tu correo o WhatsApp para abrirlo con calma, o tienes alguna duda sobre tu dispositivo?",
+        payChip: "Enviarme el enlace de pago por Correo o WhatsApp",
+        chips: [
+          "Enviarme el enlace de pago por Correo o WhatsApp",
+          "¿Funciona en mi iPad, Notion o reMarkable?",
+          x90 ? "¿Qué incluye el Especial Navidad ($39–$79 MXN)?" : (promo ? "¿Qué plan me conviene ($149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?"),
+          "¿Cómo recibo e instalo al pagar?",
+        ],
+        postChips: [
+          "¿Cómo toco los hipervínculos sin rayar encima en GoodNotes?",
+          "¿Cómo duplico la plantilla de Notion V3.5 en 1 clic?",
+          "¿Cómo copio el bloc de OneNote a mi cuenta (sin .onepkg)?",
+          "Compré en Etsy, ¿cómo activo mi portal y bono 2028?",
+        ],
+        placeholder: "Escribe tu pregunta o pide tu enlace de pago...",
+        send: "Enviar",
+        thinking: "Consultando especificaciones...",
+        waBtn: "WhatsApp directo",
+        plansBtn: "Ver planes",
+        leadToggle: "¿Quieres recibir la Muestra Gratis 2027 por correo?",
+        leadPlaceholder: "Tu correo o WhatsApp (te la enviamos al instante)",
+        leadSend: "Enviar muestra",
+        leadOk: "Listo. Si dejaste tu correo, ya te enviamos la Muestra Gratis PDF (revisa bandeja o spam) y avisamos a nuestro equipo.",
+        leadErr: "Ingresa un correo o WhatsApp válido.",
+        waPrefix: "Hola, estoy en thebestplanner.app y tengo una duda sobre TheBestPlanner 2027",
+        ctxPrefix: "Estoy viendo el plan",
+        plTitle: "Recibe tu enlace directo de pago (Stripe)",
+        plSub: "Suite 2027 + 2028 Gratis (5 plataformas) · Pago único · Tarjeta, Apple/Google Pay u OXXO.",
+        plWaBtn: "Recibir enlace por WhatsApp →",
+        plWaGen: "Generando enlace para WhatsApp...",
+        plWaDone: "Listo. Si no abrió WhatsApp, toca el enlace directo abajo:",
+        plEmailPh: "Tu correo (te llega en segundos)",
+        plEmailBtn: "Enviar al correo",
+        plEmailGen: "Enviando...",
+        plEmailOk: "✓ Enlace de pago enviado a tu correo (revisa bandeja o spam).",
+        plEmailErr: "Escribe un correo válido (ej. nombre@correo.com).",
+        plOpenDirect: "Abrir pago ahora →",
+        plErr: "No se pudo generar el enlace ahora. Intenta de nuevo o toca WhatsApp directo.",
+        plReplyIntro: "Con gusto. Te dejo aquí las dos opciones en 1 toque para recibir tu enlace seguro de pago (Tarjeta, Apple/Google Pay u OXXO) y abrirlo cuando quieras en Safari o Chrome:",
+      },
+      en: {
+        fab: "Questions? Brand Specialist",
+        kicker: "BRAND LEAD · THEBESTPLANNER 2027",
+        title: "Technical & Product Specialist",
+        sub: "Payment link by Email/WhatsApp, V2 compatibility & 60-second setup.",
+        welcome:
+          "Hello! I am the TheBestPlanner 2027 Specialist. Would you like me to send your direct payment link (Card, Apple/Google Pay, or PayPal) to your Email or WhatsApp so you can open it easily, or do you have a question about your device?",
+        payChip: "Send me the payment link by Email or WhatsApp",
+        chips: [
+          "Send me the payment link by Email or WhatsApp",
+          "Does it work on iPad, Notion or reMarkable?",
+          x90 ? "What's included in the Holiday Special ($1.90–$3.90)?" : (promo ? "Which plan fits me ($7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?"),
+          "How do I download and install after paying?",
+        ],
+        postChips: [
+          "How do I tap hyperlinks in GoodNotes / Notability?",
+          "How do I duplicate the Notion V3.5 template?",
+          "How do I copy the OneNote notebook to OneDrive?",
+          "I bought on Etsy — how do I activate my portal & 2028 bonus?",
+        ],
+        placeholder: "Ask a question or request your payment link...",
+        send: "Send",
+        thinking: "Reviewing specifications...",
+        waBtn: "Direct WhatsApp",
+        plansBtn: "View plans",
+        leadToggle: "Want the Free 2027 PDF Sampler by email?",
+        leadPlaceholder: "Your email or WhatsApp (sent instantly)",
+        leadSend: "Send sampler",
+        leadOk: "Done. If you entered an email, we just sent the Free 2027 PDF Sampler (check inbox or spam) and alerted our team.",
+        leadErr: "Please enter a valid email or WhatsApp number.",
+        waPrefix: "Hi, I am on thebestplanner.app and have a question about TheBestPlanner 2027",
+        ctxPrefix: "I am looking at the plan",
+        plTitle: "Get your direct Stripe payment link",
+        plSub: "All-In Suite 2027 + Free 2028 (5 platforms) · One-time payment · Card, Apple/Google Pay.",
+        plWaBtn: "Send link via WhatsApp →",
+        plWaGen: "Generating WhatsApp link...",
+        plWaDone: "Ready. If WhatsApp didn't open, tap the direct checkout link below:",
+        plEmailPh: "Your email (arrives in seconds)",
+        plEmailBtn: "Email me link",
+        plEmailGen: "Sending...",
+        plEmailOk: "✓ Payment link sent to your inbox (check inbox or spam).",
+        plEmailErr: "Please enter a valid email address.",
+        plOpenDirect: "Open checkout now →",
+        plErr: "Could not generate the link right now. Please try again or tap Direct WhatsApp.",
+        plReplyIntro: "Gladly! Choose below to receive your secure Stripe payment link in 1 tap via WhatsApp or Email so you can finish comfortably in Safari or Chrome:",
+      },
+      de: {
+        fab: "Fragen? Produktspezialist",
+        kicker: "PRODUKTBERATUNG · THEBESTPLANNER 2027",
+        title: "Technik- & Produktspezialist",
+        sub: "Zahlungslink per E-Mail/WhatsApp, Kompatibilität & 60-Sek.-Setup.",
+        welcome:
+          "Hallo! Möchtest du, dass ich dir den direkten Zahlungslink per E-Mail oder WhatsApp sende, oder hast du eine Frage zur Kompatibilität (iPad, reMarkable, Notion, Excel, OneNote)?",
+        payChip: "Zahlungslink per E-Mail oder WhatsApp senden",
+        chips: [
+          "Zahlungslink per E-Mail oder WhatsApp senden",
+          "Funktioniert es auf iPad, Notion oder reMarkable?",
+          x90 ? "Was enthält das Weihnachts-Special ($1.90–$3.90)?" : (promo ? "Welcher Plan passt zu mir ($7.50–$14.90)?" : "Welcher Plan passt zu mir ($17, $29 oder $39)?"),
+          "Wie lade ich nach dem Kauf herunter?",
+        ],
+        placeholder: "Stelle eine Frage oder fordere den Zahlungslink an...",
+        send: "Senden",
+        thinking: "Prüfe Spezifikationen...",
+        waBtn: "Direkt per WhatsApp",
+        plansBtn: "Pläne ansehen",
+        leadToggle: "Möchtest du eine Zusammenfassung per E-Mail?",
+        leadPlaceholder: "Deine E-Mail oder WhatsApp (optional)",
+        leadSend: "Kontakt speichern",
+        leadOk: "Gespeichert! Unser Team meldet sich bei dir.",
+        leadErr: "Bitte gib eine gültige E-Mail oder WhatsApp-Nummer ein.",
+        waPrefix: "Hallo, ich bin auf thebestplanner.app und habe eine Frage zu TheBestPlanner 2027",
+        ctxPrefix: "Ich schaue mir den Plan an",
+        plTitle: "Direkten Stripe-Zahlungslink erhalten",
+        plSub: "All-In Suite 2027 + 2028 Gratis (5 Plattformen) · Einmalzahlung.",
+        plWaBtn: "Link per WhatsApp senden →",
+        plWaGen: "Link wird erstellt...",
+        plWaDone: "Fertig. Oder öffne den Link direkt:",
+        plEmailPh: "Deine E-Mail-Adresse",
+        plEmailBtn: "Per E-Mail senden",
+        plEmailGen: "Wird gesendet...",
+        plEmailOk: "✓ Zahlungslink wurde an deine E-Mail gesendet.",
+        plEmailErr: "Bitte gib eine gültige E-Mail-Adresse ein.",
+        plOpenDirect: "Jetzt bezahlen →",
+        plErr: "Link konnte nicht erstellt werden. Bitte erneut versuchen.",
+        plReplyIntro: "Sehr gerne! Wähle unten WhatsApp oder E-Mail, um deinen sicheren Stripe-Zahlungslink sofort zu erhalten:",
+      },
+      pt: {
+        fab: "Dúvidas? Especialista",
+        kicker: "CONSULTORIA · THEBESTPLANNER 2027",
+        title: "Especialista Técnico e de Produto",
+        sub: "Link de pagamento por E-mail/WhatsApp, compatibilidade e instalação em 60s.",
+        welcome:
+          "Olá! Quer que eu te envie o link direto de pagamento por E-mail ou WhatsApp para abrir com calma, ou tem alguma dúvida sobre compatibilidade (iPad, Notion, reMarkable, Excel, OneNote)?",
+        payChip: "Enviar o link de pagamento por E-mail ou WhatsApp",
+        chips: [
+          "Enviar o link de pagamento por E-mail ou WhatsApp",
+          "Funciona no iPad, Notion ou reMarkable?",
+          x90 ? "O que inclui o Especial de Natal ($1.90–$3.90)?" : (promo ? "Qual plano vale mais a pena ($7.50–$14.90)?" : "Qual plano vale mais a pena ($17, $29 ou $39)?"),
+          "Como recebo e instalo após pagar?",
+        ],
+        placeholder: "Digite sua dúvida ou peça o link de pagamento...",
+        send: "Enviar",
+        thinking: "Consultando especificações...",
+        waBtn: "WhatsApp direto",
+        plansBtn: "Ver planos",
+        leadToggle: "Quer receber um resumo por e-mail ou WhatsApp?",
+        leadPlaceholder: "Seu e-mail ou WhatsApp (opcional)",
+        leadSend: "Salvar contato",
+        leadOk: "Salvo! Nossa equipe pode te orientar diretamente.",
+        leadErr: "Digite um e-mail ou WhatsApp válido.",
+        waPrefix: "Olá, estou em thebestplanner.app e tenho uma dúvida sobre o TheBestPlanner 2027",
+        ctxPrefix: "Estou vendo o plano",
+        plTitle: "Receba seu link direto de pagamento (Stripe)",
+        plSub: "Suite Completa 2027 + 2028 Grátis (5 plataformas) · Pagamento único.",
+        plWaBtn: "Receber link pelo WhatsApp →",
+        plWaGen: "Gerando link...",
+        plWaDone: "Pronto! Ou abra o pagamento direto abaixo:",
+        plEmailPh: "Seu e-mail (chega em segundos)",
+        plEmailBtn: "Enviar por e-mail",
+        plEmailGen: "Enviando...",
+        plEmailOk: "✓ Link de pagamento enviado para seu e-mail.",
+        plEmailErr: "Digite um e-mail válido.",
+        plOpenDirect: "Abrir pagamento agora →",
+        plErr: "Não foi possível gerar o link agora. Tente novamente.",
+        plReplyIntro: "Claro! Escolha abaixo se prefere receber seu link seguro do Stripe pelo WhatsApp ou por E-mail em 1 toque:",
+      },
+      fr: {
+        fab: "Questions ? Spécialiste",
+        kicker: "CONSEIL PRODUIT · THEBESTPLANNER 2027",
+        title: "Spécialiste Technique & Produit",
+        sub: "Lien de paiement par E-mail/WhatsApp, compatibilité et installation 60s.",
+        welcome:
+          "Bonjour ! Souhaitez-vous recevoir le lien de paiement direct par E-mail ou WhatsApp pour payer tranquillement, ou avez-vous une question sur la compatibilité (iPad, Notion, reMarkable, Excel, OneNote) ?",
+        payChip: "Recevoir le lien de paiement par E-mail ou WhatsApp",
+        chips: [
+          "Recevoir le lien de paiement par E-mail ou WhatsApp",
+          "Est-ce compatible iPad, Notion ou reMarkable ?",
+          x90 ? "Que comprend l'Offre Noël ($1.90–$3.90) ?" : (promo ? "Quelle formule choisir ($7.50–$14.90) ?" : "Quelle formule choisir ($17, $29 ou $39) ?"),
+          "Comment télécharger après le paiement ?",
+        ],
+        placeholder: "Posez votre question ou demandez le lien...",
+        send: "Envoyer",
+        thinking: "Vérification des spécifications...",
+        waBtn: "WhatsApp direct",
+        plansBtn: "Voir les offres",
+        leadToggle: "Souhaitez-vous recevoir un résumé par e-mail ?",
+        leadPlaceholder: "Votre e-mail ou WhatsApp (optionnel)",
+        leadSend: "Enregistrer",
+        leadOk: "Enregistré ! Notre équipe reste à votre écoute.",
+        leadErr: "Veuillez saisir un e-mail ou WhatsApp valide.",
+        waPrefix: "Bonjour, je suis sur thebestplanner.app et j'ai une question sur TheBestPlanner 2027",
+        ctxPrefix: "Je consulte l'offre",
+        plTitle: "Recevez votre lien de paiement Stripe",
+        plSub: "Suite Complète 2027 + 2028 Offert (5 plateformes) · Paiement unique.",
+        plWaBtn: "Recevoir sur WhatsApp →",
+        plWaGen: "Création du lien...",
+        plWaDone: "Prêt ! Ou ouvrez le paiement directement :",
+        plEmailPh: "Votre e-mail (envoi instantané)",
+        plEmailBtn: "Envoyer par e-mail",
+        plEmailGen: "Envoi...",
+        plEmailOk: "✓ Lien de paiement envoyé dans votre boîte mail.",
+        plEmailErr: "Veuillez saisir un e-mail valide.",
+        plOpenDirect: "Ouvrir le paiement →",
+        plErr: "Impossible de générer le lien. Réessayez.",
+        plReplyIntro: "Avec plaisir ! Choisissez ci-dessous WhatsApp ou E-mail pour recevoir votre lien de paiement Stripe sécurisé :",
+      },
+      it: {
+        fab: "Domande? Specialista",
+        kicker: "CONSULENZA PRODOTTO · THEBESTPLANNER 2027",
+        title: "Specialista Tecnico & Prodotto",
+        sub: "Link di pagamento via Email/WhatsApp, compatibilità e setup 60s.",
+        welcome:
+          "Ciao! Vuoi ricevere il link diretto di pagamento via Email o WhatsApp per completarlo con calma, o hai domande sulla compatibilità (iPad, Notion, reMarkable, Excel, OneNote)?",
+        payChip: "Inviami il link di pagamento via Email o WhatsApp",
+        chips: [
+          "Inviami il link di pagamento via Email o WhatsApp",
+          "Funziona su iPad, Notion o reMarkable?",
+          x90 ? "Cosa include lo Speciale Natale ($1.90–$3.90)?" : (promo ? "Quale piano conviene ($7.50–$14.90)?" : "Quale piano conviene ($17, $29 o $39)?"),
+          "Come scarico e installo dopo il pagamento?",
+        ],
+        placeholder: "Scrivi una domanda o richiedi il link...",
+        send: "Invia",
+        thinking: "Controllo specifiche...",
+        waBtn: "WhatsApp diretto",
+        plansBtn: "Vedi i piani",
+        leadToggle: "Vuoi ricevere un riepilogo via email?",
+        leadPlaceholder: "La tua email o WhatsApp (opzionale)",
+        leadSend: "Salva contatto",
+        leadOk: "Salvato! Il nostro team può ricontattarti.",
+        leadErr: "Inserisci un'email o WhatsApp valido.",
+        waPrefix: "Ciao, sono su thebestplanner.app e ho una domanda su TheBestPlanner 2027",
+        ctxPrefix: "Sto guardando il piano",
+        plTitle: "Ricevi il link diretto di pagamento (Stripe)",
+        plSub: "Suite Completa 2027 + 2028 Gratis (5 piattaforme) · Pagamento unico.",
+        plWaBtn: "Ricevi su WhatsApp →",
+        plWaGen: "Generazione link...",
+        plWaDone: "Pronto! Oppure apri subito il pagamento:",
+        plEmailPh: "La tua email (arriva in pochi secondi)",
+        plEmailBtn: "Invia via email",
+        plEmailGen: "Invio...",
+        plEmailOk: "✓ Link di pagamento inviato alla tua email.",
+        plEmailErr: "Inserisci un'email valida.",
+        plOpenDirect: "Apri pagamento ora →",
+        plErr: "Impossibile generare il link ora. Riprova.",
+        plReplyIntro: "Volentieri! Scegli qui sotto WhatsApp o Email per ricevere subito il tuo link sicuro Stripe:",
+      },
+    };
+  }
 
   function getCopy() {
     const l = getUiLang();
-    return COPY[l] || COPY.en;
+    const map = buildCopy();
+    return map[l] || map.en;
   }
 
   function localExpertFallback(msg, lang) {
     const m = (msg || "").toLowerCase();
     const l = ["es", "en", "de", "pt", "fr", "it"].includes(lang) ? lang : "en";
-    const pRange = isPromoActive() ? "$7.50–$14.90 USD (reg. $17–$39)" : "$17–$39 USD";
+    const x90 = isXmas90Active();
+    const pRange = x90 ? "$1.90–$3.90 USD (reg. $17–$39)" : (isPromoActive() ? "$7.50–$14.90 USD (reg. $17–$39)" : "$17–$39 USD");
     if (l === "de") return `TheBestPlanner 2027 V2 läuft auf iPad (GoodNotes, Notability, Samsung Notes — 496 Seiten, 17.880+ Links), 7 E-Ink-Geräten (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 Datenbanken + 8 Hubs), Excel/Google Sheets V2 (22 Blätter, 6.119 Formeln) + OneNote & Handy/Druck. Einmalzahlung ${pRange} (0 €/Mo, Stripe & PayPal) mit direktem CDN-Portal (empezar.html).`;
     if (l === "pt") return `O TheBestPlanner 2027 V2 funciona no iPad (GoodNotes, Notability, Samsung Notes — 496 págs, 17.880+ links), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Centros), Excel/Google Sheets V2 (22 abas, 6.119 fórmulas) + OneNote e Celular/Imprimível. Pagamento único ${pRange} (R$0/mês, Stripe & PayPal) com portal CDN direto (empezar.html).`;
     if (l === "fr") return `TheBestPlanner 2027 V2 fonctionne sur iPad (GoodNotes, Notability, Samsung Notes — 496 pages, 17 880+ liens), 7 appareils E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Hubs), Excel/Google Sheets V2 (22 onglets, 6 119 formules) + OneNote et Mobile/Imprimable. Paiement unique ${pRange} (0 €/mois, Stripe & PayPal) avec portail CDN direct (empezar.html).`;
@@ -277,7 +406,12 @@
         ? "TheBestPlanner 2027 combines five evidence-based frameworks: Cognitive Load Theory (Sweller) with a Swiss grid to remove visual noise, Rule of 3 / Daily Key 3 to prevent 40-task paralysis, Cal Newport's Time Blocking & Deep Work (25-min blocks + 2-day buffer), David Allen's GTD Guilt-Free Reset to prevent abandonment after missed days, and OKRs + Atomic Habits tracking."
         : "TheBestPlanner 2027 integra cinco fundamentos científicos: Teoría de la Carga Cognitiva (Sweller) con retícula suiza sin ruido visual, Regla de 3 / Daily Key 3 (elimina parálisis por listas interminables), Deep Work y Time Blocking (Cal Newport, bloques de 25 min + colchón de 2 días), GTD con Reinicio Hoy sin Culpa (David Allen) para no abandonar tras un día difícil, y OKRs + Hábitos Atómicos (James Clear).";
     }
-    if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team|paypal/.test(m)) {
+    if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team|paypal|navidad|holiday/.test(m)) {
+      if (x90) {
+        return isEn
+          ? "Holiday Special -90% (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $1.90 USD (reg. $17), Pack of 3 $2.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Studio $3.90 USD (reg. $39), or Teams (10 users) $9.90 USD (reg. $99). Use the buttons below to receive your payment link by Email or WhatsApp."
+          : "Especial Navidad -90% (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal u OXXO en MXN): Individual $39 MXN / $1.90 USD, Pack de 3 $59 MXN / $2.90 USD, Suite Completa 2027 + Studio + Regalo 2028 $79 MXN / $3.90 USD y Equipos (10 líderes) $199 MXN / $9.90 USD. Usa los botones de abajo para recibir tu enlace de pago por Correo o WhatsApp.";
+      }
       if (isPromoActive()) {
         return isEn
           ? "Founders launch pricing (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29 — includes 390+ V2 stickers & 32 covers), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
@@ -294,7 +428,7 @@
     }
     return isEn
       ? `TheBestPlanner 2027 V2 runs on iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 vector pages, 17,880+ hyperlinks), 7 E-Ink devices (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (free plan), Excel/Google Sheets V2 (22 tabs, 6,119 formulas) + OneNote (521p), and Mobile/Printable for ${pRange} one-time. Tell me your device and goal and I will recommend the ideal plan.`
-      : `TheBestPlanner 2027 V2 funciona en iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 páginas vectoriales, 17,880+ hipervínculos), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (plan gratis), Excel/Sheets V2 (22 hojas, 6,119 fórmulas) + OneNote (521 págs) y Móvil/Imprimible en pago único (${isPromoActive() ? "$149–$299 MXN / $7.50–$14.90 USD" : "$17–$39 USD"}). Cuéntame qué dispositivo usas y te recomiendo la edición ideal.`;
+      : `TheBestPlanner 2027 V2 funciona en iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 páginas vectoriales, 17,880+ hipervínculos), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (plan gratis), Excel/Sheets V2 (22 hojas, 6,119 fórmulas) + OneNote (521 págs) y Móvil/Imprimible en pago único (${x90 ? "$39–$79 MXN / $1.90–$3.90 USD" : (isPromoActive() ? "$149–$299 MXN / $7.50–$14.90 USD" : "$17–$39 USD")}). Cuéntame qué dispositivo usas y te recomiendo la edición ideal.`;
   }
 
   function track(evName, params) {
@@ -348,6 +482,29 @@
       .tbp-concierge-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 4px;background:#f8fafc;border-top:1px solid #eef2f6}
       .tbp-c-chip{padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0d2540;font-family:inherit;font-size:.72rem;font-weight:600;cursor:pointer;text-align:left}
       .tbp-c-chip:hover{border-color:#c25300;background:#fff7ed}
+      .tbp-c-chip-pay{border-color:#ff7a00;background:#fff7ed;color:#9a3412;font-weight:700}
+      .tbp-c-chip-pay:hover{background:#ffedd5;border-color:#c25300}
+      .tbp-c-paycard{max-width:96%;align-self:stretch;background:#fff;border:1.5px solid #fed7aa;border-radius:14px;padding:11px 12px;box-shadow:0 4px 14px rgba(13,37,64,.06);display:flex;flex-direction:column;gap:8px}
+      .tbp-c-paycard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      .tbp-c-paycard-title{font-size:.79rem;font-weight:800;color:#0d2540}
+      .tbp-c-paycard-curr{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;flex-shrink:0}
+      .tbp-c-paycard-curr button{border:none;background:#fff;color:#475569;font-family:inherit;font-size:.66rem;font-weight:800;padding:3px 7px;cursor:pointer}
+      .tbp-c-paycard-curr button.active{background:#0d2540;color:#fff}
+      .tbp-c-paycard-sub{font-size:.71rem;color:#475569;line-height:1.35}
+      .tbp-c-paycard-price{font-size:.78rem;font-weight:800;color:#c25300}
+      .tbp-c-paycard-wa{width:100%;padding:8px 11px;border-radius:9px;border:none;background:#16a34a;color:#fff;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;text-align:center}
+      .tbp-c-paycard-wa:hover{background:#15803d}
+      .tbp-c-paycard-wa:disabled{opacity:.6;cursor:default}
+      .tbp-c-paycard-row{display:flex;gap:6px}
+      .tbp-c-paycard-input{flex:1 1 auto;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;font-size:.75rem;color:#0f172a;outline:none}
+      .tbp-c-paycard-input:focus{border-color:#0d2540}
+      .tbp-c-paycard-emailbtn{padding:7px 10px;border-radius:8px;border:none;background:#0d2540;color:#fff;font-family:inherit;font-size:.73rem;font-weight:700;cursor:pointer;flex-shrink:0}
+      .tbp-c-paycard-emailbtn:hover{background:#173a63}
+      .tbp-c-paycard-emailbtn:disabled{opacity:.6;cursor:default}
+      .tbp-c-paycard-status{font-size:.71rem;font-weight:700;line-height:1.35}
+      .tbp-c-paycard-status.ok{color:#15803d}
+      .tbp-c-paycard-status.err{color:#b91c1c}
+      .tbp-c-paycard-direct{display:inline-block;margin-top:4px;font-size:.74rem;font-weight:800;color:#c25300;text-decoration:underline}
       .tbp-concierge-form{display:flex;gap:7px;padding:10px 12px;background:#fff;border-top:1px solid #e2e8f0}
       .tbp-concierge-input{flex:1 1 auto;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:.82rem;color:#0f172a;outline:none}
       .tbp-concierge-input:focus{border-color:#0d2540}
@@ -367,7 +524,7 @@
       .tbp-concierge-wa:hover{background:#dcfce7}
       .tbp-concierge-plans{font-family:inherit;font-size:.75rem;font-weight:700;color:#0d2540;background:#fff;border:1px solid #cbd5e1;padding:5px 10px;border-radius:8px;cursor:pointer}
       .tbp-concierge-plans:hover{border-color:#0d2540}
-      @media(max-width:520px){.tbp-concierge-root{right:12px;bottom:12px}.tbp-concierge-drawer{right:12px;bottom:64px;width:calc(100vw - 24px);max-height:calc(100vh - 84px)}}
+      @media(max-width:520px){.tbp-concierge-root{right:12px;bottom:12px}.tbp-concierge-root.has-sticky-bar{bottom:78px}.tbp-concierge-drawer{right:12px;bottom:64px;width:calc(100vw - 24px);max-height:calc(100vh - 84px)}.tbp-concierge-root.has-sticky-bar .tbp-concierge-drawer{bottom:130px;max-height:calc(100vh - 148px)}}
     `;
     document.head.appendChild(st);
   }
@@ -378,7 +535,7 @@
 
     const root = document.createElement("div");
     root.id = "tbpConciergeRoot";
-    root.className = "tbp-concierge-root";
+    root.className = "tbp-concierge-root" + (document.getElementById("studioMobileStickyCta") ? " has-sticky-bar" : "");
     root.innerHTML = `
       <button type="button" class="tbp-concierge-fab" id="tbpConciergeFab" aria-expanded="false" aria-controls="tbpConciergeDrawer">
         <span class="tbp-concierge-dot" aria-hidden="true"></span>
@@ -495,6 +652,204 @@
       return div;
     }
 
+    async function createConciergeCheckoutUrl(emailVal, curr) {
+      let studioPrefs = {};
+      try { studioPrefs = JSON.parse(localStorage.getItem("tbp_studio_prefs") || "{}") || {}; } catch (_) {}
+      const lang = getUiLang();
+      const resp = await fetch(API_BASE + "/api/v1/tbp/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plan_id: "suite",
+          selected_platforms: ["ipad", "remarkable", "notion", "m365", "phone"],
+          lang,
+          currency: curr,
+          email: emailVal || "",
+          offer_code: isPromoActive() ? "founders60" : "",
+          studio_prefs: studioPrefs,
+          attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+        }),
+      });
+      const data = await resp.json();
+      if (resp.ok && data && data.ok && data.url) {
+        const m = String(data.url).match(/(cs_(?:live|test)_[A-Za-z0-9_]+)/);
+        return { url: data.url, sessionId: String(data.session_id || data.id || (m ? m[1] : "")).trim() };
+      }
+      return null;
+    }
+
+    function appendPayLinkCard() {
+      const c = getCopy();
+      let selectedCurr = getDefaultCurrency();
+      let savedEmail = "";
+      try { savedEmail = (localStorage.getItem("tbp_buyer_email") || "").trim(); } catch (_) {}
+
+      const card = document.createElement("div");
+      card.className = "tbp-c-paycard";
+      card.innerHTML = `
+        <div class="tbp-c-paycard-top">
+          <div class="tbp-c-paycard-title"></div>
+          <div class="tbp-c-paycard-curr">
+            <button type="button" data-curr="mxn">MXN</button>
+            <button type="button" data-curr="usd">USD</button>
+          </div>
+        </div>
+        <div class="tbp-c-paycard-sub"><span class="tbp-c-paycard-price"></span> · <span class="tbp-c-paycard-subtxt"></span></div>
+        <button type="button" class="tbp-c-paycard-wa"></button>
+        <div class="tbp-c-paycard-row">
+          <input type="email" class="tbp-c-paycard-input" autocomplete="email" maxlength="180" />
+          <button type="button" class="tbp-c-paycard-emailbtn"></button>
+        </div>
+        <div class="tbp-c-paycard-status" style="display:none;"></div>
+      `;
+
+      const titleEl = card.querySelector(".tbp-c-paycard-title");
+      const priceEl = card.querySelector(".tbp-c-paycard-price");
+      const subEl = card.querySelector(".tbp-c-paycard-subtxt");
+      const waBtn = card.querySelector(".tbp-c-paycard-wa");
+      const emailIn = card.querySelector(".tbp-c-paycard-input");
+      const emailBtn = card.querySelector(".tbp-c-paycard-emailbtn");
+      const statusEl = card.querySelector(".tbp-c-paycard-status");
+      const currBtns = card.querySelectorAll(".tbp-c-paycard-curr button");
+
+      titleEl.textContent = c.plTitle;
+      subEl.textContent = c.plSub;
+      waBtn.textContent = c.plWaBtn;
+      emailIn.placeholder = c.plEmailPh;
+      if (savedEmail) emailIn.value = savedEmail;
+      emailBtn.textContent = c.plEmailBtn;
+
+      const syncPrice = () => {
+        priceEl.textContent = getSuiteDisplayPrice(selectedCurr);
+        currBtns.forEach((b) => b.classList.toggle("active", b.dataset.curr === selectedCurr));
+      };
+      syncPrice();
+
+      currBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedCurr = b.dataset.curr || "mxn";
+          try { localStorage.setItem("tbp_currency", selectedCurr); } catch (_) {}
+          syncPrice();
+        });
+      });
+
+      const showDirectLink = (url, msg, isErr) => {
+        statusEl.style.display = "block";
+        statusEl.className = "tbp-c-paycard-status " + (isErr ? "err" : "ok");
+        statusEl.textContent = msg;
+        if (url) {
+          const br = document.createElement("br");
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "tbp-c-paycard-direct";
+          a.textContent = c.plOpenDirect;
+          statusEl.appendChild(br);
+          statusEl.appendChild(a);
+        }
+        msgBox.scrollTop = msgBox.scrollHeight;
+      };
+
+      waBtn.addEventListener("click", async () => {
+        waBtn.disabled = true;
+        waBtn.textContent = c.plWaGen;
+        try {
+          const sess = await createConciergeCheckoutUrl((emailIn.value || "").trim(), selectedCurr);
+          if (sess && sess.url) {
+            const pLbl = getSuiteDisplayPrice(selectedCurr);
+            const isEs = getUiLang() === "es";
+            const waMsg = isEs
+              ? `Hola, aquí está mi enlace de pago para TheBestPlanner 2027 Suite (${pLbl}) para abrirlo en Chrome/Safari: ${sess.url}`
+              : `Hi! Here is my direct checkout link for TheBestPlanner 2027 Suite (${pLbl}) to open in Safari/Chrome: ${sess.url}`;
+            track("concierge_paylink_wa", { currency: selectedCurr, tier: "suite" });
+            try {
+              window.TBP_TRACK?.initiateCheckout("suite", "TheBestPlanner 2027 Suite", getSuiteNumericPrice(selectedCurr), selectedCurr.toUpperCase(), { eventId: sess.sessionId });
+            } catch (_) {}
+            sendLeadBeacon({
+              email: (emailIn.value || "").trim(),
+              question: `Solicitó enlace de pago por WhatsApp (${pLbl})`,
+              tier: "suite",
+              event_type: "concierge_paylink_wa",
+            });
+            showDirectLink(sess.url, c.plWaDone, false);
+            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(waMsg)}`, "_blank", "noopener");
+          } else {
+            showDirectLink("", c.plErr, true);
+          }
+        } catch (_) {
+          showDirectLink("", c.plErr, true);
+        }
+        waBtn.disabled = false;
+        waBtn.textContent = c.plWaBtn;
+      });
+
+      const sendEmailLink = async () => {
+        const em = (emailIn.value || "").trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+          showDirectLink("", c.plEmailErr, true);
+          emailIn.focus();
+          return;
+        }
+        try { localStorage.setItem("tbp_buyer_email", em); } catch (_) {}
+        emailBtn.disabled = true;
+        emailBtn.textContent = c.plEmailGen;
+        try {
+          const sess = await createConciergeCheckoutUrl(em, selectedCurr);
+          if (sess && sess.url) {
+            const pLbl = getSuiteDisplayPrice(selectedCurr);
+            const mailResp = await fetch(API_BASE + "/api/v1/tbp/cart/email-checkout-link", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: em,
+                checkout_url: sess.url,
+                product: "thebestplanner_2027",
+                plan_id: "suite",
+                amount_label: pLbl,
+                lang: getUiLang(),
+                utm: "concierge_chat_paylink",
+              }),
+            });
+            track("concierge_paylink_email", { currency: selectedCurr, tier: "suite" });
+            try {
+              if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: "Concierge Payment Link Email" });
+              window.TBP_TRACK?.initiateCheckout("suite", "TheBestPlanner 2027 Suite", getSuiteNumericPrice(selectedCurr), selectedCurr.toUpperCase(), { eventId: sess.sessionId, email: em });
+            } catch (_) {}
+            sendLeadBeacon({
+              email: em,
+              question: `Solicitó enlace de pago por correo (${pLbl})`,
+              tier: "suite",
+              event_type: "concierge_paylink_email",
+            });
+            if (mailResp.ok) {
+              showDirectLink(sess.url, c.plEmailOk, false);
+            } else {
+              showDirectLink(sess.url, c.plWaDone, false);
+            }
+          } else {
+            showDirectLink("", c.plErr, true);
+          }
+        } catch (_) {
+          showDirectLink("", c.plErr, true);
+        }
+        emailBtn.disabled = false;
+        emailBtn.textContent = c.plEmailBtn;
+      };
+
+      emailBtn.addEventListener("click", sendEmailLink);
+      emailIn.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          sendEmailLink();
+        }
+      });
+
+      msgBox.appendChild(card);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      return card;
+    }
+
     function syncCopy() {
       const c = getCopy();
       document.getElementById("tbpConciergeFabLabel").textContent = c.fab;
@@ -518,12 +873,25 @@
         appendMsg("assistant", c.welcome, false);
         chipsBox.innerHTML = "";
         const activeChips = (isPostPurchasePage() && Array.isArray(c.postChips) && c.postChips.length) ? c.postChips : c.chips;
-        activeChips.forEach((q) => {
+        activeChips.forEach((q, idx) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "tbp-c-chip";
+          const isPayChip = !isPostPurchasePage() && idx === 0 && q === c.payChip;
+          b.className = "tbp-c-chip" + (isPayChip ? " tbp-c-chip-pay" : "");
           b.textContent = q;
-          b.addEventListener("click", () => askQuestion(q));
+          b.addEventListener("click", () => {
+            if (isPayChip) {
+              chipsBox.style.display = "none";
+              appendMsg("user", q, false);
+              appendMsg("assistant", c.plReplyIntro, false);
+              appendPayLinkCard();
+              history.push({ role: "user", text: q });
+              history.push({ role: "assistant", text: c.plReplyIntro });
+              track("concierge_paylink_chip", { lang: getUiLang() });
+            } else {
+              askQuestion(q);
+            }
+          });
           chipsBox.appendChild(b);
         });
       }
@@ -587,7 +955,10 @@
 
       typingEl.remove();
       appendMsg("assistant", reply, false);
-      if (/email|correo|mail|m[aá]ndame|env[ií]ame|whatsapp|muestra|enlace/i.test(text) && leadBox && leadBox.style.display === "none") {
+      if (!isPostPurchasePage() && /(enlace|link|pagar|pago|oxxo|whatsapp|correo|email|mail|m[aá]ndame|env[ií]ame|checkout|buy|pay|cuesta|precio|price|comprar)/i.test(text)) {
+        appendPayLinkCard();
+      }
+      if (/muestra|sampler|gratis/i.test(text) && leadBox && leadBox.style.display === "none") {
         leadBox.style.display = "flex";
       }
       history.push({ role: "user", text });
