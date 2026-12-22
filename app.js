@@ -915,9 +915,9 @@ function openCheckout(tierKey) {
     return tx6({ es: `Edición Fundadores 2027 (-60%: ${pr})`, en: `2027 Founders Edition (60% OFF: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (-60%: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (-60%: ${pr})` });
   };
   const l50ModalBanner = l50 ? `
-    <div style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:linear-gradient(90deg,#0d2540 0%,#1d3d64 100%);color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:700;">
+    <div id="l50ModalBanner" role="note" style="margin-bottom:10px;padding:7px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dce6f2;color:#0d2540;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;">
       <span id="l50ModalBannerTxt">🔥 ${tbpBannerTxt()}</span>
-      <span style="background:#ff7a00;color:#fff;padding:2px 7px;border-radius:999px;font-family:var(--font-mono);">-60%</span>
+      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">-60%</span>
     </div>
   ` : "";
 
@@ -1090,6 +1090,15 @@ function openCheckout(tierKey) {
   document.getElementById("modalAskSpecialistBtn")?.addEventListener("click", () => {
     document.getElementById("checkoutModal")?.classList.remove("open");
     window.openBrandConcierge?.({ tier: `${modalTitleText} (${cfg.price})` });
+  });
+  document.getElementById("l50ModalBanner")?.addEventListener("click", () => {
+    const payEl = document.getElementById("stripePayBtn");
+    if (!payEl) return;
+    try { payEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+    payEl.classList.remove("tbp-pay-pulse");
+    void payEl.offsetWidth;
+    payEl.classList.add("tbp-pay-pulse");
+    try { payEl.focus({ preventScroll: true }); } catch (_) {}
   });
 
   // Wire interactive 1 / 3 product picker

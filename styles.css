@@ -1928,12 +1928,20 @@ a {
 .tbp-pay-methods .tbp-pay-btn + .tbp-pay-btn { margin-top: 8px; }
 #tbpPaypalOr { display: none !important; }
 #stripePayBtn { gap: 6px; padding: 10px 6px; flex-wrap: nowrap; }
-#stripePayBtn .tbp-pay-btn.tbp-pay-btn-primary {
+#stripePayBtn.tbp-pay-btn.tbp-pay-btn-primary {
   background: #ff7a00;
   border-color: #ff7a00;
   color: #ffffff;
   min-height: 54px;
   box-shadow: 0 10px 24px -8px rgba(255, 122, 0, 0.58);
+}
+@keyframes tbpPayPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.65); }
+  50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(255, 122, 0, 0); }
+  100% { transform: scale(1); box-shadow: 0 10px 24px -8px rgba(255, 122, 0, 0.58); }
+}
+#stripePayBtn.tbp-pay-pulse {
+  animation: tbpPayPulse 0.65s ease-out 2;
 }
 .tbp-pay-btn.tbp-pay-btn-primary:hover {
   background: #e56d00;
