@@ -1396,25 +1396,78 @@
       return { ok: true, email: emailVal };
     }
 
+    function tbpStudioIsSocialWebView() {
+      return /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|LinkedInApp/i.test(navigator.userAgent || "");
+    }
+    function tbpStudioLaunchChromeIntent(httpsUrl) {
+      const clean = String(httpsUrl || "").replace(/^https?:\/\//i, "");
+      const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(httpsUrl)};end`;
+      let leftPage = false;
+      const onVis = () => { if (document.hidden) leftPage = true; };
+      document.addEventListener("visibilitychange", onVis, { once: true });
+      window.location.href = intentUrl;
+      setTimeout(() => {
+        document.removeEventListener("visibilitychange", onVis);
+        if (!leftPage) window.location.href = httpsUrl;
+      }, 900);
+    }
+    function openStudioPayOptions() {
+      const sh = document.getElementById("tbpStudioPaySheet");
+      if (!sh) return;
+      const cfg = collectStudioConfig();
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const tier = tierOfDevice(cfg.device);
+      const curr = studioCurr();
+      const pMxn = studioPrice(tier, "mxn", isLaunch50());
+      const pUsd = studioPrice(tier, "usd", isLaunch50());
+      const pDisp = curr === "mxn" ? `$${pMxn} MXN` : `$${pUsd} USD`;
+      const isAndroidWV = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+      const tEl = document.getElementById("spsTitle");
+      const sEl = document.getElementById("spsSub");
+      const bCard = document.getElementById("spsCardBtn");
+      const bPp = document.getElementById("spsPaypalBtn");
+      const bWa = document.getElementById("spsWaBtn");
+      if (tEl) tEl.textContent = isEn ? `Choose how to pay (${pDisp})` : `Elige cómo pagar (${pDisp})`;
+      if (sEl) sEl.textContent = isEn ? "One-time payment ($0/mo) · Instant download" : "Pago único ($0/mes) · Descarga inmediata";
+      if (bCard) bCard.textContent = isAndroidWV
+        ? (isEn ? `🌐 Open in Chrome · Google Pay / Card (${pDisp}) →` : `🌐 Pagar en Google Chrome · Google Pay / Tarjeta / OXXO (${pDisp}) →`)
+        : (isEn ? `💳 Card / Apple Pay / Google Pay (${pDisp}) →` : `💳 Tarjeta / Apple Pay / OXXO (${pDisp}) →`);
+      if (bPp) bPp.textContent = isEn ? `Pay with PayPal ($${pUsd} USD) →` : `Pagar con PayPal ($${pUsd} USD) →`;
+      if (bWa) bWa.textContent = isEn ? "💬 Send me the payment link (WhatsApp / Email)" : "💬 Enviarme el enlace de pago por WhatsApp o Correo";
+      sh.classList.add("open");
+      try { window.clarity?.("event", "studio_pay_sheet_open"); } catch (_) {}
+    }
+    function closeStudioPayOptions() {
+      document.getElementById("tbpStudioPaySheet")?.classList.remove("open");
+    }
+
+    let studioCheckoutBusy = false;
     async function proceedToCheckout() {
+      if (studioCheckoutBusy) return;
       const cfg = collectStudioConfig();
       const isEn = (cfg.language || "es").toLowerCase() !== "es";
       const em = studioReadEmail(cfg);
       if (!em.ok) return;
       const emailVal = em.email;
+      studioCheckoutBusy = true;
+      closeStudioPayOptions();
 
       const tier = tierOfDevice(cfg.device);
       const curr = studioCurr();
       const val = studioPrice(tier, curr, isLaunch50());
 
       const payBtn = document.getElementById("studioPayBtn");
+      const smsBtn = document.getElementById("smsPayBtn");
       const origPayLabel = payBtn ? payBtn.textContent : "";
-      if (payBtn) {
-        payBtn.disabled = true;
-        payBtn.textContent = isEn ? "Opening Stripe..." : "Abriendo Stripe...";
-      }
+      const origSmsLabel = smsBtn ? smsBtn.textContent : "";
+      const busyLbl = isEn ? "Opening secure checkout..." : "Abriendo pago seguro...";
+      if (payBtn) { payBtn.disabled = true; payBtn.textContent = busyLbl; }
+      if (smsBtn) { smsBtn.disabled = true; smsBtn.textContent = busyLbl; }
 
-      showToast(isEn ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización...");
+      const isAndroidWV = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+      showToast(isAndroidWV
+        ? (isEn ? "Opening Stripe in Google Chrome (Google Pay & saved cards)..." : "Abriendo pago en Google Chrome (Google Pay y tarjetas guardadas)...")
+        : (isEn ? "Opening direct Stripe Checkout with your custom design..." : "Abriendo Stripe Checkout directo con tu personalización..."));
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
       const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
@@ -1455,13 +1508,28 @@
             if (typeof window.clarity === "function") window.clarity("event", "studio_direct_checkout_" + tier);
           } catch (_) {}
           await new Promise((r) => setTimeout(r, 100));
-          window.location.href = data.url;
+          if (isAndroidWV) {
+            try { window.clarity?.("event", "studio_android_chrome_breakout"); } catch (_) {}
+            tbpStudioLaunchChromeIntent(data.url);
+            setTimeout(() => {
+              studioCheckoutBusy = false;
+              if (payBtn) { payBtn.disabled = false; payBtn.textContent = origPayLabel || (isEn ? "Pay →" : "Pagar →"); }
+              if (smsBtn) { smsBtn.disabled = false; smsBtn.textContent = origSmsLabel || (isEn ? "Pay & Download →" : "Pagar y Descargar →"); }
+            }, 3000);
+          } else {
+            window.location.href = data.url;
+          }
           return;
         }
       } catch (_) {}
+      studioCheckoutBusy = false;
       if (payBtn) {
         payBtn.disabled = false;
         payBtn.textContent = origPayLabel || (isEn ? "Pay →" : "Pagar →");
+      }
+      if (smsBtn) {
+        smsBtn.disabled = false;
+        smsBtn.textContent = origSmsLabel || (isEn ? "Pay & Download →" : "Pagar y Descargar →");
       }
       window.location.href = isEn
         ? `/en/?checkout=${encodeURIComponent(tier)}#precios`
@@ -1675,9 +1743,37 @@
     <div class="sms-price">
       <strong id="smsPriceNow">$79 MXN</strong>
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
+      <button type="button" id="smsAltPayBtn" onclick="openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#426eae;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / Link por WhatsApp →</button>
     </div>
     <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar y Descargar →</button>
   </div>
-  <script src="/concierge.js?v=20261222p15" defer></script>
+  <style>
+    .tbp-sps-backdrop{position:fixed;inset:0;z-index:9995;background:rgba(13,37,64,.62);display:none;align-items:flex-end;justify-content:center;padding:12px}
+    .tbp-sps-backdrop.open{display:flex}
+    .tbp-sps-card{width:min(440px,100%);background:#fff;border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(13,37,64,.35);display:flex;flex-direction:column;gap:10px}
+    .tbp-sps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .tbp-sps-head strong{font-size:.98rem;color:#0d2540;display:block}
+    .tbp-sps-head small{font-size:.76rem;color:#475569;display:block;margin-top:2px}
+    .tbp-sps-close{border:1px solid #cbd5e1;background:#f8fafc;color:#0d2540;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer;flex-shrink:0}
+    .tbp-sps-btn{width:100%;padding:12px 14px;border-radius:12px;border:none;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;text-align:center}
+    .tbp-sps-btn-primary{background:#ff7a00;color:#fff}
+    .tbp-sps-btn-pp{background:#0070ba;color:#fff}
+    .tbp-sps-btn-wa{background:#f0fdf4;color:#15803d;border:1.5px solid #86efac}
+  </style>
+  <div class="tbp-sps-backdrop" id="tbpStudioPaySheet" onclick="if(event.target===this)closeStudioPayOptions()">
+    <div class="tbp-sps-card" role="dialog" aria-label="Opciones de pago">
+      <div class="tbp-sps-head">
+        <div>
+          <strong id="spsTitle">Elige cómo pagar ($79 MXN)</strong>
+          <small id="spsSub">Pago único ($0/mes) · Descarga inmediata</small>
+        </div>
+        <button type="button" class="tbp-sps-close" onclick="closeStudioPayOptions()" aria-label="Cerrar">✕</button>
+      </div>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout()">💳 Tarjeta / Apple Pay / OXXO →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="closeStudioPayOptions();proceedToPaypal()">Pagar con PayPal →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme el enlace de pago por WhatsApp o Correo</button>
+    </div>
+  </div>
+  <script src="/concierge.js?v=20261223p16" defer></script>
 </body>
 </html>

@@ -1019,7 +1019,13 @@
       opts = opts || {};
       if (opts.tier) currentTierContext = opts.tier;
       setOpen(true);
-      if (opts.prefillQuestion) {
+      if (opts.openPayLink) {
+        const c = getCopy();
+        chipsBox.style.display = "none";
+        appendMsg("assistant", c.plReplyIntro, false);
+        appendPayLinkCard();
+        track("concierge_paylink_direct_open", { lang: getUiLang() });
+      } else if (opts.prefillQuestion) {
         askQuestion(opts.prefillQuestion);
       }
     };
