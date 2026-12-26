@@ -8,7 +8,7 @@ window.TBP_I18N = {
     "nav_pricing": "Precios",
     "nav_cta": "Obtener 2027",
     "hero_kicker": "SUITE THE BEST · EDICIÓN 2027 + 2028 · 6 IDIOMAS",
-    "hero_title": "Tu año 2027.<br /><em>Sin fricción.</em>",
+    "hero_title": "Organiza tu 2027<br /><em>sin abrumarte.</em>",
     "hero_lead": "497 páginas hipervinculadas con claridad editorial suiza, en un archivo ultraligero que abre al instante. Triple calendario (Google, Outlook y Apple), Modo Claro + OLED, AI Focus Coach, Notion y Microsoft 365 (Excel Gantt, OneNote y Planner) incluidos en un solo pago.",
     "hero_cta_primary": "Obtener Suite 2027 — $14.90 USD",
     "hero_cta_secondary": "Probar AI Focus Coach →",

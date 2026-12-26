@@ -1049,6 +1049,7 @@
      -------------------------------------------------------------------------- */
   function mountWebViewBrowserPill() {
     if (document.getElementById("tbpWvArrowPill")) return;
+    if (/estudio\.html/i.test(window.location.pathname || "")) return;
     const ua = navigator.userAgent || "";
     const forcePreview = /[?&]preview_wv=1/i.test(window.location.search || "");
     const isSocialWV = /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|LinkedInApp/i.test(ua);
@@ -1111,6 +1112,11 @@
     document.getElementById("tbpWvPillAction").addEventListener("click", () => {
       track("wv_browser_pill_tap", { os: isAndroid ? "android" : "ios" });
       if (isAndroid) {
+        if (/BytedanceWebview|TikTok|musical_ly/i.test(ua)) {
+          mainEl.textContent = isEn ? "Tap ⋯ / ⋮ top-right → Open in browser" : "Toca ⋯ / ⋮ arriba → Abrir en navegador";
+          subEl.textContent = isEn ? "Or tap Pay below for instant Email/WhatsApp link" : "O toca Pagar abajo para recibir enlace por Correo/WhatsApp";
+          return;
+        }
         const currentUrl = window.location.href;
         const clean = currentUrl.replace(/^https?:\/\//i, "");
         const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
@@ -1139,6 +1145,14 @@
   }
 
   function bootAll() {
+    if (/estudio\.html/i.test(window.location.pathname || "")) {
+      if (!document.getElementById("tbpStudioHideFabCss")) {
+        const st = document.createElement("style");
+        st.id = "tbpStudioHideFabCss";
+        st.textContent = "@media (max-width: 768px) { #tbpConciergeFab, .tbp-c-fab { display: none !important; visibility: hidden !important; pointer-events: none !important; } }";
+        document.head.appendChild(st);
+      }
+    }
     mountConcierge();
     mountWebViewBrowserPill();
   }

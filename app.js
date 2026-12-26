@@ -628,7 +628,11 @@ function renderInspector() {
 
   const normPath = (p) => String(p || "").replace(/^\/+/, "");
   document.querySelectorAll("#inspectorSlideDeck .insp-slide").forEach((slide) => {
-    slide.classList.toggle("active", normPath(slide.dataset.src) === normPath(page.src));
+    const isAct = normPath(slide.dataset.src) === normPath(page.src);
+    if (isAct && !slide.getAttribute("src") && slide.dataset.src) {
+      slide.setAttribute("src", slide.dataset.src);
+    }
+    slide.classList.toggle("active", isAct);
   });
 
   // Build rail tabs
@@ -1748,6 +1752,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let scrollRafPending = false;
   let lastNavCheckTs = 0;
 
+  if (nav && darkSections.length > 0 && typeof IntersectionObserver === "function") {
+    const visibleDark = new Set();
+    const darkIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) visibleDark.add(en.target);
+        else visibleDark.delete(en.target);
+      });
+      nav.classList.toggle("is-dark-section", visibleDark.size > 0);
+    }, { rootMargin: "-44px 0px -90% 0px", threshold: 0 });
+    darkSections.forEach((sec) => darkIo.observe(sec));
+  }
   window.addEventListener("scroll", () => {
     if (scrollRafPending) return;
     scrollRafPending = true;
@@ -1760,16 +1775,6 @@ document.addEventListener("DOMContentLoaded", () => {
         bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
       if (mSticky) mSticky.classList.toggle("visible", sc > 120);
-      const now = performance.now();
-      if (nav && now - lastNavCheckTs > 140) {
-        lastNavCheckTs = now;
-        const probeY = 44;
-        const inDark = darkSections.some((sec) => {
-          const r = sec.getBoundingClientRect();
-          return r.top <= probeY && r.bottom >= probeY;
-        });
-        nav.classList.toggle("is-dark-section", inDark);
-      }
     });
   }, { passive: true });
 

@@ -247,15 +247,56 @@
     .studio-mobile-sticky {
       display: none;
     }
+    .studio-quick-bar {
+      display: flex; flex-direction: column; gap: 8px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+      box-shadow: 0 8px 20px -12px rgba(13,37,64,0.16);
+    }
+    .studio-quick-row { display: flex; gap: 8px; align-items: center; }
+    .studio-quick-input {
+      flex: 1; min-width: 0; height: 42px; padding: 0 12px;
+      border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 700; color: #0D2540; outline: none;
+    }
+    .studio-quick-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,0,.18); }
+    .studio-quick-tdah {
+      height: 42px; padding: 0 11px; border-radius: 10px; flex-shrink: 0;
+      border: 1.5px solid #1E4D3B; background: #ECFDF5; color: #1E4D3B;
+      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .studio-quick-tdah.active { background: #1E4D3B; color: #FFFFFF; }
+    .studio-quick-swatches {
+      display: flex; gap: 7px; align-items: center; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+    }
+    .sq-swatch {
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      padding: 6px 10px; border-radius: 999px; border: 1.5px solid #CBD5E1;
+      background: #FFFFFF; color: #0D2540; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .sq-swatch i { width: 13px; height: 13px; border-radius: 999px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
+    .studio-adv-details, .studio-info-details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .studio-adv-details > summary, .studio-info-details > summary {
+      list-style: none; padding: 12px 14px; cursor: pointer;
+      font-size: 12.5px; font-weight: 800; color: #0D2540;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .studio-adv-details > summary::-webkit-details-marker,
+    .studio-info-details > summary::-webkit-details-marker { display: none; }
+    .studio-adv-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+    .studio-info-body { padding: 0 14px 14px; font-size: 11.5px; line-height: 1.48; color: #334155; }
     @media (max-width: 1080px) {
-      .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 78px; }
-      /* Móvil/tablet: vista previa compacta sin empalmarse bajo header, controles y barra sticky fija de pago */
+      .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 84px; }
       .stage-wrap { display: contents; }
       .stage-top { order: 1; position: static; }
       .device-frame { order: 2; }
-      .controls { order: 3; }
-      .filmstrip-wrap { order: 4; }
-      .cta-panel { order: 5; }
+      .studio-quick-bar { order: 3; }
+      .controls { order: 4; padding: 0; background: transparent; border: none; box-shadow: none; }
+      .filmstrip-wrap { order: 5; display: none; }
+      .cta-panel { order: 6; }
+      .studio-info-details { order: 7; }
       .filmstrip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .view-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
       .studio-mobile-sticky {
@@ -278,17 +319,19 @@
       }
     }
     @media (max-width: 640px) {
-      header { padding: 8px 12px; gap: 8px; }
-      .logo { font-size: 13px; min-width: 0; flex-wrap: wrap; }
-      .hdr-badges { width: 100%; justify-content: space-between; }
-      .hdr-pill { font-size: 11px; padding: 5px 9px; }
-      .shell { margin: 10px auto 40px; padding: 0 10px; gap: 12px; }
-      .device-frame { padding: 6px; border-radius: 14px; }
-      .controls { padding: 14px; }
+      header { padding: 6px 10px; gap: 6px; min-height: 46px; flex-wrap: nowrap; }
+      .logo { font-size: 12.5px; min-width: 0; flex-wrap: nowrap; gap: 6px; }
+      .logo .hdr-sub-desktop { display: none; }
+      .hdr-badges { width: auto; justify-content: flex-end; flex-shrink: 0; }
+      .hdr-pill { font-size: 11px; padding: 5px 9px; white-space: nowrap; }
+      .hdr-pill.cta { display: none; }
+      #liveSummary { display: none; }
+      .shell { margin: 8px auto 32px; padding: 0 10px; gap: 10px; }
+      .device-frame { padding: 5px; border-radius: 14px; }
       .preset-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .studio-email-row .btn-main { width: 100%; padding: 14px 18px; font-size: 15px; }
-      .stage-top { padding: 8px 10px; gap: 6px; }
+      .stage-top { padding: 6px 8px; gap: 5px; }
       .nav-btn { padding: 4px 8px; }
     }
   </style>
@@ -296,18 +339,21 @@
 <body>
   <header>
     <div class="logo">
-      <a href="index.html">← Inicio</a>
-      <span>THEBESTPLANNER <span>STUDIO 2027</span> · Personaliza tu Planner Completo</span>
+      <a id="hdrBackHome" href="index.html">← Inicio</a>
+      <span>STUDIO <span>2027</span><span class="hdr-sub-desktop"> · Personaliza tu Planner Completo</span></span>
     </div>
     <div class="hdr-badges">
-      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="proceedToCheckout()" style="cursor:pointer;">🎄 -90% Navidad (hasta 26 dic) · Suite Completa $79 MXN ($3.90 USD)</button>
-      <button type="button" class="hdr-pill cta" onclick="proceedToCheckout()">Pagar →</button>
+      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="openStudioPayOptions()" style="cursor:pointer;">-90% · $79 MXN</button>
+      <button type="button" class="hdr-pill cta" onclick="openStudioPayOptions()">Pagar →</button>
     </div>
   </header>
 
   <div class="shell">
-    <!-- LEFT PANEL: INTERACTIVE CONTROLS -->
+    <!-- LEFT PANEL: INTERACTIVE CONTROLS (COLLAPSIBLE ON MOBILE) -->
     <div class="controls">
+      <details class="studio-adv-details" id="studioAdvDetails">
+        <summary><span>+ Más opciones: logo, tipografía, 365 frases e idioma</span><span aria-hidden="true">▾</span></summary>
+        <div class="studio-adv-body">
       <div class="ctrl-block">
         <div class="ctrl-label">1. Paleta de Colores y Modo <span class="badge">Color Hex libre</span></div>
         <button type="button" class="tdah-btn" id="tdahPresetBtn" onclick="applyTdah(true)" aria-pressed="false">
@@ -349,8 +395,8 @@
           <button class="seg-btn" data-motif="nature" onclick="setMotif('nature', this)">Naturaleza</button>
           <button class="seg-btn" data-motif="corp" onclick="setMotif('corp', this)">Corporativo</button>
         </div>
-        <input type="text" id="inOwner" value="Daniel Rivera" placeholder="Tu nombre en portada (ej. Daniel Rivera)" oninput="render()" />
-        <input type="text" id="inOrg" value="Edición Ejecutiva 2027" placeholder="Empresa, equipo o propósito (opcional)" oninput="render()" />
+        <input type="text" id="inOwner" value="Tu 2027 en Orden" placeholder="Escribe tu nombre aquí" oninput="var q=document.getElementById('inOwnerQuick'); if(q&&q.value!==this.value)q.value=this.value; render();" />
+        <input type="text" id="inOrg" value="Enfoque · Calma · Claridad" placeholder="Empresa, equipo o propósito (opcional)" oninput="render()" />
         <div class="upload-box">
           <strong>Sube tu logo empresarial o imagen personal de portada:</strong>
           <input type="file" id="inImg" accept="image/*" onchange="handleUpload(event)" />
@@ -389,7 +435,7 @@
           <option value="phone">Teléfono 9:16 + Imprimible Carta/A4</option>
         </select>
         <div class="row-2">
-          <select id="selLang" onchange="render()">
+          <select id="selLang" onchange="render(); applyStudioLocale();">
             <option value="es">Español (ES)</option><option value="en">English (EN)</option>
             <option value="de">Deutsch (DE)</option><option value="pt">Português (PT)</option>
             <option value="fr">Français (FR)</option><option value="it">Italiano (IT)</option>
@@ -400,6 +446,8 @@
           </select>
         </div>
       </div>
+        </div>
+      </details>
     </div>
 
     <!-- RIGHT STAGE: REAL-TIME FULL 10-SPREAD PLANNER PREVIEW -->
@@ -416,13 +464,25 @@
           </div>
         </div>
         <div class="view-tabs" id="viewTabs"></div>
-        <div style="margin-top:8px;padding:8px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #DCE7F5;font-size:11.5px;line-height:1.45;color:#334155;">
-          ✨ <strong>Entrega transparente:</strong> Tu nombre, empresa, logo, colores Hex y frase generan al instante tu <strong>Portada Personalizada HD (PNG Horizontal y Vertical)</strong> en tu portal; las <strong>497 páginas interiores hipervinculadas</strong> se descargan listas en tu tema editorial elegido (Claro, Midnight OLED, Salvia TDAH, Blush, Beige, Multicolor o Moleskine) y tamaño de letra (Estándar o +30%).
-        </div>
       </div>
 
       <div class="device-frame">
         <div class="canvas" id="previewCanvas"></div>
+      </div>
+
+      <!-- QUICK-START BAR VISIBLE ABOVE THE FOLD ON MOBILE -->
+      <div class="studio-quick-bar" id="studioQuickBar" role="region" aria-label="Personalización rápida">
+        <div class="studio-quick-row">
+          <input type="text" id="inOwnerQuick" class="studio-quick-input" placeholder="Pon tu nombre en la portada..." autocomplete="given-name" oninput="var o=document.getElementById('inOwner'); if(o) o.value=this.value || 'Tu 2027 en Orden'; render();" />
+          <button type="button" class="studio-quick-tdah" id="sqTdahBtn" onclick="applyTdah(true); this.classList.add('active');">Modo TDAH</button>
+        </div>
+        <div class="studio-quick-swatches">
+          <button type="button" class="sq-swatch" onclick="applyPreset('#0D2540','#FF7A00','light')"><i style="background:#0D2540"></i>Cobalto</button>
+          <button type="button" class="sq-swatch" onclick="applyPreset('#38BDF8','#FF9B26','oled')"><i style="background:#0F172A"></i>OLED</button>
+          <button type="button" class="sq-swatch" onclick="applyPreset('#1E4D3B','#C58940','light')"><i style="background:#1E4D3B"></i>Salvia</button>
+          <button type="button" class="sq-swatch" onclick="applyPreset('#5C2C22','#D96B43','light')"><i style="background:#5C2C22"></i>Arena</button>
+          <button type="button" class="sq-swatch" onclick="applyPreset('#4C1D3D','#D4AF37','light')"><i style="background:#4C1D3D"></i>Borgoña</button>
+        </div>
       </div>
 
       <!-- COMPLETE 10-MODULE ECOSYSTEM STRIP -->
@@ -466,6 +526,13 @@
           <div class="studio-email-err" id="studioEmailErr" role="alert"></div>
         </div>
       </div>
+
+      <details class="studio-info-details">
+        <summary><span>¿Qué incluye exactamente tu descarga? (497 págs + 2028)</span><span aria-hidden="true">▾</span></summary>
+        <div class="studio-info-body">
+          Tu nombre, empresa, logo, colores y frase generan al instante tu <strong>Portada Personalizada HD (PNG Horizontal y Vertical)</strong> en tu portal; las <strong>497 páginas interiores hipervinculadas</strong> se descargan listas en tu tema editorial elegido (Claro, Midnight OLED, Salvia TDAH, Blush, Beige, Multicolor o Moleskine) y tamaño de letra (Estándar o +30%). Incluye también el año 2028 gratis.
+        </div>
+      </details>
     </div>
   </div>
 
@@ -1470,9 +1537,22 @@
         if (!leftPage) window.location.href = httpsUrl;
       }, 900);
     }
-    function openStudioPayOptions() {
-      const sh = document.getElementById("tbpStudioPaySheet");
-      if (!sh) return;
+    const STUDIO_PAYMENT_LINKS = {
+      single: "https://buy.stripe.com/3cI6oH17Ba9vfk3eDra7C00",
+      pack3: "https://buy.stripe.com/4gMfZh9E75Tf6Nx66Va7C01",
+      suite: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02"
+    };
+    function setSheetPlan(tierKey) {
+      const sel = document.getElementById("selDevice");
+      if (sel) {
+        if (tierKey === "suite") sel.value = "suite";
+        else if (tierKey === "pack3") sel.value = "pack3";
+        else sel.value = "ipad";
+      }
+      render();
+      syncStudioPaySheetUI();
+    }
+    function syncStudioPaySheetUI() {
       const cfg = collectStudioConfig();
       const isEn = (cfg.language || "es").toLowerCase() !== "es";
       const tier = tierOfDevice(cfg.device);
@@ -1480,19 +1560,41 @@
       const pMxn = studioPrice(tier, "mxn", isLaunch50());
       const pUsd = studioPrice(tier, "usd", isLaunch50());
       const pDisp = curr === "mxn" ? `$${pMxn} MXN` : `$${pUsd} USD`;
-      const isAndroidWV = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
       const tEl = document.getElementById("spsTitle");
       const sEl = document.getElementById("spsSub");
       const bCard = document.getElementById("spsCardBtn");
       const bPp = document.getElementById("spsPaypalBtn");
       const bWa = document.getElementById("spsWaBtn");
-      if (tEl) tEl.textContent = isEn ? `Choose how to pay (${pDisp})` : `Elige cómo pagar (${pDisp})`;
+      if (tEl) tEl.textContent = isEn ? `Download your 2027 Planner (${pDisp})` : `Descarga tu Planner 2027 (${pDisp})`;
       if (sEl) sEl.textContent = isEn ? "One-time payment ($0/mo) · Instant download" : "Pago único ($0/mes) · Descarga inmediata";
       if (bCard) bCard.textContent = isEn
-        ? `💳 Card / Apple Pay / Google Pay (${pDisp}) →`
+        ? `💳 Pay & Download (${pDisp}) →`
         : `💳 Tarjeta / Apple Pay / OXXO (${pDisp}) →`;
       if (bPp) bPp.textContent = isEn ? `Pay with PayPal ($${pUsd} USD) →` : `Pagar con PayPal ($${pUsd} USD) →`;
-      if (bWa) bWa.textContent = isEn ? "💬 Send me the payment link (WhatsApp / Email)" : "💬 Enviarme el enlace de pago por WhatsApp o Correo";
+      if (bWa) bWa.textContent = isEn ? "💬 Send payment link (WhatsApp / Email)" : "💬 Enviarme enlace por WhatsApp o Correo";
+      ["suite", "pack3", "single"].forEach((k) => {
+        const el = document.getElementById("spsPlan_" + k);
+        if (!el) return;
+        el.classList.toggle("active", k === tier);
+        const pm = studioPrice(k, curr, isLaunch50());
+        const lbl = k === "suite" ? (isEn ? "Suite 5+2028" : "Suite 5+2028") : (k === "pack3" ? "Pack 3" : (isEn ? "1 Platform" : "1 Plataf."));
+        el.textContent = `${lbl} · $${pm} ${curr.toUpperCase()}`;
+      });
+      const cm = document.getElementById("spsCuMxn");
+      const cu = document.getElementById("spsCuUsd");
+      if (cm) cm.classList.toggle("active", curr === "mxn");
+      if (cu) cu.classList.toggle("active", curr === "usd");
+    }
+    function openStudioPayOptions() {
+      const sh = document.getElementById("tbpStudioPaySheet");
+      if (!sh) return;
+      const spsEmail = document.getElementById("spsEmailInput");
+      const mainEmail = document.getElementById("studioCheckoutEmail");
+      const saved = lsGetSafe("tbp_buyer_email") || "";
+      if (spsEmail && !spsEmail.value) spsEmail.value = (mainEmail && mainEmail.value.trim()) || saved;
+      const spsErr = document.getElementById("spsEmailErr");
+      if (spsErr) { spsErr.style.display = "none"; spsErr.textContent = ""; }
+      syncStudioPaySheetUI();
       sh.classList.add("open");
       try { window.clarity?.("event", "studio_pay_sheet_open"); } catch (_) {}
     }
@@ -1501,11 +1603,32 @@
     }
 
     let studioCheckoutBusy = false;
-    async function proceedToCheckout() {
+    async function proceedToCheckout(fromSheet) {
       if (studioCheckoutBusy) return;
       const cfg = collectStudioConfig();
       const isEn = (cfg.language || "es").toLowerCase() !== "es";
       const isSocialWv = tbpStudioIsSocialWebView();
+      const spsEmail = document.getElementById("spsEmailInput");
+      const mainEmail = document.getElementById("studioCheckoutEmail");
+      const sh = document.getElementById("tbpStudioPaySheet");
+      const sheetOpen = Boolean(sh && sh.classList.contains("open"));
+      const rawCandidate = ((sheetOpen || fromSheet) && spsEmail ? spsEmail.value : (mainEmail ? mainEmail.value : "") || (spsEmail ? spsEmail.value : "")).trim();
+      if (rawCandidate) {
+        if (mainEmail) mainEmail.value = rawCandidate;
+        if (spsEmail) spsEmail.value = rawCandidate;
+      }
+      if ((isSocialWv && !rawCandidate) || (rawCandidate && !STUDIO_EMAIL_RE.test(rawCandidate))) {
+        if (!sheetOpen) openStudioPayOptions();
+        const spsErr = document.getElementById("spsEmailErr");
+        if (spsErr) {
+          spsErr.textContent = !rawCandidate
+            ? (isEn ? "Enter your email to deliver your files & backup link." : "Escribe tu correo para entregarte tus archivos y enviarte respaldo.")
+            : (isEn ? "Check your email format (e.g. name@email.com)." : "Revisa el formato de tu correo (ej. tu@correo.com).");
+          spsErr.style.display = "block";
+        }
+        setTimeout(() => { try { document.getElementById("spsEmailInput")?.focus(); } catch (_) {} }, 100);
+        return;
+      }
       const em = studioReadEmail(cfg, { requireEmail: isSocialWv });
       if (!em.ok) return;
       const emailVal = em.email;
@@ -1598,9 +1721,11 @@
         smsBtn.disabled = false;
         smsBtn.textContent = origSmsLabel || (isEn ? "Pay & Download →" : "Pagar y Descargar →");
       }
-      window.location.href = isEn
-        ? `/en/?checkout=${encodeURIComponent(tier)}#precios`
-        : `/index.html?lang=${encodeURIComponent(cfg.language)}&checkout=${encodeURIComponent(tier)}#precios`;
+      const plBase = STUDIO_PAYMENT_LINKS[tier] || STUDIO_PAYMENT_LINKS.suite;
+      const plParams = [];
+      if (emailVal) plParams.push("prefilled_email=" + encodeURIComponent(emailVal));
+      if (isLaunch50()) plParams.push("prefilled_promo_code=INTRO50");
+      window.location.href = plBase + (plParams.length ? ("?" + plParams.join("&")) : "");
     }
 
 
@@ -1705,9 +1830,8 @@
       fitStudioCanvas();
     }
 
-    /* Escala el lienzo lógico (1000 px) al ancho real: la vista previa nunca se corta en móvil */
-    let _cachedCvWidth = 0;
-    function fitStudioCanvas(forceMeasure) {
+    /* Escala el lienzo lógico (640 px móvil / 1000 px desktop) al ancho real para máxima legibilidad */
+    function fitStudioCanvas() {
       const cv = document.getElementById("previewCanvas");
       if (!cv) return;
       let inner = cv.querySelector(":scope > .cv-inner");
@@ -1717,23 +1841,43 @@
         while (cv.firstChild) inner.appendChild(cv.firstChild);
         cv.appendChild(inner);
       }
-      const LW = 1000;
+      const LW = (window.innerWidth <= 640) ? 640 : 1000;
       const LH = Math.round(LW * 940 / 1440);
-      if (forceMeasure || !_cachedCvWidth) _cachedCvWidth = cv.clientWidth || 360;
-      const k = _cachedCvWidth / LW;
+      const cw = cv.clientWidth || (window.innerWidth <= 640 ? 360 : 800);
+      const k = cw / LW;
       inner.style.width = LW + "px";
       inner.style.height = LH + "px";
       inner.style.transform = "scale(" + k + ")";
     }
-    window.addEventListener("resize", () => fitStudioCanvas(true), { passive: true });
+    window.addEventListener("resize", fitStudioCanvas, { passive: true });
 
     const _origRender = render;
+    function syncLightweightStudioLabels() {
+      const lang = (document.getElementById("selLang").value || "es").toLowerCase();
+      const isEn = lang !== "es";
+      if (isEn) {
+        const cv = document.getElementById("previewCanvas");
+        let h = cv.innerHTML;
+        for (const [es, en] of EN_STUDIO_REPLACEMENTS) h = h.split(es).join(en);
+        h = h.replace(/>MES<\/button>/g, ">MON</button>").replace(/>SEM<\/button>/g, ">WK</button>").replace(/>DÍA<\/button>/g, ">DAY</button>").replace(/>HÁBITOS<\/button>/g, ">HABITS</button>").replace(/>FINANZAS<\/button>/g, ">FINANCE</button>").replace(/>PROYECTOS<\/button>/g, ">PROJECTS</button>");
+        cv.innerHTML = h;
+      }
+      const pt = document.getElementById("priceTag");
+      const smsPrice = document.getElementById("smsPriceNow");
+      const smsSub = document.getElementById("smsPriceSub");
+      const smsBtn = document.getElementById("smsPayBtn");
+      const hdrPill = document.getElementById("hdrPricePill");
+      if (smsPrice && pt) smsPrice.textContent = pt.textContent;
+      if (hdrPill && pt) hdrPill.textContent = (isXmas90() ? "-90% · " : "") + pt.textContent;
+      if (smsSub) smsSub.textContent = isEn ? "5 Platforms + Free 2028 · One-time" : "5 Plataformas + 2028 Gratis · 1 pago";
+      if (smsBtn) smsBtn.textContent = isEn ? "Download Planner →" : "Descargar mi Planner →";
+      fitStudioCanvas();
+    }
     render = function() {
-      // _origRender escribe en cv.innerHTML: se limpia el contenedor escalado antes de cada render
       const cv0 = document.getElementById("previewCanvas");
       if (cv0) cv0.innerHTML = "";
       _origRender();
-      applyStudioLocale();
+      syncLightweightStudioLabels();
     };
 
     // Respect ?lang=en from Meta Ads EN campaign automatically
@@ -1741,8 +1885,19 @@
     if (_urlLang && ["es","en","de","pt","fr","it"].includes(_urlLang)) {
       document.getElementById("selLang").value = _urlLang;
       if (_urlLang === "en") {
-        document.getElementById("inOrg").value = "Executive Edition 2027";
+        document.getElementById("inOwner").value = "Your 2027 in Order";
+        document.getElementById("inOrg").value = "Focus · Calm · Clarity";
       }
+    }
+    // Expand advanced controls by default only on desktop (>1080px)
+    const _advDet = document.getElementById("studioAdvDetails");
+    if (_advDet && window.innerWidth > 1080) _advDet.open = true;
+    // Preserve query/lang on back-to-home link
+    const _hdrBack = document.getElementById("hdrBackHome");
+    if (_hdrBack) {
+      const _q = new URLSearchParams(location.search);
+      const _lg = (_q.get("lang") || "es").slice(0, 2).toLowerCase();
+      _hdrBack.href = _lg === "en" ? "/en/" : "/index.html";
     }
 
     // Pre-fill mandatory buyer email safely & clear error on typing
@@ -1829,26 +1984,36 @@
     renderPresets();
     renderViewNav();
     render();
+    applyStudioLocale();
     if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
   </script>
   <div class="studio-mobile-sticky" id="studioMobileStickyCta" role="region" aria-label="Compra rápida del Planner Studio">
     <div class="sms-price">
       <strong id="smsPriceNow">$79 MXN</strong>
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
-      <button type="button" id="smsAltPayBtn" onclick="openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#426eae;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / Link por WhatsApp →</button>
+      <button type="button" id="smsAltPayBtn" onclick="openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#93C5FD;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / Link por WhatsApp →</button>
     </div>
-    <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar y Descargar →</button>
+    <button type="button" class="sms-btn" id="smsPayBtn" onclick="openStudioPayOptions()">Descargar mi Planner →</button>
   </div>
   <style>
     .tbp-sps-backdrop{position:fixed;inset:0;z-index:9995;background:rgba(13,37,64,.62);display:none;align-items:flex-end;justify-content:center;padding:12px}
     .tbp-sps-backdrop.open{display:flex}
-    .tbp-sps-card{width:min(440px,100%);background:#fff;border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(13,37,64,.35);display:flex;flex-direction:column;gap:10px}
+    .tbp-sps-card{width:min(440px,100%);background:#fff;border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(13,37,64,.35);display:flex;flex-direction:column;gap:9px;max-height:86dvh;overflow-y:auto}
     .tbp-sps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
     .tbp-sps-head strong{font-size:.98rem;color:#0d2540;display:block}
     .tbp-sps-head small{font-size:.76rem;color:#475569;display:block;margin-top:2px}
-    .tbp-sps-close{border:1px solid #cbd5e1;background:#f8fafc;color:#0d2540;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer;flex-shrink:0}
+    .tbp-sps-close{border:1.5px solid #cbd5e1;background:#f8fafc;color:#0d2540;min-width:34px;height:34px;border-radius:999px;font-weight:800;cursor:pointer;flex-shrink:0}
+    .tbp-sps-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .tbp-sps-plan{border:1.5px solid #cbd5e1;background:#f8fafc;color:#0d2540;border-radius:10px;padding:7px 4px;font-family:inherit;font-size:.7rem;font-weight:800;cursor:pointer;text-align:center;line-height:1.2}
+    .tbp-sps-plan.active{border-color:#ff7a00;background:#fff7ed;color:#9a3412}
+    .tbp-sps-curr{display:inline-flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:999px;align-self:flex-start}
+    .tbp-sps-curr button{border:none;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800;background:transparent;color:#475569;cursor:pointer}
+    .tbp-sps-curr button.active{background:#0d2540;color:#fff}
+    .tbp-sps-email{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;padding:0 12px;font-family:inherit;font-size:14px;font-weight:600;color:#0d2540;background:#fff;box-sizing:border-box;outline:none}
+    .tbp-sps-email:focus{border-color:#ff7a00;box-shadow:0 0 0 3px rgba(255,122,0,.22)}
+    .tbp-sps-err{display:none;font-size:.75rem;font-weight:700;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px 10px}
     .tbp-sps-btn{width:100%;padding:12px 14px;border-radius:12px;border:none;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;text-align:center}
-    .tbp-sps-btn-primary{background:#ff7a00;color:#fff}
+    .tbp-sps-btn-primary{background:#ff7a00;color:#fff;box-shadow:0 8px 20px -8px rgba(255,122,0,.65)}
     .tbp-sps-btn-pp{background:#0070ba;color:#fff}
     .tbp-sps-btn-wa{background:#f0fdf4;color:#15803d;border:1.5px solid #86efac}
   </style>
@@ -1856,16 +2021,29 @@
     <div class="tbp-sps-card" role="dialog" aria-label="Opciones de pago">
       <div class="tbp-sps-head">
         <div>
-          <strong id="spsTitle">Elige cómo pagar ($79 MXN)</strong>
+          <strong id="spsTitle">Descarga tu Planner 2027 ($79 MXN)</strong>
           <small id="spsSub">Pago único ($0/mes) · Descarga inmediata</small>
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeStudioPayOptions()" aria-label="Cerrar">✕</button>
       </div>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout()">💳 Tarjeta / Apple Pay / OXXO →</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="closeStudioPayOptions();proceedToPaypal()">Pagar con PayPal →</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme el enlace de pago por WhatsApp o Correo</button>
+      <div class="tbp-sps-plans">
+        <button type="button" class="tbp-sps-plan active" id="spsPlan_suite" onclick="setSheetPlan('suite')">Suite 5+2028</button>
+        <button type="button" class="tbp-sps-plan" id="spsPlan_pack3" onclick="setSheetPlan('pack3')">Pack 3</button>
+        <button type="button" class="tbp-sps-plan" id="spsPlan_single" onclick="setSheetPlan('single')">1 Plataf.</button>
+      </div>
+      <div class="tbp-sps-curr">
+        <button type="button" id="spsCuMxn" onclick="setStudioCurr('mxn');syncStudioPaySheetUI();">🇲🇽 MXN</button>
+        <button type="button" id="spsCuUsd" onclick="setStudioCurr('usd');syncStudioPaySheetUI();">🌎 USD</button>
+      </div>
+      <div>
+        <input type="email" id="spsEmailInput" class="tbp-sps-email" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (entrega en 10 seg)" oninput="var m=document.getElementById('studioCheckoutEmail'); if(m) m.value=this.value; var er=document.getElementById('spsEmailErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();proceedToCheckout(true);}" />
+        <div id="spsEmailErr" class="tbp-sps-err" role="alert"></div>
+      </div>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">💳 Tarjeta / Apple Pay / OXXO →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme enlace por WhatsApp o Correo</button>
     </div>
   </div>
-  <script src="/concierge.js?v=20261223p16" defer></script>
+  <script src="/concierge.js?v=20261226p19" defer></script>
 </body>
 </html>
