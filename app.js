@@ -972,14 +972,18 @@ function openCheckout(tierKey) {
   const preEmailHtml = `
     <div style="margin:6px 0 8px;">
       <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
-        ${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>
+        ${isWebViewUA
+          ? `${emailLblTxt} <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.65rem;font-weight:800;vertical-align:middle;">${isEs ? "requerido" : "required"}</span>`
+          : `${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>`}
       </label>
       <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
         style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
-      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Opcional aquí (Stripe también lo pide al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe also collects it at checkout) · Instant download, zero spam."}</p>
+      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isWebViewUA
+        ? (isEs ? "Para entregarte tus archivos y enviarte también tu enlace directo a Safari/Chrome · Cero spam." : "For instant file delivery and your backup Safari/Chrome checkout link · Zero spam.")
+        : (isEs ? "Opcional aquí (Stripe también lo pide al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe also collects it at checkout) · Instant download, zero spam.")}</p>
     </div>
   `;
   const isAndroidWV = isWebViewUA && /Android/i.test(navigator.userAgent || "");
@@ -1181,10 +1185,26 @@ function openCheckout(tierKey) {
 
   const emailInputEl = document.getElementById("tbpCheckoutEmail");
   const emailErrEl = document.getElementById("tbpCheckoutEmailErr");
-  // Correo opcional para 1-tap sin fricción (Stripe Checkout captura correo verificado si va vacío; si escriben correo, se valida formato y se guarda para recuperación).
-  const validateCheckoutEmail = () => {
+  // En Safari/Chrome normales el correo es opcional (1-tap Apple Pay / Google Pay). Dentro de WebViews sociales (TikTok/FB/IG) se requiere para entrega + enlace de respaldo.
+  const validateCheckoutEmail = (opts) => {
+    const requireEmail = Boolean(opts && opts.requireEmail);
     const raw = (emailInputEl?.value || "").trim();
     if (!raw) {
+      if (requireEmail) {
+        if (emailInputEl) {
+          emailInputEl.style.borderColor = "#ff7a00";
+          emailInputEl.style.background = "#fff8f1";
+          try { emailInputEl.scrollIntoView({ block: "center" }); } catch (_) {}
+          emailInputEl.focus();
+        }
+        if (emailErrEl) {
+          emailErrEl.textContent = isEs
+            ? "📧 Escribe tu correo arriba para entregarte tus archivos y enviarte también tu enlace de pago de respaldo antes de abrir Stripe."
+            : emailNudgeTxt;
+          emailErrEl.style.display = "block";
+        }
+        return { ok: false, email: "" };
+      }
       if (emailErrEl) {
         emailErrEl.style.display = "none";
         emailErrEl.textContent = "";
@@ -1196,7 +1216,7 @@ function openCheckout(tierKey) {
       if (emailInputEl) {
         emailInputEl.style.borderColor = "#dc2626";
         emailInputEl.style.background = "#fef2f2";
-        try { emailInputEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
+        try { emailInputEl.scrollIntoView({ block: "center" }); } catch (_) {}
         emailInputEl.focus();
       }
       if (emailErrEl) {
@@ -1216,24 +1236,32 @@ function openCheckout(tierKey) {
     try { localStorage.setItem("tbp_buyer_email", raw); } catch (_) {}
     return { ok: true, email: raw };
   };
-  // Guardado de correo al salir del campo (una sola vez por correo; solo para recuperar compra/acceso, sin publicidad)
+  // Guardado de correo al salir del campo (una sola vez por correo+plan; solo para recuperar compra/acceso, sin publicidad)
   const saveCartEmail = () => {
     const raw = (emailInputEl?.value || "").trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw)) return;
+    const planKey = String(tierKey || "suite");
+    const saveKey = raw + "|" + planKey;
     try {
-      if (localStorage.getItem("tbp_cart_saved") === raw) return;
-      localStorage.setItem("tbp_cart_saved", raw);
+      if (localStorage.getItem("tbp_cart_saved") === saveKey) return;
+      localStorage.setItem("tbp_cart_saved", saveKey);
     } catch (_) {}
     let utm = "";
     try {
       const q = new URLSearchParams(location.search);
-      utm = ["utm_source", "utm_medium", "utm_campaign"].filter((k) => q.get(k)).map((k) => k + "=" + encodeURIComponent(q.get(k))).join("&");
+      const attr = (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {};
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ttclid", "fbclid"];
+      utm = keys
+        .map((k) => [k, q.get(k) || attr[k] || ""])
+        .filter(([, v]) => v)
+        .map(([k, v]) => k + "=" + encodeURIComponent(String(v)))
+        .join("&");
     } catch (_) {}
     try {
       fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/capture", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: raw, plan_id: String(tierKey || "suite"), lang: (document.documentElement.lang || "es").slice(0, 2), utm }),
+        body: JSON.stringify({ email: raw, plan_id: planKey, lang: (document.documentElement.lang || "es").slice(0, 2), utm }),
         keepalive: true,
       }).catch(() => {});
     } catch (_) {}
@@ -1368,7 +1396,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail();
+    const check = validateCheckoutEmail({ requireEmail: true });
     if (!check.ok) return;
     saveCartEmail();
     const b = ev.currentTarget;
@@ -1393,7 +1421,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail();
+    const check = validateCheckoutEmail({ requireEmail: true });
     if (!check.ok) return;
     saveCartEmail();
     const b = ev.currentTarget;
@@ -1424,7 +1452,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail();
+    const check = validateCheckoutEmail({ requireEmail: false });
     if (!check.ok) return;
     const emailVal = check.email;
     saveCartEmail();
@@ -1481,7 +1509,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail();
+    const check = validateCheckoutEmail({ requireEmail: isWebViewUA });
     if (!check.ok) {
       statusEl.style.display = "none";
       return;
@@ -1495,7 +1523,7 @@ function openCheckout(tierKey) {
     statusEl.textContent = m.opening;
     const totals = computeModalTotal();
 
-    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (zero-friction 1-tap Apple/Google Pay/OXXO + optional email & 1:1 session_id CAPI deduplication)
+    // 1) Primary: Dynamic Stripe Checkout Session via Railway API (direct navigation in all browsers; WebView captures email + sends backup link before opening Stripe)
     try {
       const session = await createStripeCheckoutSession(emailVal, false);
       if (session && session.url) {
@@ -1506,8 +1534,7 @@ function openCheckout(tierKey) {
           email: emailVal,
         });
         await new Promise((r) => setTimeout(r, 90));
-        if (isAndroidWV) launchAndroidChromeIntent(session.url);
-        else window.location.href = session.url;
+        window.location.href = session.url;
         return;
       }
     } catch (_) { /* Graceful fallback to live Stripe Payment Link */ }
