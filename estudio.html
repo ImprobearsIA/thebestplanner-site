@@ -264,6 +264,10 @@
         padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
         background: #0D2540; color: #FFFFFF; border-top: 2px solid #FF7A00;
         box-shadow: 0 -8px 24px rgba(13, 37, 64, 0.28);
+        transition: transform .18s ease, opacity .18s ease;
+      }
+      .studio-mobile-sticky.is-hidden-for-cta {
+        transform: translateY(120%); opacity: 0; pointer-events: none;
       }
       .studio-mobile-sticky .sms-price { display: flex; flex-direction: column; line-height: 1.15; }
       .studio-mobile-sticky .sms-price strong { font-size: 16px; font-weight: 900; color: #FFFFFF; }
@@ -283,7 +287,7 @@
       .controls { padding: 14px; }
       .preset-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .studio-email-row .btn-main { width: 100%; }
+      .studio-email-row .btn-main { width: 100%; padding: 14px 18px; font-size: 15px; }
       .stage-top { padding: 8px 10px; gap: 6px; }
       .nav-btn { padding: 4px 8px; }
     }
@@ -454,8 +458,8 @@
             <span class="req-tag" id="studioEmailReqTag">Pago en 1 clic · Apple Pay, Tarjeta, PayPal y OXXO</span>
           </label>
           <div class="studio-email-row">
-            <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" placeholder="tu@correo.com (opcional)" />
-            <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar →</button>
+            <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (opcional)" />
+            <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar ahora →</button>
           </div>
           <button type="button" class="btn-sec" id="studioPaypalBtn" hidden style="display:none;width:100%;margin-top:8px" onclick="proceedToPaypal()">Pagar con PayPal (USD)</button>
           <p id="studioPaypalHint" style="display:none;margin:4px 0 0;font-size:0.72rem;color:#707070;">Si dejas vacío el correo, tu acceso llega al de tu cuenta PayPal.</p>
@@ -860,7 +864,7 @@
       const tzOff = new Date().getTimezoneOffset();
       return /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo|matamoros|ojinaga|bahia_banderas|ciudad_juarez/.test(tz)
         || navLangs.some((l) => l.endsWith("-mx") || l === "es-mx")
-        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz))
+        || (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz))
         || /(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(`${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase());
     }
     function studioCurr() {
@@ -1766,6 +1770,30 @@
         };
         emailInp.addEventListener("blur", onBlurSave);
         emailInp.addEventListener("change", onBlurSave);
+        emailInp.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            onBlurSave();
+            proceedToCheckout();
+          }
+        });
+        const ctaPanel = document.querySelector(".cta-panel");
+        let emailFocused = false;
+        let ctaVisible = false;
+        const syncStickyVis = () => {
+          const stickyBar = document.getElementById("studioMobileStickyCta");
+          if (!stickyBar) return;
+          stickyBar.classList.toggle("is-hidden-for-cta", emailFocused || ctaVisible);
+        };
+        emailInp.addEventListener("focus", () => { emailFocused = true; syncStickyVis(); });
+        emailInp.addEventListener("blur", () => { emailFocused = false; syncStickyVis(); });
+        if (ctaPanel && typeof IntersectionObserver === "function") {
+          new IntersectionObserver((entries) => {
+            ctaVisible = Boolean(entries[0] && entries[0].isIntersecting);
+            syncStickyVis();
+          }, { threshold: 0.15 }).observe(ctaPanel);
+        }
+        document.addEventListener("DOMContentLoaded", syncStickyVis, { once: true });
       }
     })();
 

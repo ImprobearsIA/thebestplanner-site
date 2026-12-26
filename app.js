@@ -51,7 +51,7 @@ function tbpDetectPreferredCurrency() {
     if (tbpIsEnRoute()) return "usd";
     const navLang = (navigator.language || "").toLowerCase();
     const tzOff = new Date().getTimezoneOffset();
-    if (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420 || tzOff === 300) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz)) return "mxn";
+    if (navLang.startsWith("es") && (tzOff === 360 || tzOff === 420) && !/chicago|winnipeg|regina|guatemala|costa_rica|el_salvador|tegucigalpa|managua|belize|bogota|lima|quito|panama|new_york|toronto/.test(tz)) return "mxn";
     const utmBlob = `${sp.get("utm_campaign") || ""} ${sp.get("utm_content") || ""}`.toLowerCase();
     if (/(?:^|[_\-\s])mx(?:$|[_\-\s])|mexico/.test(utmBlob)) return "mxn";
   } catch (_) {}
