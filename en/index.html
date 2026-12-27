@@ -870,20 +870,32 @@
     
   <!-- TANGIBLE DELIVERABLES + DEVICE SOCIAL PROOF + CURRENCY TOGGLE -->
   <section id="tbpTangibleProofStrip" style="max-width:1140px;margin:18px auto 6px;padding:0 18px;">
+    <script>
+      window.tbpJumpToPlansFromProof = window.tbpJumpToPlansFromProof || function () {
+        try { if (typeof window.clarity === "function") window.clarity("event", "tbp_proof_strip_tap"); } catch (_) {}
+        var el = document.getElementById("planes") || document.getElementById("precios");
+        if (el) {
+          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { location.hash = "#planes"; }
+        }
+      };
+    </script>
     <div style="background:#FFFFFF;border:1.5px solid #DCE7F5;border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(13,37,64,0.05);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-        <div style="font-weight:800;font-size:0.98rem;color:#0D2540;">⚡ What do you get in 30 seconds after checkout? (Zero subscriptions · Direct CDN download)</div>
+        <button type="button" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="background:transparent;border:none;padding:0;text-align:left;font-family:inherit;font-weight:800;font-size:0.98rem;color:#0D2540;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>⚡ What do you get in 30 seconds after checkout? (Zero subscriptions · Direct CDN download)</span>
+          <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#FFF7ED;border:1px solid #FDBA74;color:#C2410C;font-size:0.74rem;font-weight:800;">See plans ↓</span>
+        </button>
         <div style="display:inline-flex;gap:6px;background:#F1F5F9;padding:4px;border-radius:999px;">
           <button type="button" data-tbp-curr-pill="usd" onclick="window.tbpSetPreferredCurrency&&window.tbpSetPreferredCurrency('usd')" style="border:none;border-radius:999px;padding:5px 12px;font-weight:800;font-size:0.76rem;cursor:pointer;background:#0D2540;color:#FFF;">🌎 USD</button>
           <button type="button" data-tbp-curr-pill="mxn" onclick="window.tbpSetPreferredCurrency&&window.tbpSetPreferredCurrency('mxn')" style="border:none;border-radius:999px;padding:5px 12px;font-weight:800;font-size:0.76rem;cursor:pointer;background:transparent;color:#0D2540;">🇲🇽 MXN</button>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;font-size:0.8rem;color:#334155;">
-        <div style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;"><strong>1. iPad &amp; Tablets PDF (5–9.8 MB)</strong><br/>GoodNotes 6, Notability, Samsung Notes · Left-Handed + Large Print +30% + 390 Stickers</div>
-        <div style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;"><strong>2. Notion Life &amp; Work OS</strong><br/>1-Click Duplicate (Free Plan) · Light, True OLED &amp; ADHD Calm Sage</div>
-        <div style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;"><strong>3. Excel &amp; Google Sheets</strong><br/>22 financial tabs (50/30/20 + Debt Snowball) + 365 Habit Tracker</div>
-        <div style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;"><strong>4. E-Ink 300 PPI &amp; OneNote</strong><br/>reMarkable Paper Pro, Move 7.3", Supernote, Kindle Scribe + OneNote 521p</div>
-        <div style="padding:10px 12px;border-radius:12px;background:#FFF7ED;border:1px solid #FDBA74;"><strong>5. 🎁 Full Year 2028 Free</strong><br/>+ 9:16 Pocket Phone &amp; US Letter/A4 Printable included in Suite (<strong data-tbp-price-tier="suite">$14.90 USD</strong>)</div>
+        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>1. iPad &amp; Tablets PDF (5–9.8 MB)</strong><br/>GoodNotes 6, Notability, Samsung Notes · Left-Handed + Large Print +30% + 390 Stickers</div>
+        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>2. Notion Life &amp; Work OS</strong><br/>1-Click Duplicate (Free Plan) · Light, True OLED &amp; ADHD Calm Sage</div>
+        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>3. Excel &amp; Google Sheets</strong><br/>22 financial tabs (50/30/20 + Debt Snowball) + 365 Habit Tracker</div>
+        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>4. E-Ink 300 PPI &amp; OneNote</strong><br/>reMarkable Paper Pro, Move 7.3", Supernote, Kindle Scribe + OneNote 521p</div>
+        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#FFF7ED;border:1px solid #FDBA74;cursor:pointer;"><strong>5. 🎁 Full Year 2028 Free</strong><br/>+ 9:16 Pocket Phone &amp; US Letter/A4 Printable included in Suite (<strong data-tbp-price-tier="suite">$14.90 USD</strong>)</div>
       </div>
     </div>
   </section>
