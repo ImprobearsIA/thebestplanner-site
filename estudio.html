@@ -1612,7 +1612,15 @@
         : `💳 Tarjeta / Apple Pay / OXXO (${pDisp}) →`;
       if (bPp) bPp.textContent = isEn ? `Pay with PayPal ($${pUsd} USD) →` : `Pagar con PayPal ($${pUsd} USD) →`;
       if (bEm) bEm.textContent = isEn ? "📩 Email me 1-click payment link" : "📩 Enviarme link de pago al correo (1 clic)";
-      if (bWa) bWa.textContent = isEn ? "💬 Direct WhatsApp assistance" : "💬 Ayuda o link directo por WhatsApp";
+      const waLblMap = {
+        es: "💬 Ayuda o link directo por WhatsApp",
+        en: "💬 Direct WhatsApp assistance",
+        pt: "💬 Ajuda ou link direto pelo WhatsApp",
+        fr: "💬 Aide ou lien direct sur WhatsApp",
+        de: "💬 Direkte Hilfe per WhatsApp",
+        it: "💬 Aiuto o link diretto su WhatsApp"
+      };
+      if (bWa) bWa.textContent = waLblMap[(cfg.language || "es").slice(0,2).toLowerCase()] || waLblMap.en;
       if (bCh) {
         const showCh = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
         bCh.style.display = showCh ? "block" : "none";
@@ -1709,14 +1717,21 @@
     }
     function openStudioWaDirect() {
       const cfg = collectStudioConfig();
-      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const l = (cfg.language || "es").slice(0, 2).toLowerCase();
       const tier = tierOfDevice(cfg.device);
       const curr = studioCurr();
       const val = studioPrice(tier, curr, isLaunch50());
-      const msg = isEn
-        ? `Hi! I want to complete my TheBestPlanner 2027 order (${tier.toUpperCase()} · $${val} ${curr.toUpperCase()}).`
-        : `Hola, quiero completar mi compra de TheBestPlanner 2027 (${tier.toUpperCase()} · $${val} ${curr.toUpperCase()}).`;
-      const waUrl = "https://wa.me/524421812822?text=" + encodeURIComponent(msg);
+      const planStr = `${tier.toUpperCase()} · $${val} ${curr.toUpperCase()}`;
+      const waMap = {
+        es: { msg: `Hola, quiero completar mi compra de TheBestPlanner 2027 (${planStr}).`, stays: "Tu pantalla de pago sigue abierta aquí:", open: "Abrir WhatsApp ↗", copy: "Copiar +52 442 181 2822", copied: "Copiado ✓" },
+        en: { msg: `Hi! I want to complete my TheBestPlanner 2027 order (${planStr}).`, stays: "Your checkout screen stays open right here:", open: "Open WhatsApp ↗", copy: "Copy +52 442 181 2822", copied: "Copied ✓" },
+        pt: { msg: `Olá! Quero concluir minha compra do TheBestPlanner 2027 (${planStr}).`, stays: "Sua tela de pagamento continua aberta aqui:", open: "Abrir WhatsApp ↗", copy: "Copiar +52 442 181 2822", copied: "Copiado ✓" },
+        fr: { msg: `Bonjour ! Je souhaite finaliser ma commande TheBestPlanner 2027 (${planStr}).`, stays: "Votre écran de paiement reste ouvert ici :", open: "Ouvrir WhatsApp ↗", copy: "Copier +52 442 181 2822", copied: "Copié ✓" },
+        de: { msg: `Hallo! Ich möchte meine TheBestPlanner 2027 Bestellung abschließen (${planStr}).`, stays: "Dein Zahlungsbildschirm bleibt hier geöffnet:", open: "WhatsApp öffnen ↗", copy: "+52 442 181 2822 kopieren", copied: "Kopiert ✓" },
+        it: { msg: `Ciao! Voglio completare il mio acquisto TheBestPlanner 2027 (${planStr}).`, stays: "La tua schermata di pagamento resta aperta qui:", open: "Apri WhatsApp ↗", copy: "Copia +52 442 181 2822", copied: "Copiato ✓" }
+      };
+      const wt = waMap[l] || waMap.en;
+      const waUrl = "https://wa.me/524421812822?text=" + encodeURIComponent(wt.msg);
       let opened = null;
       try { opened = window.open(waUrl, "_blank", "noopener,noreferrer"); } catch (_) { opened = null; }
       if (!opened && (tbpStudioIsSocialWebView() || /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || ""))) {
@@ -1731,15 +1746,15 @@
           }
           const safeHref = waUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
           helper.innerHTML =
-            `<div style="font-weight:800;margin-bottom:5px;">${isEn ? "Your checkout screen stays open right here:" : "Tu pantalla de pago sigue abierta aquí:"}</div>` +
+            `<div style="font-weight:800;margin-bottom:5px;">${wt.stays}</div>` +
             `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">` +
-            `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" style="padding:6px 10px;border-radius:8px;background:#25D366;color:#FFFFFF;font-weight:800;text-decoration:none;">${isEn ? "Open WhatsApp ↗" : "Abrir WhatsApp ↗"}</a>` +
-            `<button type="button" id="spsCopyWaPhoneBtn" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0D2540;font-weight:800;cursor:pointer;">${isEn ? "Copy +52 442 181 2822" : "Copiar +52 442 181 2822"}</button>` +
+            `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" style="padding:6px 10px;border-radius:8px;background:#25D366;color:#FFFFFF;font-weight:800;text-decoration:none;">${wt.open}</a>` +
+            `<button type="button" id="spsCopyWaPhoneBtn" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0D2540;font-weight:800;cursor:pointer;">${wt.copy}</button>` +
             `</div>`;
           const copyBtn = document.getElementById("spsCopyWaPhoneBtn");
           if (copyBtn) {
             copyBtn.onclick = () => {
-              const done = () => { copyBtn.textContent = isEn ? "Copied ✓" : "Copiado ✓"; };
+              const done = () => { copyBtn.textContent = wt.copied; };
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText("+524421812822").then(done).catch(done);
               } else {
@@ -2228,6 +2243,6 @@
       <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="openStudioWaDirect()">💬 Ayuda o link directo por WhatsApp</button>
     </div>
   </div>
-  <script src="/concierge.js?v=20261227p21" defer></script>
+  <script src="/concierge.js?v=20261227p22" defer></script>
 </body>
 </html>

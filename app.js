@@ -1555,9 +1555,16 @@ function openCheckout(tierKey) {
           window.clarity?.("event", "copy_checkout_link");
           if (typeof window.gtag === "function") window.gtag("event", "copy_checkout_link", { tier: tierKey });
         } catch (_) {}
-        const waMsg = isEs
-          ? `Hola, quiero completar mi compra de TheBestPlanner 2027 (${emailVal}). Aquí está mi enlace de pago para abrirlo en Safari/Chrome: ${session.url}`
-          : `Hi! Completing my TheBestPlanner 2027 order (${emailVal}). Direct Safari/Chrome payment link: ${session.url}`;
+        const lg = String((typeof currentLang !== "undefined" && currentLang) || (isEs ? "es" : "en")).slice(0, 2).toLowerCase();
+        const waMap = {
+          es: `Hola, quiero completar mi compra de TheBestPlanner 2027 (${emailVal}). Aquí está mi enlace de pago para abrirlo en Safari/Chrome: ${session.url}`,
+          en: `Hi! Completing my TheBestPlanner 2027 order (${emailVal}). Direct Safari/Chrome payment link: ${session.url}`,
+          pt: `Olá! Quero concluir minha compra do TheBestPlanner 2027 (${emailVal}). Link direto para abrir no Safari/Chrome: ${session.url}`,
+          fr: `Bonjour ! Je finalise ma commande TheBestPlanner 2027 (${emailVal}). Lien direct Safari/Chrome : ${session.url}`,
+          de: `Hallo! Ich schließe meine TheBestPlanner 2027 Bestellung ab (${emailVal}). Direkter Link für Safari/Chrome: ${session.url}`,
+          it: `Ciao! Sto completando il mio ordine TheBestPlanner 2027 (${emailVal}). Link diretto per Safari/Chrome: ${session.url}`,
+        };
+        const waMsg = waMap[lg] || waMap.en;
         b.textContent = isEs ? "✓ Abriendo WhatsApp..." : "✓ Opening WhatsApp...";
         window.location.href = "https://wa.me/524421812822?text=" + encodeURIComponent(waMsg);
       } else {

@@ -758,10 +758,16 @@
           const sess = await createConciergeCheckoutUrl((emailIn.value || "").trim(), selectedCurr);
           if (sess && sess.url) {
             const pLbl = getSuiteDisplayPrice(selectedCurr);
-            const isEs = getUiLang() === "es";
-            const waMsg = isEs
-              ? `Hola, aquí está mi enlace de pago para TheBestPlanner 2027 Suite (${pLbl}) para abrirlo en Chrome/Safari: ${sess.url}`
-              : `Hi! Here is my direct checkout link for TheBestPlanner 2027 Suite (${pLbl}) to open in Safari/Chrome: ${sess.url}`;
+            const lg = getUiLang();
+            const waMap = {
+              es: `Hola, aquí está mi enlace de pago para TheBestPlanner 2027 Suite (${pLbl}) para abrirlo en Chrome/Safari: ${sess.url}`,
+              en: `Hi! Here is my direct checkout link for TheBestPlanner 2027 Suite (${pLbl}) to open in Safari/Chrome: ${sess.url}`,
+              pt: `Olá! Aqui está meu link direto de pagamento para TheBestPlanner 2027 Suite (${pLbl}) no Chrome/Safari: ${sess.url}`,
+              fr: `Bonjour ! Voici mon lien de paiement direct pour TheBestPlanner 2027 Suite (${pLbl}) à ouvrir dans Safari/Chrome : ${sess.url}`,
+              de: `Hallo! Hier ist mein direkter Zahlungslink für die TheBestPlanner 2027 Suite (${pLbl}) für Safari/Chrome: ${sess.url}`,
+              it: `Ciao! Ecco il mio link diretto di pagamento per TheBestPlanner 2027 Suite (${pLbl}) da aprire in Safari/Chrome: ${sess.url}`,
+            };
+            const waMsg = waMap[lg] || waMap.en;
             track("concierge_paylink_wa", { currency: selectedCurr, tier: "suite" });
             try {
               window.TBP_TRACK?.initiateCheckout("suite", "TheBestPlanner 2027 Suite", getSuiteNumericPrice(selectedCurr), selectedCurr.toUpperCase(), { eventId: sess.sessionId });
