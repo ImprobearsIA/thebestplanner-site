@@ -1510,14 +1510,23 @@
             fr: "Vérifiez votre e-mail (ou laissez vide pour payer directement).",
             it: "Controlla il formato dell'email (o lascia vuoto per pagare subito)."
           }[lc] || "");
-      const emailEl = document.getElementById("studioCheckoutEmail");
-      const errEl = document.getElementById("studioEmailErr");
-      const emailVal = (emailEl ? emailEl.value : "").trim();
+      const mainEmailEl = document.getElementById("studioCheckoutEmail");
+      const spsEmailEl = document.getElementById("spsEmailInput");
+      const shEl = document.getElementById("tbpStudioPaySheet");
+      const sheetOpen = Boolean(shEl && shEl.classList.contains("open"));
+      const emailEl = (sheetOpen && spsEmailEl) ? spsEmailEl : mainEmailEl;
+      const errEl = document.getElementById(sheetOpen ? "spsEmailErr" : "studioEmailErr");
+      const emailVal = ((spsEmailEl && sheetOpen ? spsEmailEl.value : (mainEmailEl ? mainEmailEl.value : "")) || (spsEmailEl ? spsEmailEl.value : "")).trim();
+      if (emailVal) {
+        if (mainEmailEl) mainEmailEl.value = emailVal;
+        if (spsEmailEl) spsEmailEl.value = emailVal;
+      }
       lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
       if (!emailVal) {
         if (requireEmail) {
-          closeStudioPayOptions();
+          if (!sheetOpen) closeStudioPayOptions();
           if (errEl) { errEl.textContent = msgRequired; errEl.style.display = "block"; }
+          if (typeof showToast === "function") showToast(msgRequired);
           if (emailEl) {
             emailEl.classList.add("is-invalid");
             try { emailEl.scrollIntoView({ block: "center" }); } catch (_) {}
@@ -1526,12 +1535,14 @@
           return { ok: false, email: "" };
         }
         if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-        if (emailEl) emailEl.classList.remove("is-invalid");
+        if (mainEmailEl) mainEmailEl.classList.remove("is-invalid");
+        if (spsEmailEl) spsEmailEl.classList.remove("is-invalid");
         return { ok: true, email: "" };
       }
       if (!STUDIO_EMAIL_RE.test(emailVal)) {
-        closeStudioPayOptions();
+        if (!sheetOpen) closeStudioPayOptions();
         if (errEl) { errEl.textContent = msgInvalid; errEl.style.display = "block"; }
+        if (typeof showToast === "function") showToast(msgInvalid);
         if (emailEl) {
           emailEl.classList.add("is-invalid");
           try { emailEl.scrollIntoView({ block: "center" }); } catch (_) {}
@@ -1540,7 +1551,8 @@
         return { ok: false, email: "" };
       }
       if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-      if (emailEl) emailEl.classList.remove("is-invalid");
+      if (mainEmailEl) mainEmailEl.classList.remove("is-invalid");
+      if (spsEmailEl) spsEmailEl.classList.remove("is-invalid");
       lsSetSafe("tbp_buyer_email", emailVal);
       studioSaveCartEmail(emailVal, tierOfDevice(cfg.device), cfg.language || "es");
       return { ok: true, email: emailVal };
@@ -1770,19 +1782,20 @@
         if (mainEmail) mainEmail.value = rawCandidate;
         if (spsEmail) spsEmail.value = rawCandidate;
       }
-      if ((isSocialWv && !rawCandidate) || (rawCandidate && !STUDIO_EMAIL_RE.test(rawCandidate))) {
+      if (rawCandidate && !STUDIO_EMAIL_RE.test(rawCandidate)) {
         if (!sheetOpen) openStudioPayOptions();
         const spsErr = document.getElementById("spsEmailErr");
         if (spsErr) {
-          spsErr.textContent = !rawCandidate
-            ? (isEn ? "Enter your email to deliver your files & backup link." : "Escribe tu correo para entregarte tus archivos y enviarte respaldo.")
-            : (isEn ? "Check your email format (e.g. name@email.com)." : "Revisa el formato de tu correo (ej. tu@correo.com).");
+          spsErr.textContent = isEn ? "Check your email format (e.g. name@email.com)." : "Revisa el formato de tu correo (ej. tu@correo.com).";
           spsErr.style.display = "block";
+        }
+        if (typeof showToast === "function") {
+          showToast(isEn ? "Check your email format (e.g. name@email.com)." : "Revisa el formato de tu correo (ej. tu@correo.com).");
         }
         setTimeout(() => { try { document.getElementById("spsEmailInput")?.focus(); } catch (_) {} }, 100);
         return;
       }
-      const em = studioReadEmail(cfg, { requireEmail: isSocialWv });
+      const em = studioReadEmail(cfg, { requireEmail: false });
       if (!em.ok) return;
       const emailVal = em.email;
       studioCheckoutBusy = true;
@@ -1888,7 +1901,7 @@
       const cfg = collectStudioConfig();
       const lang = (cfg.language || "es").toLowerCase();
       const isEn = lang !== "es";
-      const em = studioReadEmail(cfg, { requireEmail: tbpStudioIsSocialWebView() });
+      const em = studioReadEmail(cfg, { requireEmail: false });
       if (!em.ok) return;
       const emailVal = em.email;
       const tier = tierOfDevice(cfg.device);
@@ -1898,8 +1911,12 @@
       }
       const val = studioPrice(tier, "usd", isLaunch50());
       const ppBtn = document.getElementById("studioPaypalBtn");
+      const spsPpBtn = document.getElementById("spsPaypalBtn");
       const orig = ppBtn ? ppBtn.textContent : "";
-      if (ppBtn) { ppBtn.disabled = true; ppBtn.textContent = isEn ? "Opening PayPal..." : "Abriendo PayPal..."; }
+      const origSps = spsPpBtn ? spsPpBtn.textContent : "";
+      const loadingLbl = isEn ? "Opening PayPal..." : "Abriendo PayPal...";
+      if (ppBtn) { ppBtn.disabled = true; ppBtn.textContent = loadingLbl; }
+      if (spsPpBtn) { spsPpBtn.disabled = true; spsPpBtn.textContent = loadingLbl; }
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
       const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
@@ -1930,6 +1947,7 @@
         }
       } catch (_) {}
       if (ppBtn) { ppBtn.disabled = false; ppBtn.textContent = orig; }
+      if (spsPpBtn) { spsPpBtn.disabled = false; spsPpBtn.textContent = origSps; }
       showToast(isEn ? "We couldn't open PayPal. Try card payment or message us on WhatsApp." : "No pudimos abrir PayPal. Intenta con tarjeta o escríbenos por WhatsApp.");
     }
     fetch(STUDIO_API + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
