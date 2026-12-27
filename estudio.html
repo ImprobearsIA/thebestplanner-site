@@ -24,7 +24,7 @@
     window.__TBP_FBQ_INLINE__=true;
     fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
   </script>
-  <script src="/promo-config.js?v=20261222p13"></script>
+  <script src="/promo-config.js?v=20261227p21"></script>
   <script src="/pixel.js?v=20261217p8" defer></script>
   <title>TheBestPlanner Studio 2027 · Personaliza tu Planner Completo en Vivo</title>
   <meta name="description" content="Personaliza en vivo tu agenda digital hipervinculada TheBestPlanner 2027 para iPad (Goodnotes, Notability, Noteful), reMarkable, Notion, Excel y OneNote. Descarga inmediata." />
@@ -500,7 +500,7 @@
             <button type="button" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
               <strong id="priceTag">$3.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
-              <span class="off-tag" id="priceOffTag">-90% NAVIDAD</span>
+              <span class="off-tag" id="priceOffTag">-90% ESPECIAL</span>
             </button>
             <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($79 MXN con Tarjeta u OXXO) · Pago único</small>
             <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
@@ -977,7 +977,7 @@
       const offEl = document.getElementById("priceOffTag");
       if (offEl) {
         offEl.style.display = l50 ? "inline-block" : "none";
-        offEl.textContent = x90 ? (studioLangIdx() === -1 ? "-90% NAVIDAD" : "-90% XMAS") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
+        offEl.textContent = x90 ? (studioLangIdx() === -1 ? "-90% ESPECIAL" : "-90% SPECIAL") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
       }
       const tierNames = {
         suite: ["Suite Todo Incluido 2027 + Regalo 2028 Gratis", "All-in-One Suite 2027 + Free 2028 Gift", "All-in-One-Suite 2027 + 2028 gratis", "Suíte Tudo Incluído 2027 + 2028 grátis", "Suite Tout Inclus 2027 + 2028 offert", "Suite Tutto Incluso 2027 + 2028 gratis"],
@@ -996,9 +996,9 @@
         single: ["Edición Individual", "Single Edition", "Einzel-Edition", "Edição Individual", "Édition Individuelle", "Edizione Singola"]
       }[tierK][lix];
       const founders = ["Fundadores", "Founders", "Gründer", "Fundadores", "Fondateurs", "Fondatori"][lix];
-      const xmasLbl = ["Navidad (hasta 26 dic)", "Christmas (thru Dec 26)", "Weihnachten (bis 26.12.)", "Natal (até 26 dez)", "Noël (jusqu'au 26 déc)", "Natale (fino al 26 dic)"][lix];
+      const xmasLbl = ["Especial", "Special", "Special", "Especial", "Spécial", "Speciale"][lix];
       document.getElementById("hdrPricePill").textContent = l50
-        ? (x90 ? `🎄 -90% ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
+        ? (x90 ? `✨ -90% ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
         : `${onePay} · ${pillTier} ${fmtStudioMoney(pr, curr)}`;
       document.getElementById("liveSummary").textContent =
         `${dark ? 'OLED' : L('Modo Claro')} · ${lg ? L('Letra Grande (+30%)') : L('Letra Estándar')} · ${startMonday ? L('Semana inicia Lunes') : L('Semana inicia Domingo')}`;
@@ -2044,6 +2044,6 @@
       <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme enlace por WhatsApp o Correo</button>
     </div>
   </div>
-  <script src="/concierge.js?v=20261226p20" defer></script>
+  <script src="/concierge.js?v=20261227p21" defer></script>
 </body>
 </html>

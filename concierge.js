@@ -59,7 +59,7 @@
   }
 
   function isXmas90Active() {
-    const end = typeof window.TBP_XMAS90_END_MS === "number" ? window.TBP_XMAS90_END_MS : 1798351199000;
+    const end = typeof window.TBP_XMAS90_END_MS === "number" ? window.TBP_XMAS90_END_MS : 1799301599000;
     return Date.now() < end;
   }
 
@@ -116,7 +116,7 @@
         chips: [
           "Enviarme el enlace de pago por Correo o WhatsApp",
           "¿Funciona en mi iPad, Notion o reMarkable?",
-          x90 ? "¿Qué incluye el Especial Navidad ($39–$79 MXN)?" : (promo ? "¿Qué plan me conviene ($149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?"),
+          x90 ? "¿Qué incluye la Edición Especial ($39–$79 MXN)?" : (promo ? "¿Qué plan me conviene ($149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?"),
           "¿Cómo recibo e instalo al pagar?",
         ],
         postChips: [
@@ -409,8 +409,8 @@
     if (/precio|cuesta|plan|cost|price|mxn|peso|usd|dolar|suscrip|mensual|factura|cfdi|equipo|team|paypal|navidad|holiday/.test(m)) {
       if (x90) {
         return isEn
-          ? "Holiday Special -90% (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $1.90 USD (reg. $17), Pack of 3 $2.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Studio $3.90 USD (reg. $39), or Teams (10 users) $9.90 USD (reg. $99). Use the buttons below to receive your payment link by Email or WhatsApp."
-          : "Especial Navidad -90% (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal u OXXO en MXN): Individual $39 MXN / $1.90 USD, Pack de 3 $59 MXN / $2.90 USD, Suite Completa 2027 + Studio + Regalo 2028 $79 MXN / $3.90 USD y Equipos (10 líderes) $199 MXN / $9.90 USD. Usa los botones de abajo para recibir tu enlace de pago por Correo o WhatsApp.";
+          ? "Special Offer -90% (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $1.90 USD (reg. $17), Pack of 3 $2.90 USD (reg. $29), All-In Suite 2027 + Free 2028 + Studio $3.90 USD (reg. $39), or Teams (10 users) $9.90 USD (reg. $99). Use the buttons below to receive your payment link by Email or WhatsApp."
+          : "Edición Especial -90% (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal u OXXO en MXN): Individual $39 MXN / $1.90 USD, Pack de 3 $59 MXN / $2.90 USD, Suite Completa 2027 + Studio + Regalo 2028 $79 MXN / $3.90 USD y Equipos (10 líderes) $199 MXN / $9.90 USD. Usa los botones de abajo para recibir tu enlace de pago por Correo o WhatsApp.";
       }
       if (isPromoActive()) {
         return isEn

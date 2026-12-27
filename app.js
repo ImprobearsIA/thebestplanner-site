@@ -157,12 +157,12 @@ function syncDisplayedPrices(langOverride) {
   const lang = langOverride || (typeof currentLang === "string" ? currentLang : "es");
   const baseT = TBP_PRICE_I18N[lang] || TBP_PRICE_I18N.en;
   const x90Map = {
-    es: { plansL: "🎄 90% OFF desde {a} ↓", buyL: "🎄 Suite -90% · {a} →", badge: "🎄 NAVIDAD · -90%", copy: "Especial Navidad (solo hasta el 26 dic): Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -90% →" },
-    en: { plansL: "🎄 90% OFF from {a} ↓", buyL: "🎄 Suite 90% OFF · {a} →", badge: "🎄 CHRISTMAS · -90%", copy: "Christmas Flash Sale (through Dec 26 only): All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 90% OFF →" },
-    de: { plansL: "🎄 -90 % ab {a} ↓", buyL: "🎄 Suite -90 % · {a} →", badge: "🎄 WEIHNACHTEN · -90 %", copy: "Weihnachts-Special (nur bis 26. Dez.): Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-90 % sichern →" },
-    pt: { plansL: "🎄 90% OFF desde {a} ↓", buyL: "🎄 Suíte -90% · {a} →", badge: "🎄 NATAL · -90%", copy: "Especial de Natal (só até 26 dez): Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -90% →" },
-    fr: { plansL: "🎄 -90 % dès {a} ↓", buyL: "🎄 Suite -90 % · {a} →", badge: "🎄 NOËL · -90 %", copy: "Spécial Noël (jusqu'au 26 déc.) : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -90 % →" },
-    it: { plansL: "🎄 -90% da {a} ↓", buyL: "🎄 Suite -90% · {a} →", badge: "🎄 NATALE · -90%", copy: "Speciale Natale (solo fino al 26 dic): Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -90% →" },
+    es: { plansL: "✨ 90% OFF desde {a} ↓", buyL: "✨ Suite -90% · {a} →", badge: "✨ ESPECIAL · -90%", copy: "Edición Especial 2027: Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -90% →" },
+    en: { plansL: "✨ 90% OFF from {a} ↓", buyL: "✨ Suite 90% OFF · {a} →", badge: "✨ SPECIAL · -90%", copy: "2027 Special Offer: All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 90% OFF →" },
+    de: { plansL: "✨ -90 % ab {a} ↓", buyL: "✨ Suite -90 % · {a} →", badge: "✨ SPECIAL · -90 %", copy: "Sonderaktion 2027: Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-90 % sichern →" },
+    pt: { plansL: "✨ 90% OFF desde {a} ↓", buyL: "✨ Suíte -90% · {a} →", badge: "✨ ESPECIAL · -90%", copy: "Edição Especial 2027: Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -90% →" },
+    fr: { plansL: "✨ -90 % dès {a} ↓", buyL: "✨ Suite -90 % · {a} →", badge: "✨ SPÉCIAL · -90 %", copy: "Offre Spéciale 2027 : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -90 % →" },
+    it: { plansL: "✨ -90% da {a} ↓", buyL: "✨ Suite -90% · {a} →", badge: "✨ SPECIALE · -90%", copy: "Offerta Speciale 2027: Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -90% →" },
   };
   const T = x90 ? { ...baseT, ...(x90Map[lang] || x90Map.en) } : baseT;
   const p = getTbpPriceCatalog(c, l50);
@@ -951,13 +951,13 @@ function openCheckout(tierKey) {
   const tbpBannerTxt = () => {
     const pr = selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`;
     if (x90) {
-      return tx6({ es: `Especial Navidad hasta 26 dic (-90%: ${pr})`, en: `Christmas Sale through Dec 26 (90% OFF: ${pr})`, de: `Weihnachts-Special bis 26. Dez. (-90 %: ${pr})`, pt: `Especial de Natal até 26 dez (-90%: ${pr})`, fr: `Spécial Noël jusqu'au 26 déc. (-90 % : ${pr})`, it: `Speciale Natale fino al 26 dic (-90%: ${pr})` });
+      return tx6({ es: `Edición Especial 2027 (-90%: ${pr})`, en: `2027 Special Offer (90% OFF: ${pr})`, de: `Sonderaktion 2027 (-90 %: ${pr})`, pt: `Edição Especial 2027 (-90%: ${pr})`, fr: `Offre Spéciale 2027 (-90 % : ${pr})`, it: `Offerta Speciale 2027 (-90%: ${pr})` });
     }
     return tx6({ es: `Edición Fundadores 2027 (-60%: ${pr})`, en: `2027 Founders Edition (60% OFF: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (-60%: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (-60%: ${pr})` });
   };
   const l50ModalBanner = l50 ? `
     <div id="l50ModalBanner" role="note" style="margin-bottom:10px;padding:7px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dce6f2;color:#0d2540;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">${x90 ? "🎄" : "🔥"} ${tbpBannerTxt()}</span>
+      <span id="l50ModalBannerTxt">${x90 ? "✨" : "🔥"} ${tbpBannerTxt()}</span>
       <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">${x90 ? "-90%" : "-60%"}</span>
     </div>
   ` : "";
