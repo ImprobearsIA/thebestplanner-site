@@ -1178,9 +1178,39 @@ function openCheckout(tierKey) {
   document.getElementById("upsellToTeamsBtn")?.addEventListener("click", () => openCheckout("teams"));
   document.getElementById("backToSuiteFromTeamsBtn")?.addEventListener("click", () => openCheckout("suite"));
   document.getElementById("tbpModalWa")?.addEventListener("click", (ev) => {
-    if (isWebViewUA || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "")) {
-      ev.preventDefault();
-      window.location.href = ev.currentTarget.href;
+    ev.preventDefault();
+    const waUrl = ev.currentTarget.href;
+    let opened = null;
+    try { opened = window.open(waUrl, "_blank", "noopener,noreferrer"); } catch (_) { opened = null; }
+    if (!opened && (isWebViewUA || /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || ""))) {
+      const host = document.querySelector("#checkoutModal .modal-help-strip") || document.getElementById("checkoutChannels");
+      if (host) {
+        let helper = document.getElementById("tbpModalWaHelper");
+        if (!helper) {
+          helper = document.createElement("div");
+          helper.id = "tbpModalWaHelper";
+          helper.style.cssText = "margin-top:8px;padding:9px 10px;border-radius:10px;background:#FFFFFF;border:1.5px solid #25D366;font-size:0.74rem;line-height:1.4;color:#0D2540;text-align:left;";
+          host.appendChild(helper);
+        }
+        const safeHref = String(waUrl).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+        helper.innerHTML =
+          `<div style="font-weight:800;margin-bottom:5px;">${isEs ? "Tu pantalla de pago sigue abierta aquí:" : "Your checkout screen stays open right here:"}</div>` +
+          `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">` +
+          `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" style="padding:6px 10px;border-radius:8px;background:#25D366;color:#FFFFFF;font-weight:800;text-decoration:none;">${isEs ? "Abrir WhatsApp ↗" : "Open WhatsApp ↗"}</a>` +
+          `<button type="button" id="tbpCopyWaPhoneBtn" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0D2540;font-weight:800;cursor:pointer;">${isEs ? "Copiar +52 442 181 2822" : "Copy +52 442 181 2822"}</button>` +
+          `</div>`;
+        const copyBtn = document.getElementById("tbpCopyWaPhoneBtn");
+        if (copyBtn) {
+          copyBtn.onclick = () => {
+            const done = () => { copyBtn.textContent = isEs ? "Copiado ✓" : "Copied ✓"; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText("+524421812822").then(done).catch(done);
+            } else {
+              done();
+            }
+          };
+        }
+      }
     }
   });
 
