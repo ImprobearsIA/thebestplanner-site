@@ -1345,6 +1345,10 @@ a {
   padding: 22px 0;
   display: flex;
   justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
   align-items: center;
   gap: 20px;
   text-align: left;
