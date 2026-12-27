@@ -908,14 +908,18 @@
 
     /* ---------- Moneda y precios (MXN/USD) ---------- */
     const STUDIO_PRICES = {
-      mxn: { single: [149, 339], pack3: [229, 579], suite: [299, 779] },
-      usd: { single: [7.5, 17], pack3: [11.9, 29], suite: [14.9, 39] }
+      mxn: { single: [149, 339], pack3: [229, 579], suite: [299, 779], teams: [789, 1979] },
+      usd: { single: [7.5, 17], pack3: [11.9, 29], suite: [14.9, 39], teams: [39, 99] }
     };
     const STUDIO_PRICES_XMAS90 = {
-      mxn: { single: 39, pack3: 59, suite: 79 },
-      usd: { single: 1.9, pack3: 2.9, suite: 3.9 }
+      mxn: { single: 39, pack3: 59, suite: 79, teams: 199 },
+      usd: { single: 1.9, pack3: 2.9, suite: 3.9, teams: 9.9 }
     };
-    function tierOfDevice(dev) { return dev === "suite" ? "suite" : (dev === "pack3" ? "pack3" : "single"); }
+    let _spsTeamsOverride = false;
+    function tierOfDevice(dev) {
+      if (_spsTeamsOverride || dev === "teams") return "teams";
+      return dev === "suite" ? "suite" : (dev === "pack3" ? "pack3" : "single");
+    }
     function studioPrice(tier, curr, l50) {
       if (l50 && isXmas90()) return STUDIO_PRICES_XMAS90[curr][tier];
       return STUDIO_PRICES[curr][tier][l50 ? 0 : 1];
@@ -1546,15 +1550,16 @@
       return /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|LinkedInApp/i.test(navigator.userAgent || "");
     }
     function tbpStudioLaunchChromeIntent(httpsUrl) {
-      const clean = String(httpsUrl || "").replace(/^https?:\/\//i, "");
-      const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(httpsUrl)};end`;
+      const noHash = String(httpsUrl || "").split("#")[0];
+      const clean = noHash.replace(/^https?:\/\//i, "");
+      const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(noHash)};end`;
       let leftPage = false;
       const onVis = () => { if (document.hidden) leftPage = true; };
       document.addEventListener("visibilitychange", onVis, { once: true });
       window.location.href = intentUrl;
       setTimeout(() => {
         document.removeEventListener("visibilitychange", onVis);
-        if (!leftPage) window.location.href = httpsUrl;
+        if (!leftPage) window.location.href = noHash;
       }, 900);
     }
     const STUDIO_PAYMENT_LINKS = {
@@ -1563,9 +1568,10 @@
       suite: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02"
     };
     function setSheetPlan(tierKey) {
+      _spsTeamsOverride = (tierKey === "teams");
       const sel = document.getElementById("selDevice");
       if (sel) {
-        if (tierKey === "suite") sel.value = "suite";
+        if (tierKey === "suite" || tierKey === "teams") sel.value = "suite";
         else if (tierKey === "pack3") sel.value = "pack3";
         else sel.value = "ipad";
       }
@@ -1585,13 +1591,21 @@
       const bCard = document.getElementById("spsCardBtn");
       const bPp = document.getElementById("spsPaypalBtn");
       const bWa = document.getElementById("spsWaBtn");
+      const bEm = document.getElementById("spsEmailLinkBtn");
+      const bCh = document.getElementById("spsChromeBtn");
       if (tEl) tEl.textContent = isEn ? `Download your 2027 Planner (${pDisp})` : `Descarga tu Planner 2027 (${pDisp})`;
       if (sEl) sEl.textContent = isEn ? "One-time payment ($0/mo) · Instant download" : "Pago único ($0/mes) · Descarga inmediata";
       if (bCard) bCard.textContent = isEn
         ? `💳 Pay & Download (${pDisp}) →`
         : `💳 Tarjeta / Apple Pay / OXXO (${pDisp}) →`;
       if (bPp) bPp.textContent = isEn ? `Pay with PayPal ($${pUsd} USD) →` : `Pagar con PayPal ($${pUsd} USD) →`;
-      if (bWa) bWa.textContent = isEn ? "💬 Send payment link (WhatsApp / Email)" : "💬 Enviarme enlace por WhatsApp o Correo";
+      if (bEm) bEm.textContent = isEn ? "📩 Email me 1-click payment link" : "📩 Enviarme link de pago al correo (1 clic)";
+      if (bWa) bWa.textContent = isEn ? "💬 Direct WhatsApp assistance" : "💬 Ayuda o link directo por WhatsApp";
+      if (bCh) {
+        const showCh = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+        bCh.style.display = showCh ? "block" : "none";
+        bCh.textContent = isEn ? "🌐 Open in Google Chrome (Google Pay / Saved cards) →" : "🌐 Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →";
+      }
       ["suite", "pack3", "single"].forEach((k) => {
         const el = document.getElementById("spsPlan_" + k);
         if (!el) return;
@@ -1600,10 +1614,97 @@
         const lbl = k === "suite" ? (isEn ? "Suite 5+2028" : "Suite 5+2028") : (k === "pack3" ? "Pack 3" : (isEn ? "1 Platform" : "1 Plataf."));
         el.textContent = `${lbl} · $${pm} ${curr.toUpperCase()}`;
       });
+      const elTeams = document.getElementById("spsPlan_teams");
+      if (elTeams) {
+        elTeams.classList.toggle("active", tier === "teams");
+        const pmT = studioPrice("teams", curr, isLaunch50());
+        elTeams.textContent = isEn
+          ? `👥 Family / Team 10-Seat Upgrade (+OKRs & Invoice) · $${pmT} ${curr.toUpperCase()}`
+          : `👥 Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $${pmT} ${curr.toUpperCase()}`;
+      }
       const cm = document.getElementById("spsCuMxn");
       const cu = document.getElementById("spsCuUsd");
       if (cm) cm.classList.toggle("active", curr === "mxn");
       if (cu) cu.classList.toggle("active", curr === "usd");
+    }
+    async function sendStudioEmailPayLink() {
+      const cfg = collectStudioConfig();
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const spsEmail = document.getElementById("spsEmailInput");
+      const spsErr = document.getElementById("spsEmailErr");
+      const raw = (spsEmail && spsEmail.value || "").trim().toLowerCase();
+      if (!STUDIO_EMAIL_RE.test(raw)) {
+        if (spsErr) {
+          spsErr.style.background = "#fef2f2"; spsErr.style.color = "#b91c1c"; spsErr.style.borderColor = "#fecaca";
+          spsErr.textContent = isEn ? "Enter your email above to receive your direct payment link." : "Escribe tu correo arriba para enviarte tu enlace directo de pago.";
+          spsErr.style.display = "block";
+        }
+        spsEmail?.focus();
+        return;
+      }
+      const tier = tierOfDevice(cfg.device);
+      const curr = studioCurr();
+      const val = studioPrice(tier, curr, isLaunch50());
+      lsSetSafe("tbp_buyer_email", raw);
+      lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
+      studioSaveCartEmail(raw, tier, cfg.language || "es");
+      const btn = document.getElementById("spsEmailLinkBtn");
+      if (btn) { btn.disabled = true; btn.textContent = isEn ? "Sending link..." : "Enviando enlace..."; }
+      try {
+        const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : ["ipad", "notion", "m365"];
+        const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: tier, selected_platforms: picked, lang: cfg.language || "es",
+            currency: curr, email: raw, offer_code: isLaunch50() ? "founders60" : "",
+            studio_prefs: cfg, attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {}
+          })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.url) {
+          await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/email-checkout-link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: raw, checkout_url: data.url, product: "thebestplanner_2027",
+              plan_id: tier, amount_label: curr === "mxn" ? `$${val} MXN` : `$${val} USD`, lang: cfg.language || "es"
+            }),
+            keepalive: true
+          });
+          if (spsErr) {
+            spsErr.style.background = "#f0fdf4"; spsErr.style.color = "#166534"; spsErr.style.borderColor = "#86efac";
+            spsErr.textContent = isEn ? `✓ Sent to ${raw}! Open it from your email to pay in Safari/Chrome.` : `✓ Enviado a ${raw}. Ábrelo desde tu correo para pagar en Safari/Chrome con tus tarjetas guardadas.`;
+            spsErr.style.display = "block";
+          }
+        }
+      } catch (_) {}
+      if (btn) { btn.disabled = false; syncStudioPaySheetUI(); }
+    }
+    function openStudioInChrome() {
+      const cfg = collectStudioConfig();
+      const tier = tierOfDevice(cfg.device);
+      const curr = studioCurr();
+      const raw = (document.getElementById("spsEmailInput")?.value || "").trim().toLowerCase();
+      lsSetSafe("tbp_studio_prefs", JSON.stringify(cfg));
+      if (STUDIO_EMAIL_RE.test(raw)) studioSaveCartEmail(raw, tier, cfg.language || "es");
+      const q = new URLSearchParams();
+      q.set("checkout", tier);
+      q.set("currency", curr);
+      q.set("lang", cfg.language || "es");
+      if (STUDIO_EMAIL_RE.test(raw)) q.set("email", raw);
+      tbpStudioLaunchChromeIntent(`https://thebestplanner.app/?${q.toString()}`);
+    }
+    function openStudioWaDirect() {
+      const cfg = collectStudioConfig();
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
+      const tier = tierOfDevice(cfg.device);
+      const curr = studioCurr();
+      const val = studioPrice(tier, curr, isLaunch50());
+      const msg = isEn
+        ? `Hi! I want to complete my TheBestPlanner 2027 order (${tier.toUpperCase()} · $${val} ${curr.toUpperCase()}).`
+        : `Hola, quiero completar mi compra de TheBestPlanner 2027 (${tier.toUpperCase()} · $${val} ${curr.toUpperCase()}).`;
+      window.location.href = "https://wa.me/524421812822?text=" + encodeURIComponent(msg);
     }
     function openStudioPayOptions() {
       const sh = document.getElementById("tbpStudioPaySheet");
@@ -1671,7 +1772,7 @@
         ? "Opening direct Stripe Checkout with your custom design..."
         : "Abriendo Stripe Checkout directo con tu personalización...");
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
-      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
+      const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
         const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
           method: "POST",
@@ -1768,7 +1869,7 @@
       const orig = ppBtn ? ppBtn.textContent : "";
       if (ppBtn) { ppBtn.disabled = true; ppBtn.textContent = isEn ? "Opening PayPal..." : "Abriendo PayPal..."; }
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
-      const picked = tier === "suite" ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
+      const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
         const resp = await fetch(STUDIO_API + "/api/v1/tbp/paypal/create-order", {
           method: "POST",
@@ -2061,6 +2162,7 @@
         <button type="button" class="tbp-sps-plan" id="spsPlan_pack3" onclick="setSheetPlan('pack3')">Pack 3</button>
         <button type="button" class="tbp-sps-plan" id="spsPlan_single" onclick="setSheetPlan('single')">1 Plataf.</button>
       </div>
+      <button type="button" class="tbp-sps-plan" id="spsPlan_teams" onclick="setSheetPlan('teams')" style="width:100%;padding:8px 10px;font-size:.73rem;">👥 Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $199 MXN</button>
       <div class="tbp-sps-curr">
         <button type="button" id="spsCuMxn" onclick="setStudioCurr('mxn');syncStudioPaySheetUI();">🇲🇽 MXN</button>
         <button type="button" id="spsCuUsd" onclick="setStudioCurr('usd');syncStudioPaySheetUI();">🌎 USD</button>
@@ -2071,7 +2173,9 @@
       </div>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">💳 Tarjeta / Apple Pay / OXXO →</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); if(tbpStudioIsSocialWebView() && !STUDIO_EMAIL_RE.test((m&&m.value||'').trim())){ var er=document.getElementById('spsEmailErr'); if(er){er.textContent=(String((collectStudioConfig().language||'es')).toLowerCase()!=='es'?'Enter your email to continue with PayPal.':'Escribe tu correo para continuar con PayPal.');er.style.display='block';} if(e)e.focus(); return; } closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal (USD) →</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme enlace por WhatsApp o Correo</button>
+      <button type="button" class="tbp-sps-btn" id="spsChromeBtn" style="display:none;background:#0d2540;color:#fff;" onclick="openStudioInChrome()">🌐 Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →</button>
+      <button type="button" class="tbp-sps-btn" id="spsEmailLinkBtn" style="background:#f4f8fc;color:#0d2540;border:1.5px solid #93c5fd;" onclick="sendStudioEmailPayLink()">📩 Enviarme link de pago al correo (1 clic)</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="openStudioWaDirect()">💬 Ayuda o link directo por WhatsApp</button>
     </div>
   </div>
   <script src="/concierge.js?v=20261227p21" defer></script>

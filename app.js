@@ -925,7 +925,19 @@ function openCheckout(tierKey) {
     </div>
   ` : (tierKey === "suite" ? `
     <div class="gift-banner">${m.gift}</div>
-  ` : "");
+    <button type="button" class="modal-upsell" id="upsellToTeamsBtn" style="margin-top:6px;">
+      <span id="upsellTeamsLead">${isEs
+        ? "👥 ¿Lo usarán en pareja, familia o equipo? Sube a Licencia 10 Personas + OKRs + Factura CFDI"
+        : "👥 Sharing with family or a team? Upgrade to 10-Seat Team License + OKRs + Tax Invoice"}</span>
+      <span class="upsell-cta" id="upsellTeamsCta">${isEs ? "Ver Licencia 10 Personas →" : "Switch to 10-Seat License →"}</span>
+    </button>
+  ` : (tierKey === "teams" ? `
+    <div style="margin-bottom:6px;text-align:left;">
+      <button type="button" id="backToSuiteFromTeamsBtn" style="background:none;border:0;color:#426eae;font-size:0.75rem;font-weight:800;cursor:pointer;padding:2px 0;text-decoration:underline;">
+        ${isEs ? "← Volver a Suite Personal (1 persona)" : "← Back to Personal Suite (1 person)"}
+      </button>
+    </div>
+  ` : ""));
 
   const tbpWaMsg = (curr) => `${modalTitleText} (${getTbpPriceCatalog(curr, isLaunch50Active())[tierKey === 'single' || tierKey === 'pack3' || tierKey === 'teams' ? tierKey : 'suite'].full}) — thebestplanner.app`;
   const tx6 = (o) => (o && (o[currentLang] || o.en)) || '';
@@ -937,7 +949,15 @@ function openCheckout(tierKey) {
   const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
   const isWebViewUA = tbpIsSocialWebView();
   let savedBuyerEmail = "";
-  try { savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || ""; } catch (_) {}
+  try {
+    const qEm = (new URLSearchParams(location.search || "").get("email") || "").trim();
+    if (qEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(qEm)) {
+      savedBuyerEmail = qEm.toLowerCase();
+      localStorage.setItem("tbp_buyer_email", savedBuyerEmail);
+    } else {
+      savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || "";
+    }
+  } catch (_) {}
   const guaranteeTxt = {
     es: "🛡️ Garantía de Funcionamiento e Instalación (Soporte Técnico 1-a-1 <24h) · Cambio gratis de plataforma/idioma (7 días) · Respaldo técnico 48h ante falla comprobada",
     en: "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform/language swap (7 days) · 48h technical fix or full refund",
@@ -1142,7 +1162,27 @@ function openCheckout(tierKey) {
           : `Switch to All-In Suite (${cat.suite.full}) →`;
       }
     }
+    const teamsUpsellBtn = document.getElementById("upsellToTeamsBtn");
+    if (teamsUpsellBtn) {
+      const cat = getTbpPriceCatalog(selectedCurrency, l50);
+      const tCta = document.getElementById("upsellTeamsCta");
+      if (tCta && cat.teams) {
+        tCta.textContent = isEs
+          ? `Cambiar a Licencia 10 Personas (${cat.teams.full}) →`
+          : `Switch to 10-Seat License (${cat.teams.full}) →`;
+      }
+    }
   };
+  syncModalPricing(false);
+
+  document.getElementById("upsellToTeamsBtn")?.addEventListener("click", () => openCheckout("teams"));
+  document.getElementById("backToSuiteFromTeamsBtn")?.addEventListener("click", () => openCheckout("suite"));
+  document.getElementById("tbpModalWa")?.addEventListener("click", (ev) => {
+    if (isWebViewUA || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "")) {
+      ev.preventDefault();
+      window.location.href = ev.currentTarget.href;
+    }
+  });
 
   document.getElementById("modalAskSpecialistBtn")?.addEventListener("click", () => {
     document.getElementById("checkoutModal")?.classList.remove("open");
@@ -1392,8 +1432,10 @@ function openCheckout(tierKey) {
   };
 
   const launchAndroidChromeIntent = (httpsUrl) => {
-    const clean = String(httpsUrl || "").replace(/^https:\/\//i, "");
-    const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(httpsUrl)};end`;
+    // Strip any #fragment (e.g. Stripe #fid...) before #Intent; so Android Intent.parseUri never truncates on the first '#'
+    const noHash = String(httpsUrl || "").split("#")[0];
+    const clean = noHash.replace(/^https?:\/\//i, "");
+    const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(noHash)};end`;
     let leftPage = false;
     const onVis = () => { if (document.hidden) leftPage = true; };
     document.addEventListener("visibilitychange", onVis, { once: true });
@@ -1412,23 +1454,24 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail({ requireEmail: true });
-    if (!check.ok) return;
-    saveCartEmail();
+    const rawEm = (emailInputEl?.value || "").trim().toLowerCase();
+    if (rawEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEm)) {
+      saveCartEmail();
+      createStripeCheckoutSession(rawEm, false).then((s) => {
+        if (s && s.url) dispatchEmailCheckoutLinkBg(rawEm, s.url);
+      }).catch(() => {});
+    }
     const b = ev.currentTarget;
     b.disabled = true;
     b.textContent = isEs ? "Abriendo Google Chrome..." : "Opening Google Chrome...";
-    try {
-      const session = await createStripeCheckoutSession(check.email, true);
-      if (session && session.url) {
-        dispatchEmailCheckoutLinkBg(check.email, session.url);
-        try { window.clarity?.("event", "webview_chrome_intent"); } catch (_) {}
-        launchAndroidChromeIntent(session.url);
-        return;
-      }
-    } catch (_) {}
-    b.disabled = false;
-    payBtn?.click();
+    try { window.clarity?.("event", "webview_chrome_intent"); } catch (_) {}
+    const qOut = new URLSearchParams();
+    qOut.set("checkout", String(tierKey || "suite"));
+    qOut.set("currency", selectedCurrency);
+    qOut.set("lang", currentLang);
+    if (rawEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEm)) qOut.set("email", rawEm);
+    const breakoutUrl = `https://thebestplanner.app/${currentLang === "en" ? "en/" : ""}?${qOut.toString()}`;
+    launchAndroidChromeIntent(breakoutUrl);
   });
 
   document.getElementById("tbpEmailLinkBtn")?.addEventListener("click", async (ev) => {
