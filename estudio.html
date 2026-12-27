@@ -942,7 +942,27 @@
       const lang = ((document.getElementById("selLang") || {}).value || "es").toLowerCase();
       return (lang === "es" && detectStudioIsMx()) ? "mxn" : "usd";
     }
-    function setStudioCurr(c) { lsSetSafe("tbp_pref_currency", c === "mxn" ? "mxn" : "usd"); render(); }
+    function setStudioCurr(c) { lsSetSafe("tbp_pref_currency", c === "mxn" ? "mxn" : "usd"); render(); if (typeof syncStudioPaypalHint === "function") syncStudioPaypalHint(); }
+    function syncStudioPaypalHint() {
+      const h = document.getElementById("studioPaypalHint");
+      const ppBtn = document.getElementById("studioPaypalBtn");
+      const cfg = (typeof collectStudioConfig === "function") ? collectStudioConfig() : { language: "es", device: "ipad" };
+      const isEn = String(cfg.language || "es").toLowerCase() !== "es";
+      const curr = studioCurr();
+      const tier = tierOfDevice(cfg.device);
+      const usdVal = studioPrice(tier, "usd", isLaunch50());
+      const usdStr = "$" + (Number(usdVal) % 1 === 0 ? Number(usdVal).toFixed(0) : Number(usdVal).toFixed(2)) + " USD";
+      if (ppBtn && !ppBtn.disabled) ppBtn.textContent = isEn ? `Pay with PayPal (${usdStr})` : `Pagar con PayPal (${usdStr})`;
+      if (h) {
+        h.textContent = curr === "mxn" && !isEn
+          ? `PayPal cobra en ${usdStr}. Para pagar en MXN usa Tarjeta u OXXO.`
+          : (isEn
+              ? `Charged in ${usdStr}. Leave email empty to use your PayPal email.`
+              : `Cobro único en ${usdStr}. Sin correo arriba, llega al de tu PayPal.`);
+      }
+      const spsPp = document.getElementById("spsPaypalBtn");
+      if (spsPp) spsPp.textContent = isEn ? `Pay with PayPal (${usdStr}) →` : `Pagar con PayPal (${usdStr}) →`;
+    }
 
     function render() {
       const dark = state.mode === "oled";
@@ -1450,13 +1470,13 @@
       if (isWv) {
         if (lblEl) {
           lblEl.innerHTML = isEn
-            ? 'Your email for instant delivery &amp; backup link <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.65rem;font-weight:800;vertical-align:middle;">required</span>'
-            : 'Tu correo para entrega inmediata y enlace de respaldo <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.65rem;font-weight:800;vertical-align:middle;">requerido</span>';
+            ? 'Your email <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.64rem;font-weight:800;vertical-align:middle;">required</span>'
+            : 'Tu correo <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.64rem;font-weight:800;vertical-align:middle;">requerido</span>';
         }
         if (reqEl) {
           reqEl.textContent = isEn
-            ? "We also send your direct Safari/Chrome payment link to your inbox"
-            : "Te enviamos también tu enlace directo a Safari/Chrome a tu correo";
+            ? "Delivery + backup link"
+            : "Entrega + enlace directo";
         }
         if (inpEl) inpEl.placeholder = isEn ? "your@email.com" : "tu@correo.com";
       }
@@ -1735,10 +1755,14 @@
       const cfg = collectStudioConfig();
       const lang = (cfg.language || "es").toLowerCase();
       const isEn = lang !== "es";
-      const em = studioReadEmail(cfg);
+      const em = studioReadEmail(cfg, { requireEmail: tbpStudioIsSocialWebView() });
       if (!em.ok) return;
       const emailVal = em.email;
       const tier = tierOfDevice(cfg.device);
+      if (emailVal) {
+        lsSetSafe("tbp_buyer_email", emailVal);
+        studioSaveCartEmail(emailVal, tier, cfg.language || "es");
+      }
       const val = studioPrice(tier, "usd", isLaunch50());
       const ppBtn = document.getElementById("studioPaypalBtn");
       const orig = ppBtn ? ppBtn.textContent : "";
@@ -1778,9 +1802,15 @@
     fetch(STUDIO_API + "/api/v1/tbp/paypal/config").then((r) => (r.ok ? r.json() : null)).then((j) => {
       if (j && j.enabled === true) {
         const b = document.getElementById("studioPaypalBtn");
-        if (b) { b.hidden = false; b.style.display = ""; const h = document.getElementById("studioPaypalHint"); if (h) h.style.display = "block"; }
+        if (b) { b.hidden = false; b.style.display = ""; const h = document.getElementById("studioPaypalHint"); if (h) h.style.display = "block"; syncStudioPaypalHint(); }
       }
     }).catch(() => {});
+    if ((new URLSearchParams(location.search).get("pp_cancel") || "") === "1") {
+      setTimeout(() => {
+        const isEnC = String((collectStudioConfig().language || "es")).toLowerCase() !== "es";
+        showToast(isEnC ? "PayPal canceled. You can retry or pay by card." : "Pago en PayPal cancelado. Reintenta o paga con tarjeta.");
+      }, 450);
+    }
 
     const EN_STUDIO_REPLACEMENTS = [
       ["497 PÁGS · 2027 + 2028", "497 PAGES · 2027 + 2028"],
@@ -2040,7 +2070,7 @@
         <div id="spsEmailErr" class="tbp-sps-err" role="alert"></div>
       </div>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">💳 Tarjeta / Apple Pay / OXXO →</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); if(tbpStudioIsSocialWebView() && !STUDIO_EMAIL_RE.test((m&&m.value||'').trim())){ var er=document.getElementById('spsEmailErr'); if(er){er.textContent=(String((collectStudioConfig().language||'es')).toLowerCase()!=='es'?'Enter your email to continue with PayPal.':'Escribe tu correo para continuar con PayPal.');er.style.display='block';} if(e)e.focus(); return; } closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal (USD) →</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="closeStudioPayOptions();if(window.openBrandConcierge){window.openBrandConcierge({openPayLink:true})}else{window.open('https://wa.me/524421812822','_blank')}">💬 Enviarme enlace por WhatsApp o Correo</button>
     </div>
   </div>

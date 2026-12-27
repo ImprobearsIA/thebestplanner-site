@@ -1103,10 +1103,22 @@ function openCheckout(tierKey) {
     const waEl = document.getElementById("tbpModalWa");
     if (waEl) waEl.href = "https://wa.me/524421812822?text=" + encodeURIComponent(tbpWaMsg(selectedCurrency));
     const ppAmt = document.getElementById("tbpPaypalAmt");
-    if (ppAmt) {
-      const catU = getTbpPriceCatalog("usd", l50);
-      const eU = catU[tierKey] || catU.suite;
-      ppAmt.textContent = formatTbpMoney(eU.num, "usd");
+    const ppHint = document.getElementById("tbpPaypalHint");
+    const catU = getTbpPriceCatalog("usd", l50);
+    const eU = catU[tierKey] || catU.suite;
+    const usdStr = formatTbpMoney(eU.num, "usd");
+    if (ppAmt) ppAmt.textContent = usdStr;
+    if (ppHint) {
+      ppHint.textContent = selectedCurrency === "mxn" && currentLang === "es"
+        ? `PayPal cobra en ${usdStr}. Para pagar en MXN usa Tarjeta u OXXO.`
+        : tx6({
+            es: `Cobro único en ${usdStr}. Sin correo arriba, llega al de tu cuenta PayPal.`,
+            en: `One-time charge in ${usdStr}. Leave email empty to use your PayPal email.`,
+            de: `Einmalzahlung in ${usdStr}. Ohne E-Mail kommt der Zugang an PayPal.`,
+            pt: `Cobrança única em ${usdStr}. Sem e-mail acima, chega ao do seu PayPal.`,
+            fr: `Paiement unique en ${usdStr}. Sans e-mail, envoyé à celui de PayPal.`,
+            it: `Addebito unico in ${usdStr}. Senza email, arriva a quella di PayPal.`
+          });
     }
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
@@ -1571,7 +1583,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail();
+    const check = validateCheckoutEmail({ requireEmail: isWebViewUA });
     if (!check.ok) { statusEl.style.display = "none"; return; }
     if (check.email) saveCartEmail();
     const ppBtn = document.getElementById("tbpPaypalBtn");
