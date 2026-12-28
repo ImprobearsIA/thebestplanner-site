@@ -499,7 +499,7 @@
       <div class="cta-panel">
         <div class="cta-top-row">
           <div class="cta-price">
-            <button type="button" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
+            <button type="button" id="studioPriceRowBtn" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
               <strong id="priceTag">$3.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
               <span class="off-tag" id="priceOffTag">-90% ESPECIAL</span>
@@ -511,7 +511,7 @@
             </div>
           </div>
           <div class="cta-btns">
-            <button type="button" class="btn-sec" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
+            <button type="button" class="btn-sec" id="studioSampleBtn" onclick="downloadFreeSample()">Muestra Gratis (PDF)</button>
           </div>
         </div>
         <div class="studio-email-wrap">
@@ -529,7 +529,7 @@
         </div>
       </div>
 
-      <details class="studio-info-details">
+      <details class="studio-info-details" open>
         <summary><span>¿Qué incluye exactamente tu descarga? (497 págs + 2028)</span><span aria-hidden="true">▾</span></summary>
         <div class="studio-info-body">
           Tu nombre, empresa, logo, colores y frase generan al instante tu <strong>Portada Personalizada HD (PNG Horizontal y Vertical)</strong> en tu portal; las <strong>497 páginas interiores hipervinculadas</strong> se descargan listas en tu tema editorial elegido (Claro, Midnight OLED, Salvia TDAH, Blush, Beige, Multicolor o Moleskine) y tamaño de letra (Estándar o +30%). Incluye también el año 2028 gratis.
@@ -1421,16 +1421,43 @@
     function downloadFreeSample() {
       const cfg = collectStudioConfig();
       try { localStorage.setItem("tbp_studio_prefs", JSON.stringify(cfg)); } catch (_) {}
+      const isEn = (cfg.language || "es").toLowerCase() !== "es";
       const url = cfg.language === "en"
         ? "/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
         : "/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+      const fullUrl = "https://thebestplanner.app" + url;
+      const btn = document.getElementById("studioSampleBtn");
+      if (btn && !btn.disabled) {
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = isEn ? "Opening PDF..." : "Abriendo PDF...";
+        setTimeout(() => { btn.disabled = false; btn.textContent = orig; }, 1600);
+      }
+      const isWv = tbpStudioIsSocialWebView();
+      const isAndroid = /Android/i.test(navigator.userAgent || "");
+      if (isWv) {
+        if (isAndroid) {
+          showToast(isEn
+            ? "Opening Free PDF Sample in Chrome..."
+            : "Abriendo tu Muestra Gratis en Chrome para ver o descargar el PDF...");
+          tbpStudioLaunchChromeIntent(fullUrl);
+        } else {
+          showToast(isEn
+            ? "Opening your Free Interactive PDF Sample..."
+            : "Abriendo tu Muestra Gratis en PDF...");
+          window.location.href = fullUrl;
+        }
+        return;
+      }
       const a = document.createElement("a");
       a.href = url;
       a.download = "";
+      a.target = "_blank";
+      a.rel = "noopener";
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast(cfg.language === "en"
+      showToast(isEn
         ? "Downloading your Free Interactive PDF Sample..."
         : "Descargando tu Muestra Gratis en PDF para probar en tu tablet o computadora.");
     }
@@ -1468,23 +1495,19 @@
     }
 
     function studioSyncWebViewEmailUI(lang) {
-      const isWv = tbpStudioIsSocialWebView();
-      const isEn = String(lang || "es").toLowerCase() !== "es";
+      const lc = String(lang || "es").toLowerCase().slice(0, 2);
       const lblEl = document.getElementById("studioEmailLbl");
       const reqEl = document.getElementById("studioEmailReqTag");
       const inpEl = document.getElementById("studioCheckoutEmail");
-      if (isWv) {
-        if (lblEl) {
-          lblEl.innerHTML = isEn
-            ? 'Your email <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.64rem;font-weight:800;vertical-align:middle;">required</span>'
-            : 'Tu correo <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.64rem;font-weight:800;vertical-align:middle;">requerido</span>';
-        }
-        if (reqEl) {
-          reqEl.textContent = isEn
-            ? "Delivery + backup link"
-            : "Entrega + enlace directo";
-        }
-        if (inpEl) inpEl.placeholder = isEn ? "your@email.com" : "tu@correo.com";
+      if (inpEl) inpEl.required = false;
+      if (lc === "es") {
+        if (lblEl) lblEl.textContent = "Tu correo para entrega inmediata (opcional)";
+        if (reqEl) reqEl.textContent = "Pago en 1 clic · Apple Pay, Tarjeta, PayPal y OXXO";
+        if (inpEl) inpEl.placeholder = "tu@correo.com (opcional)";
+      } else if (lc === "en") {
+        if (lblEl) lblEl.textContent = "Your email for instant delivery (optional)";
+        if (reqEl) reqEl.textContent = "1-click checkout · Card, Apple Pay, PayPal";
+        if (inpEl) inpEl.placeholder = "your@email.com (optional)";
       }
     }
 
@@ -1785,6 +1808,78 @@
     }
 
     let studioCheckoutBusy = false;
+    let studioCheckoutShieldTimer = null;
+    function tbpSetStudioCheckoutBusyUI(busy, isEn) {
+      studioCheckoutBusy = Boolean(busy);
+      const payBtn = document.getElementById("studioPayBtn");
+      const smsBtn = document.getElementById("smsPayBtn");
+      const priceRowBtn = document.getElementById("studioPriceRowBtn");
+      const priceOffTag = document.getElementById("priceOffTag");
+      const busyLbl = isEn ? "Opening secure checkout..." : "Abriendo pago seguro...";
+      const tagBusyLbl = isEn ? "Opening Stripe…" : "Abriendo pago…";
+      let ov = document.getElementById("tbpCheckoutShield");
+      if (busy) {
+        if (studioCheckoutShieldTimer) clearTimeout(studioCheckoutShieldTimer);
+        if (payBtn) {
+          if (!payBtn.dataset.origText) payBtn.dataset.origText = payBtn.textContent || "";
+          payBtn.disabled = true;
+          payBtn.textContent = busyLbl;
+        }
+        if (smsBtn) {
+          if (!smsBtn.dataset.origText) smsBtn.dataset.origText = smsBtn.textContent || "";
+          smsBtn.disabled = true;
+          smsBtn.textContent = busyLbl;
+        }
+        if (priceRowBtn) {
+          priceRowBtn.disabled = true;
+          priceRowBtn.setAttribute("aria-busy", "true");
+          priceRowBtn.style.opacity = "0.72";
+        }
+        if (priceOffTag) {
+          if (!priceOffTag.dataset.origText) priceOffTag.dataset.origText = priceOffTag.textContent || "";
+          priceOffTag.textContent = tagBusyLbl;
+        }
+        if (!ov) {
+          ov = document.createElement("div");
+          ov.id = "tbpCheckoutShield";
+          ov.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(13,37,64,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;";
+          ov.innerHTML = '<div style="background:#fff;color:#0D2540;padding:16px 22px;border-radius:16px;font-weight:800;font-size:.95rem;box-shadow:0 18px 44px rgba(13,37,64,.3);display:flex;align-items:center;gap:10px;"><span style="width:18px;height:18px;border:3px solid #cbd5e1;border-top-color:#FF7A00;border-radius:50%;display:inline-block;animation:tbpSpin .75s linear infinite;"></span><span id="tbpCheckoutShieldTxt"></span></div>';
+          if (!document.getElementById("tbpSpinStyle")) {
+            const ks = document.createElement("style");
+            ks.id = "tbpSpinStyle";
+            ks.textContent = "@keyframes tbpSpin{to{transform:rotate(360deg)}}";
+            document.head.appendChild(ks);
+          }
+          document.body.appendChild(ov);
+        }
+        const txtEl = document.getElementById("tbpCheckoutShieldTxt");
+        if (txtEl) txtEl.textContent = isEn ? "Opening secure checkout…" : "Abriendo pago seguro…";
+        ov.style.display = "flex";
+        studioCheckoutShieldTimer = setTimeout(() => tbpSetStudioCheckoutBusyUI(false, isEn), 10000);
+      } else {
+        if (studioCheckoutShieldTimer) { clearTimeout(studioCheckoutShieldTimer); studioCheckoutShieldTimer = null; }
+        if (ov) ov.style.display = "none";
+        if (payBtn) {
+          payBtn.disabled = false;
+          if (payBtn.dataset.origText) { payBtn.textContent = payBtn.dataset.origText; delete payBtn.dataset.origText; }
+        }
+        if (smsBtn) {
+          smsBtn.disabled = false;
+          if (smsBtn.dataset.origText) { smsBtn.textContent = smsBtn.dataset.origText; delete smsBtn.dataset.origText; }
+        }
+        if (priceRowBtn) {
+          priceRowBtn.disabled = false;
+          priceRowBtn.removeAttribute("aria-busy");
+          priceRowBtn.style.opacity = "";
+        }
+        if (priceOffTag && priceOffTag.dataset.origText) {
+          priceOffTag.textContent = priceOffTag.dataset.origText;
+          delete priceOffTag.dataset.origText;
+        }
+      }
+    }
+    window.addEventListener("pageshow", () => { tbpSetStudioCheckoutBusyUI(false, document.documentElement.lang !== "es"); });
+
     async function proceedToCheckout(fromSheet) {
       if (studioCheckoutBusy) return;
       const cfg = collectStudioConfig();
@@ -1815,20 +1910,12 @@
       const em = studioReadEmail(cfg, { requireEmail: false });
       if (!em.ok) return;
       const emailVal = em.email;
-      studioCheckoutBusy = true;
       closeStudioPayOptions();
+      tbpSetStudioCheckoutBusyUI(true, isEn);
 
       const tier = tierOfDevice(cfg.device);
       const curr = studioCurr();
       const val = studioPrice(tier, curr, isLaunch50());
-
-      const payBtn = document.getElementById("studioPayBtn");
-      const smsBtn = document.getElementById("smsPayBtn");
-      const origPayLabel = payBtn ? payBtn.textContent : "";
-      const origSmsLabel = smsBtn ? smsBtn.textContent : "";
-      const busyLbl = isEn ? "Opening secure checkout..." : "Abriendo pago seguro...";
-      if (payBtn) { payBtn.disabled = true; payBtn.textContent = busyLbl; }
-      if (smsBtn) { smsBtn.disabled = true; smsBtn.textContent = busyLbl; }
 
       showToast(isEn
         ? "Opening direct Stripe Checkout with your custom design..."
@@ -1895,15 +1982,7 @@
           return;
         }
       } catch (_) {}
-      studioCheckoutBusy = false;
-      if (payBtn) {
-        payBtn.disabled = false;
-        payBtn.textContent = origPayLabel || (isEn ? "Pay →" : "Pagar →");
-      }
-      if (smsBtn) {
-        smsBtn.disabled = false;
-        smsBtn.textContent = origSmsLabel || (isEn ? "Pay & Download →" : "Pagar y Descargar →");
-      }
+      tbpSetStudioCheckoutBusyUI(false, isEn);
       const plBase = STUDIO_PAYMENT_LINKS[tier] || STUDIO_PAYMENT_LINKS.suite;
       const plParams = [];
       if (emailVal) plParams.push("prefilled_email=" + encodeURIComponent(emailVal));
@@ -2017,7 +2096,7 @@
       translateStudioControls();
       studioSyncWebViewEmailUI(lang);
       const emailInp = document.getElementById("studioCheckoutEmail");
-      if (emailInp) emailInp.required = tbpStudioIsSocialWebView();
+      if (emailInp) emailInp.required = false;
       const smsPrice = document.getElementById("smsPriceNow");
       const smsSub = document.getElementById("smsPriceSub");
       const smsBtn = document.getElementById("smsPayBtn");
