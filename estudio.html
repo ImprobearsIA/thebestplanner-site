@@ -284,6 +284,7 @@
       list-style: none; padding: 12px 14px; cursor: pointer;
       font-size: 12.5px; font-weight: 800; color: #0D2540;
       display: flex; align-items: center; justify-content: space-between;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
     .studio-adv-details > summary::-webkit-details-marker,
     .studio-info-details > summary::-webkit-details-marker { display: none; }
@@ -519,8 +520,8 @@
             </button>
             <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($79 MXN con Tarjeta u OXXO) · Pago único</small>
             <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
-              <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">🇲🇽 MXN</button>
-              <button type="button" id="cuUsd" onclick="setStudioCurr('usd')">🌎 USD</button>
+              <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">MXN</button>
+              <button type="button" id="cuUsd" onclick="setStudioCurr('usd')">USD</button>
             </div>
           </div>
           <div class="cta-btns">
@@ -1008,17 +1009,27 @@
       const curr = studioCurr();
       const tier = tierOfDevice(cfg.device);
       const usdVal = studioPrice(tier, "usd", isLaunch50());
+      const mxnVal = Math.round(studioPrice(tier, "mxn", isLaunch50()));
       const usdStr = "$" + (Number(usdVal) % 1 === 0 ? Number(usdVal).toFixed(0) : Number(usdVal).toFixed(2)) + " USD";
-      if (ppBtn && !ppBtn.disabled) ppBtn.textContent = isEn ? `Pay with PayPal (${usdStr})` : `Pagar con PayPal (${usdStr})`;
+      const mxnApprox = "(~$" + mxnVal.toLocaleString("en-US") + " MXN)";
+      if (ppBtn && !ppBtn.disabled) {
+        ppBtn.textContent = (curr === "mxn" && !isEn)
+          ? `Pagar con PayPal · ${usdStr} ${mxnApprox}`
+          : (isEn ? `Pay with PayPal (${usdStr})` : `Pagar con PayPal (${usdStr})`);
+      }
       if (h) {
         h.textContent = curr === "mxn" && !isEn
-          ? `PayPal cobra en ${usdStr}. Para pagar en MXN usa Tarjeta u OXXO.`
+          ? `Se cobra en ${usdStr} automáticamente (no necesitas cambiar a USD ni escribir correo).`
           : (isEn
               ? `Charged in ${usdStr}. Leave email empty to use your PayPal email.`
               : `Cobro único en ${usdStr}. Sin correo arriba, llega al de tu PayPal.`);
       }
       const spsPp = document.getElementById("spsPaypalBtn");
-      if (spsPp) spsPp.textContent = isEn ? `Pay with PayPal (${usdStr}) →` : `Pagar con PayPal (${usdStr}) →`;
+      if (spsPp) {
+        spsPp.textContent = (curr === "mxn" && !isEn)
+          ? `Pagar con PayPal · ${usdStr} ${mxnApprox} →`
+          : (isEn ? `Pay with PayPal (${usdStr}) →` : `Pagar con PayPal (${usdStr}) →`);
+      }
     }
 
     function render() {
@@ -1860,13 +1871,13 @@
 
     let studioCheckoutBusy = false;
     let studioCheckoutShieldTimer = null;
-    function tbpSetStudioCheckoutBusyUI(busy, isEn) {
+    function tbpSetStudioCheckoutBusyUI(busy, isEn, customMsg) {
       studioCheckoutBusy = Boolean(busy);
       const payBtn = document.getElementById("studioPayBtn");
       const smsBtn = document.getElementById("smsPayBtn");
       const priceRowBtn = document.getElementById("studioPriceRowBtn");
       const priceOffTag = document.getElementById("priceOffTag");
-      const busyLbl = isEn ? "Opening secure checkout..." : "Abriendo pago seguro...";
+      const busyLbl = customMsg || (isEn ? "Opening secure checkout..." : "Abriendo pago seguro...");
       const tagBusyLbl = isEn ? "Opening Stripe…" : "Abriendo pago…";
       let ov = document.getElementById("tbpCheckoutShield");
       if (busy) {
@@ -1904,7 +1915,7 @@
           document.body.appendChild(ov);
         }
         const txtEl = document.getElementById("tbpCheckoutShieldTxt");
-        if (txtEl) txtEl.textContent = isEn ? "Opening secure checkout…" : "Abriendo pago seguro…";
+        if (txtEl) txtEl.textContent = customMsg || (isEn ? "Opening secure checkout…" : "Abriendo pago seguro…");
         ov.style.display = "flex";
         studioCheckoutShieldTimer = setTimeout(() => tbpSetStudioCheckoutBusyUI(false, isEn), 10000);
       } else {
@@ -2061,9 +2072,10 @@
       const spsPpBtn = document.getElementById("spsPaypalBtn");
       const orig = ppBtn ? ppBtn.textContent : "";
       const origSps = spsPpBtn ? spsPpBtn.textContent : "";
-      const loadingLbl = isEn ? "Opening PayPal..." : "Abriendo PayPal...";
+      const loadingLbl = isEn ? "Opening secure PayPal…" : "Abriendo PayPal seguro…";
       if (ppBtn) { ppBtn.disabled = true; ppBtn.textContent = loadingLbl; }
       if (spsPpBtn) { spsPpBtn.disabled = true; spsPpBtn.textContent = loadingLbl; }
+      tbpSetStudioCheckoutBusyUI(true, isEn, loadingLbl);
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
       const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
       try {
@@ -2093,6 +2105,7 @@
           return;
         }
       } catch (_) {}
+      tbpSetStudioCheckoutBusyUI(false, isEn);
       if (ppBtn) { ppBtn.disabled = false; ppBtn.textContent = orig; }
       if (spsPpBtn) { spsPpBtn.disabled = false; spsPpBtn.textContent = origSps; }
       showToast(isEn ? "We couldn't open PayPal. Try card payment or message us on WhatsApp." : "No pudimos abrir PayPal. Intenta con tarjeta o escríbenos por WhatsApp.");
