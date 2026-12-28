@@ -533,6 +533,21 @@
         <summary><span>¿Qué incluye exactamente tu descarga? (497 págs + 2028)</span><span aria-hidden="true">▾</span></summary>
         <div class="studio-info-body">
           Tu nombre, empresa, logo, colores y frase generan al instante tu <strong>Portada Personalizada HD (PNG Horizontal y Vertical)</strong> en tu portal; las <strong>497 páginas interiores hipervinculadas</strong> se descargan listas en tu tema editorial elegido (Claro, Midnight OLED, Salvia TDAH, Blush, Beige, Multicolor o Moleskine) y tamaño de letra (Estándar o +30%). Incluye también el año 2028 gratis.
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px;">
+            <figure style="margin:0;text-align:center;">
+              <img src="assets/covers/architect.png" alt="Portada HD personalizada" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
+              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Portada HD</figcaption>
+            </figure>
+            <figure style="margin:0;text-align:center;">
+              <img src="assets/notion_hd/cobalt/cover_hub.jpg" alt="Hub Central 497 páginas" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
+              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Hub 497 págs</figcaption>
+            </figure>
+            <figure style="margin:0;text-align:center;">
+              <img src="assets/notion_hd/cobalt/cover_myday.jpg" alt="Vista Diaria por Hora" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
+              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Diario 1h</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="btn-main" id="studioDetailsBuyBtn" onclick="proceedToCheckout()" style="width:100%;margin-top:11px;min-height:44px;">Pagar $79 MXN · Acceso inmediato →</button>
         </div>
       </details>
     </div>
@@ -2103,7 +2118,9 @@
       const pt = document.getElementById("priceTag");
       if (smsPrice && pt) smsPrice.textContent = pt.textContent;
       if (smsSub) smsSub.textContent = isEn ? "5 Platforms + Free 2028 · One-time" : "5 Plataformas + 2028 Gratis · 1 pago";
-      if (smsBtn) smsBtn.textContent = isEn ? "Pay & Download →" : "Pagar y Descargar →";
+      if (smsBtn && pt) smsBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + " →";
+      const detBtn = document.getElementById("studioDetailsBuyBtn");
+      if (detBtn && pt) detBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + (isEn ? " · Instant access →" : " · Acceso inmediato →");
       fitStudioCanvas();
     }
 
@@ -2147,7 +2164,9 @@
       if (smsPrice && pt) smsPrice.textContent = pt.textContent;
       if (hdrPill && pt) hdrPill.textContent = (isXmas90() ? "-90% · " : "") + pt.textContent;
       if (smsSub) smsSub.textContent = isEn ? "5 Platforms + Free 2028 · One-time" : "5 Plataformas + 2028 Gratis · 1 pago";
-      if (smsBtn) smsBtn.textContent = isEn ? "Download Planner →" : "Descargar mi Planner →";
+      if (smsBtn && pt) smsBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + " →";
+      const detBtn = document.getElementById("studioDetailsBuyBtn");
+      if (detBtn && pt) detBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + (isEn ? " · Instant access →" : " · Acceso inmediato →");
       fitStudioCanvas();
     }
     render = function() {
@@ -2263,14 +2282,28 @@
     render();
     applyStudioLocale();
     if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
+    // Geo-IP alignment via TheBestBrand shared CORS endpoint (so Mexico always defaults to MXN)
+    try {
+      fetch("https://thebestbrand.app/api/v1/geo", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && d.country === "MX") {
+            window.__tbbGeoCountry = "MX";
+            if (!lsGetSafe("tbp_pref_currency")) {
+              try { localStorage.setItem("tbp_pref_currency", "mxn"); } catch (_) {}
+              render();
+            }
+          }
+        }).catch(() => {});
+    } catch (_) {}
   </script>
   <div class="studio-mobile-sticky" id="studioMobileStickyCta" role="region" aria-label="Compra rápida del Planner Studio">
-    <div class="sms-price">
+    <div class="sms-price" role="button" tabindex="0" onclick="proceedToCheckout()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();proceedToCheckout();}" style="cursor:pointer;">
       <strong id="smsPriceNow">$79 MXN</strong>
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
-      <button type="button" id="smsAltPayBtn" onclick="openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#93C5FD;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / Link por WhatsApp →</button>
+      <button type="button" id="smsAltPayBtn" onclick="event.stopPropagation();openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#4C9DE6;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / OXXO / WhatsApp →</button>
     </div>
-    <button type="button" class="sms-btn" id="smsPayBtn" onclick="openStudioPayOptions()">Descargar mi Planner →</button>
+    <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar $79 MXN →</button>
   </div>
   <style>
     .tbp-sps-backdrop{position:fixed;inset:0;z-index:9995;background:rgba(13,37,64,.62);display:none;align-items:flex-end;justify-content:center;padding:12px}
