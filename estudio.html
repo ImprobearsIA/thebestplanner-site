@@ -289,6 +289,19 @@
     .studio-info-details > summary::-webkit-details-marker { display: none; }
     .studio-adv-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 14px; }
     .studio-info-body { padding: 0 14px 14px; font-size: 11.5px; line-height: 1.48; color: #334155; }
+    .studio-detail-thumb {
+      appearance: none; -webkit-appearance: none; width: 100%; margin: 0; padding: 4px;
+      background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 10px;
+      cursor: pointer; text-align: center; font-family: inherit;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: border-color .16s ease, box-shadow .16s ease, transform .12s ease;
+    }
+    .studio-detail-thumb:hover { border-color: #426EAE; }
+    .studio-detail-thumb:active { transform: scale(0.98); }
+    .studio-detail-thumb.active { border-color: #FF7A00; box-shadow: 0 0 0 2px rgba(255, 122, 0, .18); }
+    .studio-detail-thumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; }
+    .studio-detail-thumb span { font-size: 10px; font-weight: 700; color: #334155; line-height: 1.2; }
+    .studio-detail-thumb.active span { color: #0D2540; }
     @media (max-width: 1080px) {
       .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 84px; }
       .stage-wrap { display: contents; }
@@ -534,18 +547,18 @@
         <div class="studio-info-body">
           Tu nombre, empresa, logo, colores y frase generan al instante tu <strong>Portada Personalizada HD (PNG Horizontal y Vertical)</strong> en tu portal; las <strong>497 páginas interiores hipervinculadas</strong> se descargan listas en tu tema editorial elegido (Claro, Midnight OLED, Salvia TDAH, Blush, Beige, Multicolor o Moleskine) y tamaño de letra (Estándar o +30%). Incluye también el año 2028 gratis.
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px;">
-            <figure style="margin:0;text-align:center;">
-              <img src="assets/covers/architect.png" alt="Portada HD personalizada" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
-              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Portada HD</figcaption>
-            </figure>
-            <figure style="margin:0;text-align:center;">
-              <img src="assets/notion_hd/cobalt/cover_hub.jpg" alt="Hub Central 497 páginas" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
-              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Hub 497 págs</figcaption>
-            </figure>
-            <figure style="margin:0;text-align:center;">
-              <img src="assets/notion_hd/cobalt/cover_myday.jpg" alt="Vista Diaria por Hora" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;display:block;" />
-              <figcaption style="font-size:10px;font-weight:700;color:#475569;margin-top:3px;">Diario 1h</figcaption>
-            </figure>
+            <button type="button" class="studio-detail-thumb active" data-view="cover" onclick="previewDetailThumb('cover', this)" aria-label="Ver vista Portada HD en el estudio">
+              <img src="assets/covers/architect.png" alt="Portada HD personalizada" loading="lazy" />
+              <span id="thumbCapCover">Portada HD</span>
+            </button>
+            <button type="button" class="studio-detail-thumb" data-view="hub" onclick="previewDetailThumb('hub', this)" aria-label="Ver vista Hub Central 497 páginas en el estudio">
+              <img src="assets/notion_hd/cobalt/cover_hub.jpg" alt="Hub Central 497 páginas" loading="lazy" />
+              <span id="thumbCapHub">Hub 497 págs</span>
+            </button>
+            <button type="button" class="studio-detail-thumb" data-view="daily" onclick="previewDetailThumb('daily', this)" aria-label="Ver vista Diaria por Hora en el estudio">
+              <img src="assets/notion_hd/cobalt/cover_myday.jpg" alt="Vista Diaria por Hora" loading="lazy" />
+              <span id="thumbCapDaily">Diario 1h</span>
+            </button>
           </div>
           <button type="button" class="btn-main" id="studioDetailsBuyBtn" onclick="proceedToCheckout()" style="width:100%;margin-top:11px;min-height:44px;">Pagar $79 MXN · Acceso inmediato →</button>
         </div>
@@ -745,6 +758,29 @@
       state.view = v;
       renderViewNav();
       render();
+      document.querySelectorAll(".studio-detail-thumb").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === v);
+      });
+    }
+
+    function previewDetailThumb(viewId, btnEl) {
+      setView(viewId);
+      document.querySelectorAll(".studio-detail-thumb").forEach(btn => {
+        btn.classList.toggle("active", btn === btnEl || btn.dataset.view === viewId);
+      });
+      const frame = document.querySelector(".device-frame") || document.getElementById("previewCanvas");
+      if (frame && typeof frame.scrollIntoView === "function") {
+        frame.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (typeof window.clarity === "function") {
+        try { window.clarity("event", "studio_detail_thumb_" + viewId); } catch (_) {}
+      }
+      const cur = VIEWS.find(x => x.id === viewId);
+      if (cur && typeof showToast === "function") {
+        const isEn = ((document.getElementById("selLang") || {}).value || "es").toLowerCase() !== "es";
+        const enTitles = { cover: "HD Cover", hub: "497-Page Hub", daily: "Hourly Day" };
+        showToast((isEn ? "Preview updated: " : "Vista actualizada: ") + (isEn ? (enTitles[viewId] || cur.title) : cur.title));
+      }
     }
 
     function stepView(delta) {
@@ -2121,6 +2157,12 @@
       if (smsBtn && pt) smsBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + " →";
       const detBtn = document.getElementById("studioDetailsBuyBtn");
       if (detBtn && pt) detBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + (isEn ? " · Instant access →" : " · Acceso inmediato →");
+      const tcC = document.getElementById("thumbCapCover");
+      const tcH = document.getElementById("thumbCapHub");
+      const tcD = document.getElementById("thumbCapDaily");
+      if (tcC) tcC.textContent = isEn ? "HD Cover" : "Portada HD";
+      if (tcH) tcH.textContent = isEn ? "497-Page Hub" : "Hub 497 págs";
+      if (tcD) tcD.textContent = isEn ? "Hourly Day" : "Diario 1h";
       fitStudioCanvas();
     }
 
@@ -2167,6 +2209,12 @@
       if (smsBtn && pt) smsBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + " →";
       const detBtn = document.getElementById("studioDetailsBuyBtn");
       if (detBtn && pt) detBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + (isEn ? " · Instant access →" : " · Acceso inmediato →");
+      const tcC = document.getElementById("thumbCapCover");
+      const tcH = document.getElementById("thumbCapHub");
+      const tcD = document.getElementById("thumbCapDaily");
+      if (tcC) tcC.textContent = isEn ? "HD Cover" : "Portada HD";
+      if (tcH) tcH.textContent = isEn ? "497-Page Hub" : "Hub 497 págs";
+      if (tcD) tcD.textContent = isEn ? "Hourly Day" : "Diario 1h";
       fitStudioCanvas();
     }
     render = function() {
