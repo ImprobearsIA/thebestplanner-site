@@ -849,17 +849,25 @@ const MODAL_I18N = {
     document.head.appendChild(s);
   }));
   const tbpIsSocialWebView = () => /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok/i.test(navigator.userAgent || "");
-  const tbpWalletPossible = () => !tbpIsSocialWebView() && (!!window.ApplePaySession || !/iPhone|iPad|iPod/.test(navigator.userAgent));
+  const tbpWalletPossible = () => true;
   // Monta el boton oficial en "box". Si algo falla, quedan los botones con redireccion.
   const tbpMountWallet = async ({ box, secret, getEmail, onReady, onPay, onError }) => {
     const Stripe = await tbpLoadStripeJs();
     const checkout = Stripe(TBP_STRIPE_PK).initCheckoutElementsSdk({ clientSecret: secret });
-    const el = checkout.createExpressCheckoutElement({ buttonHeight: 50, paymentMethods: { link: "never" } });
-    // El boton propio solo se oculta cuando el de Stripe de verdad se ve (con altura); no contraer "box".
-    let has = false;
-    const sync = () => onReady(has && box.getBoundingClientRect().height >= 40);
+    const el = checkout.createExpressCheckoutElement({ buttonHeight: 50, paymentMethods: { applePay: "auto", googlePay: "auto", link: "auto" } });
+    // El boton propio solo se oculta cuando Apple Pay / Google Pay de verdad se ven (no solo por Link).
+    let hasApple = false, hasGoogle = false, hasLink = false;
+    const sync = () => {
+      const tall = box.getBoundingClientRect().height >= 40;
+      onReady({
+        any: (hasApple || hasGoogle || hasLink) && tall,
+        wallet: (hasApple || hasGoogle) && tall,
+      });
+    };
     el.on("availablepaymentmethodschange", ({ paymentMethods }) => {
-      has = !!(paymentMethods && ((paymentMethods.applePay && paymentMethods.applePay.available) || (paymentMethods.googlePay && paymentMethods.googlePay.available)));
+      hasApple = !!(paymentMethods && (paymentMethods.applePay === true || (paymentMethods.applePay && paymentMethods.applePay.available)));
+      hasGoogle = !!(paymentMethods && (paymentMethods.googlePay === true || (paymentMethods.googlePay && paymentMethods.googlePay.available)));
+      hasLink = !!(paymentMethods && (paymentMethods.link === true || (paymentMethods.link && paymentMethods.link.available)));
       sync();
     });
     if (window.ResizeObserver) new ResizeObserver(sync).observe(box);
@@ -994,30 +1002,31 @@ function openCheckout(tierKey) {
   const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo arriba para entregarte tus archivos al instante y guardar tu enlace de pago.", en: "📧 Enter your email above so we can deliver your files immediately & save your checkout link.", de: "📧 Gib oben deine E-Mail ein, damit wir dir die Dateien sofort senden.", pt: "📧 Digite seu e-mail acima para entregarmos seus arquivos na hora.", fr: "📧 Saisissez votre e-mail ci-dessus pour recevoir vos fichiers immédiatement.", it: "📧 Inserisci la tua email qui sopra per ricevere subito i file." });
 
   const preEmailHtml = `
-    <div style="margin:6px 0 8px;">
+    <div style="margin:10px 0 8px;padding-top:10px;border-top:1px solid #e2e8f0;">
       <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
-        ${isWebViewUA
-          ? `${emailLblTxt} <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.65rem;font-weight:800;vertical-align:middle;">${isEs ? "requerido" : "required"}</span>`
-          : `${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>`}
+        ${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>
       </label>
       <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
         value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
         placeholder="${emailPhTxt}"
         style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
-      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isWebViewUA
-        ? (isEs ? "Para entregarte tus archivos y enviarte también tu enlace directo a Safari/Chrome · Cero spam." : "For instant file delivery and your backup Safari/Chrome checkout link · Zero spam.")
-        : (isEs ? "Opcional aquí (Stripe también lo pide al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe also collects it at checkout) · Instant download, zero spam.")}</p>
+      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Opcional aquí (Stripe y PayPal también lo piden al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe and PayPal also collect it at checkout) · Instant download, zero spam."}</p>
     </div>
   `;
   const isAndroidWV = isWebViewUA && /Android/i.test(navigator.userAgent || "");
+  const isTikTokAndroid = isAndroidWV && /BytedanceWebview|musical_ly|TikTok/i.test(navigator.userAgent || "");
+  const isIosWV = isWebViewUA && /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
   const webViewEscapeHtml = isWebViewUA ? `
     <div id="tbpWebViewPinza" style="margin:8px 0 6px;padding:10px 12px;border-radius:12px;background:#f4f8fc;border:1px solid #cbd5e1;text-align:left;">
       <div style="font-size:0.73rem;font-weight:800;color:#0d2540;margin-bottom:6px;">
-        ${isEs ? "⚡ ¿No tienes tu tarjeta a la mano en TikTok/IG? Abre con tus tarjetas guardadas:" : "⚡ Inside TikTok/IG without saved cards? Pay in 1 tap with autofill:"}
+        ${isTikTokAndroid
+          ? (isEs ? "⚡ ¿Prefieres abrir fuera de TikTok para pagar con tarjetas guardadas?" : "⚡ Prefer opening outside TikTok to pay with saved cards?")
+          : (isEs ? "⚡ ¿No tienes tu tarjeta a la mano en TikTok/IG? Abre con tus tarjetas guardadas:" : "⚡ Inside TikTok/IG without saved cards? Pay in 1 tap with autofill:")}
       </div>
+      ${isIosWV ? `<p style="margin:0 0 6px;font-size:0.71rem;font-weight:700;color:#0d2540;line-height:1.35;">${isEs ? "En iPhone: toca ··· arriba a la derecha → Abrir en Safari (Apple Pay)" : "On iPhone: tap ··· top-right → Open in Safari (Apple Pay)"}</p>` : ""}
       <div style="display:flex;flex-direction:column;gap:6px;">
-        ${isAndroidWV ? `<button type="button" id="tbpChromeBreakoutBtn" style="width:100%;padding:9px 12px;border-radius:9px;border:1.5px solid #0d2540;background:#0d2540;color:#ffffff;font-size:0.78rem;font-weight:800;cursor:pointer;text-align:center;">🌐 ${isEs ? "Abrir pago en Google Chrome (Google Pay / Autorelleno)" : "Open Checkout in Google Chrome (Google Pay / Autofill)"} →</button>` : ""}
+        ${isAndroidWV ? `<button type="button" id="tbpChromeBreakoutBtn" style="width:100%;padding:9px 12px;border-radius:9px;border:1.5px solid #0d2540;background:#0d2540;color:#ffffff;font-size:0.78rem;font-weight:800;cursor:pointer;text-align:center;">${isTikTokAndroid ? (isEs ? "Abrir fuera de TikTok (copiar link / WhatsApp) →" : "Open outside TikTok (copy link / WhatsApp) →") : `🌐 ${isEs ? "Abrir pago en Google Chrome (Google Pay / Autorelleno)" : "Open Checkout in Google Chrome (Google Pay / Autofill)"} →`}</button>` : ""}
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
           <button type="button" id="tbpEmailLinkBtn" style="padding:8px 10px;border-radius:9px;border:1px solid #426eae;background:#ffffff;color:#0d2540;font-size:0.73rem;font-weight:800;cursor:pointer;">📩 ${isEs ? "Enviarme link al correo" : "Email me payment link"}</button>
           <button type="button" id="tbpCopyCheckoutLinkBtn" style="padding:8px 10px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#426eae;font-size:0.73rem;font-weight:800;cursor:pointer;">💬 ${isEs ? "Abrir vía WhatsApp" : "Send via WhatsApp"}</button>
@@ -1082,7 +1091,6 @@ function openCheckout(tierKey) {
     <div class="stripe-box">
       ${l50ModalBanner}
       ${currSwitchHtml}
-      ${preEmailHtml}
       ${teamsFieldsHtml}
       <button type="button" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
         <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
@@ -1091,6 +1099,7 @@ function openCheckout(tierKey) {
       <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
       ${paypalBtnHtml}
       <p class="tbp-pay-note">${payStripeNote}</p>
+      ${preEmailHtml}
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -1251,6 +1260,7 @@ function openCheckout(tierKey) {
           selected.push(pid);
         }
         syncPickerUI();
+        scheduleExpress();
       });
     });
     document.getElementById("upsellToSuiteBtn")?.addEventListener("click", () => openCheckout("suite"));
@@ -1417,7 +1427,7 @@ function openCheckout(tierKey) {
     if (!host) return;
     const seq = ++tbpExpressSeq;
     host.innerHTML = "";
-    if (cfg.maxPick > 0 || tierKey === "teams" || tierKey === "suite_upgrade" || !tbpWalletPossible()) return;
+    if (tierKey === "teams" || tierKey === "suite_upgrade" || (cfg.maxPick > 0 && selected.length < cfg.maxPick) || !tbpWalletPossible()) return;
     try {
       const session = await createStripeCheckoutSession("", false, "elements");
       if (!session || !session.clientSecret || seq !== tbpExpressSeq) return;
@@ -1427,9 +1437,11 @@ function openCheckout(tierKey) {
         box,
         secret: session.clientSecret,
         getEmail: () => ((emailInputEl?.value || "").trim()),
-        onReady: (has) => {
-          document.querySelectorAll('#tbpPayLogos [data-method="applepay"], #tbpPayLogos [data-method="googlepay"]').forEach((b) => { b.style.display = has ? "none" : ""; });
-          host.style.marginBottom = has ? "8px" : "";
+        onReady: (state) => {
+          const showAny = !!(state && state.any);
+          const hideWalletFallback = !!(state && state.wallet);
+          document.querySelectorAll('#tbpPayLogos [data-method="applepay"], #tbpPayLogos [data-method="googlepay"]').forEach((b) => { b.style.display = hideWalletFallback ? "none" : ""; });
+          host.style.marginBottom = showAny ? "8px" : "";
         },
         onPay: () => {
           saveCartEmail();
@@ -1492,15 +1504,58 @@ function openCheckout(tierKey) {
       }).catch(() => {});
     }
     const b = ev.currentTarget;
-    b.disabled = true;
-    b.textContent = isEs ? "Abriendo Google Chrome..." : "Opening Google Chrome...";
-    try { window.clarity?.("event", "webview_chrome_intent"); } catch (_) {}
     const qOut = new URLSearchParams();
     qOut.set("checkout", String(tierKey || "suite"));
     qOut.set("currency", selectedCurrency);
     qOut.set("lang", currentLang);
     if (rawEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEm)) qOut.set("email", rawEm);
+    try {
+      const curQs = new URLSearchParams(location.search || "");
+      const savedAttr = (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {};
+      ["fbclid", "ttclid", "gclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => {
+        const v = curQs.get(k) || savedAttr[k] || "";
+        if (v) qOut.set(k, String(v));
+      });
+    } catch (_) {}
     const breakoutUrl = `https://thebestplanner.app/${currentLang === "en" ? "en/" : ""}?${qOut.toString()}`;
+    if (isTikTokAndroid) {
+      try { window.clarity?.("event", "webview_tiktok_copy_link"); } catch (_) {}
+      const showCopied = () => {
+        if (pinzaMsgEl) {
+          pinzaMsgEl.style.display = "block";
+          pinzaMsgEl.textContent = isEs
+            ? "Enlace copiado. Pégalo en Chrome o usa 'Abrir vía WhatsApp' abajo."
+            : "Link copied. Paste it in Chrome or tap 'Send via WhatsApp' below.";
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(breakoutUrl).then(showCopied).catch(() => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = breakoutUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          } catch (_) {}
+          showCopied();
+        });
+      } else {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = breakoutUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+        showCopied();
+      }
+      return;
+    }
+    b.disabled = true;
+    b.textContent = isEs ? "Abriendo Google Chrome..." : "Opening Google Chrome...";
+    try { window.clarity?.("event", "webview_chrome_intent"); } catch (_) {}
     launchAndroidChromeIntent(breakoutUrl);
   });
 
@@ -1605,7 +1660,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail({ requireEmail: isWebViewUA });
+    const check = validateCheckoutEmail({ requireEmail: false });
     if (!check.ok) {
       statusEl.style.display = "none";
       return;
@@ -1663,7 +1718,7 @@ function openCheckout(tierKey) {
       statusEl.textContent = m.selErr;
       return;
     }
-    const check = validateCheckoutEmail({ requireEmail: isWebViewUA });
+    const check = validateCheckoutEmail({ requireEmail: false });
     if (!check.ok) { statusEl.style.display = "none"; return; }
     if (check.email) saveCartEmail();
     const ppBtn = document.getElementById("tbpPaypalBtn");
