@@ -953,8 +953,14 @@ function openCheckout(tierKey) {
   const ch = document.getElementById("checkoutChannels");
   let selectedCurrency = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
   const l50 = isLaunch50Active();
-  const activeUsd = l50 ? cfg.priceL50 : cfg.price;
-  const activeMxn = l50 ? cfg.priceMxnL50 : cfg.priceMxn;
+  const catMxn = getTbpPriceCatalog("mxn", l50);
+  const catUsd = getTbpPriceCatalog("usd", l50);
+  const tkEntryMxn = catMxn[tierKey];
+  const tkEntryUsd = catUsd[tierKey];
+  const activeMxn = (tkEntryMxn && tkEntryMxn.full) ? tkEntryMxn.full : (l50 ? cfg.priceMxnL50 : cfg.priceMxn);
+  const activeUsd = (tkEntryUsd && tkEntryUsd.full) ? tkEntryUsd.full : (l50 ? cfg.priceL50 : cfg.price);
+  const wasMxn = (tkEntryMxn && tkEntryMxn.was) ? tkEntryMxn.was : cfg.priceMxn;
+  const wasUsd = (tkEntryUsd && tkEntryUsd.was) ? tkEntryUsd.was : cfg.price;
   const isWebViewUA = tbpIsSocialWebView();
   let savedBuyerEmail = "";
   try {
@@ -977,7 +983,7 @@ function openCheckout(tierKey) {
 
   const x90 = isXmas90Active();
   const tbpBannerTxt = () => {
-    const pr = selectedCurrency === "mxn" ? `${cfg.priceMxn} → ${activeMxn}` : `${cfg.price} → ${activeUsd}`;
+    const pr = selectedCurrency === "mxn" ? `${wasMxn} → ${activeMxn}` : `${wasUsd} → ${activeUsd}`;
     if (x90) {
       return tx6({ es: `Edición Especial 2027 (-90%: ${pr})`, en: `2027 Special Offer (90% OFF: ${pr})`, de: `Sonderaktion 2027 (-90 %: ${pr})`, pt: `Edição Especial 2027 (-90%: ${pr})`, fr: `Offre Spéciale 2027 (-90 % : ${pr})`, it: `Offerta Speciale 2027 (-90%: ${pr})` });
     }
@@ -1151,7 +1157,7 @@ function openCheckout(tierKey) {
     }
     const bannerTxt = document.getElementById("l50ModalBannerTxt");
     if (bannerTxt && l50) {
-      bannerTxt.textContent = `${x90 ? "🎄" : "🔥"} ${tbpBannerTxt()}`;
+      bannerTxt.textContent = `${x90 ? "✨" : "🔥"} ${tbpBannerTxt()}`;
     }
     const upsellBtn = document.getElementById("upsellToSuiteBtn");
     if (upsellBtn) {
