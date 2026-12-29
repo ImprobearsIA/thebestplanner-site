@@ -206,7 +206,7 @@
     .studio-email-input {
       flex: 1 1 240px; min-width: 0;
       border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 11px 13px;
-      font-family: inherit; font-size: 14px; font-weight: 600;
+      font-family: inherit; font-size: 16px; font-weight: 600;
       color: #0D2540; background: #FFFFFF; outline: none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
@@ -529,14 +529,16 @@
           </div>
         </div>
         <div class="studio-email-wrap">
-          <label class="studio-email-label" for="studioCheckoutEmail">
-            <span id="studioEmailLbl">Tu correo para recibir tu PDF al instante (opcional)</span>
-            <span class="req-tag" id="studioEmailReqTag">Sin muro previo · Tarjeta, Apple Pay, PayPal u OXXO</span>
-          </label>
-          <div class="studio-email-row">
-            <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (opcional)" />
-            <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar ahora →</button>
-          </div>
+          <form id="studioEmailForm" method="post" action="#checkout" autocomplete="on" novalidate onsubmit="event.preventDefault();proceedToCheckout();return false;" style="margin:0;">
+            <label class="studio-email-label" for="studioCheckoutEmail">
+              <span id="studioEmailLbl">Tu correo, ahí te llega la agenda al instante</span>
+              <span class="req-tag" id="studioEmailReqTag">1 toque · Apple Pay, Tarjeta, PayPal u OXXO</span>
+            </label>
+            <div class="studio-email-row">
+              <input type="email" id="studioCheckoutEmail" name="email" class="studio-email-input" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com (opcional)" />
+              <button type="submit" class="btn-main" id="studioPayBtn">Pagar ahora →</button>
+            </div>
+          </form>
           <button type="button" class="btn-sec" id="studioOxxoBtn" onclick="openOxxoSheet()" style="width:100%;margin-top:8px;min-height:44px;border:1.5px solid #0D2540;color:#0D2540;background:#FFFFFF;font-weight:800;">Pagar en efectivo en OXXO · $79 MXN</button>
           <button type="button" class="btn-sec" id="studioChromeFlagBtn" onclick="openStudioInChrome(this)" hidden style="display:none;width:100%;margin-top:6px;min-height:40px;font-size:.78rem;">Abrir en Chrome</button>
           <div id="tbpCheckoutErrorBanner" role="alert" hidden style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:#FEF2F2;border:1.5px solid #FCA5A5;color:#7F1D1D;font-size:.82rem;line-height:1.4;">
@@ -1573,13 +1575,13 @@
       const inpEl = document.getElementById("studioCheckoutEmail");
       if (inpEl) inpEl.required = false;
       if (lc === "es") {
-        if (lblEl) lblEl.textContent = "Tu correo para entrega inmediata (opcional)";
-        if (reqEl) reqEl.textContent = "Pago en 1 clic · Apple Pay, Tarjeta, PayPal y OXXO";
-        if (inpEl) inpEl.placeholder = "tu@correo.com (opcional)";
+        if (lblEl) lblEl.textContent = "Tu correo, ahí te llega la agenda al instante";
+        if (reqEl) reqEl.textContent = "1 toque · Apple Pay, Tarjeta, PayPal y OXXO";
+        if (inpEl) inpEl.placeholder = "nombre@correo.com (opcional)";
       } else if (lc === "en") {
-        if (lblEl) lblEl.textContent = "Your email for instant delivery (optional)";
-        if (reqEl) reqEl.textContent = "1-click checkout · Card, Apple Pay, PayPal";
-        if (inpEl) inpEl.placeholder = "your@email.com (optional)";
+        if (lblEl) lblEl.textContent = "Your email — instant delivery goes here";
+        if (reqEl) reqEl.textContent = "1-tap · Card, Apple Pay, PayPal";
+        if (inpEl) inpEl.placeholder = "name@email.com (opcional)".replace("(opcional)", "(optional)");
       }
     }
 
@@ -1899,7 +1901,8 @@
       if (!sh) return;
       const spsEmail = document.getElementById("spsEmailInput");
       const mainEmail = document.getElementById("studioCheckoutEmail");
-      const saved = lsGetSafe("tbp_buyer_email") || "";
+      let saved = "";
+      try { saved = sessionStorage.getItem("tbp_session_email") || ""; } catch (_) {}
       if (spsEmail && !spsEmail.value) spsEmail.value = (mainEmail && mainEmail.value.trim()) || saved;
       const spsErr = document.getElementById("spsEmailErr");
       if (spsErr) { spsErr.style.display = "none"; spsErr.textContent = ""; }
@@ -2013,7 +2016,9 @@
       if (tEl) tEl.textContent = `Generar ficha OXXO ($${pMxn} MXN)`;
       const inp = document.getElementById("oxxoContactInput");
       const err = document.getElementById("oxxoContactErr");
-      const curEm = (document.getElementById("spsEmailInput")?.value || document.getElementById("studioCheckoutEmail")?.value || lsGetSafe("tbp_buyer_email") || "").trim();
+      let sesEm = "";
+      try { sesEm = sessionStorage.getItem("tbp_session_email") || ""; } catch (_) {}
+      const curEm = (document.getElementById("spsEmailInput")?.value || document.getElementById("studioCheckoutEmail")?.value || sesEm || "").trim();
       if (inp && !inp.value && curEm) inp.value = curEm;
       if (err) { err.style.display = "none"; err.textContent = ""; }
       sh.classList.add("open");
@@ -2456,21 +2461,37 @@
     // Pre-fill mandatory buyer email safely & clear error on typing
     (function initStudioEmail() {
       const emailInp = document.getElementById("studioCheckoutEmail");
+      const spsInp = document.getElementById("spsEmailInput");
       const errEl = document.getElementById("studioEmailErr");
+      let studioCapTimer = null;
       if (emailInp) {
-        const saved = lsGetSafe("tbp_buyer_email");
-        if (saved && !emailInp.value) emailInp.value = saved;
+        let saved = "";
+        try { saved = sessionStorage.getItem("tbp_session_email") || ""; } catch (_) {}
+        if (saved && !emailInp.value) {
+          emailInp.value = saved;
+          if (spsInp) spsInp.value = saved;
+        }
         emailInp.addEventListener("input", () => {
           const v = emailInp.value.trim();
+          if (spsInp && spsInp.value !== emailInp.value) spsInp.value = emailInp.value;
           if (!v || STUDIO_EMAIL_RE.test(v)) {
             emailInp.classList.remove("is-invalid");
             if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
-            if (v) lsSetSafe("tbp_buyer_email", v);
+            if (STUDIO_EMAIL_RE.test(v)) {
+              try { sessionStorage.setItem("tbp_session_email", v); } catch (_) {}
+              lsSetSafe("tbp_buyer_email", v);
+              clearTimeout(studioCapTimer);
+              studioCapTimer = setTimeout(() => {
+                const cfg = collectStudioConfig();
+                studioSaveCartEmail(v, tierOfDevice(cfg.device), cfg.language || "es");
+              }, 320);
+            }
           }
         });
         const onBlurSave = () => {
           const v = emailInp.value.trim();
           if (STUDIO_EMAIL_RE.test(v)) {
+            try { sessionStorage.setItem("tbp_session_email", v); } catch (_) {}
             lsSetSafe("tbp_buyer_email", v);
             const cfg = collectStudioConfig();
             studioSaveCartEmail(v, tierOfDevice(cfg.device), cfg.language || "es");
@@ -2608,7 +2629,7 @@
     .tbp-sps-curr{display:inline-flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:999px;align-self:flex-start}
     .tbp-sps-curr button{border:none;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800;background:transparent;color:#475569;cursor:pointer}
     .tbp-sps-curr button.active{background:#0d2540;color:#fff}
-    .tbp-sps-email{width:100%;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;padding:0 12px;font-family:inherit;font-size:14px;font-weight:600;color:#0d2540;background:#fff;box-sizing:border-box;outline:none}
+    .tbp-sps-email{width:100%;height:46px;border:1.5px solid #cbd5e1;border-radius:11px;padding:0 12px;font-family:inherit;font-size:16px;font-weight:600;color:#0d2540;background:#fff;box-sizing:border-box;outline:none}
     .tbp-sps-email:focus{border-color:#ff7a00;box-shadow:0 0 0 3px rgba(255,122,0,.22)}
     .tbp-sps-err{display:none;font-size:.75rem;font-weight:700;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px 10px}
     .tbp-sps-btn{width:100%;padding:12px 14px;border-radius:12px;border:none;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;text-align:center}
@@ -2635,11 +2656,12 @@
         <button type="button" id="spsCuMxn" onclick="setStudioCurr('mxn');syncStudioPaySheetUI();">MXN</button>
         <button type="button" id="spsCuUsd" onclick="setStudioCurr('usd');syncStudioPaySheetUI();">USD</button>
       </div>
-      <div>
-        <input type="email" id="spsEmailInput" class="tbp-sps-email" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (opcional, entrega al instante)" oninput="var m=document.getElementById('studioCheckoutEmail'); if(m) m.value=this.value; var er=document.getElementById('spsEmailErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();proceedToCheckout(true);}" />
+      <form id="spsEmailForm" method="post" action="#checkout" autocomplete="on" novalidate onsubmit="event.preventDefault();proceedToCheckout(true);return false;" style="display:flex;flex-direction:column;gap:8px;margin:0;">
+        <label for="spsEmailInput" style="font-size:.74rem;font-weight:800;color:#0d2540;">Tu correo, ahí te llega la agenda al instante</label>
+        <input type="email" id="spsEmailInput" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com (1 toque, opcional)" oninput="var m=document.getElementById('studioCheckoutEmail'); if(m){m.value=this.value;m.dispatchEvent(new Event('input'));} var er=document.getElementById('spsEmailErr'); if(er) er.style.display='none';" />
         <div id="spsEmailErr" class="tbp-sps-err" role="alert"></div>
-      </div>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">Tarjeta / Apple Pay →</button>
+        <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn">Tarjeta / Apple Pay →</button>
+      </form>
       <button type="button" class="tbp-sps-btn" id="spsOxxoBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeStudioPayOptions();openOxxoSheet()">Pagar en efectivo en OXXO · $79 MXN</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); var raw=(m&&m.value||'').trim(); if(raw && !STUDIO_EMAIL_RE.test(raw)){ var er=document.getElementById('spsEmailErr'); if(er){er.textContent=(String((collectStudioConfig().language||'es')).toLowerCase()!=='es'?'Check your email format or leave it blank to pay with PayPal.':'Revisa tu correo o déjalo vacío para capturarlo directo en PayPal.');er.style.display='block';} if(e)e.focus(); return; } closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal (USD) →</button>
       <button type="button" class="tbp-sps-btn" id="spsChromeBtn" style="display:none;background:#0d2540;color:#fff;" onclick="openStudioInChrome(this)">Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →</button>
@@ -2656,11 +2678,12 @@
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeOxxoSheet()" aria-label="Cerrar">✕</button>
       </div>
-      <div>
-        <input type="text" id="oxxoContactInput" class="tbp-sps-email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();submitOxxoCheckout();}" />
+      <form method="post" action="#oxxo" autocomplete="on" novalidate onsubmit="event.preventDefault();submitOxxoCheckout();return false;" style="display:flex;flex-direction:column;gap:8px;margin:0;">
+        <label for="oxxoContactInput" style="font-size:.74rem;font-weight:800;color:#0d2540;">Tu correo o WhatsApp para recibir tu ficha OXXO</label>
+        <input type="email" id="oxxoContactInput" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" />
         <div id="oxxoContactErr" class="tbp-sps-err" role="alert"></div>
-      </div>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn" onclick="submitOxxoCheckout()">Generar ficha OXXO →</button>
+        <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn">Generar ficha OXXO →</button>
+      </form>
       <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Volver</button>
     </div>
   </div>

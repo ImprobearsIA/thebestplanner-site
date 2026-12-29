@@ -967,9 +967,13 @@ function openCheckout(tierKey) {
     const qEm = (new URLSearchParams(location.search || "").get("email") || "").trim();
     if (qEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(qEm)) {
       savedBuyerEmail = qEm.toLowerCase();
+      sessionStorage.setItem("tbp_session_email", savedBuyerEmail);
       localStorage.setItem("tbp_buyer_email", savedBuyerEmail);
     } else {
-      savedBuyerEmail = localStorage.getItem("tbp_buyer_email") || "";
+      const sesEm = (sessionStorage.getItem("tbp_session_email") || "").trim();
+      if (sesEm && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sesEm)) {
+        savedBuyerEmail = sesEm;
+      }
     }
   } catch (_) {}
   const guaranteeTxt = {
@@ -1002,22 +1006,42 @@ function openCheckout(tierKey) {
       <button type="button" class="curr-opt ${selectedCurrency === "usd" ? "active" : ""}" data-curr="usd">🌎 USD · ${activeUsd}</button>
     </div>
   `;
-  const emailLblTxt = tx6({ es: "📧 ¿A qué correo enviamos tu descarga inmediata y Bono 2028?", en: "📧 Email for instant download & Free 2028 Bonus", de: "📧 E-Mail für deinen Sofort-Download & 2028-Bonus", pt: "📧 E-mail para download imediato e Bônus 2028", fr: "📧 E-mail pour téléchargement immédiat et Bonus 2028", it: "📧 Email per download immediato e Bonus 2028" });
-  const emailPhTxt = m.emailPh || (isEs ? "tucorreo@ejemplo.com" : "you@example.com");
+  const emailLblTxt = tx6({
+    es: "Tu correo, ahí te llega la agenda al instante",
+    en: "Your email — instant delivery goes here",
+    de: "Deine E-Mail — Sofort-Zugang kommt hierhin",
+    pt: "Seu e-mail — sua agenda chega aqui na hora",
+    fr: "Votre e-mail — votre agenda arrive ici à l'instant",
+    it: "La tua email — la tua agenda arriva qui subito"
+  });
+  const emailPhTxt = m.emailPh || (isEs ? "nombre@correo.com" : "name@email.com");
   const emailErrTxt = tx6({ es: "Ingresa un correo válido para enviarte tu descarga inmediata y respaldo 2028.", en: "Enter a valid email so we can deliver your instant download & 2028 backup.", de: "Bitte gib eine gültige E-Mail ein, damit wir dir Download und 2028-Backup senden können.", pt: "Informe um e-mail válido para enviarmos seu download imediato e backup 2028.", fr: "Saisissez un e-mail valide pour recevoir votre téléchargement et la sauvegarde 2028.", it: "Inserisci un'email valida per ricevere il download immediato e il backup 2028." });
-  const emailNudgeTxt = tx6({ es: "📧 Escribe tu correo arriba para entregarte tus archivos al instante y guardar tu enlace de pago.", en: "📧 Enter your email above so we can deliver your files immediately & save your checkout link.", de: "📧 Gib oben deine E-Mail ein, damit wir dir die Dateien sofort senden.", pt: "📧 Digite seu e-mail acima para entregarmos seus arquivos na hora.", fr: "📧 Saisissez votre e-mail ci-dessus pour recevoir vos fichiers immédiatement.", it: "📧 Inserisci la tua email qui sopra per ricevere subito i file." });
+  const emailNudgeTxt = tx6({ es: "Escribe tu correo arriba para entregarte tus archivos al instante y guardar tu enlace de pago.", en: "Enter your email above so we can deliver your files immediately & save your checkout link.", de: "Gib oben deine E-Mail ein, damit wir dir die Dateien sofort senden.", pt: "Digite seu e-mail acima para entregarmos seus arquivos na hora.", fr: "Saisissez votre e-mail ci-dessus pour recevoir vos fichiers immédiatement.", it: "Inserisci la tua email qui sopra per ricevere subito i file." });
+  const emailReadyTxt = tx6({
+    es: "✓ Listo, ahí te enviaremos tu acceso inmediato y Bono 2028.",
+    en: "✓ Ready — your instant access & Free 2028 Bonus will arrive here.",
+    de: "✓ Bereit — dein Sofort-Zugang & 2028-Bonus kommen an diese Adresse.",
+    pt: "✓ Pronto — seu acesso imediato e Bônus 2028 chegarão aqui.",
+    fr: "✓ Prêt — votre accès immédiat et le Bonus 2028 arriveront ici.",
+    it: "✓ Pronto — l'accesso immediato e il Bonus 2028 arriveranno qui."
+  });
 
   const preEmailHtml = `
-    <div style="margin:10px 0 8px;padding-top:10px;border-top:1px solid #e2e8f0;">
-      <label for="tbpCheckoutEmail" style="display:block;font-size:0.76rem;font-weight:800;color:#0d2540;margin-bottom:4px;">
-        ${emailLblTxt} <span style="color:#64748b;font-weight:600;">(${isEs ? "opcional" : "optional"})</span>
+    <div class="tbp-checkout-email-box">
+      <label class="tbp-inline-email-lbl" for="tbpCheckoutEmail" style="margin-bottom:5px;">
+        <span>${emailLblTxt}</span>
+        <span class="tbp-opt-pill">${isEs ? "1 toque · opcional" : "1-tap · optional"}</span>
       </label>
-      <input id="tbpCheckoutEmail" type="email" autocomplete="email" inputmode="email"
-        value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
-        placeholder="${emailPhTxt}"
-        style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-size:0.9rem;box-sizing:border-box;background:#f8fbff;color:#0d2540;" />
+      <div class="tbp-inline-email-field-wrap">
+        <input id="tbpCheckoutEmail" name="email" type="email" autocomplete="email" inputmode="email"
+          autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"
+          class="tbp-inline-email-input ${savedBuyerEmail ? "is-valid" : ""}"
+          value="${savedBuyerEmail.replace(/"/g, "&quot;")}"
+          placeholder="${emailPhTxt}" />
+        <button type="button" class="tbp-inline-email-clear" id="tbpCheckoutEmailClear" aria-label="${isEs ? "Cambiar correo" : "Clear email"}" ${savedBuyerEmail ? "" : "hidden"}>✕</button>
+      </div>
+      <p id="tbpCheckoutEmailOk" class="tbp-email-ok-hint" ${savedBuyerEmail ? "" : "hidden"} style="margin-top:4px;">${emailReadyTxt}</p>
       <p id="tbpCheckoutEmailErr" role="alert" style="display:none;margin:4px 0 0;font-size:0.73rem;font-weight:700;color:#b45309;line-height:1.35;"></p>
-      <p style="margin:4px 0 0;font-size:0.68rem;color:#707070;line-height:1.35;">${isEs ? "Opcional aquí (Stripe y PayPal también lo piden al pagar) · Descarga inmediata, cero spam." : "Optional here (Stripe and PayPal also collect it at checkout) · Instant download, zero spam."}</p>
     </div>
   `;
   const isAndroidWV = isWebViewUA && /Android/i.test(navigator.userAgent || "");
@@ -1098,14 +1122,16 @@ function openCheckout(tierKey) {
       ${l50ModalBanner}
       ${currSwitchHtml}
       ${teamsFieldsHtml}
-      <button type="button" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
-        <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
-      </button>
+      <form id="tbpCheckoutEmailForm" class="tbp-checkout-email-form" method="post" action="#checkout" autocomplete="on" novalidate>
+        ${preEmailHtml}
+        <button type="submit" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
+          <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
+        </button>
+      </form>
       <div id="tbpExpress"></div>
       <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
       ${paypalBtnHtml}
       <p class="tbp-pay-note">${payStripeNote}</p>
-      ${preEmailHtml}
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>
       <div class="stripe-guarantee-pill">${guaranteeTxt}</div>
@@ -1335,13 +1361,22 @@ function openCheckout(tierKey) {
       emailErrEl.style.display = "none";
       emailErrEl.textContent = "";
     }
-    try { localStorage.setItem("tbp_buyer_email", raw); } catch (_) {}
+    try {
+      sessionStorage.setItem("tbp_session_email", raw);
+      localStorage.setItem("tbp_buyer_email", raw);
+    } catch (_) {}
+    window.tbpBroadcastAutofillEmail?.(raw, emailInputEl);
     return { ok: true, email: raw };
   };
-  // Guardado de correo al salir del campo (una sola vez por correo+plan; solo para recuperar compra/acceso, sin publicidad)
+  // Guardado instantáneo al usar Autocompletar de 1 toque en iOS/Android o al salir del campo
   const saveCartEmail = () => {
     const raw = (emailInputEl?.value || "").trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw)) return;
+    try {
+      sessionStorage.setItem("tbp_session_email", raw);
+      localStorage.setItem("tbp_buyer_email", raw);
+    } catch (_) {}
+    window.tbpBroadcastAutofillEmail?.(raw, emailInputEl);
     const planKey = String(tierKey || "suite");
     const saveKey = raw + "|" + planKey;
     try {
@@ -1366,18 +1401,49 @@ function openCheckout(tierKey) {
         body: JSON.stringify({ email: raw, plan_id: planKey, lang: (document.documentElement.lang || "es").slice(0, 2), utm }),
         keepalive: true,
       }).catch(() => {});
+      window.clarity?.("event", "autofill_modal_email_captured");
     } catch (_) {}
   };
+  const emailOkEl = document.getElementById("tbpCheckoutEmailOk");
+  const emailClearBtn = document.getElementById("tbpCheckoutEmailClear");
+  let modalEmailDebounce = null;
+  const syncModalEmailState = () => {
+    const val = (emailInputEl?.value || "").trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if (emailClearBtn) emailClearBtn.hidden = !val;
+    if (emailOkEl) emailOkEl.hidden = !valid;
+    if (emailInputEl) emailInputEl.classList.toggle("is-valid", valid);
+    if (valid) {
+      clearTimeout(modalEmailDebounce);
+      modalEmailDebounce = setTimeout(saveCartEmail, 320);
+    }
+  };
+  emailClearBtn?.addEventListener("click", () => {
+    if (!emailInputEl) return;
+    emailInputEl.value = "";
+    emailInputEl.classList.remove("is-valid");
+    emailInputEl.style.borderColor = "";
+    emailInputEl.style.background = "";
+    if (emailOkEl) emailOkEl.hidden = true;
+    emailClearBtn.hidden = true;
+    try { sessionStorage.removeItem("tbp_session_email"); } catch (_) {}
+    window.tbpBroadcastAutofillEmail?.("", emailInputEl);
+    try { emailInputEl.focus(); } catch (_) {}
+  });
   emailInputEl?.addEventListener("blur", saveCartEmail);
-  emailInputEl?.addEventListener("change", saveCartEmail);
+  emailInputEl?.addEventListener("change", () => { syncModalEmailState(); saveCartEmail(); });
   if (emailInputEl && emailInputEl.value) saveCartEmail();
 
   emailInputEl?.addEventListener("input", () => {
     if (emailErrEl && emailErrEl.style.display !== "none") {
       emailErrEl.style.display = "none";
-      emailInputEl.style.borderColor = "#cbd5e1";
-      emailInputEl.style.background = "#ffffff";
+      emailInputEl.style.borderColor = "";
+      emailInputEl.style.background = "";
     }
+    syncModalEmailState();
+  });
+  document.getElementById("tbpCheckoutEmailForm")?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
   });
 
   const collectTeamsMeta = () => {
@@ -1654,8 +1720,6 @@ function openCheckout(tierKey) {
   };
 
   const payBtn = document.getElementById("stripePayBtn");
-  // Enter / "Ir" en el teclado movil del campo de correo = pagar (antes no hacia nada)
-  emailInputEl?.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); payBtn?.click(); } });
   const statusEl = document.getElementById("stripeStatusMsg");
   document.getElementById("tbpPayLogos")?.addEventListener("click", (ev) => {
     if (ev.target.closest(".tbp-pay-method")) payBtn?.click();
@@ -1885,10 +1949,168 @@ document.addEventListener("DOMContentLoaded", () => {
   // Checkout Modal triggers
   const cModal = document.getElementById("checkoutModal");
   document.querySelectorAll("[data-checkout]").forEach((btn) => {
-    btn.addEventListener("click", () => openCheckout(btn.getAttribute("data-checkout")));
+    btn.addEventListener("click", (ev) => {
+      if (btn.getAttribute("type") === "submit") ev.preventDefault();
+      openCheckout(btn.getAttribute("data-checkout"));
+    });
   });
   document.getElementById("modalClose").addEventListener("click", () => cModal.classList.remove("open"));
   cModal.addEventListener("click", (e) => { if (e.target === cModal) cModal.classList.remove("open"); });
+
+  // iOS 1-Tap Native Contact Autofill inline boxes (Hero & #planes)
+  (function initTbpInlineAutofillForms() {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const COPY = {
+      es: { lbl: "Tu correo, ahí te llega la agenda al instante", opt: "1 toque · opcional", ph: "nombre@correo.com", ok: "✓ Listo, ahí te llegará tu acceso inmediato.", planesBtn: "Continuar con Suite →" },
+      en: { lbl: "Your email — instant delivery goes here", opt: "1-tap · optional", ph: "name@email.com", ok: "✓ Ready — your instant access will arrive here.", planesBtn: "Continue with Suite →" },
+      de: { lbl: "Deine E-Mail — Sofort-Zugang kommt hierhin", opt: "1 Tipp · optional", ph: "name@email.de", ok: "✓ Bereit — dein Sofort-Zugang kommt hierhin.", planesBtn: "Weiter mit Suite →" },
+      pt: { lbl: "Seu e-mail — sua agenda chega aqui na hora", opt: "1 toque · opcional", ph: "nome@email.com", ok: "✓ Pronto — seu acesso imediato chegará aqui.", planesBtn: "Continuar com Suite →" },
+      fr: { lbl: "Votre e-mail — votre agenda arrive ici à l'instant", opt: "1 geste · facultatif", ph: "nom@email.fr", ok: "✓ Prêt — votre accès immédiat arrivera ici.", planesBtn: "Continuer avec Suite →" },
+      it: { lbl: "La tua email — la tua agenda arriva qui subito", opt: "1 tocco · facoltativo", ph: "nome@email.it", ok: "✓ Pronto — il tuo accesso immediato arriverà qui.", planesBtn: "Continua con Suite →" },
+    };
+    const fields = [
+      { formId: "tbpHeroEmailForm", inputId: "tbpHeroEmail", clearId: "tbpHeroEmailClear", okId: "tbpHeroEmailOk", lblTxtId: "tbpHeroEmailLblTxt", optId: "tbpHeroEmailOpt" },
+      { formId: "tbpPlanesEmailForm", inputId: "tbpPlanesEmail", clearId: "tbpPlanesEmailClear", okId: "tbpPlanesEmailOk", lblTxtId: "tbpPlanesEmailLblTxt", optId: "tbpPlanesEmailOpt", btnId: "tbpPlanesEmailBtn" },
+    ];
+    let captureTimer = null;
+    const captureInlineEmail = (rawEmail) => {
+      const clean = String(rawEmail || "").trim().toLowerCase();
+      if (!EMAIL_RE.test(clean)) return;
+      try {
+        sessionStorage.setItem("tbp_session_email", clean);
+        localStorage.setItem("tbp_buyer_email", clean);
+      } catch (_) {}
+      const saveKey = clean + "|suite";
+      try {
+        if (localStorage.getItem("tbp_cart_saved") === saveKey) return;
+        localStorage.setItem("tbp_cart_saved", saveKey);
+      } catch (_) {}
+      let utm = "";
+      try {
+        const q = new URLSearchParams(location.search);
+        const attr = (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {};
+        utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ttclid", "fbclid"]
+          .map((k) => [k, q.get(k) || attr[k] || ""])
+          .filter(([, v]) => v)
+          .map(([k, v]) => k + "=" + encodeURIComponent(String(v)))
+          .join("&");
+      } catch (_) {}
+      try {
+        fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/capture", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: clean, plan_id: "suite", lang: (currentLang || "es").slice(0, 2), utm }),
+          keepalive: true,
+        }).catch(() => {});
+        window.clarity?.("event", "inline_autofill_email_captured");
+      } catch (_) {}
+    };
+
+    const updateFieldVisual = (f) => {
+      const inp = document.getElementById(f.inputId);
+      if (!inp) return;
+      const val = (inp.value || "").trim();
+      const valid = EMAIL_RE.test(val);
+      inp.classList.toggle("is-valid", valid);
+      const clr = document.getElementById(f.clearId);
+      if (clr) clr.hidden = !val;
+      const ok = document.getElementById(f.okId);
+      if (ok) ok.hidden = !valid;
+    };
+
+    window.tbpBroadcastAutofillEmail = (val, originEl) => {
+      fields.forEach((f) => {
+        const inp = document.getElementById(f.inputId);
+        if (inp && inp !== originEl) inp.value = val;
+        updateFieldVisual(f);
+      });
+      const modalInp = document.getElementById("tbpCheckoutEmail");
+      if (modalInp && modalInp !== originEl) {
+        modalInp.value = val;
+        const valid = EMAIL_RE.test((val || "").trim());
+        modalInp.classList.toggle("is-valid", valid);
+        const mClr = document.getElementById("tbpCheckoutEmailClear");
+        if (mClr) mClr.hidden = !val;
+        const mOk = document.getElementById("tbpCheckoutEmailOk");
+        if (mOk) mOk.hidden = !valid;
+      }
+      const smpInp = document.getElementById("tbpSampleEmail");
+      if (smpInp && smpInp !== originEl && val) smpInp.value = val;
+    };
+
+    const syncInlineLangCopy = (lg) => {
+      const c = COPY[(lg || currentLang || "es").slice(0, 2).toLowerCase()] || COPY.en;
+      fields.forEach((f) => {
+        const lt = document.getElementById(f.lblTxtId);
+        if (lt) lt.textContent = c.lbl;
+        const op = document.getElementById(f.optId);
+        if (op) op.textContent = c.opt;
+        const inp = document.getElementById(f.inputId);
+        if (inp) inp.placeholder = c.ph;
+        const ok = document.getElementById(f.okId);
+        if (ok) ok.textContent = c.ok;
+        if (f.btnId) {
+          const b = document.getElementById(f.btnId);
+          if (b) b.textContent = c.planesBtn;
+        }
+      });
+    };
+
+    let initSes = "";
+    try {
+      const qEm = (new URLSearchParams(location.search || "").get("email") || "").trim();
+      const sEm = (sessionStorage.getItem("tbp_session_email") || "").trim();
+      const cand = qEm || sEm;
+      if (EMAIL_RE.test(cand)) initSes = cand.toLowerCase();
+    } catch (_) {}
+
+    fields.forEach((f) => {
+      const form = document.getElementById(f.formId);
+      const inp = document.getElementById(f.inputId);
+      const clr = document.getElementById(f.clearId);
+      if (!inp) return;
+      if (initSes) inp.value = initSes;
+      updateFieldVisual(f);
+
+      const onChanged = (immediate) => {
+        const val = (inp.value || "").trim();
+        updateFieldVisual(f);
+        window.tbpBroadcastAutofillEmail?.(val, inp);
+        if (EMAIL_RE.test(val)) {
+          try {
+            sessionStorage.setItem("tbp_session_email", val.toLowerCase());
+            localStorage.setItem("tbp_buyer_email", val.toLowerCase());
+          } catch (_) {}
+          clearTimeout(captureTimer);
+          if (immediate) captureInlineEmail(val);
+          else captureTimer = setTimeout(() => captureInlineEmail(val), 320);
+        }
+      };
+
+      inp.addEventListener("input", () => onChanged(false));
+      inp.addEventListener("change", () => onChanged(true));
+      inp.addEventListener("blur", () => onChanged(true));
+
+      clr?.addEventListener("click", () => {
+        inp.value = "";
+        try { sessionStorage.removeItem("tbp_session_email"); } catch (_) {}
+        window.tbpBroadcastAutofillEmail?.("", inp);
+        updateFieldVisual(f);
+        try { inp.focus(); } catch (_) {}
+      });
+
+      form?.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        onChanged(true);
+        if (!cModal.classList.contains("open")) openCheckout("suite");
+      });
+    });
+
+    syncInlineLangCopy(currentLang);
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.addEventListener("click", () => setTimeout(() => syncInlineLangCopy(b.dataset.lang), 0));
+    });
+  })();
 
   // FAQ Accordion
   document.querySelectorAll(".faq-q").forEach((q) => {

@@ -1557,8 +1557,8 @@ a {
     font-size: 0.72rem !important;
   }
   #tbpCheckoutEmail {
-    padding: 8px 10px !important;
-    font-size: 0.84rem !important;
+    padding: 10px 36px 10px 12px !important;
+    font-size: 16px !important;
   }
   .tbp-pay-btn {
     min-height: 44px !important;
@@ -3621,4 +3621,165 @@ a, button, input, select, textarea, label, summary, [role="button"], .faq-q, .pi
   #checkoutModal .stripe-mxn-note { display: none; }
   #checkoutModal #modalDesc { display: none; }
   #checkoutModal .modal-help-strip { margin-top: 8px; }
+}
+
+/* ---------- iOS 1-TAP NATIVE CONTACT AUTOFILL BOXES (HERO, PLANES & MODAL) ---------- */
+.hero-cta-row.has-autofill {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 540px;
+}
+.tbp-inline-email-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 8px 24px -14px rgba(13, 37, 64, 0.16);
+}
+.tbp-inline-email-lbl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0D2540;
+  cursor: pointer;
+}
+.tbp-inline-email-lbl .tbp-opt-pill {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #64748B;
+}
+.tbp-inline-email-field-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.tbp-inline-email-input,
+.sample-sheet-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 38px 11px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #93C5FD;
+  background: #F8FBFF;
+  color: #0D2540;
+  font-family: inherit;
+  font-size: 16px !important;
+  font-weight: 600;
+  line-height: 1.25;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.tbp-inline-email-input::placeholder {
+  color: #94A3B8;
+  font-weight: 500;
+}
+.tbp-inline-email-input:focus {
+  border-color: #FF7A00;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.16);
+}
+.tbp-inline-email-input.is-valid {
+  border-color: #16A34A;
+  background: #FFFFFF;
+}
+.tbp-inline-email-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: #E2E8F0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.tbp-inline-email-clear[hidden] {
+  display: none !important;
+}
+.tbp-inline-email-form .btn-primary {
+  width: 100%;
+  justify-content: center;
+  min-height: 50px;
+}
+.tbp-email-ok-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #15803D;
+  line-height: 1.3;
+}
+.tbp-email-ok-hint[hidden] {
+  display: none !important;
+}
+.hero-cta-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.hero-cta-secondary .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+}
+.tbp-planes-email-bar {
+  margin: 18px auto 18px;
+  max-width: 780px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 10px 26px -16px rgba(13, 37, 64, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tbp-planes-email-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 640px) {
+  .tbp-planes-email-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tbp-checkout-email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  width: 100%;
+}
+.tbp-checkout-email-box {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid #DCE6F2;
+  text-align: left;
 }

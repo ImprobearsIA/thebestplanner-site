@@ -231,7 +231,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="preload" as="image" href="/assets/screens/cobalt_cover.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=20261227p22" />
+  <link rel="stylesheet" href="/styles.css?v=20261229p30" />
   <script src="/promo-config.js?v=20261227p21"></script>
   <script src="/pixel.js?v=20261222p13" defer></script>
 </head>
@@ -293,16 +293,29 @@
               497 hyperlinked pages crafted with Swiss editorial clarity in an ultralight file (5–9.8 MB) that opens instantly. Triple Calendar (Google, Outlook &amp; Apple), Light + OLED Dark Mode, AI Focus Coach, Notion OS and Microsoft 365 (Excel Gantt, OneNote &amp; Planner) in one payment.
             </p>
 
-            <div class="hero-cta-row">
-              <button type="button" class="btn btn-primary" data-checkout="suite" id="heroPrimaryCta" data-i18n="hero_cta_primary">
-                Get 2027 Suite — $14.90 USD
-              </button>
-              <a href="/estudio.html?lang=en" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;" data-i18n="hero_studio">
-                Customize in Studio →
-              </a>
-              <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost" data-i18n="hero_sample">
-                Free 7-Day Sample (PDF)
-              </a>
+            <div class="hero-cta-row has-autofill">
+              <form class="tbp-inline-email-form" id="tbpHeroEmailForm" method="post" action="#planes" autocomplete="on" novalidate>
+                <label class="tbp-inline-email-lbl" for="tbpHeroEmail">
+                  <span id="tbpHeroEmailLblTxt">Your email — instant delivery goes here</span>
+                  <span class="tbp-opt-pill" id="tbpHeroEmailOpt">1-tap · optional</span>
+                </label>
+                <div class="tbp-inline-email-field-wrap">
+                  <input id="tbpHeroEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="name@email.com" class="tbp-inline-email-input" />
+                  <button type="button" class="tbp-inline-email-clear" id="tbpHeroEmailClear" aria-label="Clear email" hidden>✕</button>
+                </div>
+                <p class="tbp-email-ok-hint" id="tbpHeroEmailOk" hidden>✓ Ready — your instant access will arrive here.</p>
+                <button type="submit" class="btn btn-primary" data-checkout="suite" id="heroPrimaryCta" data-i18n="hero_cta_primary">
+                  Get 2027 Suite — $14.90 USD
+                </button>
+              </form>
+              <div class="hero-cta-secondary">
+                <a href="/estudio.html?lang=en" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;" data-i18n="hero_studio">
+                  Customize in Studio →
+                </a>
+                <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost" data-i18n="hero_sample">
+                  Free 7-Day Sample (PDF)
+                </a>
+              </div>
             </div>
 
             <!-- ABOVE-THE-FOLD QUICK PLAN STRIP -->
@@ -912,6 +925,21 @@
           </p>
         </div>
 
+        <form class="tbp-planes-email-bar reveal" id="tbpPlanesEmailForm" method="post" action="#planes" autocomplete="on" novalidate>
+          <label class="tbp-inline-email-lbl" for="tbpPlanesEmail">
+            <span id="tbpPlanesEmailLblTxt">Your email — instant delivery goes here</span>
+            <span class="tbp-opt-pill" id="tbpPlanesEmailOpt">1-tap · optional</span>
+          </label>
+          <div class="tbp-planes-email-row">
+            <div class="tbp-inline-email-field-wrap">
+              <input id="tbpPlanesEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="name@email.com" class="tbp-inline-email-input" />
+              <button type="button" class="tbp-inline-email-clear" id="tbpPlanesEmailClear" aria-label="Clear email" hidden>✕</button>
+            </div>
+            <button type="submit" class="btn btn-primary" data-checkout="suite" id="tbpPlanesEmailBtn">Continue with Suite →</button>
+          </div>
+          <p class="tbp-email-ok-hint" id="tbpPlanesEmailOk" hidden>✓ Ready — your instant access will arrive here.</p>
+        </form>
+
         <div class="pricing-grid reveal" id="planes">
           <!-- TIER 1: SINGLE -->
           <div class="price-card">
@@ -1141,9 +1169,9 @@
       <p class="sample-sheet-desc" id="tbpSampleDesc">
         Test it today in GoodNotes, Notability, Samsung Notes or reMarkable. We will email the hyperlinked PDF straight to your inbox and unlock instant access right here.
       </p>
-      <form class="sample-sheet-form" id="tbpSampleForm" novalidate>
+      <form class="sample-sheet-form" id="tbpSampleForm" method="post" action="#sample" autocomplete="on" novalidate>
         <label class="sample-sheet-label" for="tbpSampleEmail" id="tbpSampleLabel">Your email address *</label>
-        <input type="email" id="tbpSampleEmail" class="sample-sheet-input" autocomplete="email" inputmode="email" required placeholder="you@email.com" />
+        <input type="email" id="tbpSampleEmail" name="email" class="sample-sheet-input" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required placeholder="you@email.com" />
         <div class="sample-sheet-err" id="tbpSampleErr" role="alert"></div>
         <button type="submit" class="sample-sheet-submit" id="tbpSampleSubmit">Email &amp; Unlock Free Sample PDF →</button>
         <p class="sample-sheet-note" id="tbpSampleNote">Zero spam · Real interactive PDF ready for iPad, tablet or desktop.</p>
@@ -1159,7 +1187,7 @@
   <script src="/tbp-cro-boost.js?v=20261222p13" defer></script>
   <script src="/icons.js?v=20261222p13" defer></script>
   <script src="/i18n.js?v=20261217p8" defer></script>
-  <script src="/app.js?v=20261228p28" defer></script>
+  <script src="/app.js?v=20261229p30" defer></script>
   <script src="/concierge.js?v=20261227p21" defer></script>
 
   <script>
@@ -1200,7 +1228,7 @@
         }
         if (openBtn) openBtn.setAttribute('href', activeHref);
         if (emailInput) {
-          var saved = lsGet('tbp_buyer_email') || '';
+          var saved = ssGet('tbp_session_email') || '';
           if (saved && !emailInput.value) emailInput.value = saved;
         }
         if (modal) {

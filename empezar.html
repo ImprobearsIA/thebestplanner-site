@@ -156,8 +156,8 @@
       <p class="kicker" id="gateKicker">PORTAL PRIVADO DE CLIENTES · DESCARGA DIRECTA CDN</p>
       <h1 id="gateTitle">Accede a tu TheBestPlanner 2027</h1>
       <p class="sub" id="gateSub">Si ya compraste con Stripe, ingresa tu correo de compra para desbloquear al instante tus archivos en los 6 idiomas sin cuentas de Google Drive.</p>
-      <form class="gate-form" id="recoverForm">
-        <input type="email" class="in-txt" id="recoverEmail" required placeholder="tu-correo-de-compra@ejemplo.com" autocomplete="email" />
+      <form class="gate-form" id="recoverForm" method="post" action="#portal" autocomplete="on">
+        <input type="email" name="email" class="in-txt" id="recoverEmail" required placeholder="tu-correo-de-compra@ejemplo.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" style="font-size:16px;" />
         <button type="submit" class="btn btn-orange" id="recoverBtn">Desbloquear mis descargas →</button>
       </form>
       <p id="recoverMsg" style="font-size:13px;font-weight:700;min-height:20px;"></p>
@@ -217,8 +217,8 @@
         <button type="button" class="btn btn-outline btn-sm" id="closeCfdiBtn">✕</button>
       </div>
       <p class="sub" id="cfdiModalSub">Completa tus datos fiscales (México SAT CFDI 4.0 o VAT/Invoice Internacional). Recibirás tu factura PDF+XML en menos de 12 horas.</p>
-      <form id="cfdiForm">
-        <div class="m-field"><label for="cEmail" id="lblCEmail">Email</label><input id="cEmail" type="email" required /></div>
+      <form id="cfdiForm" autocomplete="on">
+        <div class="m-field"><label for="cEmail" id="lblCEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" style="font-size:16px;" required /></div>
         <div class="m-field"><label for="cRfc" id="lblCRfc">RFC (México) / Tax ID / VAT</label><input id="cRfc" required placeholder="XAXX010101000 / EU VAT" /></div>
         <div class="m-field"><label for="cName" id="lblCName">Razón Social / Legal Name</label><input id="cName" required /></div>
         <div class="grid2">
