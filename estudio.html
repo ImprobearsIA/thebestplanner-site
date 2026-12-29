@@ -411,8 +411,8 @@
           <button class="seg-btn" data-motif="nature" onclick="setMotif('nature', this)">Naturaleza</button>
           <button class="seg-btn" data-motif="corp" onclick="setMotif('corp', this)">Corporativo</button>
         </div>
-        <input type="text" id="inOwner" value="Tu 2027 en Orden" placeholder="Escribe tu nombre aquí" oninput="var q=document.getElementById('inOwnerQuick'); if(q&&q.value!==this.value)q.value=this.value; render();" />
-        <input type="text" id="inOrg" value="Enfoque · Calma · Claridad" placeholder="Empresa, equipo o propósito (opcional)" oninput="render()" />
+        <input type="text" id="inOwner" value="Tu 2027 en Orden" placeholder="Escribe tu nombre aquí" oninput="var q=document.getElementById('inOwnerQuick'); if(q&&q.value!==this.value)q.value=this.value; scheduleRender();" />
+        <input type="text" id="inOrg" value="Enfoque · Calma · Claridad" placeholder="Empresa, equipo o propósito (opcional)" oninput="scheduleRender()" />
         <div class="upload-box">
           <strong>Sube tu logo empresarial o imagen personal de portada:</strong>
           <input type="file" id="inImg" accept="image/*" onchange="handleUpload(event)" />
@@ -489,7 +489,7 @@
       <!-- QUICK-START BAR VISIBLE ABOVE THE FOLD ON MOBILE -->
       <div class="studio-quick-bar" id="studioQuickBar" role="region" aria-label="Personalización rápida">
         <div class="studio-quick-row">
-          <input type="text" id="inOwnerQuick" class="studio-quick-input" placeholder="Pon tu nombre en la portada..." autocomplete="given-name" oninput="var o=document.getElementById('inOwner'); if(o) o.value=this.value || 'Tu 2027 en Orden'; render();" />
+          <input type="text" id="inOwnerQuick" class="studio-quick-input" placeholder="Pon tu nombre en la portada..." autocomplete="given-name" oninput="var o=document.getElementById('inOwner'); if(o) o.value=this.value || 'Tu 2027 en Orden'; scheduleRender();" />
           <button type="button" class="studio-quick-tdah" id="sqTdahBtn" onclick="applyTdah(true); this.classList.add('active');">Modo TDAH</button>
         </div>
         <div class="studio-quick-swatches">
@@ -1030,6 +1030,8 @@
           : (isEn ? `Pay with PayPal (${usdStr})` : `Pagar con PayPal (${usdStr})`);
       }
       if (h) {
+        const ppVisible = Boolean(ppBtn && !ppBtn.hidden && ppBtn.style.display !== "none");
+        h.style.display = ppVisible ? "block" : "none";
         h.textContent = curr === "mxn" && !isEn
           ? `Se cobra en ${usdStr} automáticamente (no necesitas cambiar a USD ni escribir correo).`
           : (isEn
@@ -1042,6 +1044,36 @@
           ? `Pagar con PayPal · ${usdStr} ${mxnApprox} →`
           : (isEn ? `Pay with PayPal (${usdStr}) →` : `Pagar con PayPal (${usdStr}) →`);
       }
+    }
+
+    let _rafRenderId = 0;
+    function scheduleRender() {
+      if (_rafRenderId) return;
+      _rafRenderId = requestAnimationFrame(() => {
+        _rafRenderId = 0;
+        render();
+      });
+    }
+    function focusQuickCoverName() {
+      const inp = document.getElementById("inOwnerQuick") || document.getElementById("inOwner");
+      if (!inp) return;
+      try { inp.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+      setTimeout(() => {
+        try {
+          inp.focus({ preventScroll: true });
+          const v = (inp.value || "").trim();
+          if (v === "Tu 2027 en Orden" || v === "Your 2027 in Order") inp.select();
+        } catch (_) {}
+      }, 120);
+      const prevBorder = inp.style.borderColor;
+      const prevShadow = inp.style.boxShadow;
+      inp.style.borderColor = "#FF7A00";
+      inp.style.boxShadow = "0 0 0 3px rgba(255,122,0,.28)";
+      setTimeout(() => {
+        inp.style.borderColor = prevBorder;
+        inp.style.boxShadow = prevShadow;
+      }, 1400);
+      try { window.clarity?.("event", "studio_cover_tap_to_edit"); } catch (_) {}
     }
 
     function render() {
@@ -1113,7 +1145,7 @@
           ? `<img src="${state.customImg}" alt="Logo de portada personalizada" style="max-height:105px;max-width:220px;border-radius:10px;object-fit:contain;margin-bottom:14px;border:1px solid ${border};background:rgba(255,255,255,.06);padding:4px;" />`
           : `<div style="width:52px;height:6px;background:${a};border-radius:3px;margin-bottom:16px;"></div>`;
         cv.innerHTML = `
-          <div style="width:100%;height:100%;padding:48px 58px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};">
+          <div onclick="focusQuickCoverName()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusQuickCoverName();}" aria-label="${studioLangIdx()>=0?'Tap to customize your name':'Toca para poner tu nombre'}" style="width:100%;height:100%;padding:48px 58px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:${bg};cursor:pointer;">
             ${motifSvg(p, a, dark)}
             <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;">
               <span style="font-size:${11*scale}px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${a};">THEBESTPLANNER · STUDIO EDITION</span>
@@ -1124,7 +1156,8 @@
               <div style="font-size:${72*Math.min(scale,1.1)}px;font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:${dark ? '#FFF' : p};">2027</div>
               <div style="font-size:${26*scale}px;font-weight:800;margin-top:12px;color:${ink};">${esc(owner)}</div>
               <div style="font-size:${14*scale}px;font-weight:600;color:${muted};margin-top:4px;">${esc(org)}</div>
-              ${quote ? `<div style="margin-top:18px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${11.5*scale}px;font-style:italic;color:${ink};">"${esc(quote)}"</div>` : ''}
+              <div style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(255,122,0,.14);color:${a};font-size:${9.5*scale}px;font-weight:800;">${studioLangIdx()>=0?'Tap to customize your name':'Toca para poner tu nombre'}</div>
+              ${quote ? `<div style="margin-top:14px;padding:10px 14px;border-left:3.5px solid ${a};background:${surf};border-radius:0 8px 8px 0;font-size:${11.5*scale}px;font-style:italic;color:${ink};">"${esc(quote)}"</div>` : ''}
             </div>
             <div style="position:relative;z-index:2;display:flex;justify-content:space-between;font-size:${10*scale}px;font-weight:700;color:${muted};border-top:1px solid ${border};padding-top:12px;">
               <span>10 MÓDULOS · ANUAL · OKRs · MENSUAL · SEMANAL · DIARIO POR HORA · HÁBITOS · FINANZAS · PROYECTOS</span>
@@ -2028,6 +2061,49 @@
     function closeOxxoSheet() {
       document.getElementById("tbpOxxoSheet")?.classList.remove("open");
     }
+    function openCancelRescueSheet() {
+      const sh = document.getElementById("tbpCancelRescueSheet");
+      if (!sh) return;
+      const cfg = (typeof collectStudioConfig === "function") ? collectStudioConfig() : { language: "es", device: "suite" };
+      const isEn = String(cfg.language || "es").toLowerCase() !== "es";
+      const curr = studioCurr();
+      const tier = tierOfDevice(cfg.device);
+      const mxnVal = Math.round(studioPrice(tier, "mxn", isLaunch50()));
+      const usdVal = studioPrice(tier, "usd", isLaunch50());
+      const usdStr = "$" + (Number(usdVal) % 1 === 0 ? Number(usdVal).toFixed(0) : Number(usdVal).toFixed(2)) + " USD";
+      const tEl = document.getElementById("cancelRescueTitle");
+      const sEl = document.getElementById("cancelRescueSub");
+      const oxxoEl = document.getElementById("crOxxoBtn");
+      const waEl = document.getElementById("crWaBtn");
+      const chEl = document.getElementById("crChromeBtn");
+      const ppEl = document.getElementById("crPaypalBtn");
+      const cardEl = document.getElementById("crCardBtn");
+      const closeEl = document.getElementById("crCloseLaterBtn");
+      if (tEl) tEl.textContent = isEn ? "Your custom design is still saved" : "Tu diseño personalizado sigue guardado";
+      if (sEl) sEl.textContent = isEn ? "Prefer to pay without typing a card? Pick the fastest option:" : "¿Prefieres pagar sin capturar tarjeta? Elige la opción más cómoda:";
+      if (oxxoEl) {
+        const showOxxo = curr === "mxn";
+        oxxoEl.hidden = !showOxxo;
+        oxxoEl.style.display = showOxxo ? "" : "none";
+        oxxoEl.textContent = `Pagar en efectivo en OXXO · $${mxnVal} MXN (sin tarjeta) →`;
+      }
+      if (waEl) waEl.textContent = isEn ? "Receive payment link on WhatsApp" : "Recibir enlace de pago por WhatsApp";
+      if (chEl) {
+        const showCh = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+        chEl.hidden = !showCh;
+        chEl.style.display = showCh ? "" : "none";
+        chEl.textContent = isEn ? "Open in Google Chrome (Google Pay) →" : "Abrir en Google Chrome (Google Pay) →";
+      }
+      if (ppEl) {
+        ppEl.textContent = isEn ? `Pay with PayPal (${usdStr}) →` : `Pagar con PayPal (${usdStr}) →`;
+      }
+      if (cardEl) cardEl.textContent = isEn ? "Retry with card →" : "Reintentar con tarjeta →";
+      if (closeEl) closeEl.textContent = isEn ? "Keep editing my design" : "Seguir editando mi diseño";
+      sh.classList.add("open");
+    }
+    function closeCancelRescueSheet() {
+      document.getElementById("tbpCancelRescueSheet")?.classList.remove("open");
+    }
     function submitOxxoCheckout() {
       const inp = document.getElementById("oxxoContactInput");
       const err = document.getElementById("oxxoContactErr");
@@ -2100,6 +2176,7 @@
       const emailVal = em.email;
       closeStudioPayOptions();
       tbpSetStudioCheckoutBusyUI(true, isEn, preferOxxo ? "Generando tu ficha de pago OXXO…" : undefined);
+      await new Promise((r) => requestAnimationFrame(() => r()));
 
       const tier = tierOfDevice(cfg.device);
       const curr = preferOxxo ? "mxn" : studioCurr();
@@ -2335,6 +2412,13 @@
         oxxoBtn.style.display = showOxxo ? "" : "none";
         oxxoBtn.textContent = `Pagar en efectivo en OXXO · $${mxnNow} MXN`;
       }
+      const smsOxxoBtn = document.getElementById("smsOxxoBtn");
+      if (smsOxxoBtn) {
+        const showOxxo = curNow === "mxn";
+        smsOxxoBtn.hidden = !showOxxo;
+        smsOxxoBtn.style.display = showOxxo ? "" : "none";
+        smsOxxoBtn.textContent = `OXXO · $${mxnNow}`;
+      }
       const chFlagBtn = document.getElementById("studioChromeFlagBtn");
       if (chFlagBtn) {
         const qCh = new URLSearchParams(location.search).get("chrome") === "1";
@@ -2412,6 +2496,13 @@
         oxxoBtn.hidden = !showOxxo;
         oxxoBtn.style.display = showOxxo ? "" : "none";
         oxxoBtn.textContent = `Pagar en efectivo en OXXO · $${mxnNow} MXN`;
+      }
+      const smsOxxoBtn = document.getElementById("smsOxxoBtn");
+      if (smsOxxoBtn) {
+        const showOxxo = curNow === "mxn";
+        smsOxxoBtn.hidden = !showOxxo;
+        smsOxxoBtn.style.display = showOxxo ? "" : "none";
+        smsOxxoBtn.textContent = `OXXO · $${mxnNow}`;
       }
       const chFlagBtn = document.getElementById("studioChromeFlagBtn");
       if (chFlagBtn) {
@@ -2586,10 +2677,14 @@
     applyStudioLocale();
     if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
     if ((new URLSearchParams(location.search).get("checkout") || "") === "cancelled") {
+      try {
+        const uClean = new URL(location.href);
+        uClean.searchParams.delete("checkout");
+        history.replaceState(null, "", uClean.pathname + uClean.search + uClean.hash);
+      } catch (_) {}
       setTimeout(() => {
-        const isEnX = String((collectStudioConfig().language || "es")).toLowerCase() !== "es";
-        showToast(isEnX ? "Your custom design is still saved here." : "Tu diseño personalizado sigue guardado aquí.");
         try { window.clarity?.("event", "studio_checkout_cancelled_return"); } catch (_) {}
+        openCancelRescueSheet();
       }, 350);
     }
     // Geo-IP alignment via TheBestBrand shared CORS endpoint (so Mexico always defaults to MXN)
@@ -2613,6 +2708,7 @@
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
       <button type="button" id="smsAltPayBtn" onclick="event.stopPropagation();openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#4C9DE6;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / OXXO / WhatsApp →</button>
     </div>
+    <button type="button" class="sms-btn sms-oxxo-btn" id="smsOxxoBtn" onclick="openOxxoSheet()" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;box-shadow:none;padding:0 10px;font-size:.76rem;">OXXO · $79</button>
     <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar $79 MXN →</button>
   </div>
   <style>
@@ -2685,6 +2781,23 @@
         <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn">Generar ficha OXXO →</button>
       </form>
       <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Volver</button>
+    </div>
+  </div>
+  <div class="tbp-sps-backdrop" id="tbpCancelRescueSheet" onclick="if(event.target===this)closeCancelRescueSheet()">
+    <div class="tbp-sps-card" role="dialog" aria-label="Opciones rápidas para completar tu pedido">
+      <div class="tbp-sps-head">
+        <div>
+          <strong id="cancelRescueTitle">Tu diseño personalizado sigue guardado</strong>
+          <small id="cancelRescueSub">¿Prefieres pagar sin capturar tarjeta? Elige la opción más cómoda:</small>
+        </div>
+        <button type="button" class="tbp-sps-close" onclick="closeCancelRescueSheet()" aria-label="Cerrar">✕</button>
+      </div>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="crOxxoBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_oxxo');}catch(_){}openOxxoSheet()">Pagar en efectivo en OXXO · $79 MXN (sin tarjeta) →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="crWaBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_wa');}catch(_){}openStudioWaDirect()">Recibir enlace de pago por WhatsApp</button>
+      <button type="button" class="tbp-sps-btn" id="crChromeBtn" hidden style="display:none;background:#0D2540;color:#FFFFFF;" onclick="try{window.clarity?.('event','studio_cancel_rescue_chrome');}catch(_){}openStudioInChrome(this)">Abrir en Google Chrome (Google Pay) →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="crPaypalBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_paypal');}catch(_){}proceedToPaypal()">Pagar con PayPal ($3.90 USD) →</button>
+      <button type="button" class="tbp-sps-btn" id="crCardBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeCancelRescueSheet();proceedToCheckout(false)">Reintentar con tarjeta →</button>
+      <button type="button" class="tbp-sps-btn" id="crCloseLaterBtn" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;font-weight:700;" onclick="closeCancelRescueSheet()">Seguir editando mi diseño</button>
     </div>
   </div>
   <script src="/concierge.js?v=20261227p22" defer></script>
