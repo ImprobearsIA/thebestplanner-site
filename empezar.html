@@ -1421,8 +1421,15 @@
             steps = getWizSteps("samsung");
           }
         } else if (wizApp === "onenote") {
-          const onUrls = sessionState.onenote_master_urls || {};
-          const hasOn = Boolean(onUrls.light_std);
+          const ONENOTE_EN_FALLBACK = {
+            light_large: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgD3KeV7DmHuS46hi0W8LcHyAb6C9KbnmfCl4voAO2YKa5o?e=rMJu8R",
+            light_std: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgBKw7ATPTzeQLMefIn6_F3AAR6jpHcN6DXnjTDRImxYOJw?e=vKkHkj",
+            oled_large: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgDaiE2EvSqVQpL1hXrgIoxKAVYxJq6G9D6zSYgxYxCbLZc?e=dBGacL",
+            oled_std: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgANkRlrlcFHS4OkJB6BlWUNAetnfww-_JInZiaUIvJR2ZQ?e=MZ9InR"
+          };
+          const onUrlsEs = sessionState.onenote_master_urls || {};
+          const onUrlsEn = Object.assign({}, ONENOTE_EN_FALLBACK, sessionState.onenote_master_urls_en || {});
+          const hasOn = Boolean(onUrlsEs.light_std || onUrlsEn.light_std);
           const onThemes = isEs
             ? [
                 {id:"light", n:"Ejecutivo Claro"},
@@ -1443,14 +1450,17 @@
                 {id:"moleskine", n:"Classic Moleskine"}
               ];
           const curOn = onThemes.find(x => x.id === activeOnTheme) || onThemes[0];
-          const stdUrl = onUrls[`${curOn.id}_std`] || onUrls.light_std || "";
-          const lgUrl = onUrls[`${curOn.id}_large`] || onUrls.light_large || "";
+          const hasCurEn = !isEs && Boolean(onUrlsEn[`${curOn.id}_std`]);
+          const stdUrl = isEs ? (onUrlsEs[`${curOn.id}_std`] || onUrlsEs.light_std || "") : (onUrlsEn[`${curOn.id}_std`] || onUrlsEs[`${curOn.id}_std`] || "");
+          const lgUrl = isEs ? (onUrlsEs[`${curOn.id}_large`] || onUrlsEs.light_large || "") : (onUrlsEn[`${curOn.id}_large`] || onUrlsEs[`${curOn.id}_large`] || "");
+          const curLangTag = (isEs || !hasCurEn) ? "ES" : "EN";
           badgeTxt = hasOn
-            ? (isEs ? "14 EDICIONES MAESTRAS EN 1 CLIC · 7 TEMAS · 521 PÁGS (ES)" : `DIRECT PDF (${lang.toUpperCase()}) + 14 LIVE MASTER NOTEBOOKS (ES · 521P)`)
+            ? (isEs ? "14 EDICIONES MAESTRAS EN 1 CLIC · 7 TEMAS · 521 PÁGS (ES)" : `1-CLICK ENGLISH MASTER NOTEBOOKS (521P · 20,069+ LINKS) + DIRECT PDF (${lang.toUpperCase()})`)
             : w.noZipBadge;
-          styleControls = hasOn ? `<div class="style-pills" style="margin:0 0 12px;">${onThemes.map(ot =>
-            `<button type="button" class="spill ${curOn.id===ot.id?'active':''}" data-onid="${ot.id}">${ot.n}${isEs ? '' : ' (ES)'}</button>`
-          ).join("")}</div>` : "";
+          styleControls = hasOn ? `<div class="style-pills" style="margin:0 0 12px;">${onThemes.map(ot => {
+            const tag = isEs ? "" : (onUrlsEn[`${ot.id}_std`] ? " (EN)" : " (ES)");
+            return `<button type="button" class="spill ${curOn.id===ot.id?'active':''}" data-onid="${ot.id}">${ot.n}${tag}</button>`;
+          }).join("")}</div>` : "";
           if (isEs && hasOn && stdUrl) {
             primaryBtn = `<a class="btn btn-orange wiz-cta" href="${stdUrl}" target="_blank" rel="noopener">1-Clic: OneNote ${curOn.n} (Normal · ES) →</a>`;
             secondaryBtns = `
@@ -1459,12 +1469,20 @@
               ${hasFile(onKitKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip}</a>` : ''}
               <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">Academia OneNote 2027 →</a>`;
             steps = getWizSteps("onenote_cloud");
+          } else if (!isEs && hasCurEn && stdUrl) {
+            primaryBtn = `<a class="btn btn-orange wiz-cta" href="${stdUrl}" target="_blank" rel="noopener">1-Click Master: OneNote ${curOn.n} (Standard · EN · 521p) →</a>`;
+            secondaryBtns = `
+              ${lgUrl ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">1-Click Master: ${curOn.n} · Large Print (+30% · EN) →</a>` : ''}
+              <a class="btn btn-navy btn-sm" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>
+              ${hasFile(onKitKey) ? `<a class="btn btn-outline btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip} (${lang.toUpperCase()})</a>` : ''}
+              <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">OneNote 2027 Academy →</a>`;
+            steps = getWizSteps("onenote_cloud");
           } else {
             primaryBtn = `<a class="btn btn-orange wiz-cta" href="${dlUrl(onPdfKey)}">${w.dlOneNoteDirect} (${lang.toUpperCase()})</a>`;
             secondaryBtns = `
               ${hasFile(onKitKey) ? `<a class="btn btn-navy btn-sm" href="${dlUrl(onKitKey)}">${w.dlOneNoteZip} (${lang.toUpperCase()})</a>` : ''}
-              ${(hasOn && stdUrl) ? `<a class="btn btn-cobalt btn-sm" href="${stdUrl}" target="_blank" rel="noopener">1-Click Master Notebook: ${curOn.n} (ES · 521p) →</a>` : ''}
-              ${(hasOn && lgUrl) ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">1-Click Master +30%: ${curOn.n} (ES) →</a>` : ''}
+              ${(hasOn && stdUrl) ? `<a class="btn btn-cobalt btn-sm" href="${stdUrl}" target="_blank" rel="noopener">1-Click Master Notebook: ${curOn.n} (${curLangTag} · 521p) →</a>` : ''}
+              ${(hasOn && lgUrl) ? `<a class="btn btn-green btn-sm" href="${lgUrl}" target="_blank" rel="noopener">1-Click Master +30%: ${curOn.n} (${curLangTag}) →</a>` : ''}
               <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">OneNote 2027 Academy →</a>`;
             steps = hasOn ? getWizSteps("onenote_cloud") : getWizSteps("onenote");
           }
@@ -2093,29 +2111,38 @@
               </div>
             </div>
             <div class="dl-box">
-              <h3>Microsoft OneNote Ultimate 2027 V2 (${isEsM ? '14 Ediciones · 7 Temas · 521p' : `Direct PDF (${lang.toUpperCase()}) + 14 Master Editions (ES · 521p)`})</h3>
-              <p>${isEsM ? 'Abre cualquiera de tus 14 Blocs Maestros en 1 clic (7 temas × Normal y Letra Grande +30%) → pulsa Abrir en la aplicación de escritorio → clic derecho en secciones → Mover o copiar a tu OneDrive (en 13\" usa Vista 75%).' : `Download your localized Direct OneNote PDF (${lang.toUpperCase()}) below, or open any of the 14 Spanish Master Notebooks (521p) via Open in Desktop App → right-click section → Move or Copy to your OneDrive.`}</p>
+              <h3>Microsoft OneNote Ultimate 2027 V2 (${isEsM ? '14 Ediciones · 7 Temas · 521p' : `100% English Master Notebooks (521p) + Direct PDF (${lang.toUpperCase()})`})</h3>
+              <p>${isEsM ? 'Abre cualquiera de tus 14 Blocs Maestros en 1 clic (7 temas × Normal y Letra Grande +30%) → pulsa Abrir en la aplicación de escritorio → clic derecho en secciones → Mover o copiar a tu OneDrive (en 13\" usa Vista 75%).' : `Open your 100% English 521-page Master Notebooks in 1 click (Executive Light & Midnight OLED × Standard & Large Print +30%) via Open in Desktop App → right-click section → Copy Section To your OneDrive, or download your Direct OneNote PDF (${lang.toUpperCase()}).`}</p>
               <div class="btn-row">
-                ${!isEsM ? `<a class="btn btn-orange btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect} (${lang.toUpperCase()})</a><a class="btn btn-navy btn-sm" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>` : ''}
                 ${(() => {
-                  const u = sessionState.onenote_master_urls || {};
+                  const ONENOTE_EN_FB = {
+                    light_large: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgD3KeV7DmHuS46hi0W8LcHyAb6C9KbnmfCl4voAO2YKa5o?e=rMJu8R",
+                    light_std: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgBKw7ATPTzeQLMefIn6_F3AAR6jpHcN6DXnjTDRImxYOJw?e=vKkHkj",
+                    oled_large: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgDaiE2EvSqVQpL1hXrgIoxKAVYxJq6G9D6zSYgxYxCbLZc?e=dBGacL",
+                    oled_std: "https://1drv.ms/o/c/5273e4e7c7b0392c/IgANkRlrlcFHS4OkJB6BlWUNAetnfww-_JInZiaUIvJR2ZQ?e=MZ9InR"
+                  };
+                  const uEs = sessionState.onenote_master_urls || {};
+                  const uEn = Object.assign({}, ONENOTE_EN_FB, sessionState.onenote_master_urls_en || {});
                   const list = [
-                    {k:"light", es:"Claro", en:"Light (ES)", cls: isEsM ? "btn-orange" : "btn-outline"},
-                    {k:"oled", es:"OLED", en:"OLED (ES)", cls:"btn-navy"},
-                    {k:"blush", es:"Rosa Pastel", en:"Soft Blush (ES)", cls:"btn-cobalt"},
-                    {k:"beige", es:"Aesthetic Beige", en:"Beige (ES)", cls:"btn-cobalt"},
-                    {k:"sage", es:"Salvia Calma", en:"Calm Sage (ES)", cls:"btn-green"},
-                    {k:"rainbow", es:"Multicolor", en:"Multicolor (ES)", cls:"btn-cobalt"},
-                    {k:"moleskine", es:"Moleskine", en:"Moleskine (ES)", cls:"btn-navy"}
+                    {k:"light", es:"Claro", en:"Light", cls:"btn-orange"},
+                    {k:"oled", es:"OLED", en:"OLED", cls:"btn-navy"},
+                    {k:"blush", es:"Rosa Pastel", en:"Soft Blush", cls:"btn-cobalt"},
+                    {k:"beige", es:"Aesthetic Beige", en:"Beige", cls:"btn-cobalt"},
+                    {k:"sage", es:"Salvia Calma", en:"Calm Sage", cls:"btn-green"},
+                    {k:"rainbow", es:"Multicolor", en:"Multicolor", cls:"btn-cobalt"},
+                    {k:"moleskine", es:"Moleskine", en:"Moleskine", cls:"btn-navy"}
                   ];
                   return list.map(item => {
-                    const nm = isEsM ? item.es : item.en;
-                    const s = u[item.k + "_std"];
-                    const l = u[item.k + "_large"];
-                    return (s ? `<a class="btn ${item.cls} btn-sm" href="${s}" target="_blank" rel="noopener">${nm} →</a>` : '') +
-                           (l ? `<a class="btn btn-outline btn-sm" href="${l}" target="_blank" rel="noopener">${nm} +30% →</a>` : '');
+                    const hasEnItem = !isEsM && Boolean(uEn[item.k + "_std"]);
+                    const s = isEsM ? uEs[item.k + "_std"] : (uEn[item.k + "_std"] || uEs[item.k + "_std"]);
+                    const l = isEsM ? uEs[item.k + "_large"] : (uEn[item.k + "_large"] || uEs[item.k + "_large"]);
+                    const nm = isEsM ? item.es : `${item.en} (${hasEnItem ? 'EN' : 'ES'})`;
+                    const cls = (!isEsM && !hasEnItem) ? "btn-outline" : item.cls;
+                    return (s ? `<a class="btn ${cls} btn-sm" href="${s}" target="_blank" rel="noopener">${nm} →</a>` : '') +
+                           (l ? `<a class="btn ${hasEnItem ? 'btn-green' : 'btn-outline'} btn-sm" href="${l}" target="_blank" rel="noopener">${nm} +30% →</a>` : '');
                   }).join('');
                 })()}
+                ${!isEsM ? `<a class="btn btn-cobalt btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect} (${lang.toUpperCase()})</a><a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn} (${lang.toUpperCase()})</a>` : ''}
                 <a class="btn btn-outline btn-sm" href="academia-onenote.html?lang=${lang}" target="_blank">${isEsM ? 'Academia OneNote 2027 →' : 'OneNote 2027 Academy →'}</a>
                 ${isEsM ? `<a class="btn btn-outline btn-sm" href="${dlUrl(onPdfKey)}">${wCopy.dlOneNoteDirect}</a><a class="btn btn-outline btn-sm" href="${dlUrl(onKey)}">${c.onBtn}</a>` : ''}
               </div>
