@@ -530,12 +530,22 @@
         </div>
         <div class="studio-email-wrap">
           <label class="studio-email-label" for="studioCheckoutEmail">
-            <span id="studioEmailLbl">Tu correo para entrega inmediata (opcional)</span>
-            <span class="req-tag" id="studioEmailReqTag">Pago en 1 clic · Apple Pay, Tarjeta, PayPal y OXXO</span>
+            <span id="studioEmailLbl">Tu correo para recibir tu PDF al instante (opcional)</span>
+            <span class="req-tag" id="studioEmailReqTag">Sin muro previo · Tarjeta, Apple Pay, PayPal u OXXO</span>
           </label>
           <div class="studio-email-row">
             <input type="email" id="studioCheckoutEmail" class="studio-email-input" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (opcional)" />
             <button type="button" class="btn-main" id="studioPayBtn" onclick="proceedToCheckout()">Pagar ahora →</button>
+          </div>
+          <button type="button" class="btn-sec" id="studioOxxoBtn" onclick="openOxxoSheet()" style="width:100%;margin-top:8px;min-height:44px;border:1.5px solid #0D2540;color:#0D2540;background:#FFFFFF;font-weight:800;">Pagar en efectivo en OXXO · $79 MXN</button>
+          <button type="button" class="btn-sec" id="studioChromeFlagBtn" onclick="openStudioInChrome(this)" hidden style="display:none;width:100%;margin-top:6px;min-height:40px;font-size:.78rem;">Abrir en Chrome</button>
+          <div id="tbpCheckoutErrorBanner" role="alert" hidden style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:#FEF2F2;border:1.5px solid #FCA5A5;color:#7F1D1D;font-size:.82rem;line-height:1.4;">
+            <strong id="tbpCheckoutErrTitle" style="display:block;margin-bottom:4px;">No pudimos abrir el pago seguro.</strong>
+            <span id="tbpCheckoutErrSub">Tu diseño sigue guardado. Intenta de nuevo o pídenos el enlace por WhatsApp.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;">
+              <button type="button" id="tbpCheckoutRetryBtn" onclick="document.getElementById('tbpCheckoutErrorBanner').style.display='none';document.getElementById('tbpCheckoutErrorBanner').hidden=true;proceedToCheckout(false);" style="padding:8px 13px;border-radius:9px;border:none;background:#0D2540;color:#FFFFFF;font-weight:800;font-size:.78rem;cursor:pointer;">Reintentar pago</button>
+              <button type="button" id="tbpCheckoutErrWaBtn" onclick="openStudioWaDirect()" style="padding:8px 13px;border-radius:9px;border:1.5px solid #0D2540;background:#FFFFFF;color:#0D2540;font-weight:800;font-size:.78rem;cursor:pointer;">Pedir enlace por WhatsApp</button>
+            </div>
           </div>
           <button type="button" class="btn-sec" id="studioPaypalBtn" hidden style="display:none;width:100%;margin-top:8px" onclick="proceedToPaypal()">Pagar con PayPal (USD)</button>
           <p id="studioPaypalHint" style="display:none;margin:4px 0 0;font-size:0.72rem;color:#707070;">Si dejas vacío el correo, tu acceso llega al de tu cuenta PayPal.</p>
@@ -1648,24 +1658,49 @@
     function tbpStudioIsSocialWebView() {
       return /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|LinkedInApp/i.test(navigator.userAgent || "");
     }
-    function tbpStudioLaunchChromeIntent(httpsUrl) {
+    function tbpStudioCopyText(txt) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => resolve(true)).catch(() => {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = txt; ta.style.cssText = "position:fixed;left:-9999px;opacity:0;";
+              document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+              resolve(true);
+            } catch (_) { resolve(false); }
+          });
+          return;
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.cssText = "position:fixed;left:-9999px;opacity:0;";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          resolve(true);
+        } catch (_) { resolve(false); }
+      });
+    }
+    function tbpStudioLaunchChromeIntent(httpsUrl, triggerBtn) {
       const noHash = String(httpsUrl || "").split("#")[0];
       const clean = noHash.replace(/^https?:\/\//i, "");
       const intentUrl = `intent://${clean}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(noHash)};end`;
+      const isEn = String((collectStudioConfig().language || "es")).toLowerCase() !== "es";
       let leftPage = false;
       const onVis = () => { if (document.hidden) leftPage = true; };
       document.addEventListener("visibilitychange", onVis, { once: true });
       window.location.href = intentUrl;
       setTimeout(() => {
         document.removeEventListener("visibilitychange", onVis);
-        if (!leftPage) window.location.href = noHash;
+        if (!leftPage) {
+          tbpStudioCopyText(noHash).then(() => {
+            if (triggerBtn) triggerBtn.textContent = isEn ? "Link copied" : "Enlace copiado";
+            if (typeof showToast === "function") {
+              showToast(isEn ? "Link copied: paste it in Google Chrome." : "Enlace copiado: pégalo en Google Chrome.");
+            }
+            try { window.clarity?.("event", "chrome_intent_fallback_copy"); } catch (_) {}
+          });
+        }
       }, 900);
     }
-    const STUDIO_PAYMENT_LINKS = {
-      single: "https://buy.stripe.com/3cI6oH17Ba9vfk3eDra7C00",
-      pack3: "https://buy.stripe.com/4gMfZh9E75Tf6Nx66Va7C01",
-      suite: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02"
-    };
     function setSheetPlan(tierKey) {
       _spsTeamsOverride = (tierKey === "teams");
       const sel = document.getElementById("selDevice");
@@ -1688,6 +1723,7 @@
       const tEl = document.getElementById("spsTitle");
       const sEl = document.getElementById("spsSub");
       const bCard = document.getElementById("spsCardBtn");
+      const bOxxo = document.getElementById("spsOxxoBtn");
       const bPp = document.getElementById("spsPaypalBtn");
       const bWa = document.getElementById("spsWaBtn");
       const bEm = document.getElementById("spsEmailLinkBtn");
@@ -1695,23 +1731,29 @@
       if (tEl) tEl.textContent = isEn ? `Download your 2027 Planner (${pDisp})` : `Descarga tu Planner 2027 (${pDisp})`;
       if (sEl) sEl.textContent = isEn ? "One-time payment ($0/mo) · Instant download" : "Pago único ($0/mes) · Descarga inmediata";
       if (bCard) bCard.textContent = isEn
-        ? `💳 Pay & Download (${pDisp}) →`
-        : `💳 Tarjeta / Apple Pay / OXXO (${pDisp}) →`;
+        ? `Pay & Download (${pDisp}) →`
+        : `Tarjeta / Apple Pay (${pDisp}) →`;
+      if (bOxxo) {
+        const showOxxo = curr === "mxn";
+        bOxxo.hidden = !showOxxo;
+        bOxxo.style.display = showOxxo ? "block" : "none";
+        bOxxo.textContent = `Pagar en efectivo en OXXO · $${pMxn} MXN`;
+      }
       if (bPp) bPp.textContent = isEn ? `Pay with PayPal ($${pUsd} USD) →` : `Pagar con PayPal ($${pUsd} USD) →`;
-      if (bEm) bEm.textContent = isEn ? "📩 Email me 1-click payment link" : "📩 Enviarme link de pago al correo (1 clic)";
+      if (bEm) bEm.textContent = isEn ? "Email me 1-click payment link" : "Enviarme link de pago al correo (1 clic)";
       const waLblMap = {
-        es: "💬 Ayuda o link directo por WhatsApp",
-        en: "💬 Direct WhatsApp assistance",
-        pt: "💬 Ajuda ou link direto pelo WhatsApp",
-        fr: "💬 Aide ou lien direct sur WhatsApp",
-        de: "💬 Direkte Hilfe per WhatsApp",
-        it: "💬 Aiuto o link diretto su WhatsApp"
+        es: "Ayuda o link directo por WhatsApp",
+        en: "Direct WhatsApp assistance",
+        pt: "Ajuda ou link direto pelo WhatsApp",
+        fr: "Aide ou lien direct sur WhatsApp",
+        de: "Direkte Hilfe per WhatsApp",
+        it: "Aiuto o link diretto su WhatsApp"
       };
       if (bWa) bWa.textContent = waLblMap[(cfg.language || "es").slice(0,2).toLowerCase()] || waLblMap.en;
       if (bCh) {
         const showCh = tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
         bCh.style.display = showCh ? "block" : "none";
-        bCh.textContent = isEn ? "🌐 Open in Google Chrome (Google Pay / Saved cards) →" : "🌐 Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →";
+        bCh.textContent = isEn ? "Open in Google Chrome (Google Pay / Saved cards) →" : "Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →";
       }
       ["suite", "pack3", "single"].forEach((k) => {
         const el = document.getElementById("spsPlan_" + k);
@@ -1726,8 +1768,8 @@
         elTeams.classList.toggle("active", tier === "teams");
         const pmT = studioPrice("teams", curr, isLaunch50());
         elTeams.textContent = isEn
-          ? `👥 Family / Team 10-Seat Upgrade (+OKRs & Invoice) · $${pmT} ${curr.toUpperCase()}`
-          : `👥 Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $${pmT} ${curr.toUpperCase()}`;
+          ? `Family / Team 10-Seat Upgrade (+OKRs & Invoice) · $${pmT} ${curr.toUpperCase()}`
+          : `Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $${pmT} ${curr.toUpperCase()}`;
       }
       const cm = document.getElementById("spsCuMxn");
       const cu = document.getElementById("spsCuUsd");
@@ -1788,7 +1830,7 @@
       } catch (_) {}
       if (btn) { btn.disabled = false; syncStudioPaySheetUI(); }
     }
-    function openStudioInChrome() {
+    function openStudioInChrome(triggerBtn) {
       const cfg = collectStudioConfig();
       const tier = tierOfDevice(cfg.device);
       const curr = studioCurr();
@@ -1800,7 +1842,7 @@
       q.set("currency", curr);
       q.set("lang", cfg.language || "es");
       if (STUDIO_EMAIL_RE.test(raw)) q.set("email", raw);
-      tbpStudioLaunchChromeIntent(`https://thebestplanner.app/?${q.toString()}`);
+      tbpStudioLaunchChromeIntent(`https://thebestplanner.app/estudio.html?${q.toString()}`, triggerBtn);
     }
     function openStudioWaDirect() {
       const cfg = collectStudioConfig();
@@ -1942,11 +1984,90 @@
     }
     window.addEventListener("pageshow", () => { tbpSetStudioCheckoutBusyUI(false, document.documentElement.lang !== "es"); });
 
-    async function proceedToCheckout(fromSheet) {
-      if (studioCheckoutBusy) return;
+    function showStudioCheckoutError(isEn) {
+      const b = document.getElementById("tbpCheckoutErrorBanner");
+      const t = document.getElementById("tbpCheckoutErrTitle");
+      const s = document.getElementById("tbpCheckoutErrSub");
+      const r = document.getElementById("tbpCheckoutRetryBtn");
+      const w = document.getElementById("tbpCheckoutErrWaBtn");
+      if (t) t.textContent = isEn ? "We could not open secure checkout." : "No pudimos abrir el pago seguro.";
+      if (s) s.textContent = isEn ? "Your design is still saved. Retry or ask us for a payment link on WhatsApp." : "Tu diseño sigue guardado. Intenta de nuevo o pídenos el enlace por WhatsApp.";
+      if (r) r.textContent = isEn ? "Retry payment" : "Reintentar pago";
+      if (w) w.textContent = isEn ? "Get link on WhatsApp" : "Pedir enlace por WhatsApp";
+      if (b) {
+        b.hidden = false;
+        b.style.display = "block";
+        try { b.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+      }
+      if (typeof showToast === "function") {
+        showToast(isEn ? "Could not open checkout. Please retry or message us on WhatsApp." : "No pudimos abrir el pago. Reintenta o escríbenos por WhatsApp.");
+      }
+    }
+    function openOxxoSheet() {
+      const sh = document.getElementById("tbpOxxoSheet");
+      if (!sh) return;
       const cfg = collectStudioConfig();
+      const tier = tierOfDevice(cfg.device);
+      const pMxn = studioPrice(tier, "mxn", isLaunch50());
+      const tEl = document.getElementById("oxxoSheetTitle");
+      if (tEl) tEl.textContent = `Generar ficha OXXO ($${pMxn} MXN)`;
+      const inp = document.getElementById("oxxoContactInput");
+      const err = document.getElementById("oxxoContactErr");
+      const curEm = (document.getElementById("spsEmailInput")?.value || document.getElementById("studioCheckoutEmail")?.value || lsGetSafe("tbp_buyer_email") || "").trim();
+      if (inp && !inp.value && curEm) inp.value = curEm;
+      if (err) { err.style.display = "none"; err.textContent = ""; }
+      sh.classList.add("open");
+      setTimeout(() => { try { inp?.focus(); } catch (_) {} }, 120);
+      try { window.clarity?.("event", "studio_oxxo_sheet_open"); } catch (_) {}
+    }
+    function closeOxxoSheet() {
+      document.getElementById("tbpOxxoSheet")?.classList.remove("open");
+    }
+    function submitOxxoCheckout() {
+      const inp = document.getElementById("oxxoContactInput");
+      const err = document.getElementById("oxxoContactErr");
+      const val = (inp && inp.value || "").trim();
+      const isEmail = STUDIO_EMAIL_RE.test(val);
+      const digits = val.replace(/\D/g, "");
+      const isPhone = digits.length >= 10;
+      if (!isEmail && !isPhone) {
+        if (err) {
+          err.textContent = "Escribe un correo válido o tu WhatsApp a 10 dígitos para enviarte tu ficha OXXO.";
+          err.style.display = "block";
+        }
+        try { inp?.focus(); } catch (_) {}
+        return;
+      }
+      if (err) { err.style.display = "none"; err.textContent = ""; }
+      const cfg = collectStudioConfig();
+      const tier = tierOfDevice(cfg.device);
+      if (isEmail) {
+        const lower = val.toLowerCase();
+        const m = document.getElementById("studioCheckoutEmail");
+        const s = document.getElementById("spsEmailInput");
+        if (m) m.value = lower;
+        if (s) s.value = lower;
+        lsSetSafe("tbp_buyer_email", lower);
+        studioSaveCartEmail(lower, tier, cfg.language || "es");
+        closeOxxoSheet();
+        proceedToCheckout(false, { preferOxxo: true });
+      } else {
+        lsSetSafe("tbp_oxxo_whatsapp", digits);
+        try { window.clarity?.("event", "studio_oxxo_whatsapp_capture"); } catch (_) {}
+        closeOxxoSheet();
+        proceedToCheckout(false, { preferOxxo: true, oxxoWhatsapp: digits });
+      }
+    }
+
+    async function proceedToCheckout(fromSheet, opts) {
+      if (studioCheckoutBusy) return;
+      const preferOxxo = Boolean(opts && opts.preferOxxo);
+      const oxxoWhatsapp = (opts && opts.oxxoWhatsapp) ? String(opts.oxxoWhatsapp) : "";
+      const errBanner = document.getElementById("tbpCheckoutErrorBanner");
+      if (errBanner) { errBanner.hidden = true; errBanner.style.display = "none"; }
+      const cfg = collectStudioConfig();
+      if (oxxoWhatsapp) cfg.oxxo_whatsapp = oxxoWhatsapp;
       const isEn = (cfg.language || "es").toLowerCase() !== "es";
-      const isSocialWv = tbpStudioIsSocialWebView();
       const spsEmail = document.getElementById("spsEmailInput");
       const mainEmail = document.getElementById("studioCheckoutEmail");
       const sh = document.getElementById("tbpStudioPaySheet");
@@ -1973,17 +2094,21 @@
       if (!em.ok) return;
       const emailVal = em.email;
       closeStudioPayOptions();
-      tbpSetStudioCheckoutBusyUI(true, isEn);
+      tbpSetStudioCheckoutBusyUI(true, isEn, preferOxxo ? "Generando tu ficha de pago OXXO…" : undefined);
 
       const tier = tierOfDevice(cfg.device);
-      const curr = studioCurr();
+      const curr = preferOxxo ? "mxn" : studioCurr();
       const val = studioPrice(tier, curr, isLaunch50());
 
-      showToast(isEn
-        ? "Opening direct Stripe Checkout with your custom design..."
-        : "Abriendo Stripe Checkout directo con tu personalización...");
+      showToast(preferOxxo
+        ? "Generando tu ficha de pago OXXO con tu personalización..."
+        : (isEn
+          ? "Opening direct Stripe Checkout with your custom design..."
+          : "Abriendo Stripe Checkout directo con tu personalización..."));
       const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
       const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
+      const attrObj = Object.assign({}, (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {});
+      if (oxxoWhatsapp) attrObj.oxxo_whatsapp = oxxoWhatsapp;
       try {
         const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-checkout-session", {
           method: "POST",
@@ -1995,13 +2120,15 @@
             currency: curr,
             email: emailVal,
             offer_code: isLaunch50() ? "founders60" : "",
+            prefer_oxxo: preferOxxo,
+            from_studio: true,
             studio_prefs: cfg,
-            attribution: (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {},
+            attribution: attrObj,
           }),
         });
         const data = await resp.json();
         if (resp.ok && data.ok && data.url) {
-          if (isSocialWv && emailVal && String(data.url).startsWith("https://checkout.stripe.com/")) {
+          if (emailVal && String(data.url).startsWith("https://checkout.stripe.com/")) {
             try {
               const amtLbl = curr === "mxn" ? `$${val} MXN` : `$${val} USD`;
               fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/cart/email-checkout-link", {
@@ -2037,19 +2164,36 @@
               if (typeof gtag === "function") gtag("event", "begin_checkout", { currency: curr.toUpperCase(), value: val, items: [{ item_id: "studio_" + tier }] });
               if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { content_id: "studio_" + tier, content_type: "product", value: val, currency: curr.toUpperCase() }, { event_id: sessionId });
             }
-            if (typeof window.clarity === "function") window.clarity("event", "studio_direct_checkout_" + tier);
+            if (typeof window.clarity === "function") {
+              window.clarity("event", (preferOxxo ? "studio_oxxo_checkout_" : "studio_direct_checkout_") + tier);
+            }
           } catch (_) {}
           await new Promise((r) => setTimeout(r, 100));
+          const _tRedirect0 = Date.now();
+          let _leftForStripe = false;
+          const _onRedirectVis = () => {
+            if (document.hidden && !_leftForStripe) {
+              _leftForStripe = true;
+              try {
+                window.clarity?.("set", "stripe_redirect_ms", String(Date.now() - _tRedirect0));
+                window.clarity?.("event", "stripe_redirect_left_page");
+              } catch (_) {}
+            }
+          };
+          document.addEventListener("visibilitychange", _onRedirectVis, { once: true });
+          setTimeout(() => {
+            document.removeEventListener("visibilitychange", _onRedirectVis);
+            if (!_leftForStripe && !document.hidden) {
+              try { window.clarity?.("event", "stripe_redirect_stalled"); } catch (_) {}
+            }
+          }, 3500);
           window.location.href = data.url;
           return;
         }
       } catch (_) {}
+      try { window.clarity?.("event", "checkout_api_failed"); } catch (_) {}
       tbpSetStudioCheckoutBusyUI(false, isEn);
-      const plBase = STUDIO_PAYMENT_LINKS[tier] || STUDIO_PAYMENT_LINKS.suite;
-      const plParams = [];
-      if (emailVal) plParams.push("prefilled_email=" + encodeURIComponent(emailVal));
-      if (isLaunch50()) plParams.push("prefilled_promo_code=INTRO50");
-      window.location.href = plBase + (plParams.length ? ("?" + plParams.join("&")) : "");
+      showStudioCheckoutError(isEn);
     }
 
 
@@ -2176,6 +2320,32 @@
       if (tcC) tcC.textContent = isEn ? "HD Cover" : "Portada HD";
       if (tcH) tcH.textContent = isEn ? "497-Page Hub" : "Hub 497 págs";
       if (tcD) tcD.textContent = isEn ? "Hourly Day" : "Diario 1h";
+      const curNow = studioCurr();
+      const tierNow = tierOfDevice(document.getElementById("selDevice")?.value || "suite");
+      const mxnNow = studioPrice(tierNow, "mxn", isLaunch50());
+      const oxxoBtn = document.getElementById("studioOxxoBtn");
+      if (oxxoBtn) {
+        const showOxxo = curNow === "mxn";
+        oxxoBtn.hidden = !showOxxo;
+        oxxoBtn.style.display = showOxxo ? "" : "none";
+        oxxoBtn.textContent = `Pagar en efectivo en OXXO · $${mxnNow} MXN`;
+      }
+      const chFlagBtn = document.getElementById("studioChromeFlagBtn");
+      if (chFlagBtn) {
+        const qCh = new URLSearchParams(location.search).get("chrome") === "1";
+        const showCh = qCh && tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+        chFlagBtn.hidden = !showCh;
+        chFlagBtn.style.display = showCh ? "" : "none";
+        chFlagBtn.textContent = isEn ? "Open in Chrome" : "Abrir en Chrome";
+      }
+      const eLbl = document.getElementById("studioEmailLbl");
+      const eTag = document.getElementById("studioEmailReqTag");
+      const eInp = document.getElementById("studioCheckoutEmail");
+      const spsInp = document.getElementById("spsEmailInput");
+      if (eLbl) eLbl.textContent = isEn ? "Your email for instant PDF delivery (optional)" : "Tu correo para recibir tu PDF al instante (opcional)";
+      if (eTag) eTag.textContent = isEn ? "No gate · Card, Apple Pay or PayPal" : "Sin muro previo · Tarjeta, Apple Pay, PayPal u OXXO";
+      if (eInp) eInp.placeholder = isEn ? "you@email.com (optional)" : "tu@correo.com (opcional)";
+      if (spsInp) spsInp.placeholder = isEn ? "you@email.com (optional, instant PDF)" : "tu@correo.com (opcional, entrega al instante)";
       fitStudioCanvas();
     }
 
@@ -2228,6 +2398,32 @@
       if (tcC) tcC.textContent = isEn ? "HD Cover" : "Portada HD";
       if (tcH) tcH.textContent = isEn ? "497-Page Hub" : "Hub 497 págs";
       if (tcD) tcD.textContent = isEn ? "Hourly Day" : "Diario 1h";
+      const curNow = studioCurr();
+      const tierNow = tierOfDevice(document.getElementById("selDevice")?.value || "suite");
+      const mxnNow = studioPrice(tierNow, "mxn", isLaunch50());
+      const oxxoBtn = document.getElementById("studioOxxoBtn");
+      if (oxxoBtn) {
+        const showOxxo = curNow === "mxn";
+        oxxoBtn.hidden = !showOxxo;
+        oxxoBtn.style.display = showOxxo ? "" : "none";
+        oxxoBtn.textContent = `Pagar en efectivo en OXXO · $${mxnNow} MXN`;
+      }
+      const chFlagBtn = document.getElementById("studioChromeFlagBtn");
+      if (chFlagBtn) {
+        const qCh = new URLSearchParams(location.search).get("chrome") === "1";
+        const showCh = qCh && tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "");
+        chFlagBtn.hidden = !showCh;
+        chFlagBtn.style.display = showCh ? "" : "none";
+        chFlagBtn.textContent = isEn ? "Open in Chrome" : "Abrir en Chrome";
+      }
+      const eLbl = document.getElementById("studioEmailLbl");
+      const eTag = document.getElementById("studioEmailReqTag");
+      const eInp = document.getElementById("studioCheckoutEmail");
+      const spsInp = document.getElementById("spsEmailInput");
+      if (eLbl) eLbl.textContent = isEn ? "Your email for instant PDF delivery (optional)" : "Tu correo para recibir tu PDF al instante (opcional)";
+      if (eTag) eTag.textContent = isEn ? "No gate · Card, Apple Pay or PayPal" : "Sin muro previo · Tarjeta, Apple Pay, PayPal u OXXO";
+      if (eInp) eInp.placeholder = isEn ? "you@email.com (optional)" : "tu@correo.com (opcional)";
+      if (spsInp) spsInp.placeholder = isEn ? "you@email.com (optional, instant PDF)" : "tu@correo.com (opcional, entrega al instante)";
       fitStudioCanvas();
     }
     render = function() {
@@ -2338,11 +2534,43 @@
       }, { passive: true });
     })();
 
+    function restoreStudioPrefs() {
+      try {
+        const raw = lsGetSafe("tbp_studio_prefs");
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return;
+        if (typeof p.owner_name === "string" && document.getElementById("inOwner")) document.getElementById("inOwner").value = p.owner_name;
+        if (typeof p.organization === "string" && document.getElementById("inOrg")) document.getElementById("inOrg").value = p.organization;
+        if (typeof p.quotes_pack === "string" && document.getElementById("selQuotes")) document.getElementById("selQuotes").value = p.quotes_pack;
+        if (typeof p.device === "string" && document.getElementById("selDevice")) document.getElementById("selDevice").value = p.device;
+        if (typeof p.week_start === "string" && document.getElementById("selStart")) document.getElementById("selStart").value = p.week_start;
+        if (!_urlLang && typeof p.language === "string" && ["es","en","de","pt","fr","it"].includes(p.language.slice(0,2).toLowerCase())) {
+          document.getElementById("selLang").value = p.language.slice(0,2).toLowerCase();
+        }
+        if (typeof p.primary_hex === "string" && /^#[0-9a-f]{6}$/i.test(p.primary_hex)) state.primary = p.primary_hex;
+        if (typeof p.accent_hex === "string" && /^#[0-9a-f]{6}$/i.test(p.accent_hex)) state.accent = p.accent_hex;
+        if (p.theme === "light" || p.theme === "oled") state.mode = p.theme;
+        if (p.font_family) state.font = p.font_family;
+        if (p.font_size) state.size = p.font_size;
+        if (p.motif) state.motif = p.motif;
+        if (typeof p.preset === "string") state.preset = p.preset;
+      } catch (_) {}
+    }
+
+    restoreStudioPrefs();
     renderPresets();
     renderViewNav();
     render();
     applyStudioLocale();
     if ((new URLSearchParams(location.search).get("preset") || "").toLowerCase() === "tdah") applyTdah(false);
+    if ((new URLSearchParams(location.search).get("checkout") || "") === "cancelled") {
+      setTimeout(() => {
+        const isEnX = String((collectStudioConfig().language || "es")).toLowerCase() !== "es";
+        showToast(isEnX ? "Your custom design is still saved here." : "Tu diseño personalizado sigue guardado aquí.");
+        try { window.clarity?.("event", "studio_checkout_cancelled_return"); } catch (_) {}
+      }, 350);
+    }
     // Geo-IP alignment via TheBestBrand shared CORS endpoint (so Mexico always defaults to MXN)
     try {
       fetch("https://thebestbrand.app/api/v1/geo", { cache: "no-store" })
@@ -2402,20 +2630,38 @@
         <button type="button" class="tbp-sps-plan" id="spsPlan_pack3" onclick="setSheetPlan('pack3')">Pack 3</button>
         <button type="button" class="tbp-sps-plan" id="spsPlan_single" onclick="setSheetPlan('single')">1 Plataf.</button>
       </div>
-      <button type="button" class="tbp-sps-plan" id="spsPlan_teams" onclick="setSheetPlan('teams')" style="width:100%;padding:8px 10px;font-size:.73rem;">👥 Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $199 MXN</button>
+      <button type="button" class="tbp-sps-plan" id="spsPlan_teams" onclick="setSheetPlan('teams')" style="width:100%;padding:8px 10px;font-size:.73rem;">Licencia Pareja / Familia / Equipo (10 accesos + OKRs + CFDI) · $199 MXN</button>
       <div class="tbp-sps-curr">
-        <button type="button" id="spsCuMxn" onclick="setStudioCurr('mxn');syncStudioPaySheetUI();">🇲🇽 MXN</button>
-        <button type="button" id="spsCuUsd" onclick="setStudioCurr('usd');syncStudioPaySheetUI();">🌎 USD</button>
+        <button type="button" id="spsCuMxn" onclick="setStudioCurr('mxn');syncStudioPaySheetUI();">MXN</button>
+        <button type="button" id="spsCuUsd" onclick="setStudioCurr('usd');syncStudioPaySheetUI();">USD</button>
       </div>
       <div>
-        <input type="email" id="spsEmailInput" class="tbp-sps-email" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (entrega en 10 seg)" oninput="var m=document.getElementById('studioCheckoutEmail'); if(m) m.value=this.value; var er=document.getElementById('spsEmailErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();proceedToCheckout(true);}" />
+        <input type="email" id="spsEmailInput" class="tbp-sps-email" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com (opcional, entrega al instante)" oninput="var m=document.getElementById('studioCheckoutEmail'); if(m) m.value=this.value; var er=document.getElementById('spsEmailErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();proceedToCheckout(true);}" />
         <div id="spsEmailErr" class="tbp-sps-err" role="alert"></div>
       </div>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">💳 Tarjeta / Apple Pay / OXXO →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn" onclick="proceedToCheckout(true)">Tarjeta / Apple Pay →</button>
+      <button type="button" class="tbp-sps-btn" id="spsOxxoBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeStudioPayOptions();openOxxoSheet()">Pagar en efectivo en OXXO · $79 MXN</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); var raw=(m&&m.value||'').trim(); if(raw && !STUDIO_EMAIL_RE.test(raw)){ var er=document.getElementById('spsEmailErr'); if(er){er.textContent=(String((collectStudioConfig().language||'es')).toLowerCase()!=='es'?'Check your email format or leave it blank to pay with PayPal.':'Revisa tu correo o déjalo vacío para capturarlo directo en PayPal.');er.style.display='block';} if(e)e.focus(); return; } closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal (USD) →</button>
-      <button type="button" class="tbp-sps-btn" id="spsChromeBtn" style="display:none;background:#0d2540;color:#fff;" onclick="openStudioInChrome()">🌐 Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →</button>
-      <button type="button" class="tbp-sps-btn" id="spsEmailLinkBtn" style="background:#f4f8fc;color:#0d2540;border:1.5px solid #93c5fd;" onclick="sendStudioEmailPayLink()">📩 Enviarme link de pago al correo (1 clic)</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="openStudioWaDirect()">💬 Ayuda o link directo por WhatsApp</button>
+      <button type="button" class="tbp-sps-btn" id="spsChromeBtn" style="display:none;background:#0d2540;color:#fff;" onclick="openStudioInChrome(this)">Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →</button>
+      <button type="button" class="tbp-sps-btn" id="spsEmailLinkBtn" style="background:#f4f8fc;color:#0d2540;border:1.5px solid #93c5fd;" onclick="sendStudioEmailPayLink()">Enviarme link de pago al correo (1 clic)</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="spsWaBtn" onclick="openStudioWaDirect()">Ayuda o link directo por WhatsApp</button>
+    </div>
+  </div>
+  <div class="tbp-sps-backdrop" id="tbpOxxoSheet" onclick="if(event.target===this)closeOxxoSheet()">
+    <div class="tbp-sps-card" role="dialog" aria-label="Generar ficha de pago OXXO">
+      <div class="tbp-sps-head">
+        <div>
+          <strong id="oxxoSheetTitle">Generar ficha OXXO ($79 MXN)</strong>
+          <small>¿A dónde enviamos tu ficha/código de barras OXXO y tu acceso en cuanto pagues?</small>
+        </div>
+        <button type="button" class="tbp-sps-close" onclick="closeOxxoSheet()" aria-label="Cerrar">✕</button>
+      </div>
+      <div>
+        <input type="text" id="oxxoContactInput" class="tbp-sps-email" inputmode="email" enterkeyhint="go" placeholder="tu@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" onkeydown="if(event.key==='Enter'){event.preventDefault();submitOxxoCheckout();}" />
+        <div id="oxxoContactErr" class="tbp-sps-err" role="alert"></div>
+      </div>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn" onclick="submitOxxoCheckout()">Generar ficha OXXO →</button>
+      <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Volver</button>
     </div>
   </div>
   <script src="/concierge.js?v=20261227p22" defer></script>
