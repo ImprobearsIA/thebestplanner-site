@@ -86,7 +86,7 @@ body.modal-open{overflow:hidden}
 
 .pw-backdrop{position:fixed;inset:0;z-index:100;background:var(--backdrop);display:flex;align-items:center;justify-content:center;padding:12px}
 .pw-backdrop[hidden]{display:none}
-.pw-card{width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;background:var(--bg);border-radius:16px;padding:16px;box-shadow:var(--shadow-modal)}
+.pw-card{width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;overflow-x:hidden;background:var(--bg);border-radius:16px;padding:16px;box-shadow:var(--shadow-modal)}
 .pw-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pw-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--ink)}
 .pw-brand img{width:24px;height:24px;border-radius:6px;display:block}
@@ -519,7 +519,7 @@ body.modal-open{overflow:hidden}
 
         payEl = elementsInst.create("payment", {
           layout: "tabs",
-          wallets: { applePay: "never", googlePay: "never" },
+          wallets: { applePay: "never", googlePay: "never", link: "never" },
           defaultValues: { billingDetails: { email: state.email || undefined } }
         });
         payEl.on("ready", function() {
