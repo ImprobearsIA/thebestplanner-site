@@ -712,7 +712,7 @@ const MODAL_I18N = {
     pick1: "Selecciona tu plataforma y accede al instante (descarga directa CDN).",
     pick3: "Arma tu combo eligiendo exactamente 3 plataformas completas.",
     lbl1: "Elige 1 plataforma:", lbl3: "Elige tus 3 plataformas:",
-    upsell: "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$10 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Completo Gratis</strong>",
+    upsell: "<strong>TIP DE AHORRO:</strong> Por solo <strong>+$5 USD</strong> llévate las 5 plataformas + <strong>REGALO 2028 Completo Gratis</strong>",
     upsellBtn: "Cambiar a Todo Incluido ($39) →",
     gift: "<strong>REGALO INCLUIDO:</strong> Año 2028 Completo (497 págs ES/EN + 6 idiomas) + Atemporal Claro/OLED + 118+ Archivos V2 + 5 Plataformas.",
     stripeNote: "Pago único {price} (tu banco convierte automático · $0/mes). Descarga directa CDN inmediata sin cuenta de Google Drive.",
@@ -733,8 +733,8 @@ const MODAL_I18N = {
     pick1: "Pick 1 complete V2 platform with instant direct CDN delivery (zero Google Drive).",
     pick3: "Build your custom bundle by choosing any 3 complete V2 platforms.",
     lbl1: "Pick 1 platform:", lbl3: "Pick your 3 platforms:",
-    upsell: "<strong>SMART UPGRADE:</strong> For just <strong>+$10 USD</strong> unlock all 5 platforms + <strong>FREE Full 2028 Gift</strong>",
-    upsellBtn: "Switch to All-In Suite ($39) →",
+    upsell: "<strong>SMART UPGRADE:</strong> For just <strong>+$5 USD</strong> unlock all 5 platforms + <strong>FREE Full 2028 Gift</strong>",
+    upsellBtn: "Switch to All-In Suite ($14.90) →",
     gift: "<strong>INCLUDED BONUS:</strong> Full 2028 Planner (497p EN & ES + 6 languages) + Lifetime Undated (Light & OLED) + All 5 Platforms + 118+ V2 Files.",
     stripeNote: "One-time payment {price} (auto-converted by your card · $0/mo). Instant direct CDN portal + Stripe PDF invoice — zero Google Drive login.",
     payBtn: "Pay",
@@ -754,8 +754,8 @@ const MODAL_I18N = {
     pick1: "Wähle 1 Plattform mit sofortigem Direkt-Download (ohne Google Drive Login).",
     pick3: "Stelle dein individuelles 3-Plattformen-Paket zusammen.",
     lbl1: "1 Plattform wählen:", lbl3: "3 Plattformen wählen:",
-    upsell: "<strong>SPAR-TIPP:</strong> Für nur <strong>+$10 USD</strong> alle 5 Plattformen + <strong>2028 BONUS GRATIS</strong>",
-    upsellBtn: "Zu Komplett-Suite ($39) wechseln →",
+    upsell: "<strong>SPAR-TIPP:</strong> Für nur <strong>+$5 USD</strong> alle 5 Plattformen + <strong>2028 BONUS GRATIS</strong>",
+    upsellBtn: "Zu Komplett-Suite ($14.90) wechseln →",
     gift: "<strong>BONUS INKLUSIVE:</strong> 2028 Kalender & OKRs + Undatiert Hell/OLED + 6 Sprachen + alle 5 Plattformen + 118+ V2 Dateien.",
     stripeNote: "Einmalzahlung {price} (automatische EUR-Umrechnung · 0 €/Mo). Sofortiger CDN-Download + Stripe PDF-Rechnung — kein Google Drive.",
     payBtn: "Bezahlen",
@@ -771,7 +771,7 @@ const MODAL_I18N = {
     pick1: "Escolha 1 plataforma com download direto CDN imediato (sem login Google Drive).",
     pick3: "Monte seu combo escolhendo 3 plataformas completas.",
     lbl1: "Escolha 1 plataforma:", lbl3: "Escolha 3 plataformas:",
-    upsell: "<strong>DICA DE ECONOMIA:</strong> Por apenas <strong>+$10 USD</strong> leve todas as 5 plataformas + <strong>BÔNUS 2028</strong>",
+    upsell: "<strong>DICA DE ECONOMIA:</strong> Por apenas <strong>+$5 USD</strong> leve todas as 5 plataformas + <strong>BÔNUS 2028</strong>",
     upsellBtn: "Mudar para Suíte Completa ($39) →",
     gift: "<strong>BÔNUS INCLUSO:</strong> Ano 2028 Completo + Atemporal Claro/OLED + 6 Idiomas + 5 Plataformas + 118+ Arquivos V2.",
     stripeNote: "Pagamento único {price} (conversão automática · R$0/mês). Download direto CDN imediato + recibo Stripe PDF — sem Google Drive.",
@@ -788,7 +788,7 @@ const MODAL_I18N = {
     pick1: "Choisissez 1 plateforme avec téléchargement direct CDN immédiat (sans compte Google Drive).",
     pick3: "Composez votre pack sur mesure de 3 plateformes complètes.",
     lbl1: "Choisir 1 plateforme :", lbl3: "Choisir 3 plateformes :",
-    upsell: "<strong>ASTUCE :</strong> Pour seulement <strong>+$10 USD</strong> obtenez les 5 plateformes + <strong>BONUS 2028 OFFERT</strong>",
+    upsell: "<strong>ASTUCE :</strong> Pour seulement <strong>+$5 USD</strong> obtenez les 5 plateformes + <strong>BONUS 2028 OFFERT</strong>",
     upsellBtn: "Passer à la Suite Complète ($39) →",
     gift: "<strong>BONUS INCLUS :</strong> Année 2028 Complète + Non Daté Clair/OLED + 6 Langues + 5 Plateformes + 118+ Fichiers V2.",
     stripeNote: "Paiement unique {price} (conversion EUR automatique · 0 €/mois). Téléchargement direct CDN + facture Stripe PDF — sans Google Drive.",
@@ -805,7 +805,7 @@ const MODAL_I18N = {
     pick1: "Scegli 1 piattaforma con download diretto CDN immediato (senza login Google Drive).",
     pick3: "Componi il tuo pacchetto con 3 piattaforme complete.",
     lbl1: "Scegli 1 piattaforma:", lbl3: "Scegli 3 piattaforme:",
-    upsell: "<strong>CONSIGLIO:</strong> Con soli <strong>+$10 USD</strong> ottieni tutte e 5 le piattaforme + <strong>BONUS 2028 GRATIS</strong>",
+    upsell: "<strong>CONSIGLIO:</strong> Con soli <strong>+$5 USD</strong> ottieni tutte e 5 le piattaforme + <strong>BONUS 2028 GRATIS</strong>",
     upsellBtn: "Passa alla Suite Completa ($39) →",
     gift: "<strong>OMAGGIO INCLUSO:</strong> Anno 2028 Completo + Perpetuo Chiaro/OLED + 6 Lingue + 5 Piattaforme + 118+ File V2.",
     stripeNote: "Pagamento unico {price} (conversione EUR automatica · 0 €/mese). Download diretto CDN + fattura Stripe PDF — zero Google Drive.",
@@ -903,8 +903,8 @@ function openCheckout(tierKey) {
         <button type="button" class="upsell-strip" id="upsellToSuiteBtn">
           <span>${tierKey === "single"
             ? (isEs
-              ? (window.tbpPreferredCurrency === "mxn" ? "💡 Por solo +$220 MXN llévate las 5 Plataformas + Año 2028 Gratis" : "💡 For just +$11 USD unlock All 5 Platforms + FREE 2028 Year")
-              : "💡 For just +$11 USD unlock All 5 Platforms + FREE 2028 Year")
+              ? (window.tbpPreferredCurrency === "mxn" ? "💡 Por solo +$100 MXN llévate las 5 Plataformas + Año 2028 Gratis" : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")
+              : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")
             : (isEs
               ? (window.tbpPreferredCurrency === "mxn" ? "💡 Por solo +$100 MXN desbloquea las 5 Plataformas + Año 2028 Gratis" : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")
               : "💡 For just +$5 USD unlock All 5 Platforms + FREE 2028 Year")}</span>
@@ -2040,7 +2040,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let initSes = "";
     try {
       const qEm = (new URLSearchParams(location.search || "").get("email") || "").trim();
-      const sEm = (sessionStorage.getItem("tbp_session_email") || "").trim();
+      const sEm = (sessionStorage.getItem("tbp_session_email") || localStorage.getItem("tbp_buyer_email") || "").trim();
       const cand = qEm || sEm;
       if (EMAIL_RE.test(cand)) initSes = cand.toLowerCase();
     } catch (_) {}

@@ -148,6 +148,7 @@ body.modal-open{overflow:hidden}
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pm-grid.single{grid-template-columns:minmax(0,1fr)}.pm-grid[hidden]{display:none}.pm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease}.pm-btn:hover{border-color:var(--ink)}.pm-btn:active{background:var(--surface)}.pm-btn[hidden]{display:none}.pm-btn img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}.pm-oxxo img{height:20px}.pm-card-btn{width:100%;margin-top:8px;justify-content:space-between;padding:8px 12px}.pm-card-btn.open{border-color:var(--ink);background:var(--surface)}.pm-card-left{display:inline-flex;align-items:center;gap:8px}.pm-card-logos{display:inline-flex;align-items:center;gap:8px}.pm-card-logos img{height:18px;width:auto;display:block;object-fit:contain}.pm-chev{font-size:0.8rem;color:var(--muted);transition:transform 0.18s ease}.pm-card-btn.open .pm-chev{transform:rotate(180deg);color:var(--ink)}.card-panel{margin-top:8px}.card-panel[hidden]{display:none}
 .v-sub{font-size:0.875rem;color:var(--body);margin:-4px 0 12px;line-height:1.38;text-wrap:balance}
 .v-also{margin-top:8px;font-size:0.8125rem;color:var(--body);line-height:1.38;text-wrap:balance}
+.mark{min-height:44px}.lang-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.v-more{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}.curr-sw button{min-height:36px;min-width:44px;padding:6px 10px}.pp-usd-tag{font-size:0.72rem;font-weight:700;color:var(--muted)}.ios-wv-hint{display:none;width:100%;margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.78rem;font-weight:700;text-align:center;cursor:pointer}.plat-pick{margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}.plat-pick[hidden]{display:none}.plat-lbl{display:block;font-size:0.75rem;font-weight:700;color:var(--ink);margin-bottom:4px}.plat-chips{display:flex;flex-wrap:wrap;gap:4px}.plat-chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 8px;min-height:36px;font-family:var(--font-body);font-size:0.75rem;font-weight:700;cursor:pointer}.plat-chip.on{border-color:var(--accent);background:var(--plan-on-bg);color:var(--ink)}
 @media (max-width:520px){
   .pw-backdrop{padding:0;align-items:flex-end}
   .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
@@ -209,6 +210,16 @@ body.modal-open{overflow:hidden}
         <span id="tP2Pr">$199 MXN</span>
       </button>
     </div>
+    <div class="plat-pick" id="singlePlatBox" hidden>
+      <span class="plat-lbl" id="tPlatLbl">Elige tu plataforma (1 incluida):</span>
+      <div class="plat-chips" id="singlePlatChips">
+        <button type="button" class="plat-chip on" data-plat="ipad">iPad / PDF</button>
+        <button type="button" class="plat-chip" data-plat="m365">OneNote / Excel</button>
+        <button type="button" class="plat-chip" data-plat="notion">Notion</button>
+        <button type="button" class="plat-chip" data-plat="remarkable">reMarkable</button>
+        <button type="button" class="plat-chip" data-plat="phone" id="tPlatPhone">Móvil / Impr.</button>
+      </div>
+    </div>
 
     <div class="ec-wrap" id="ecWrap" hidden>
       <div id="express-checkout-element"></div>
@@ -228,9 +239,10 @@ body.modal-open{overflow:hidden}
         <p class="af-ok" id="buyEmailOk" hidden>Listo, ahí llegará tu enlace de descarga y 2028.</p>
       </div>
 
+      <button type="button" class="ios-wv-hint" id="btnCopySafari">Copiar enlace para Safari (Apple Pay)</button>
       <button type="button" class="chrome-pill" id="btnOpenChrome">Abrir en Chrome</button>
       <div class="pm-grid" id="pmGrid">
-        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal"><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
+        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal"><img src="/assets/pay/paypal.svg" alt="PayPal"><span class="pp-usd-tag" id="ppUsdTag" hidden></span></button>
         <button type="button" class="pm-btn pm-oxxo" id="btnOxxo" aria-label="OXXO"><img src="/assets/pay/oxxo.svg" alt="OXXO"></button>
       </div>
       <button type="button" class="pm-btn pm-card-btn" id="btnCardToggle" aria-expanded="false" aria-controls="cardPanel">
@@ -292,12 +304,13 @@ body.modal-open{overflow:hidden}
     planId: qp.get("plan") === "single" ? "single" : "suite",
     curr: detectMx() ? "mxn" : "usd",
     email: "",
-    paypalOn: true
+    paypalOn: true,
+    singlePlat: (qp.get("plat") || "ipad")
   };
 
   try {
     var qEm = (qp.get("email") || "").trim();
-    var sEm = (sessionStorage.getItem("tbp_session_email") || "").trim();
+    var sEm = (sessionStorage.getItem("tbp_session_email") || localStorage.getItem("tbp_buyer_email") || "").trim();
     if (validEmail(qEm)) { state.email = qEm.toLowerCase(); sessionStorage.setItem("tbp_session_email", state.email); }
     else if (validEmail(sEm)) { state.email = sEm.toLowerCase(); }
   } catch(_) {}
@@ -348,16 +361,23 @@ body.modal-open{overflow:hidden}
   function priceText(p, c) { return c === "mxn" ? (p === "single" ? "$199 MXN" : "$299 MXN") : (p === "single" ? "$9.90 USD" : "$14.90 USD"); }
   function priceNum(p, c) { return c === "mxn" ? (p === "single" ? 199 : 299) : (p === "single" ? 9.9 : 14.9); }
 
+  var savedUtms = "", savedAttr = {};
+  try {
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid","gclid"].forEach(function(k){ var v = qp.get(k); if (v) savedAttr[k] = v; });
+    if (Object.keys(savedAttr).length) { sessionStorage.setItem("tbp_attr_json", JSON.stringify(savedAttr)); }
+    else { var sa = sessionStorage.getItem("tbp_attr_json"); if (sa) savedAttr = JSON.parse(sa) || {}; }
+    savedUtms = Object.keys(savedAttr).map(function(k){ return k + "=" + encodeURIComponent(savedAttr[k]); }).join("&");
+  } catch(_) {}
   var savedCartKeys = {};
   function captureCartBg(em) {
     if (!validEmail(em)) return;
     var clean = em.trim().toLowerCase();
     state.email = clean;
-    try { sessionStorage.setItem("tbp_session_email", clean); } catch(_) {}
+    try { sessionStorage.setItem("tbp_session_email", clean); localStorage.setItem("tbp_buyer_email", clean); } catch(_) {}
     var dk = clean + "|" + state.planId;
     if (savedCartKeys[dk]) return;
     savedCartKeys[dk] = 1;
-    var utmParts = ["utm_source","utm_medium","utm_campaign","utm_content","fbclid","ttclid"].map(function(k){ var v = qp.get(k); return v ? (k + "=" + encodeURIComponent(v)) : ""; }).filter(Boolean);
+    var utmParts = savedUtms ? [savedUtms] : [];
     utmParts.push("layer=capa1");
     fetch(API + "/api/v1/tbp/cart/capture", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -464,6 +484,13 @@ body.modal-open{overflow:hidden}
     document.getElementById("tP2Pr").textContent = priceText("single", state.curr);
     document.getElementById("btnPlanSuite").classList.toggle("on", state.planId === "suite");
     document.getElementById("btnPlanSingle").classList.toggle("on", state.planId === "single");
+    try { sessionStorage.setItem("tbp_curr", state.curr); } catch(_) {}
+    var spBox = document.getElementById("singlePlatBox"); if (spBox) spBox.hidden = state.planId !== "single";
+    document.getElementById("tPlatLbl").textContent = lang === "es" ? "Elige tu plataforma (1 incluida):" : "Choose your platform (1 included):"; document.getElementById("tPlatPhone").textContent = lang === "es" ? "Móvil / Impr." : "Mobile / Print";
+    var ppTag = document.getElementById("ppUsdTag"); if (ppTag) { ppTag.hidden = state.curr !== "mxn"; ppTag.textContent = priceText(state.planId, "usd"); }
+    var iq = (lang === "en" ? "/en/info/" : "/info/") + "?lang=" + lang + "&currency=" + state.curr + "&plan=" + state.planId + (state.email ? "&email=" + encodeURIComponent(state.email) : "") + (savedUtms ? "&" + savedUtms : "");
+    var hl = document.getElementById("homeLink") || document.querySelector(".mark"); if (hl) hl.href = iq;
+    var ml = document.getElementById("linkMoreInfo"); if (ml) ml.href = iq;
     document.getElementById("currMxn").classList.toggle("on", state.curr === "mxn");
     document.getElementById("currUsd").classList.toggle("on", state.curr === "usd");
     document.getElementById("tPayNow").textContent = t.pay + " " + pStr;
@@ -478,16 +505,19 @@ body.modal-open{overflow:hidden}
   }).catch(function(){});
 
   var modal = document.getElementById("paywallModal");
-  var stripeInst = null, elementsInst = null, activePiKey = "", payElMounted = false, payEl = null;
+  var stripeInst = null, elementsInst = null, activePiKey = "", payElMounted = false, payEl = null, ecInst = null, mountSeq = 0, wasVideoUnmuted = false;
   function showErr(m) { var e = document.getElementById("payErr"); e.textContent = m; e.style.display = m ? "block" : "none"; }
   function waitS(cb, n) { if (window.Stripe) return cb(); if ((n||0) > 40) return showErr("Stripe no cargó. Recarga la página."); setTimeout(function(){ waitS(cb, (n||0)+1); }, 150); }
 
   async function mountStripe() {
-    var key = state.planId + ":" + state.curr;
+    var key = state.planId + ":" + state.curr + ":" + (state.planId === "single" ? state.singlePlat : "all");
     if (key === activePiKey && elementsInst) return;
     activePiKey = key;
+    var seq = ++mountSeq;
     showErr("");
     payElMounted = false; document.getElementById("peLoading").style.display = "block";
+    try { if (ecInst) { ecInst.destroy(); ecInst = null; } } catch(_) {}
+    try { if (payEl) { payEl.destroy(); payEl = null; } } catch(_) {}
     document.getElementById("express-checkout-element").innerHTML = "";
     document.getElementById("payment-element").innerHTML = "";
     document.getElementById("ecWrap").hidden = true;
@@ -509,15 +539,16 @@ body.modal-open{overflow:hidden}
         });
 
         try {
-          var ec = elementsInst.create("expressCheckout", { buttonHeight: 48, paymentMethods: { applePay: "auto", googlePay: "auto", link: "auto" } });
-          ec.on("ready", function(ev) {
+          ecInst = elementsInst.create("expressCheckout", { buttonHeight: 48, paymentMethods: { applePay: "auto", googlePay: "auto", link: "auto" } });
+          ecInst.on("ready", function(ev) {
             var am = (ev && ev.availablePaymentMethods) || {};
             var hasWallet = Boolean(am.applePay || am.googlePay || am.link);
             document.getElementById("ecWrap").hidden = !hasWallet;
             document.getElementById("ecDiv").hidden = !hasWallet;
             if (!hasWallet && isAndroid && isSocialWV) document.getElementById("btnOpenChrome").style.display = "block";
+            if (!hasWallet && isIOS && isSocialWV) { var csb = document.getElementById("btnCopySafari"); if (csb) csb.style.display = "block"; }
           });
-          ec.on("confirm", async function(ev) {
+          ecInst.on("confirm", async function(ev) {
             var em = validEmail(emIn.value) ? emIn.value.trim().toLowerCase() : ((ev && ev.billingDetails && ev.billingDetails.email) || "");
             if (validEmail(em)) captureCartBg(em);
             try { if (window.fbq) fbq("track", "InitiateCheckout", { value: priceNum(state.planId, state.curr), currency: state.curr.toUpperCase() }); } catch(_) {}
@@ -532,7 +563,7 @@ body.modal-open{overflow:hidden}
               location.href = (vd && vd.portal_url) || "/empezar.html";
             }
           });
-          ec.mount("#express-checkout-element");
+          ecInst.mount("#express-checkout-element");
         } catch(_) {}
 
         function mountCardIfNeeded() {
@@ -564,6 +595,8 @@ body.modal-open{overflow:hidden}
   function currVal() { return state.curr; }
 
   function openPW(source) {
+    var sv = document.getElementById("salesVideo");
+    if (sv) { wasVideoUnmuted = !sv.muted; sv.muted = true; try { sv.pause(); } catch(_) {} }
     updatePrices();
     modal.hidden = false;
     document.body.classList.add("modal-open");
@@ -575,7 +608,7 @@ body.modal-open{overflow:hidden}
     document.body.classList.remove("modal-open");
     track("paywall_close_to_video");
     var v = document.getElementById("salesVideo");
-    if (v && v.paused) { try { v.play(); } catch(_) {} }
+    if (v && v.paused) { try { var pr2 = v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); } catch(_) {} }
   }
 
   document.getElementById("pwClose").addEventListener("click", closePW);
@@ -588,7 +621,7 @@ body.modal-open{overflow:hidden}
     var v = document.getElementById("salesVideo");
     v.muted = !v.muted;
     this.textContent = v.muted ? I18N[lang].soundOn : I18N[lang].soundOff;
-    if (!v.muted) { try { v.play(); } catch(_) {} track("video_unmute_or_50pct"); }
+    if (!v.muted) { try { var pr2 = v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); } catch(_) {} track("video_unmute_or_50pct"); }
   });
   document.getElementById("salesVideo").addEventListener("timeupdate", function() {
     if (this.duration > 0 && (this.currentTime / this.duration) >= 0.5) track("video_unmute_or_50pct");
@@ -656,7 +689,7 @@ body.modal-open{overflow:hidden}
     try {
       var r = await fetch(API + "/api/v1/tbp/paypal/create-order", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_id: state.planId, selected_platforms: [], lang: lang, email: validEmail(em) ? em : "", studio_prefs: {} })
+        body: JSON.stringify({ plan_id: state.planId, selected_platforms: state.planId === "single" ? [state.singlePlat] : [], attribution: savedAttr, lang: lang, email: validEmail(em) ? em : "", studio_prefs: {}, cancel_path: location.pathname + "?pp_cancel=1&lang=" + lang + "&plan=" + state.planId + "&currency=" + state.curr + (state.planId === "single" ? "&plat=" + state.singlePlat : "") })
       });
       var d = await r.json();
       if (r.ok && d && d.approve_url) { location.href = d.approve_url; return; }
@@ -670,6 +703,20 @@ body.modal-open{overflow:hidden}
   });
 
   document.getElementById("btnPlanSuite").addEventListener("click", function() { state.planId = "suite"; updatePrices(); mountStripe(); });
+  document.getElementById("singlePlatChips").addEventListener("click", function(ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-plat]") : null;
+    if (!b) return;
+    state.singlePlat = b.getAttribute("data-plat") || "ipad";
+    Array.prototype.forEach.call(this.querySelectorAll("[data-plat]"), function(el){ el.classList.toggle("on", el === b); });
+    mountStripe();
+  });
+  document.getElementById("btnCopySafari").addEventListener("click", function() {
+    try { navigator.clipboard.writeText(location.href); this.textContent = (lang === "es" ? "Enlace copiado. Pégalo en Safari." : "Link copied. Paste it in Safari."); } catch(_) {}
+  });
+  window.addEventListener("pageshow", function() {
+    document.getElementById("btnPaypal").disabled = false;
+    document.getElementById("btnOxxo").disabled = false;
+  });
   document.getElementById("btnPlanSingle").addEventListener("click", function() { state.planId = "single"; updatePrices(); mountStripe(); });
   document.getElementById("currMxn").addEventListener("click", function() { state.curr = "mxn"; updatePrices(); mountStripe(); });
   document.getElementById("currUsd").addEventListener("click", function() { state.curr = "usd"; updatePrices(); mountStripe(); });

@@ -101,7 +101,7 @@
           "@type": "AggregateOffer",
           "priceCurrency": "USD",
           "lowPrice": "9.90",
-          "highPrice": "39.00",
+          "highPrice": "14.90",
           "offerCount": 4,
           "offers": [
             {
@@ -131,7 +131,7 @@
             {
               "@type": "Offer",
               "name": "Teams License (10 Leaders)",
-              "price": "39.00",
+              "price": "14.90",
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
               "url": "https://thebestplanner.app/en/#precios"
@@ -251,7 +251,7 @@
       <a href="#galeria-2027">10 Slides</a>
       <a href="#benchmark" data-i18n="nav_bench">Compare</a>
       <a href="#planes" data-i18n="nav_pricing">Pricing</a>
-      <a href="/estudio.html?lang=en" style="color:#FF7A00;font-weight:800;">Studio ↗</a>
+      <a href="/estudio.html?lang=en&from=info" style="color:#FF7A00;font-weight:800;">Studio ↗</a>
       <a href="/academia-onenote.html?lang=en" style="color:#6D28D9;font-weight:700;">OneNote ↗</a>
       <a href="/notion-preview.html?lang=en" style="color:var(--blue);font-weight:700;">Notion ↗</a>
       <a href="/ai-coach.html?lang=en" style="color:#C25300;font-weight:700;">AI Coach ↗</a>
@@ -309,7 +309,7 @@
                 </button>
               </form>
               <div class="hero-cta-secondary">
-                <a href="/estudio.html?lang=en" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;" data-i18n="hero_studio">
+                <a href="/estudio.html?lang=en&from=info" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;" data-i18n="hero_studio">
                   Customize in Studio →
                 </a>
                 <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost" data-i18n="hero_sample">
@@ -796,7 +796,7 @@
             <h2 class="h2-section">Everything explained clearly.<br /><em>Compare before you decide.</em></h2>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/estudio.html?lang=en" class="btn btn-primary">Open Custom Studio Engine →</a>
+            <a href="/estudio.html?lang=en&from=info" class="btn btn-primary">Open Custom Studio Engine →</a>
             <a href="/academia-onenote.html?lang=en" class="btn btn-ghost">Explore OneNote Ultimate V2 (521 pages) →</a>
           </div>
         </div>
@@ -950,7 +950,7 @@
               <h3 class="price-name" data-i18n="t1_n">Single Platform Edition 2027</h3>
               <div class="price-figure">
                 <span class="price-now" id="t1PriceNow">$9.90</span>
-                <span class="price-was" id="t1PriceWas">$17 USD</span>
+                <span class="price-was" id="t1PriceWas" style="display:none"></span>
               </div>
               <p class="price-sub" data-i18n="t1_s">One-time payment · Pick your favorite platform at checkout</p>
               <ul class="price-list">
@@ -1037,7 +1037,7 @@
             <div style="font-size:13px;color:#475569;margin-top:3px;">Customize it live in 60 seconds (Corporate, Botanical/Floral, Team Colors or Custom Photo) — at the exact same price as a generic planner.</div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/estudio.html?lang=en" class="btn btn-primary">Customize in Studio →</a>
+            <a href="/estudio.html?lang=en&from=info" class="btn btn-primary">Customize in Studio →</a>
             <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost">Download Free 7-Day Sample</a>
           </div>
         </div>
@@ -1189,7 +1189,7 @@
   <script src="/tbp-cro-boost.js?v=20261222p13" defer></script>
   <script src="/icons.js?v=20261222p13" defer></script>
   <script src="/i18n.js?v=20261230v4" defer></script>
-  <script src="/app.js?v=20261230v4" defer></script>
+  <script src="/app.js?v=20261230v5" defer></script>
   <script src="/concierge.js?v=20261227p21" defer></script>
 
   <script>
@@ -1368,5 +1368,43 @@
 })();
 (function(){function sp(v){try{var p=v&&v.play&&v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}var v=document.getElementById('studioVideo');if(!v)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting){sp(v);io.disconnect();}},{rootMargin:'200px'});io.observe(v);}else{sp(v);}})();
 </script>
+  <script>
+  /* V3 clean checkout router: lossless continuity from /en/info/ -> /pagar.html */
+  document.addEventListener("click", function(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("[data-checkout]") : null;
+    if (!btn) return;
+    var plan = btn.getAttribute("data-checkout");
+    if (plan !== "single" && plan !== "suite") return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    var sp = new URLSearchParams(location.search || "");
+    var rawLg = (sp.get("lang") || (/^\/en(\/|$)/i.test(location.pathname) ? "en" : (document.documentElement.lang || "en"))).slice(0,2).toLowerCase();
+    var targetLg = rawLg === "es" ? "es" : "en";
+    var curr = (sp.get("currency") || "").toLowerCase();
+    if (curr !== "mxn" && curr !== "usd") {
+      try { curr = (sessionStorage.getItem("tbp_curr") || "").toLowerCase(); } catch(_) {}
+    }
+    if (curr !== "mxn" && curr !== "usd") {
+      curr = (targetLg === "es" && window.tbpPreferredCurrency === "mxn") ? "mxn" : "usd";
+    }
+    var em = "";
+    var hInp = document.getElementById("tbpHeroEmail"), pInp = document.getElementById("tbpPlanesEmail");
+    if (hInp && hInp.value && /@/.test(hInp.value)) em = hInp.value.trim().toLowerCase();
+    else if (pInp && pInp.value && /@/.test(pInp.value)) em = pInp.value.trim().toLowerCase();
+    else { try { em = (sp.get("email") || sessionStorage.getItem("tbp_session_email") || localStorage.getItem("tbp_buyer_email") || "").trim().toLowerCase(); } catch(_) {} }
+    if (em) { try { sessionStorage.setItem("tbp_session_email", em); localStorage.setItem("tbp_buyer_email", em); } catch(_) {} }
+    var u = new URL("/pagar.html", location.origin);
+    u.searchParams.set("plan", plan);
+    u.searchParams.set("lang", targetLg);
+    u.searchParams.set("currency", curr);
+    if (em) u.searchParams.set("email", em);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid","gclid"].forEach(function(k){ var v = sp.get(k); if (v) u.searchParams.set(k, v); });
+    try {
+      var sa = sessionStorage.getItem("tbp_attr_json");
+      if (sa) { var ao = JSON.parse(sa) || {}; Object.keys(ao).forEach(function(k){ if (!u.searchParams.get(k)) u.searchParams.set(k, ao[k]); }); }
+    } catch(_) {}
+    location.href = u.pathname + "?" + u.searchParams.toString();
+  }, true);
+  </script>
 </body>
 </html>

@@ -689,7 +689,7 @@
       "Explora el Planner Completo (10 Módulos · 497 Páginas Hipervinculadas + Año 2028 Gratis)": ["Explore the complete planner (10 modules · 497 hyperlinked pages + free 2028)", "Entdecke den kompletten Planer (10 Module · 497 verlinkte Seiten + 2028 gratis)", "Explore o planner completo (10 módulos · 497 páginas com links + 2028 grátis)", "Explorez le planner complet (10 modules · 497 pages liées + 2028 offert)", "Esplora il planner completo (10 moduli · 497 pagine con link + 2028 gratis)"],
       "Toca cualquier módulo para ver cómo queda con tu diseño en vivo": ["Tap any module to see it with your design live", "Tippe auf ein Modul, um es live mit deinem Design zu sehen", "Toque em qualquer módulo para ver com seu design ao vivo", "Touchez un module pour le voir avec votre design en direct", "Tocca un modulo per vederlo dal vivo con il tuo design"],
       "Muestra Gratis (PDF)": ["Free PDF sample", "Gratis-PDF-Muster", "Amostra grátis (PDF)", "Échantillon PDF gratuit", "Campione PDF gratuito"],
-      "-60% FUNDADORES": ["-60% FOUNDERS", "-60% GRÜNDER", "-60% FUNDADORES", "-60% FONDATEURS", "-60% FONDATORI"],
+      "STUDIO 2027": ["STUDIO 2027", "STUDIO 2027", "STUDIO 2027", "STUDIO 2027", "STUDIO 2027"],
       "Tu correo electrónico para entrega inmediata y recibo Stripe *": ["Your email for instant delivery and receipt *", "Deine E-Mail für sofortige Lieferung und Beleg *", "Seu e-mail para entrega imediata e recibo *", "Votre e-mail pour la livraison immédiate et le reçu *", "La tua email per consegna immediata e ricevuta *"],
       "Obligatorio · Apple Pay y Tarjeta disponibles": ["Required · Apple Pay & card available", "Pflichtfeld · Apple Pay & Karte verfügbar", "Obrigatório · Apple Pay e cartão disponíveis", "Obligatoire · Apple Pay et carte disponibles", "Obbligatorio · Apple Pay e carta disponibili"],
       "Portada": ["Cover", "Cover", "Capa", "Couverture", "Copertina"],
@@ -1109,7 +1109,7 @@
       const offEl = document.getElementById("priceOffTag");
       if (offEl) {
         offEl.style.display = l50 ? "inline-block" : "none";
-        offEl.textContent = x90 ? (studioLangIdx() === -1 ? " ESPECIAL" : " SPECIAL") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
+        offEl.textContent = x90 ? (studioLangIdx() === -1 ? " ESPECIAL" : " SPECIAL") : (studioLangIdx() === -1 ? "STUDIO 2027" : "STUDIO 2027");
       }
       const tierNames = {
         suite: ["Suite Todo Incluido 2027 + Regalo 2028 Gratis", "All-in-One Suite 2027 + Free 2028 Gift", "All-in-One-Suite 2027 + 2028 gratis", "Suíte Tudo Incluído 2027 + 2028 grátis", "Suite Tout Inclus 2027 + 2028 offert", "Suite Tutto Incluso 2027 + 2028 gratis"],
@@ -1130,7 +1130,7 @@
       const founders = ["Fundadores", "Founders", "Gründer", "Fundadores", "Fondateurs", "Fondatori"][lix];
       const xmasLbl = ["Especial", "Special", "Special", "Especial", "Spécial", "Speciale"][lix];
       document.getElementById("hdrPricePill").textContent = l50
-        ? (x90 ? `✨  ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
+        ? (x90 ? `✨  ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `${pillTier} · ${fmtStudioMoney(pr, curr)}`)
         : `${onePay} · ${pillTier} ${fmtStudioMoney(pr, curr)}`;
       document.getElementById("liveSummary").textContent =
         `${dark ? 'OLED' : L('Modo Claro')} · ${lg ? L('Letra Grande (+30%)') : L('Letra Estándar')} · ${startMonday ? L('Semana inicia Lunes') : L('Semana inicia Domingo')}`;
@@ -2731,7 +2731,7 @@
           const isMx = /mexico|monterrey|cancun|tijuana|merida|chihuahua|mazatlan|hermosillo/.test(tz) || navLang === "es-mx";
           const savedPref = lsGetSafe("tbp_pref_currency");
           const curr = (savedPref === "mxn" || savedPref === "usd") ? savedPref.toUpperCase() : (isMx ? "MXN" : "USD");
-          const val = curr === "MXN" ? (isXmas90() ? 79 : (isLaunch50() ? 299 : 779)) : (isXmas90() ? 3.90 : (isLaunch50() ? 14.90 : 39));
+          const val = curr === "MXN" ? 299 : 14.90;
           if (window.TBP_TRACK && typeof window.TBP_TRACK.viewContent === "function") {
             window.TBP_TRACK.viewContent("studio_customizer", "TheBestPlanner Studio Customizer 2027", val, curr, { triggerSource: src });
           } else if (typeof fbq === "function") {
@@ -2810,7 +2810,7 @@
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
       <button type="button" id="smsAltPayBtn" onclick="event.stopPropagation();openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#4C9DE6;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / OXXO / WhatsApp →</button>
     </div>
-    <button type="button" class="sms-btn sms-oxxo-btn" id="smsOxxoBtn" onclick="openOxxoSheet()" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;box-shadow:none;padding:0 10px;font-size:.76rem;">OXXO · $79</button>
+    <button type="button" class="sms-btn sms-oxxo-btn" id="smsOxxoBtn" onclick="openOxxoSheet()" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;box-shadow:none;padding:0 10px;font-size:.76rem;">OXXO</button>
     <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar $299 MXN →</button>
   </div>
   <style>
@@ -2917,5 +2917,16 @@
     </div>
   </div>
   <script src="/concierge.js?v=20261227p22" defer></script>
+<script>
+(function(){
+  var b = document.getElementById("hdrBackHome");
+  if (!b) return;
+  var qp = new URLSearchParams(location.search || "");
+  var lg = (qp.get("lang") || "es").slice(0,2).toLowerCase();
+  var cameInfo = qp.get("from") === "info" || /\/info(\/|\?|$)/i.test(document.referrer || "");
+  if (cameInfo) b.href = (lg === "en" ? "/en/info/?lang=en" : "/info/?lang=" + encodeURIComponent(lg));
+  else b.href = (lg === "en" ? "/en/?info=1" : "/?info=1&lang=" + encodeURIComponent(lg));
+})();
+</script>
 </body>
 </html>
