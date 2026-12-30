@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|; wv\)/i.test(ua))return;var R=/_AutofillCallbackHandler|Java object is gone|Error invoking postMessage|webkit\.messageHandlers|fb_xd_fragment|InstantArticles/i;window.addEventListener("error",function(ev){if(!ev)return;var m=String(ev.message||""),f=String(ev.filename||""),l=Number(ev.lineno||0);if(f&&(f.indexOf("thebestplanner.app")!==-1||/^\//.test(f)))return;if(R.test(m)||(/^Script error\.?$/i.test(m)&&!f&&l===0)){ev.stopImmediatePropagation();ev.preventDefault()}},true);}catch(_){}})();</script>
-<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Completa tu compra de TheBestPlanner 2027 con tarjeta, Link, Apple Pay o efectivo en OXXO. Pago único y descarga inmediata.">
+<meta name="description" content="Compra TheBestPlanner 2027 y recibe las 5 plataformas, Estudio personalizador y edición 2028 gratis. Pago único.">
 <title>TheBestPlanner 2027</title>
 <link rel="icon" type="image/png" href="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png">
 <link rel="preconnect" href="https://js.stripe.com" crossorigin>
+<link rel="preconnect" href="https://thebestbrand-api-studio-production.up.railway.app" crossorigin>
+<link rel="preload" as="image" href="/assets/screens/cobalt_hub.jpg">
 <script>
 if(/(^|\.)thebestplanner\.app$/.test(location.hostname)){
-  (function(){try{if(window.fbq)return;!(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1468937991987776');fbq('track','PageView');}catch(_){}})();
+  (function(){try{if(!window.fbq){!(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1468937991987776');fbq('track','PageView');}}catch(_){}})();
+  (function(){try{if(!window.ttq){!(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");}}catch(_){}})();
 }
 </script>
 <style>
-/* Hallmark · v2.0.0 | genre: editorial | theme: improbears-v51 | signature: embedded-stripe-checkout */
-/* critique: removed decorative orange dot, middle-dots, arrows, and hardcoded hex colors outside :root while keeping embedded Stripe Payment Element */
+/* Hallmark · v2.0.0 | genre: editorial | theme: improbears-v51 | signature: paywall-first-direct */
+/* critique: immediate distraction-free Stripe paywall modal with autofill email and inline OXXO; closing shows exact 5-platform deliverables, real captures and more-info link */
 :root{
   --bg:#FFFFFF;
   --surface:#F4F8FC;
@@ -29,75 +30,101 @@ if(/(^|\.)thebestplanner\.app$/.test(location.hostname)){
   --accent-hover:#FF922B;
   --line:#E6E6E6;
   --border-input:#B8CCE4;
-  --border-soft:#DCE7F5;
   --slate:#475569;
-  --plan-on-bg:#FFF9F4;
+  --backdrop:rgba(13,37,64,0.52);
+  --shadow-modal:0 20px 48px rgba(13,37,64,0.22);
   --ok-bg:#F0FDF4;
   --ok-border:#86EFAC;
   --ok-ink:#166534;
   --warn-bg:#FFF7ED;
   --warn-border:#FDBA74;
   --warn-ink:#9A3412;
+  --plan-on-bg:#FFFBF5;
   --font-display:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-  --container:520px;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --container:1040px;
+  --radius:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--body);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.modal-open{overflow:hidden}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
-.mark{font-family:var(--font-display);font-weight:700;font-size:0.9375rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
-.mark img{width:26px;height:26px;border-radius:6px;display:block}
-.lang-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color 0.16s ease}
+
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-inner{max-width:var(--container);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--ink);text-decoration:none}
+.mark img{width:28px;height:28px;border-radius:8px;display:block}
+.lang-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer}
 .lang-btn:hover{border-color:var(--ink)}
-.wrap{max-width:var(--container);margin:0 auto;padding:24px 20px 48px}
-.back{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:0.875rem;font-weight:700;display:inline-block;margin-bottom:10px}
-h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.18;overflow-wrap:break-word;min-width:0;text-wrap:balance}
-.lead{font-size:0.95rem;color:var(--slate);margin-top:6px}
-.sum{margin-top:16px;border:1px solid var(--border-soft);border-radius:12px;padding:16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sum-title{font-family:var(--font-display);font-weight:700;font-size:0.98rem;color:var(--ink)}
-.sum-sub{font-size:0.8125rem;color:var(--muted);margin-top:2px}
-.sum-price{text-align:right;flex-shrink:0}
-.sum-price strong{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--ink);display:block;line-height:1.1}
-.sum-price span{font-size:0.75rem;color:var(--muted)}
-.plans{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.pl{flex:1;min-width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-family:var(--font-body);transition:border-color 0.16s ease,background-color 0.16s ease}
-.pl.on{border:2px solid var(--accent);background:var(--plan-on-bg)}
-.pl b{display:block;font-size:0.875rem;color:var(--ink)}
-.pl span{font-size:0.8125rem;color:var(--muted);font-weight:700}
-.box{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
-.lbl{display:block;font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-.inp{width:100%;height:48px;border:1.5px solid var(--border-input);border-radius:10px;padding:0 13px;font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px;outline:none;transition:border-color 0.15s ease}
-.inp:focus{border-color:var(--accent)}
-.curr-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface);margin-bottom:12px}
-.curr-sw button{border:0;background:transparent;font-family:var(--font-body);font-size:0.75rem;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:6px;cursor:pointer}
+
+.wrap{max-width:var(--container);margin:0 auto;padding:40px 20px 64px}
+.after-grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:40px;align-items:center}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.12;color:var(--ink);letter-spacing:-0.02em;text-wrap:balance}
+.lead{margin-top:12px;font-size:1.05rem;color:var(--body);max-width:44ch}
+.price-line{margin-top:16px;font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--ink)}
+.price-sub{font-size:0.9rem;color:var(--muted);margin-top:4px}
+.deliv-list{margin-top:20px;list-style:none;display:grid;gap:8px}
+.deliv-list li{font-size:0.95rem;color:var(--body);padding-left:16px;position:relative}
+.deliv-list li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:2px;background:var(--accent)}
+.actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:8px;background:var(--accent);color:var(--ink);text-decoration:none;font-family:var(--font-body);font-size:1rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active,.btn-secondary:active{filter:brightness(0.95)}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);text-decoration:none;font-family:var(--font-body);font-size:1rem;font-weight:700;white-space:nowrap}
+.btn-secondary:hover{background:var(--ink);color:var(--bg)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.shot span{display:block;padding:8px 12px;font-size:0.8125rem;color:var(--body);background:var(--bg);border-top:1px solid var(--line)}
+
+/* Paywall modal */
+.pw-backdrop{position:fixed;inset:0;z-index:100;background:var(--backdrop);display:flex;align-items:center;justify-content:center;padding:16px}
+.pw-backdrop[hidden]{display:none}
+.pw-card{width:100%;max-width:440px;max-height:94dvh;overflow-y:auto;background:var(--bg);border-radius:16px;padding:20px;box-shadow:var(--shadow-modal)}
+.pw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pw-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--ink)}
+.pw-brand img{width:24px;height:24px;border-radius:6px;display:block}
+.pw-controls{display:flex;align-items:center;gap:8px}
+.curr-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.curr-sw button{border:0;background:transparent;font-family:var(--font-body);font-size:0.75rem;font-weight:700;color:var(--muted);padding:4px 8px;border-radius:6px;cursor:pointer}
 .curr-sw button.on{background:var(--ink);color:var(--bg)}
-.pe-loading{padding:22px 0;text-align:center;font-size:0.875rem;color:var(--muted)}
-.cta{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-weight:700;font-size:1rem;cursor:pointer;transition:background-color 0.15s ease}
+.pw-close{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pw-close:hover{border-color:var(--ink)}
+.pw-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pl{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;text-align:left;cursor:pointer;font-family:var(--font-body)}
+.pl.on{border:2px solid var(--accent);background:var(--plan-on-bg)}
+.pl b{display:block;font-size:0.85rem;color:var(--ink)}
+.pl span{display:block;margin-top:2px;font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.pw-sub{margin:12px 0;font-size:0.85rem;color:var(--muted)}
+.lbl{display:block;font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.inp{width:100%;height:48px;border:1.5px solid var(--border-input);border-radius:10px;padding:0 12px;font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--ink);background:var(--bg);outline:none;margin-bottom:12px}
+.inp:focus{border-color:var(--accent)}
+.chrome-pill{display:none;width:100%;margin-bottom:12px;padding:12px;border-radius:8px;border:1px solid var(--border-input);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.85rem;font-weight:700;cursor:pointer;text-align:center}
+.pe-loading{padding:16px 0;text-align:center;font-size:0.875rem;color:var(--muted)}
+.cta{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-weight:700;font-size:1rem;cursor:pointer}
 .cta:hover{background:var(--accent-hover)}
 .cta:active{filter:brightness(0.95)}
 .cta:disabled{background:var(--line);color:var(--slate);cursor:not-allowed}
-.chrome-pill{display:none;width:100%;margin-bottom:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--border-input);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-align:center}
-.err{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink);font-size:0.8125rem;font-weight:700}
-.ok{display:none;margin-top:10px;padding:12px;border-radius:8px;background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-ink);font-size:0.875rem;font-weight:700;text-align:center}
-.oxxo-res{display:none;margin-top:14px;padding:16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--surface)}
+.err{display:none;margin-top:12px;padding:12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink);font-size:0.85rem;font-weight:700}
+.ok{display:none;margin-top:12px;padding:12px;border-radius:8px;background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-ink);font-size:0.875rem;font-weight:700;text-align:center}
+.oxxo-btn{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-family:var(--font-body);font-size:0.85rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.oxxo-res{display:none;margin-top:12px;padding:16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--surface)}
 .oxxo-title{font-size:0.875rem;font-weight:700;color:var(--ink);text-align:center}
-.oxxo-num{font-family:var(--font-mono);font-size:1.15rem;font-weight:700;color:var(--ink);margin:10px 0;text-align:center}
-.oxxo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.oxxo-link{padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:0.8125rem;font-weight:700;text-decoration:none}
-.oxxo-copy{padding:9px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
-.alt{margin-top:14px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:0.8125rem}
-.alt button,.alt a{background:none;border:0;color:var(--muted);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-decoration:underline}
-.etsy-trust{margin-top:16px;text-align:center;font-size:0.8125rem;color:var(--muted)}
-.etsy-trust a{color:var(--ink);font-weight:700;text-decoration:underline}
-.inc-box{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-.inc-title{font-family:var(--font-display);font-weight:700;font-size:0.9rem;color:var(--ink);margin-bottom:8px}
-.inc-list{list-style:none;display:grid;gap:8px}
-.inc-list li{font-size:0.85rem;color:var(--body);padding-left:14px;position:relative;line-height:1.4}
-.inc-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:2px;background:var(--accent)}
-.screens-link{margin-top:12px;display:inline-block;font-size:0.85rem;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.oxxo-num{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--ink);margin:8px 0;text-align:center}
+.oxxo-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.oxxo-link{padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:0.8125rem;font-weight:700;text-decoration:none}
+.oxxo-copy{padding:8px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
+
+@media (max-width:860px){
+  .after-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:520px){
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .actions .btn-primary,.actions .btn-secondary{width:100%}
+  .pw-backdrop{padding:8px;align-items:flex-end}
+  .pw-card{border-radius:16px 16px 12px 12px;padding:16px}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -105,82 +132,88 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="/" id="homeLink">
-    <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="26" height="26">
-    <span>TheBestPlanner 2027</span>
-  </a>
-  <button type="button" class="lang-btn" id="btnLang">EN</button>
+  <div class="top-inner">
+    <a class="mark" href="/?info=1" id="homeLink">
+      <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="28" height="28">
+      <span>TheBestPlanner 2027</span>
+    </a>
+    <button type="button" class="lang-btn" id="btnLang" aria-label="Cambiar idioma">EN</button>
+  </div>
 </header>
 
 <main class="wrap">
-  <a class="back" href="/" id="backLink">Volver al planner</a>
-  <h1 id="tH1">Descarga tu Planner 2027</h1>
-  <p class="lead" id="tLead">Pago único, sin mensualidades. Acceso inmediato y copia a tu correo.</p>
-
-  <div class="sum">
+  <div class="after-grid">
     <div>
-      <div class="sum-title" id="sumTitle">Suite completa 2027 y 2028</div>
-      <div class="sum-sub" id="sumSub">iPad, E-Ink, Notion, Excel y OneNote</div>
-    </div>
-    <div class="sum-price">
-      <strong id="sumPrice">$299 MXN</strong>
-      <span id="tOnce">Pago único</span>
-    </div>
-  </div>
-
-  <div class="plans" id="plansRow">
-    <button type="button" class="pl" data-plan="single"><b id="pLbl1">Individual</b><span id="pPr1">$199 MXN</span></button>
-    <button type="button" class="pl on" data-plan="suite"><b id="pLbl2">Suite completa</b><span id="pPr2">$299 MXN</span></button>
-  </div>
-
-  <div class="box">
-    <div style="display:flex;justify-content:flex-end">
-      <div class="curr-sw">
-        <button type="button" id="cMxn" class="on">MXN</button>
-        <button type="button" id="cUsd">USD</button>
+      <h1 id="tH1">Lo que recibes al comprar</h1>
+      <p class="lead" id="tLead">Las 5 plataformas completas más edición 2028 gratis y descarga inmediata.</p>
+      <div class="price-line" id="tPriceLine">$299 MXN · Individual $199 MXN</div>
+      <p class="price-sub" id="tPriceSub">Pago único, sin mensualidades.</p>
+      <ul class="deliv-list" id="delivList">
+        <li>iPad, Goodnotes, Noteful y Samsung Notes (60+ PDFs)</li>
+        <li>Excel y Google Sheets (22 pestañas y 6,119 fórmulas)</li>
+        <li>Notion v3.5 y Microsoft OneNote (524 páginas)</li>
+        <li>reMarkable Paper Pro, E-Ink y Estudio personalizador</li>
+        <li>Edición 2028 completa y agenda sin fechas gratis</li>
+      </ul>
+      <div class="actions">
+        <button type="button" class="btn-primary" data-open-paywall id="btnReopen">Comprar ahora</button>
+        <a class="btn-secondary" href="/?info=1" id="btnMore">Más información</a>
       </div>
     </div>
-
-    <label class="lbl" for="buyEmail" id="tEmailLbl">Correo para recibir tu acceso</label>
-    <input class="inp" id="buyEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nombre@correo.com">
-
-    <button type="button" class="chrome-pill" id="btnChrome">Abrir en Chrome para pagar con Google Pay</button>
-
-    <div class="pe-loading" id="peLoad">Cargando pago seguro…</div>
-    <div id="payment-element"></div>
-
-    <button type="button" class="cta" id="btnPay" disabled><span id="tPay">Pagar $299 MXN</span></button>
-    <div class="err" id="payErr" role="alert"></div>
-    <div class="ok" id="payOk" role="status"></div>
-
-    <div class="oxxo-res" id="oxxoRes">
-      <div class="oxxo-title">Ficha OXXO lista (vigencia 48 horas)</div>
-      <div class="oxxo-num" id="oxxoNum"></div>
-      <div class="oxxo-actions">
-        <a id="oxxoLink" class="oxxo-link" href="#" target="_blank" rel="noopener">Ver código de barras</a>
-        <button type="button" id="oxxoCopy" class="oxxo-copy">Copiar número</button>
+    <div class="shots">
+      <div class="shot">
+        <img id="shotImg1" src="/assets/screens/cobalt_hub.jpg" alt="Índice principal de TheBestPlanner 2027" width="1200" height="900">
+        <span id="tCap1">iPad, Goodnotes y PDF</span>
+      </div>
+      <div class="shot">
+        <img id="shotImg2" src="/assets/real_v2/excel_es_light.jpg" alt="Resumen financiero en Excel con fórmulas automáticas" width="1200" height="900">
+        <span id="tCap2">Excel (6,119 fórmulas)</span>
       </div>
     </div>
-
-    <div class="alt">
-      <button type="button" id="btnOxxo">Generar ficha OXXO</button>
-      <a href="/estudio.html" id="altCustomize">Personalizar colores antes</a>
-    </div>
   </div>
-
-  <section class="inc-box" aria-labelledby="incTitle">
-    <h2 class="inc-title" id="incTitle">Qué incluye tu descarga</h2>
-    <ul class="inc-list" id="incList">
-      <li>5 plataformas completas: iPad/Goodnotes, Excel (6,119 fórmulas), Notion v3.5, OneNote (524 páginas) y E-Ink.</li>
-      <li>Estudio personalizador con tu nombre, logotipo, foto y colores exactos.</li>
-      <li>Edición 2028 completa y agenda sin fechas gratis (español e inglés).</li>
-      <li>Descarga inmediata al pagar más copia automática a tu correo.</li>
-    </ul>
-    <a class="screens-link" href="/" id="screensLink">Ver todas las pantallas antes de pagar</a>
-  </section>
-
-  <p class="etsy-trust" id="tEtsy">Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a></p>
 </main>
+
+<div class="pw-backdrop" id="paywallModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="pw-card">
+    <div class="pw-head">
+      <span class="pw-brand" id="pwTitle">
+        <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="24" height="24">
+        <span>TheBestPlanner 2027</span>
+      </span>
+      <div class="pw-controls">
+        <div class="curr-sw" role="group" aria-label="Moneda">
+          <button type="button" id="cMxn" class="on">MXN</button>
+          <button type="button" id="cUsd">USD</button>
+        </div>
+        <button type="button" class="pw-close" id="pwClose" aria-label="Cerrar">&times;</button>
+      </div>
+    </div>
+    <div class="pw-plans">
+      <button type="button" class="pl on" data-plan="suite" id="plSuite"><b id="pLbl2">Suite completa</b><span id="pPr2">$299 MXN</span></button>
+      <button type="button" class="pl" data-plan="single" id="plSingle"><b id="pLbl1">Individual</b><span id="pPr1">$199 MXN</span></button>
+    </div>
+    <p class="pw-sub" id="tPwSub">Pago único · Acceso inmediato</p>
+    <form id="payForm" autocomplete="on" novalidate>
+      <label class="lbl" for="buyEmail" id="tEmailLbl">Correo electrónico</label>
+      <input class="inp" id="buyEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nombre@correo.com" required>
+      <button type="button" class="chrome-pill" id="btnChrome">Abrir en Chrome para Google Pay</button>
+      <div class="pe-loading" id="peLoad">Cargando pago seguro…</div>
+      <div id="payment-element"></div>
+      <button type="submit" class="cta" id="btnPay" disabled><span id="tPay">Pagar $299 MXN</span></button>
+      <div class="err" id="payErr" role="alert"></div>
+      <div class="ok" id="payOk" role="status"></div>
+      <div class="oxxo-res" id="oxxoRes">
+        <div class="oxxo-title">Ficha OXXO lista (vigencia 48 horas)</div>
+        <div class="oxxo-num" id="oxxoNum"></div>
+        <div class="oxxo-actions">
+          <a id="oxxoLink" class="oxxo-link" href="#" target="_blank" rel="noopener">Ver código de barras</a>
+          <button type="button" id="oxxoCopy" class="oxxo-copy">Copiar número</button>
+        </div>
+      </div>
+      <button type="button" class="oxxo-btn" id="btnOxxo">Pagar en efectivo en OXXO</button>
+    </form>
+  </div>
+</div>
 
 <script src="https://js.stripe.com/v3/" defer></script>
 <script>
@@ -197,7 +230,7 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
   if (curr !== "mxn" && curr !== "usd") curr = lang === "es" ? "mxn" : "usd";
   var planId = qp.get("plan") === "single" ? "single" : "suite";
   var css = getComputedStyle(document.documentElement);
-  function cv(name) { return (css.getPropertyValue(name) || "").trim(); }
+  function cv(n) { return (css.getPropertyValue(n) || "").trim(); }
 
   var P = {
     mxn: { single: "$199 MXN", suite: "$299 MXN", num: { single: 199, suite: 299 } },
@@ -205,46 +238,46 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
   };
   var T = {
     es: {
-      toggle: "EN", back: "Volver al planner", home: "/", h1: "Descarga tu Planner 2027",
-      lead: "Pago único, sin mensualidades. Acceso inmediato y copia a tu correo.",
-      once: "Pago único", emailLbl: "Correo para recibir tu acceso", emailPh: "nombre@correo.com",
-      load: "Cargando pago seguro…", pay: "Pagar", proc: "Confirmando pago…",
-      oxxo: "Generar ficha OXXO", cust: "Personalizar colores antes",
-      singleT: "Edición individual 2027", singleS: "Una plataforma completa a tu elección",
-      suiteT: "Suite completa 2027 y 2028", suiteS: "iPad, E-Ink, Notion, Excel y OneNote",
-      p1: "Individual", p2: "Suite completa",
-      ok: "Pago confirmado. Abriendo tus descargas…",
-      errE: "Escribe un correo válido para entregarte tu acceso.",
-      incT: "Qué incluye tu descarga",
-      inc: [
-        "5 plataformas completas: iPad/Goodnotes, Excel (6,119 fórmulas), Notion v3.5, OneNote (524 páginas) y E-Ink.",
-        "Estudio personalizador con tu nombre, logotipo, foto y colores exactos.",
-        "Edición 2028 completa y agenda sin fechas gratis (español e inglés).",
-        "Descarga inmediata al pagar más copia automática a tu correo."
+      toggle: "EN", home: "/?info=1", h1: "Lo que recibes al comprar",
+      lead: "Las 5 plataformas completas más edición 2028 gratis y descarga inmediata.",
+      priceSub: "Pago único, sin mensualidades.",
+      items: [
+        "iPad, Goodnotes, Noteful y Samsung Notes (60+ PDFs)",
+        "Excel y Google Sheets (22 pestañas y 6,119 fórmulas)",
+        "Notion v3.5 y Microsoft OneNote (524 páginas)",
+        "reMarkable Paper Pro, E-Ink y Estudio personalizador",
+        "Edición 2028 completa y agenda sin fechas gratis"
       ],
-      screens: "Ver todas las pantallas antes de pagar",
-      etsy: 'Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a>'
+      reopen: "Comprar ahora", more: "Más información",
+      s1: "/assets/screens/cobalt_hub.jpg", c1: "iPad, Goodnotes y PDF",
+      s2: "/assets/real_v2/excel_es_light.jpg", c2: "Excel (6,119 fórmulas)",
+      p1: "Individual", p2: "Suite completa", pwSub: "Pago único · Acceso inmediato",
+      emailLbl: "Correo electrónico", emailPh: "nombre@correo.com",
+      chrome: "Abrir en Chrome para Google Pay", load: "Cargando pago seguro…",
+      pay: "Pagar", proc: "Confirmando pago…", ok: "Pago confirmado. Abriendo tus descargas…",
+      oxxo: "Pagar en efectivo en OXXO", errE: "Escribe un correo válido para entregarte tu acceso.",
+      closeLbl: "Cerrar"
     },
     en: {
-      toggle: "ES", back: "Back to planner", home: "/en/", h1: "Download your 2027 Planner",
-      lead: "One-time payment, zero subscriptions. Instant access plus email copy.",
-      once: "One-time payment", emailLbl: "Email to receive your access", emailPh: "you@email.com",
-      load: "Loading secure checkout…", pay: "Pay", proc: "Confirming payment…",
-      oxxo: "Generate OXXO voucher", cust: "Customize colors first",
-      singleT: "Single edition 2027", singleS: "One complete platform of your choice",
-      suiteT: "Complete 2027 and 2028 suite", suiteS: "iPad, E-Ink, Notion, Excel, and OneNote",
-      p1: "Single", p2: "Complete suite",
-      ok: "Payment confirmed. Opening your downloads…",
-      errE: "Please enter a valid email to receive your access.",
-      incT: "What is included",
-      inc: [
-        "All 5 platforms: iPad/Goodnotes, Excel (6,119 formulas), Notion v3.5, OneNote (524 pages), and E-Ink.",
-        "Customizer Studio with your name, logo, photo, and exact colors.",
-        "Full 2028 edition and reusable undated planner free (English and Spanish).",
-        "Instant download after checkout plus automatic email backup."
+      toggle: "ES", home: "/en/?info=1", h1: "What you get after checkout",
+      lead: "All 5 complete platforms plus free 2028 edition and instant download.",
+      priceSub: "One-time payment, zero subscriptions.",
+      items: [
+        "iPad, Goodnotes, Noteful & Samsung Notes (60+ PDFs)",
+        "Excel & Google Sheets (22 tabs, 6,119 formulas)",
+        "Notion v3.5 and Microsoft OneNote (524 pages)",
+        "reMarkable Paper Pro, E-Ink & Customizer Studio",
+        "Full 2028 edition and undated planner free"
       ],
-      screens: "See all real screens before paying",
-      etsy: 'Processed securely by Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">Also available on Etsy</a>'
+      reopen: "Buy now", more: "More information",
+      s1: "/assets/screens/en_midnight_hub.jpg", c1: "Command Hub (Midnight)",
+      s2: "/assets/real_v2/notion_v35_en_light.jpg", c2: "Notion v3.5 OS",
+      p1: "Single", p2: "Complete suite", pwSub: "One-time payment · Instant access",
+      emailLbl: "Email address", emailPh: "you@email.com",
+      chrome: "Open in Chrome for Google Pay", load: "Loading secure checkout…",
+      pay: "Pay", proc: "Confirming payment…", ok: "Payment confirmed. Opening your downloads…",
+      oxxo: "Pay cash at OXXO", errE: "Enter a valid email to receive your access.",
+      closeLbl: "Close"
     }
   };
 
@@ -252,40 +285,41 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
     var t = T[lang];
     document.documentElement.lang = lang;
     document.getElementById("btnLang").textContent = t.toggle;
-    document.getElementById("backLink").textContent = t.back;
-    document.getElementById("backLink").href = t.home;
     document.getElementById("homeLink").href = t.home;
     document.getElementById("tH1").textContent = t.h1;
     document.getElementById("tLead").textContent = t.lead;
-    document.getElementById("tOnce").textContent = t.once;
-    document.getElementById("tEmailLbl").textContent = t.emailLbl;
-    document.getElementById("buyEmail").placeholder = t.emailPh;
-    document.getElementById("peLoad").textContent = t.load;
-    document.getElementById("btnOxxo").textContent = t.oxxo;
-    document.getElementById("btnOxxo").style.display = curr === "mxn" ? "inline-block" : "none";
-    document.getElementById("altCustomize").textContent = t.cust;
-    document.getElementById("altCustomize").href = lang === "en" ? "/estudio.html?lang=en" : "/estudio.html";
-    document.getElementById("tEtsy").innerHTML = t.etsy;
-    document.getElementById("incTitle").textContent = t.incT;
-    var incUl = document.getElementById("incList");
-    incUl.innerHTML = "";
-    t.inc.forEach(function(item) { var li = document.createElement("li"); li.textContent = item; incUl.appendChild(li); });
-    document.getElementById("screensLink").textContent = t.screens;
-    document.getElementById("screensLink").href = t.home;
-    document.getElementById("sumTitle").textContent = planId === "single" ? t.singleT : t.suiteT;
-    document.getElementById("sumSub").textContent = planId === "single" ? t.singleS : t.suiteS;
-    document.getElementById("sumPrice").textContent = P[curr][planId];
-    document.getElementById("tPay").textContent = t.pay + " " + P[curr][planId];
+    document.getElementById("tPriceLine").textContent = P[curr].suite + " · " + t.p1 + " " + P[curr].single;
+    document.getElementById("tPriceSub").textContent = t.priceSub;
+    var ul = document.getElementById("delivList"); ul.innerHTML = "";
+    t.items.forEach(function(s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+    document.getElementById("btnReopen").textContent = t.reopen;
+    document.getElementById("btnMore").textContent = t.more;
+    document.getElementById("btnMore").href = t.home;
+    document.getElementById("shotImg1").src = t.s1;
+    document.getElementById("tCap1").textContent = t.c1;
+    document.getElementById("shotImg2").src = t.s2;
+    document.getElementById("tCap2").textContent = t.c2;
     document.getElementById("pLbl1").textContent = t.p1;
     document.getElementById("pLbl2").textContent = t.p2;
     document.getElementById("pPr1").textContent = P[curr].single;
     document.getElementById("pPr2").textContent = P[curr].suite;
+    document.getElementById("tPwSub").textContent = t.pwSub;
+    document.getElementById("tEmailLbl").textContent = t.emailLbl;
+    document.getElementById("buyEmail").placeholder = t.emailPh;
+    document.getElementById("btnChrome").textContent = t.chrome;
+    document.getElementById("peLoad").textContent = t.load;
+    document.getElementById("tPay").textContent = t.pay + " " + P[curr][planId];
+    document.getElementById("btnOxxo").textContent = t.oxxo;
+    document.getElementById("btnOxxo").style.display = curr === "mxn" ? "block" : "none";
     document.getElementById("cMxn").classList.toggle("on", curr === "mxn");
     document.getElementById("cUsd").classList.toggle("on", curr === "usd");
-    document.querySelectorAll(".pl").forEach(function(b) { b.classList.toggle("on", b.getAttribute("data-plan") === planId); });
+    document.getElementById("plSuite").classList.toggle("on", planId === "suite");
+    document.getElementById("plSingle").classList.toggle("on", planId === "single");
     document.getElementById("btnChrome").style.display = (isAndroid && isWV) ? "block" : "none";
+    document.getElementById("pwClose").setAttribute("aria-label", t.closeLbl);
   }
 
+  var modal = document.getElementById("paywallModal");
   var stripeInst = null, els = null, curKey = "";
   function showErr(m) { var e = document.getElementById("payErr"); e.textContent = m; e.style.display = m ? "block" : "none"; }
   function waitS(cb, n) { if (window.Stripe) return cb(); if ((n||0) > 40) return showErr("Stripe no cargó. Recarga la página."); setTimeout(function(){ waitS(cb, (n||0)+1); }, 150); }
@@ -293,80 +327,68 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
   async function mountPE() {
     var k = planId + ":" + curr;
     if (k === curKey && els) return;
-    curKey = k;
-    showErr("");
+    curKey = k; showErr("");
     document.getElementById("peLoad").style.display = "block";
     document.getElementById("payment-element").innerHTML = "";
     document.getElementById("btnPay").disabled = true;
     try {
       var res = await fetch(API + "/api/v1/tbp/create-payment-intent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan_id: planId, lang: lang, currency: curr, email: (document.getElementById("buyEmail").value || "").trim() })
       });
       var d = await res.json();
-      if (!res.ok || !d || !d.client_secret) throw new Error((d && d.error) || "pi_err");
+      if (!res.ok || !d || !d.client_secret) throw new Error("pi_err");
       waitS(function() {
         stripeInst = stripeInst || window.Stripe(PK, { locale: lang === "es" ? "es" : "en" });
-        els = stripeInst.elements({
-          clientSecret: d.client_secret,
-          appearance: { theme: "stripe", variables: { colorPrimary: cv("--ink"), borderRadius: "10px" } }
-        });
+        els = stripeInst.elements({ clientSecret: d.client_secret, appearance: { theme: "stripe", variables: { colorPrimary: cv("--ink"), borderRadius: "10px" } } });
         var pe = els.create("payment", { layout: "tabs", wallets: { applePay: "auto", googlePay: "auto" } });
-        pe.on("ready", function() {
-          document.getElementById("peLoad").style.display = "none";
-          document.getElementById("btnPay").disabled = false;
-        });
+        pe.on("ready", function() { document.getElementById("peLoad").style.display = "none"; document.getElementById("btnPay").disabled = false; });
         pe.mount("#payment-element");
       });
     } catch (_) {
-      document.getElementById("peLoad").style.display = "none";
-      curKey = "";
+      document.getElementById("peLoad").style.display = "none"; curKey = "";
       showErr(lang === "es" ? "No pudimos cargar el pago seguro. Intenta de nuevo." : "Could not load secure checkout. Please retry.");
     }
   }
 
-  document.getElementById("btnPay").addEventListener("click", async function() {
+  function openPW(p) { if (p === "single" || p === "suite") planId = p; ui(); modal.hidden = false; document.body.classList.add("modal-open"); mountPE(); }
+  function closePW() { modal.hidden = true; document.body.classList.remove("modal-open"); }
+  document.getElementById("pwClose").addEventListener("click", closePW);
+  modal.addEventListener("click", function(e) { if (e.target === modal) closePW(); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && !modal.hidden) closePW(); });
+  document.querySelectorAll("[data-open-paywall]").forEach(function(b) { b.addEventListener("click", function() { openPW(b.getAttribute("data-plan") || ""); }); });
+
+  document.getElementById("payForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
     var email = (document.getElementById("buyEmail").value || "").trim();
     if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 1) { showErr(T[lang].errE); document.getElementById("buyEmail").focus(); return; }
-    showErr("");
-    this.disabled = true;
+    showErr(""); document.getElementById("btnPay").disabled = true;
     document.getElementById("tPay").textContent = T[lang].proc;
     try { if (window.fbq) fbq("track", "InitiateCheckout", { value: P[curr].num[planId], currency: curr.toUpperCase() }); } catch(_) {}
     var out = await stripeInst.confirmPayment({ elements: els, confirmParams: { receipt_email: email }, redirect: "if_required" });
-    if (out.error) { showErr(out.error.message || "Error"); this.disabled = false; ui(); return; }
+    if (out.error) { showErr(out.error.message || "Error"); document.getElementById("btnPay").disabled = false; ui(); return; }
     if (out.paymentIntent && out.paymentIntent.status === "succeeded") {
-      var ok = document.getElementById("payOk");
-      ok.textContent = T[lang].ok; ok.style.display = "block";
-      var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payment_intent_id: out.paymentIntent.id })
-      });
+      var ok = document.getElementById("payOk"); ok.textContent = T[lang].ok; ok.style.display = "block";
+      var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_intent_id: out.paymentIntent.id }) });
       var vd = await vr.json();
       location.href = (vd && vd.portal_url) || "/empezar.html";
       return;
     }
-    this.disabled = false; ui();
+    document.getElementById("btnPay").disabled = false; ui();
   });
 
   document.getElementById("btnOxxo").addEventListener("click", async function() {
     var email = (document.getElementById("buyEmail").value || "").trim();
     if (!email || email.indexOf("@") < 1) { showErr(T[lang].errE); document.getElementById("buyEmail").focus(); return; }
-    showErr("");
-    this.disabled = true;
+    showErr(""); this.disabled = true;
     try {
-      var r = await fetch(API + "/api/v1/tbp/create-oxxo-voucher", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan_id: planId, lang: lang, email: email })
-      });
+      var r = await fetch(API + "/api/v1/tbp/create-oxxo-voucher", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan_id: planId, lang: lang, email: email }) });
       var d = await r.json();
-      if (!r.ok || !d || !d.ok) throw new Error((d && d.error) || "oxxo_err");
+      if (!r.ok || !d || !d.ok) throw new Error("oxxo");
       document.getElementById("oxxoNum").textContent = d.number || "";
       document.getElementById("oxxoLink").href = d.hosted_voucher_url || "#";
       document.getElementById("oxxoRes").style.display = "block";
-    } catch (_) {
-      showErr("No se pudo generar la ficha OXXO. Intenta de nuevo.");
-    }
+    } catch (_) { showErr("No se pudo generar la ficha OXXO. Intenta de nuevo."); }
     this.disabled = false;
   });
   document.getElementById("oxxoCopy").addEventListener("click", function() {
@@ -377,15 +399,14 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
     var c = location.href.replace(/^https?:\/\//, "").split("#")[0];
     location.href = "intent://" + c + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
   });
-  document.querySelectorAll(".pl").forEach(function(b) {
-    b.addEventListener("click", function() { planId = b.getAttribute("data-plan") || "suite"; ui(); mountPE(); });
-  });
+  document.getElementById("plSuite").addEventListener("click", function() { planId = "suite"; ui(); mountPE(); });
+  document.getElementById("plSingle").addEventListener("click", function() { planId = "single"; ui(); mountPE(); });
   document.getElementById("cMxn").addEventListener("click", function() { curr = "mxn"; ui(); mountPE(); });
   document.getElementById("cUsd").addEventListener("click", function() { curr = "usd"; ui(); mountPE(); });
   document.getElementById("btnLang").addEventListener("click", function() { lang = lang === "es" ? "en" : "es"; ui(); });
 
   ui();
-  mountPE();
+  if (qp.get("info") !== "1") openPW();
 })();
 </script>
 </body>
