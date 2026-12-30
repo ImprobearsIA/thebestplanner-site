@@ -76,7 +76,7 @@ body.modal-open{overflow:hidden}
 .v-hook{font-family:var(--font-display);font-weight:700;font-size:clamp(1.1rem,4.4vw,1.35rem);line-height:1.22;color:var(--ink);margin-bottom:12px;text-wrap:balance}
 .v-frame{position:relative;width:100%;max-height:66dvh;aspect-ratio:9/16;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--ink)}
 .v-frame video{width:100%;height:100%;object-fit:cover;display:block}
-.v-sound{position:absolute;top:12px;right:12px;min-height:40px;padding:8px 12px;border:0;border-radius:999px;background:var(--pill-bg);color:var(--bg);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.v-sound{position:absolute;bottom:12px;right:12px;min-height:40px;padding:8px 12px;border:0;border-radius:999px;background:var(--pill-bg);color:var(--bg);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .v-sound:active{filter:brightness(1.12)}
 .v-buy{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-size:1rem;font-weight:700;cursor:pointer;transition:background-color 0.16s ease}
 .v-buy:hover{background:var(--accent-hover)}
@@ -127,6 +127,7 @@ body.modal-open{overflow:hidden}
 
 .chrome-pill{display:none;width:100%;margin-top:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--border-input);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-align:center}
 .pe-loading{padding:12px 0;text-align:center;font-size:0.85rem;color:var(--muted)}
+#express-checkout-element,#payment-element{width:100%;max-width:100%;min-width:0}
 #payment-element{margin-top:12px}
 .cta{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-weight:700;font-size:1rem;cursor:pointer}
 .cta:hover{background:var(--accent-hover)}
@@ -146,8 +147,10 @@ body.modal-open{overflow:hidden}
 .oxxo-copy{padding:8px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
 
 @media (max-width:520px){
-  .pw-backdrop{padding:8px;align-items:flex-end}
-  .pw-card{border-radius:16px 16px 12px 12px;padding:16px}
+  .pw-backdrop{padding:0;align-items:flex-end}
+  .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
+  .ec-wrap,#express-checkout-element,#payment-element{width:100%;max-width:100%;min-width:0}
+  .pw-brand{font-size:0.9375rem;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -156,7 +159,7 @@ body.modal-open{overflow:hidden}
 </head>
 <body>
 <header class="v-top">
-  <a class="mark" href="/en/info/">
+  <a class="mark" href="/en/info/?lang=en">
     <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="28" height="28">
     <span>TheBestPlanner 2027</span>
   </a>
@@ -173,7 +176,7 @@ body.modal-open{overflow:hidden}
   </div>
   <button type="button" class="v-buy" id="btnReopen" data-open-paywall>Buy now · $14.90 USD</button>
   <p class="v-methods" id="vMethods">Apple Pay, Google Pay or card. Instant download.</p>
-  <a class="v-more" id="linkMoreInfo" href="/en/info/">More information</a>
+  <a class="v-more" id="linkMoreInfo" href="/en/info/?lang=en">More information</a>
 </main>
 
 <div class="pw-backdrop" id="paywallModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
@@ -353,7 +356,8 @@ body.modal-open{overflow:hidden}
     var orParts = ["card"];
     if (state.curr === "mxn") orParts.push("OXXO");
     if (state.paypalOn) orParts.push("PayPal");
-    document.getElementById("tOrDiv").textContent = "or pay with " + orParts.join(" or ");
+    var orJoin = orParts.length <= 1 ? (orParts[0] || "") : orParts.slice(0, -1).join(", ") + " or " + orParts[orParts.length - 1];
+    document.getElementById("tOrDiv").textContent = "or pay with " + orJoin;
   }
 
   fetch(API + "/api/v1/tbp/paypal/config").then(function(r){ return r.json(); }).then(function(d){
