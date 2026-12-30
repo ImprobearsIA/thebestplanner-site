@@ -146,6 +146,7 @@ body.modal-open{overflow:hidden}
 .oxxo-link{padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:0.8125rem;font-weight:700;text-decoration:none}
 .oxxo-copy{padding:8px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
 
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pm-grid.single{grid-template-columns:minmax(0,1fr)}.pm-grid[hidden]{display:none}.pm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease}.pm-btn:hover{border-color:var(--ink)}.pm-btn:active{background:var(--surface)}.pm-btn[hidden]{display:none}.pm-btn img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}.pm-oxxo img{height:20px}.pm-card-btn{width:100%;margin-top:8px;justify-content:space-between;padding:8px 12px}.pm-card-btn.open{border-color:var(--ink);background:var(--surface)}.pm-card-left{display:inline-flex;align-items:center;gap:8px}.pm-card-logos{display:inline-flex;align-items:center;gap:8px}.pm-card-logos img{height:18px;width:auto;display:block;object-fit:contain}.pm-chev{font-size:0.8rem;color:var(--muted);transition:transform 0.18s ease}.pm-card-btn.open .pm-chev{transform:rotate(180deg);color:var(--ink)}.card-panel{margin-top:8px}.card-panel[hidden]{display:none}
 @media (max-width:520px){
   .pw-backdrop{padding:0;align-items:flex-end}
   .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
@@ -209,7 +210,7 @@ body.modal-open{overflow:hidden}
     <div class="ec-wrap" id="ecWrap" hidden>
       <div id="express-checkout-element"></div>
     </div>
-    <div class="pw-div" id="ecDiv" hidden><span id="tOrDiv">or pay with card</span></div>
+    <div class="pw-div" id="ecDiv" hidden><span id="tOrDiv">or pay with PayPal or card</span></div>
 
     <form id="payForm" method="post" action="#checkout" autocomplete="on" novalidate>
       <div class="af-block">
@@ -225,10 +226,19 @@ body.modal-open{overflow:hidden}
       </div>
 
       <button type="button" class="chrome-pill" id="btnOpenChrome">Open in Chrome</button>
-      <div class="pe-loading" id="peLoading">Loading secure checkout…</div>
-      <div id="payment-element"></div>
-
-      <button type="submit" class="cta" id="btnPayNow" disabled><span id="tPayNow">Pay $14.90 USD</span></button>
+      <div class="pm-grid" id="pmGrid">
+        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal" hidden><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
+        <button type="button" class="pm-btn pm-oxxo" id="btnOxxo" aria-label="OXXO" hidden><img src="/assets/pay/oxxo.svg" alt="OXXO"></button>
+      </div>
+      <button type="button" class="pm-btn pm-card-btn" id="btnCardToggle" aria-expanded="false" aria-controls="cardPanel">
+        <span class="pm-card-left"><span id="tCardLbl">Card</span><span class="pm-card-logos"><img src="/assets/pay/visa.svg" alt="Visa"><img src="/assets/pay/mastercard.svg" alt="Mastercard"></span></span>
+        <span class="pm-chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="card-panel" id="cardPanel" hidden>
+        <div class="pe-loading" id="peLoading">Loading secure checkout…</div>
+        <div id="payment-element"></div>
+        <button type="submit" class="cta" id="btnPayNow" disabled><span id="tPayNow">Pay $14.90 USD</span></button>
+      </div>
       <div class="err" id="payErr" role="alert"></div>
       <div class="ok" id="payOk" role="status"></div>
 
@@ -239,11 +249,6 @@ body.modal-open{overflow:hidden}
           <a id="oxxoLink" class="oxxo-link" href="#" target="_blank" rel="noopener">View barcode</a>
           <button type="button" id="oxxoCopy" class="oxxo-copy">Copy</button>
         </div>
-      </div>
-
-      <div class="alt-pay">
-        <button type="button" class="alt-btn" id="btnOxxo" style="display:none">OXXO</button>
-        <button type="button" class="alt-btn" id="btnPaypal" hidden>PayPal</button>
       </div>
     </form>
   </div>
@@ -347,15 +352,17 @@ body.modal-open{overflow:hidden}
     document.getElementById("currMxn").classList.toggle("on", state.curr === "mxn");
     document.getElementById("currUsd").classList.toggle("on", state.curr === "usd");
     document.getElementById("tPayNow").textContent = "Pay " + pStr;
-    document.getElementById("btnOxxo").style.display = state.curr === "mxn" ? "inline-block" : "none";
-    document.getElementById("btnPaypal").hidden = !state.paypalOn;
+    var oxEl = document.getElementById("btnOxxo"), ppEl = document.getElementById("btnPaypal"), pmG = document.getElementById("pmGrid");
+    oxEl.hidden = state.curr !== "mxn"; ppEl.hidden = !state.paypalOn;
+    var visPm = (oxEl.hidden ? 0 : 1) + (ppEl.hidden ? 0 : 1); pmG.hidden = visPm === 0; pmG.classList.toggle("single", visPm === 1);
     var parts = ["Apple Pay", "Google Pay", "Card"];
     if (state.curr === "mxn") parts.push("OXXO");
     if (state.paypalOn) parts.push("PayPal");
     document.getElementById("vMethods").textContent = parts.join(", ") + ". Instant download.";
-    var orParts = ["card"];
-    if (state.curr === "mxn") orParts.push("OXXO");
+    var orParts = [];
     if (state.paypalOn) orParts.push("PayPal");
+    if (state.curr === "mxn") orParts.push("OXXO");
+    orParts.push("card");
     var orJoin = orParts.length <= 1 ? (orParts[0] || "") : orParts.slice(0, -1).join(", ") + " or " + orParts[orParts.length - 1];
     document.getElementById("tOrDiv").textContent = "or pay with " + orJoin;
   }
@@ -365,7 +372,7 @@ body.modal-open{overflow:hidden}
   }).catch(function(){});
 
   var modal = document.getElementById("paywallModal");
-  var stripeInst = null, elementsInst = null, activePiKey = "";
+  var stripeInst = null, elementsInst = null, activePiKey = "", payElMounted = false, payEl = null;
   function showErr(m) { var e = document.getElementById("payErr"); e.textContent = m; e.style.display = m ? "block" : "none"; }
   function waitS(cb, n) { if (window.Stripe) return cb(); if ((n||0) > 40) return showErr("Stripe did not load. Please reload."); setTimeout(function(){ waitS(cb, (n||0)+1); }, 150); }
 
@@ -373,7 +380,7 @@ body.modal-open{overflow:hidden}
     var key = state.planId + ":" + state.curr;
     if (key === activePiKey && elementsInst) return;
     activePiKey = key; showErr("");
-    document.getElementById("peLoading").style.display = "block";
+    payElMounted = false; document.getElementById("peLoading").style.display = "block";
     document.getElementById("express-checkout-element").innerHTML = "";
     document.getElementById("payment-element").innerHTML = "";
     document.getElementById("ecWrap").hidden = true;
@@ -420,17 +427,25 @@ body.modal-open{overflow:hidden}
           ec.mount("#express-checkout-element");
         } catch(_) {}
 
-        payEl = elementsInst.create("payment", {
-          layout: "tabs",
-          wallets: { applePay: "never", googlePay: "never", link: "never" },
-          defaultValues: { billingDetails: { email: state.email || undefined } }
-        });
-        payEl.on("ready", function() {
-          document.getElementById("peLoading").style.display = "none";
-          document.getElementById("btnPayNow").disabled = false;
-          track("payment_element_mounted");
-        });
-        payEl.mount("#payment-element");
+        function mountCardIfNeeded() {
+          if (payElMounted || !elementsInst) return;
+          payElMounted = true;
+          document.getElementById("peLoading").style.display = "block";
+          payEl = elementsInst.create("payment", {
+            layout: "tabs",
+            paymentMethodOrder: ["card"],
+            wallets: { applePay: "never", googlePay: "never", link: "never" },
+            defaultValues: { billingDetails: { email: state.email || undefined } }
+          });
+          payEl.on("ready", function() {
+            document.getElementById("peLoading").style.display = "none";
+            document.getElementById("btnPayNow").disabled = false;
+            track("payment_element_mounted");
+          });
+          payEl.mount("#payment-element");
+        }
+        window.__tbpMountCard = mountCardIfNeeded;
+        if (!document.getElementById("cardPanel").hidden) mountCardIfNeeded();
       });
     } catch(_) {
       document.getElementById("peLoading").style.display = "none";
@@ -493,6 +508,14 @@ body.modal-open{overflow:hidden}
     updatePrices();
   });
 
+  document.getElementById("btnCardToggle").addEventListener("click", function() {
+    var cp = document.getElementById("cardPanel");
+    var open = cp.hidden;
+    cp.hidden = !open;
+    this.classList.toggle("open", open);
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { if (window.__tbpMountCard) window.__tbpMountCard(); else mountStripe(); setTimeout(function(){ cp.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80); }
+  });
   document.getElementById("btnOxxo").addEventListener("click", async function() {
     var em = (emIn.value || "").trim();
     if (!validEmail(em)) { showErr("Enter a valid email to receive your access."); emIn.focus(); return; }
