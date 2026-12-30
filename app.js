@@ -1105,13 +1105,13 @@ function openCheckout(tierKey) {
       ${teamsFieldsHtml}
       <form id="tbpCheckoutEmailForm" class="tbp-checkout-email-form" method="post" action="#checkout" autocomplete="on" novalidate>
         ${preEmailHtml}
-        <button type="submit" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
-          <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
-        </button>
       </form>
       <div id="tbpExpress"></div>
-      <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
       ${paypalBtnHtml}
+      <div class="tbp-pay-methods" id="tbpPayLogos" aria-label="${payMethodsAria}">${renderPayMethodLogos(selectedCurrency)}</div>
+      <button type="submit" form="tbpCheckoutEmailForm" class="tbp-pay-btn tbp-pay-btn-primary" id="stripePayBtn" aria-label="${payCardLbl}">
+        <span class="tbp-pay-lbl">${payCardLbl}</span><span class="tbp-pay-amt" id="stripePayAmt">${initTotals.display}</span><span class="tbp-pay-card-badges">${tbpPayLogo("visa", "Visa")}${tbpPayLogo("mastercard", "Mastercard")}</span><span class="tbp-pay-arrow">→</span>
+      </button>
       <p class="tbp-pay-note">${payStripeNote}</p>
       ${webViewEscapeHtml}
       <p id="stripeStatusMsg" class="stripe-status" style="display:none;"></p>

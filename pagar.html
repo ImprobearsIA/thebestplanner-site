@@ -146,6 +146,8 @@ body.modal-open{overflow:hidden}
 .oxxo-copy{padding:8px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
 
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pm-grid.single{grid-template-columns:minmax(0,1fr)}.pm-grid[hidden]{display:none}.pm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease}.pm-btn:hover{border-color:var(--ink)}.pm-btn:active{background:var(--surface)}.pm-btn[hidden]{display:none}.pm-btn img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}.pm-oxxo img{height:20px}.pm-card-btn{width:100%;margin-top:8px;justify-content:space-between;padding:8px 12px}.pm-card-btn.open{border-color:var(--ink);background:var(--surface)}.pm-card-left{display:inline-flex;align-items:center;gap:8px}.pm-card-logos{display:inline-flex;align-items:center;gap:8px}.pm-card-logos img{height:18px;width:auto;display:block;object-fit:contain}.pm-chev{font-size:0.8rem;color:var(--muted);transition:transform 0.18s ease}.pm-card-btn.open .pm-chev{transform:rotate(180deg);color:var(--ink)}.card-panel{margin-top:8px}.card-panel[hidden]{display:none}
+.v-sub{font-size:0.875rem;color:var(--body);margin:-4px 0 12px;line-height:1.38;text-wrap:balance}
+.v-also{margin-top:8px;font-size:0.8125rem;color:var(--body);line-height:1.38;text-wrap:balance}
 @media (max-width:520px){
   .pw-backdrop{padding:0;align-items:flex-end}
   .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
@@ -167,7 +169,8 @@ body.modal-open{overflow:hidden}
 </header>
 
 <main class="v-main">
-  <h1 class="v-hook" id="vHook">5 plataformas + 2028 gratis: $299 MXN</h1>
+  <h1 class="v-hook" id="vHook">Tu planner 2027 personalizado en Studio: $299 MXN</h1>
+  <p class="v-sub" id="vSub">Elige tus colores, tu nombre o logo, letra +30% y portada, listo al instante.</p>
   <div class="v-frame">
     <video id="salesVideo" muted autoplay loop playsinline preload="metadata" poster="/media/tbp_capa2_sales_es_poster.jpg">
       <source id="videoSrc" src="/media/tbp_capa2_sales_es.mp4" type="video/mp4">
@@ -176,6 +179,7 @@ body.modal-open{overflow:hidden}
   </div>
   <button type="button" class="v-buy" id="btnReopen" data-open-paywall>Comprar ahora · $299 MXN</button>
   <p class="v-methods" id="vMethods">Apple Pay, Google Pay, tarjeta u OXXO. Descarga inmediata.</p>
+  <p class="v-also" id="vAlso">Además incluye las versiones tradicionales listas para usar: iPad/GoodNotes, OneNote (524 págs), Excel, Notion v3.5, reMarkable + 2028 gratis.</p>
   <a class="v-more" id="linkMoreInfo" href="/info/?lang=es">Más información</a>
 </main>
 
@@ -194,10 +198,10 @@ body.modal-open{overflow:hidden}
         <button type="button" class="pw-close" id="pwClose" aria-label="Cerrar">&times;</button>
       </div>
     </div>
-    <p class="pw-ctx" id="pwCtx">iPad, Excel, Notion v3.5, OneNote y reMarkable + 2028 gratis · Pago único</p>
+    <p class="pw-ctx" id="pwCtx">Personalízalo en Studio 2027 (colores, nombre, logo y letra +30%). Además incluye las 5 versiones tradicionales + 2028 gratis · Pago único</p>
     <div class="pw-plans">
       <button type="button" class="pl on" id="btnPlanSuite">
-        <b id="tP1">Suite completa (5)</b>
+        <b id="tP1">Studio + 5 versiones</b>
         <span id="tP1Pr">$299 MXN</span>
       </button>
       <button type="button" class="pl" id="btnPlanSingle">
@@ -226,7 +230,7 @@ body.modal-open{overflow:hidden}
 
       <button type="button" class="chrome-pill" id="btnOpenChrome">Abrir en Chrome</button>
       <div class="pm-grid" id="pmGrid">
-        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal" hidden><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
+        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal"><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
         <button type="button" class="pm-btn pm-oxxo" id="btnOxxo" aria-label="OXXO"><img src="/assets/pay/oxxo.svg" alt="OXXO"></button>
       </div>
       <button type="button" class="pm-btn pm-card-btn" id="btnCardToggle" aria-expanded="false" aria-controls="cardPanel">
@@ -288,7 +292,7 @@ body.modal-open{overflow:hidden}
     planId: qp.get("plan") === "single" ? "single" : "suite",
     curr: detectMx() ? "mxn" : "usd",
     email: "",
-    paypalOn: false
+    paypalOn: true
   };
 
   try {
@@ -301,12 +305,14 @@ body.modal-open{overflow:hidden}
   var I18N = {
     es: {
       toggle: "EN", info: "/info/?lang=es",
-      hook: "5 plataformas + 2028 gratis: ",
+      hook: "Tu planner 2027 personalizado en Studio: ",
+      sub: "Elige tus colores, tu nombre o logo, letra +30% y portada, listo al instante.",
+      also: "Además incluye las versiones tradicionales listas para usar: iPad/GoodNotes, OneNote (524 págs), Excel, Notion v3.5, reMarkable + 2028 gratis.",
       soundOn: "Activar audio", soundOff: "Silenciar",
       buyNow: "Comprar ahora · ", more: "Más información",
       methods: "Apple Pay, Google Pay, tarjeta u OXXO. Descarga inmediata.",
-      ctx: "iPad, Excel, Notion v3.5, OneNote y reMarkable + 2028 gratis · Pago único",
-      p1: "Suite completa (5)", p2: "Individual (1)",
+      ctx: "Personalízalo en Studio 2027 (colores, nombre, logo y letra +30%). Además incluye las 5 versiones tradicionales + 2028 gratis · Pago único",
+      p1: "Studio + 5 versiones", p2: "Individual (1)",
       orDiv: "o paga con PayPal, OXXO o tarjeta",
       emailLbl: "Correo electrónico", emailPill: "1 toque", emailPh: "nombre@correo.com",
       emailOk: "Listo, ahí llegará tu enlace de descarga y 2028.",
@@ -319,12 +325,14 @@ body.modal-open{overflow:hidden}
     },
     en: {
       toggle: "ES", info: "/en/info/?lang=en",
-      hook: "5 platforms + free 2028: ",
+      hook: "Your custom 2027 planner in Studio: ",
+      sub: "Choose your colors, name or logo, +30% large print & cover, ready instantly.",
+      also: "Also includes ready-to-use traditional editions: iPad/GoodNotes, OneNote (524 pages), Excel, Notion v3.5, reMarkable + free 2028.",
       soundOn: "Unmute", soundOff: "Mute",
       buyNow: "Buy now · ", more: "More information",
       methods: "Apple Pay, Google Pay or card. Instant download.",
-      ctx: "iPad, Excel, Notion v3.5, OneNote & reMarkable + free 2028 · One-time",
-      p1: "Complete suite (5)", p2: "Single (1)",
+      ctx: "Customize in Studio 2027 (colors, name, logo & +30% print). Also includes all 5 traditional editions + free 2028 · One-time",
+      p1: "Studio + 5 editions", p2: "Single (1)",
       orDiv: "or pay with card",
       emailLbl: "Email address", emailPill: "1 tap", emailPh: "you@email.com",
       emailOk: "Ready: your download link and 2028 edition go here.",
@@ -416,6 +424,8 @@ body.modal-open{overflow:hidden}
     document.getElementById("homeLink").href = t.info;
     document.getElementById("linkMoreInfo").textContent = t.more;
     document.getElementById("linkMoreInfo").href = t.info;
+    document.getElementById("vSub").textContent = t.sub;
+    document.getElementById("vAlso").textContent = t.also;
     document.getElementById("pwCtx").textContent = t.ctx;
     document.getElementById("tP1").textContent = t.p1;
     document.getElementById("tP2").textContent = t.p2;
@@ -464,7 +474,7 @@ body.modal-open{overflow:hidden}
   }
 
   fetch(API + "/api/v1/tbp/paypal/config").then(function(r){ return r.json(); }).then(function(d){
-    if (d && d.enabled) { state.paypalOn = true; updatePrices(); }
+    if (d && d.enabled === false) { state.paypalOn = false; updatePrices(); }
   }).catch(function(){});
 
   var modal = document.getElementById("paywallModal");

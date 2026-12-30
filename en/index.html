@@ -147,6 +147,8 @@ body.modal-open{overflow:hidden}
 .oxxo-copy{padding:8px 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
 
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pm-grid.single{grid-template-columns:minmax(0,1fr)}.pm-grid[hidden]{display:none}.pm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease}.pm-btn:hover{border-color:var(--ink)}.pm-btn:active{background:var(--surface)}.pm-btn[hidden]{display:none}.pm-btn img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}.pm-oxxo img{height:20px}.pm-card-btn{width:100%;margin-top:8px;justify-content:space-between;padding:8px 12px}.pm-card-btn.open{border-color:var(--ink);background:var(--surface)}.pm-card-left{display:inline-flex;align-items:center;gap:8px}.pm-card-logos{display:inline-flex;align-items:center;gap:8px}.pm-card-logos img{height:18px;width:auto;display:block;object-fit:contain}.pm-chev{font-size:0.8rem;color:var(--muted);transition:transform 0.18s ease}.pm-card-btn.open .pm-chev{transform:rotate(180deg);color:var(--ink)}.card-panel{margin-top:8px}.card-panel[hidden]{display:none}
+.v-sub{font-size:0.875rem;color:var(--body);margin:-4px 0 12px;line-height:1.38;text-wrap:balance}
+.v-also{margin-top:8px;font-size:0.8125rem;color:var(--body);line-height:1.38;text-wrap:balance}
 @media (max-width:520px){
   .pw-backdrop{padding:0;align-items:flex-end}
   .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
@@ -168,7 +170,8 @@ body.modal-open{overflow:hidden}
 </header>
 
 <main class="v-main">
-  <h1 class="v-hook" id="vHook">5 platforms + free 2028: $14.90 USD</h1>
+  <h1 class="v-hook" id="vHook">Your custom 2027 planner in Studio: $14.90 USD</h1>
+  <p class="v-sub">Choose your colors, name or logo, +30% large print &amp; cover, ready instantly.</p>
   <div class="v-frame">
     <video id="salesVideo" muted autoplay loop playsinline preload="metadata" poster="/media/tbp_capa2_sales_en_poster.jpg">
       <source src="/media/tbp_capa2_sales_en.mp4" type="video/mp4">
@@ -177,6 +180,7 @@ body.modal-open{overflow:hidden}
   </div>
   <button type="button" class="v-buy" id="btnReopen" data-open-paywall>Buy now · $14.90 USD</button>
   <p class="v-methods" id="vMethods">Apple Pay, Google Pay or card. Instant download.</p>
+  <p class="v-also">Also includes ready-to-use traditional editions: iPad/GoodNotes, OneNote (524 pages), Excel, Notion v3.5, reMarkable + free 2028.</p>
   <a class="v-more" id="linkMoreInfo" href="/en/info/?lang=en">More information</a>
 </main>
 
@@ -195,10 +199,10 @@ body.modal-open{overflow:hidden}
         <button type="button" class="pw-close" id="pwClose" aria-label="Close">&times;</button>
       </div>
     </div>
-    <p class="pw-ctx">iPad, Excel, Notion v3.5, OneNote &amp; reMarkable + free 2028 · One-time</p>
+    <p class="pw-ctx">Customize in Studio 2027 (colors, name, logo &amp; +30% print). Also includes all 5 traditional editions + free 2028 · One-time</p>
     <div class="pw-plans">
       <button type="button" class="pl on" id="btnPlanSuite">
-        <b>Complete suite (5)</b>
+        <b>Studio + 5 editions</b>
         <span id="tP1Pr">$14.90 USD</span>
       </button>
       <button type="button" class="pl" id="btnPlanSingle">
@@ -227,7 +231,7 @@ body.modal-open{overflow:hidden}
 
       <button type="button" class="chrome-pill" id="btnOpenChrome">Open in Chrome</button>
       <div class="pm-grid" id="pmGrid">
-        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal" hidden><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
+        <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal"><img src="/assets/pay/paypal.svg" alt="PayPal"></button>
         <button type="button" class="pm-btn pm-oxxo" id="btnOxxo" aria-label="OXXO" hidden><img src="/assets/pay/oxxo.svg" alt="OXXO"></button>
       </div>
       <button type="button" class="pm-btn pm-card-btn" id="btnCardToggle" aria-expanded="false" aria-controls="cardPanel">
@@ -278,7 +282,7 @@ body.modal-open{overflow:hidden}
     planId: qp.get("plan") === "single" ? "single" : "suite",
     curr: (qp.get("currency") || "").toLowerCase() === "mxn" ? "mxn" : "usd",
     email: "",
-    paypalOn: false
+    paypalOn: true
   };
   try {
     var qEm = (qp.get("email") || "").trim();
@@ -343,7 +347,7 @@ body.modal-open{overflow:hidden}
 
   function updatePrices() {
     var pStr = priceText(state.planId, state.curr);
-    document.getElementById("vHook").textContent = "5 platforms + free 2028: " + priceText("suite", state.curr);
+    document.getElementById("vHook").textContent = "Your custom 2027 planner in Studio: " + priceText("suite", state.curr);
     document.getElementById("btnReopen").textContent = "Buy now · " + pStr;
     document.getElementById("tP1Pr").textContent = priceText("suite", state.curr);
     document.getElementById("tP2Pr").textContent = priceText("single", state.curr);
@@ -368,7 +372,7 @@ body.modal-open{overflow:hidden}
   }
 
   fetch(API + "/api/v1/tbp/paypal/config").then(function(r){ return r.json(); }).then(function(d){
-    if (d && d.enabled) { state.paypalOn = true; updatePrices(); }
+    if (d && d.enabled === false) { state.paypalOn = false; updatePrices(); }
   }).catch(function(){});
 
   var modal = document.getElementById("paywallModal");
