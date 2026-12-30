@@ -2049,6 +2049,12 @@
       if (tEl) tEl.textContent = `Generar ficha OXXO ($${pMxn} MXN)`;
       const inp = document.getElementById("oxxoContactInput");
       const err = document.getElementById("oxxoContactErr");
+      const formStep = document.getElementById("oxxoFormStep");
+      const resStep = document.getElementById("oxxoVoucherResult");
+      if (formStep) formStep.style.display = "flex";
+      if (resStep) resStep.style.display = "none";
+      const subBtn = document.getElementById("oxxoSubmitBtn");
+      if (subBtn) { subBtn.disabled = false; subBtn.textContent = "Generar ficha OXXO →"; }
       let sesEm = "";
       try { sesEm = sessionStorage.getItem("tbp_session_email") || ""; } catch (_) {}
       const curEm = (document.getElementById("spsEmailInput")?.value || document.getElementById("studioCheckoutEmail")?.value || sesEm || "").trim();
@@ -2104,9 +2110,10 @@
     function closeCancelRescueSheet() {
       document.getElementById("tbpCancelRescueSheet")?.classList.remove("open");
     }
-    function submitOxxoCheckout() {
+    async function submitOxxoCheckout() {
       const inp = document.getElementById("oxxoContactInput");
       const err = document.getElementById("oxxoContactErr");
+      const subBtn = document.getElementById("oxxoSubmitBtn");
       const val = (inp && inp.value || "").trim();
       const isEmail = STUDIO_EMAIL_RE.test(val);
       const digits = val.replace(/\D/g, "");
@@ -2122,22 +2129,102 @@
       if (err) { err.style.display = "none"; err.textContent = ""; }
       const cfg = collectStudioConfig();
       const tier = tierOfDevice(cfg.device);
+      const emailClean = isEmail ? val.toLowerCase() : "";
       if (isEmail) {
-        const lower = val.toLowerCase();
         const m = document.getElementById("studioCheckoutEmail");
         const s = document.getElementById("spsEmailInput");
-        if (m) m.value = lower;
-        if (s) s.value = lower;
-        lsSetSafe("tbp_buyer_email", lower);
-        studioSaveCartEmail(lower, tier, cfg.language || "es");
-        closeOxxoSheet();
-        proceedToCheckout(false, { preferOxxo: true });
+        if (m) m.value = emailClean;
+        if (s) s.value = emailClean;
+        lsSetSafe("tbp_buyer_email", emailClean);
+        studioSaveCartEmail(emailClean, tier, cfg.language || "es");
       } else {
         lsSetSafe("tbp_oxxo_whatsapp", digits);
         try { window.clarity?.("event", "studio_oxxo_whatsapp_capture"); } catch (_) {}
-        closeOxxoSheet();
-        proceedToCheckout(false, { preferOxxo: true, oxxoWhatsapp: digits });
       }
+      if (subBtn) { subBtn.disabled = true; subBtn.textContent = "Generando tu referencia OXXO…"; }
+      const platMap = { ipad: ["ipad"], samsung: ["ipad"], eink: ["remarkable"], notion: ["notion"], excel: ["m365"], onenote: ["m365"], phone: ["phone"] };
+      const picked = (tier === "suite" || tier === "teams") ? ["ipad", "remarkable", "notion", "m365", "phone"] : (tier === "pack3" ? ["ipad", "notion", "m365"] : (platMap[cfg.device] || ["ipad"]));
+      const attrObj = Object.assign({}, (window.TBP_GET_ATTRIBUTION && window.TBP_GET_ATTRIBUTION()) || {});
+      if (digits) attrObj.oxxo_whatsapp = digits;
+      try {
+        const resp = await fetch("https://thebestbrand-api-studio-production.up.railway.app/api/v1/tbp/create-oxxo-voucher", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plan_id: tier,
+            selected_platforms: picked,
+            lang: cfg.language || "es",
+            email: emailClean,
+            whatsapp: isEmail ? "" : digits,
+            offer_code: isLaunch50() ? "founders60" : "",
+            studio_prefs: cfg,
+            attribution: attrObj,
+          }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data && data.ok && (data.number || data.hosted_voucher_url)) {
+          try {
+            const pMxn = Number(data.amount_mxn || studioPrice(tier, "mxn", isLaunch50()));
+            window.clarity?.("event", "studio_oxxo_inpage_voucher_" + tier);
+            if (window.TBP_TRACK && typeof window.TBP_TRACK.initiateCheckout === "function") {
+              window.TBP_TRACK.initiateCheckout("studio_" + tier, "TheBestPlanner Studio " + tier, pMxn, "MXN", { eventId: data.payment_intent_id || ("oxxo_" + Date.now()), email: emailClean });
+            } else {
+              if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_ids: ["studio_" + tier], content_type: "product", value: pMxn, currency: "MXN" }, { eventID: data.payment_intent_id || "" });
+              if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { content_id: "studio_" + tier, content_type: "product", value: pMxn, currency: "MXN" }, { event_id: data.payment_intent_id || "" });
+            }
+          } catch (_) {}
+          const refEl = document.getElementById("oxxoRefNum");
+          const expEl = document.getElementById("oxxoExpNote");
+          const emNote = document.getElementById("oxxoEmailNote");
+          const vLink = document.getElementById("oxxoVoucherLink");
+          const copyBtn = document.getElementById("oxxoCopyRefBtn");
+          const waBtn = document.getElementById("oxxoSendWaBtn");
+          const numRaw = String(data.number || "").replace(/\s+/g, "");
+          const numFmt = numRaw.replace(/(.{4})/g, "$1 ").trim();
+          if (refEl) refEl.textContent = numFmt || "Ver ficha oficial abajo";
+          if (expEl && data.expires_after) {
+            try {
+              const dt = new Date(Number(data.expires_after) * 1000);
+              expEl.textContent = "Vigencia: " + dt.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }) + " · Monto exacto: $" + Number(data.amount_mxn || 79).toFixed(0) + " MXN";
+            } catch (_) {}
+          }
+          if (emNote) {
+            emNote.textContent = data.email_sent_to
+              ? "También enviamos una copia de respaldo a " + data.email_sent_to + ". Al pagar en caja, tu acceso llega automáticamente."
+              : "Guarda o copia esta referencia. En cuanto pagues en caja, escríbenos por WhatsApp para enviarte tu enlace de descarga al instante.";
+          }
+          if (vLink) {
+            if (data.hosted_voucher_url) {
+              vLink.href = data.hosted_voucher_url;
+              vLink.style.display = "block";
+            } else {
+              vLink.style.display = "none";
+            }
+          }
+          if (copyBtn) {
+            copyBtn.onclick = () => {
+              tbpStudioCopyText(numRaw || data.hosted_voucher_url || "").then(() => {
+                copyBtn.textContent = "Referencia copiada";
+                setTimeout(() => { copyBtn.textContent = "Copiar número de referencia"; }, 2200);
+              });
+            };
+          }
+          if (waBtn) {
+            const msg = `Hola, acabo de generar mi ficha OXXO de TheBestPlanner 2027 ($${Number(data.amount_mxn || 79).toFixed(0)} MXN). Referencia: ${numRaw}${data.hosted_voucher_url ? " · Ficha: " + data.hosted_voucher_url : ""}`;
+            waBtn.onclick = () => { window.open("https://wa.me/5215628098423?text=" + encodeURIComponent(msg), "_blank", "noopener"); };
+          }
+          const formStep = document.getElementById("oxxoFormStep");
+          const resStep = document.getElementById("oxxoVoucherResult");
+          if (formStep) formStep.style.display = "none";
+          if (resStep) resStep.style.display = "flex";
+          if (subBtn) { subBtn.disabled = false; subBtn.textContent = "Generar ficha OXXO →"; }
+          return;
+        }
+      } catch (_) {}
+      // Respaldo seguro: si el voucher directo falla, caer al Checkout OXXO estándar de Stripe.
+      if (subBtn) { subBtn.disabled = false; subBtn.textContent = "Generar ficha OXXO →"; }
+      closeOxxoSheet();
+      proceedToCheckout(false, { preferOxxo: true, oxxoWhatsapp: isEmail ? "" : digits });
     }
 
     async function proceedToCheckout(fromSheet, opts) {
@@ -2269,6 +2356,21 @@
               try { window.clarity?.("event", "stripe_redirect_stalled"); } catch (_) {}
             }
           }, 3500);
+          // En Android WebView social (TikTok/FB/IG), abrir Stripe Checkout directo en Google Chrome
+          // (tarjetas guardadas, Google Pay y autofill nativo) con respaldo automático al WebView.
+          if (!preferOxxo && tbpStudioIsSocialWebView() && /Android/i.test(navigator.userAgent || "") && String(data.url).startsWith("https://checkout.stripe.com/")) {
+            try { window.clarity?.("event", "studio_android_wv_auto_chrome_stripe"); } catch (_) {}
+            const cleanUrl = String(data.url).replace(/^https?:\/\//i, "");
+            const intentUrl = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(data.url)};end`;
+            window.location.href = intentUrl;
+            setTimeout(() => {
+              if (!_leftForStripe && !document.hidden) {
+                try { window.clarity?.("event", "studio_android_wv_chrome_fallback_self"); } catch (_) {}
+                window.location.href = data.url;
+              }
+            }, 950);
+            return;
+          }
           window.location.href = data.url;
           return;
         }
@@ -2774,13 +2876,27 @@
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeOxxoSheet()" aria-label="Cerrar">✕</button>
       </div>
-      <form method="post" action="#oxxo" autocomplete="on" novalidate onsubmit="event.preventDefault();submitOxxoCheckout();return false;" style="display:flex;flex-direction:column;gap:8px;margin:0;">
-        <label for="oxxoContactInput" style="font-size:.74rem;font-weight:800;color:#0d2540;">Tu correo o WhatsApp para recibir tu ficha OXXO</label>
-        <input type="email" id="oxxoContactInput" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" />
-        <div id="oxxoContactErr" class="tbp-sps-err" role="alert"></div>
-        <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn">Generar ficha OXXO →</button>
-      </form>
-      <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Volver</button>
+      <div id="oxxoFormStep" style="display:flex;flex-direction:column;gap:8px;margin:0;">
+        <form method="post" action="#oxxo" autocomplete="on" novalidate onsubmit="event.preventDefault();submitOxxoCheckout();return false;" style="display:flex;flex-direction:column;gap:8px;margin:0;">
+          <label for="oxxoContactInput" style="font-size:.74rem;font-weight:800;color:#0d2540;">Tu correo o WhatsApp para recibir tu ficha OXXO</label>
+          <input type="email" id="oxxoContactInput" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" />
+          <div id="oxxoContactErr" class="tbp-sps-err" role="alert"></div>
+          <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn">Generar ficha OXXO →</button>
+        </form>
+        <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Volver</button>
+      </div>
+      <div id="oxxoVoucherResult" style="display:none;flex-direction:column;gap:9px;margin:0;">
+        <div style="background:#F4F8FC;border:1.5px solid #426EAE;border-radius:14px;padding:12px;text-align:center;">
+          <div style="font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#426EAE;text-transform:uppercase;">Referencia OXXO lista (muestra este número en caja)</div>
+          <div id="oxxoRefNum" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.18rem;font-weight:900;color:#0D2540;letter-spacing:.06em;margin:8px 0;user-select:all;"></div>
+          <div id="oxxoExpNote" style="font-size:.72rem;font-weight:700;color:#334155;"></div>
+        </div>
+        <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoCopyRefBtn">Copiar número de referencia</button>
+        <a id="oxxoVoucherLink" href="#" target="_blank" rel="noopener" class="tbp-sps-btn" style="background:#0D2540;color:#FFFFFF;text-decoration:none;text-align:center;box-sizing:border-box;">Abrir / descargar ficha con código de barras →</a>
+        <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="oxxoSendWaBtn">Guardar referencia en mi WhatsApp</button>
+        <p id="oxxoEmailNote" style="margin:0;font-size:.71rem;line-height:1.4;color:#475569;text-align:center;"></p>
+        <button type="button" class="tbp-sps-btn" style="background:#F8FAFC;color:#0D2540;border:1px solid #CBD5E1;" onclick="closeOxxoSheet()">Cerrar</button>
+      </div>
     </div>
   </div>
   <div class="tbp-sps-backdrop" id="tbpCancelRescueSheet" onclick="if(event.target===this)closeCancelRescueSheet()">
