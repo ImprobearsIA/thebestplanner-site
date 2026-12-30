@@ -1419,10 +1419,12 @@
     var targetLg = rawLg === "es" ? "es" : "en";
     var curr = (sp.get("currency") || "").toLowerCase();
     if (curr !== "mxn" && curr !== "usd") {
-      try { curr = (sessionStorage.getItem("tbp_curr") || "").toLowerCase(); } catch(_) {}
-    }
-    if (curr !== "mxn" && curr !== "usd") {
-      curr = (targetLg === "es" && window.tbpPreferredCurrency === "mxn") ? "mxn" : "usd";
+      if (rawLg !== "es") {
+        curr = "usd";
+      } else {
+        try { curr = (sessionStorage.getItem("tbp_curr") || "").toLowerCase(); } catch(_) {}
+        if (curr !== "mxn" && curr !== "usd") curr = window.tbpPreferredCurrency === "mxn" ? "mxn" : "usd";
+      }
     }
     var em = "";
     var hInp = document.getElementById("tbpHeroEmail"), pInp = document.getElementById("tbpPlanesEmail");
