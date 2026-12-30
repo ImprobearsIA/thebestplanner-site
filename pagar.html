@@ -92,6 +92,12 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
 .alt button,.alt a{background:none;border:0;color:var(--muted);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-decoration:underline}
 .etsy-trust{margin-top:16px;text-align:center;font-size:0.8125rem;color:var(--muted)}
 .etsy-trust a{color:var(--ink);font-weight:700;text-decoration:underline}
+.inc-box{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.inc-title{font-family:var(--font-display);font-weight:700;font-size:0.9rem;color:var(--ink);margin-bottom:8px}
+.inc-list{list-style:none;display:grid;gap:8px}
+.inc-list li{font-size:0.85rem;color:var(--body);padding-left:14px;position:relative;line-height:1.4}
+.inc-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:2px;background:var(--accent)}
+.screens-link{margin-top:12px;display:inline-block;font-size:0.85rem;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -162,6 +168,17 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
     </div>
   </div>
 
+  <section class="inc-box" aria-labelledby="incTitle">
+    <h2 class="inc-title" id="incTitle">Qué incluye tu descarga</h2>
+    <ul class="inc-list" id="incList">
+      <li>5 plataformas completas: iPad/Goodnotes, Excel (6,119 fórmulas), Notion v3.5, OneNote (524 páginas) y E-Ink.</li>
+      <li>Estudio personalizador con tu nombre, logotipo, foto y colores exactos.</li>
+      <li>Edición 2028 completa y agenda sin fechas gratis (español e inglés).</li>
+      <li>Descarga inmediata al pagar más copia automática a tu correo.</li>
+    </ul>
+    <a class="screens-link" href="/" id="screensLink">Ver todas las pantallas antes de pagar</a>
+  </section>
+
   <p class="etsy-trust" id="tEtsy">Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a></p>
 </main>
 
@@ -198,6 +215,14 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
       p1: "Individual", p2: "Suite completa",
       ok: "Pago confirmado. Abriendo tus descargas…",
       errE: "Escribe un correo válido para entregarte tu acceso.",
+      incT: "Qué incluye tu descarga",
+      inc: [
+        "5 plataformas completas: iPad/Goodnotes, Excel (6,119 fórmulas), Notion v3.5, OneNote (524 páginas) y E-Ink.",
+        "Estudio personalizador con tu nombre, logotipo, foto y colores exactos.",
+        "Edición 2028 completa y agenda sin fechas gratis (español e inglés).",
+        "Descarga inmediata al pagar más copia automática a tu correo."
+      ],
+      screens: "Ver todas las pantallas antes de pagar",
       etsy: 'Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a>'
     },
     en: {
@@ -211,6 +236,14 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
       p1: "Single", p2: "Complete suite",
       ok: "Payment confirmed. Opening your downloads…",
       errE: "Please enter a valid email to receive your access.",
+      incT: "What is included",
+      inc: [
+        "All 5 platforms: iPad/Goodnotes, Excel (6,119 formulas), Notion v3.5, OneNote (524 pages), and E-Ink.",
+        "Customizer Studio with your name, logo, photo, and exact colors.",
+        "Full 2028 edition and reusable undated planner free (English and Spanish).",
+        "Instant download after checkout plus automatic email backup."
+      ],
+      screens: "See all real screens before paying",
       etsy: 'Processed securely by Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">Also available on Etsy</a>'
     }
   };
@@ -233,6 +266,12 @@ h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(-
     document.getElementById("altCustomize").textContent = t.cust;
     document.getElementById("altCustomize").href = lang === "en" ? "/estudio.html?lang=en" : "/estudio.html";
     document.getElementById("tEtsy").innerHTML = t.etsy;
+    document.getElementById("incTitle").textContent = t.incT;
+    var incUl = document.getElementById("incList");
+    incUl.innerHTML = "";
+    t.inc.forEach(function(item) { var li = document.createElement("li"); li.textContent = item; incUl.appendChild(li); });
+    document.getElementById("screensLink").textContent = t.screens;
+    document.getElementById("screensLink").href = t.home;
     document.getElementById("sumTitle").textContent = planId === "single" ? t.singleT : t.suiteT;
     document.getElementById("sumSub").textContent = planId === "single" ? t.singleS : t.suiteS;
     document.getElementById("sumPrice").textContent = P[curr][planId];
