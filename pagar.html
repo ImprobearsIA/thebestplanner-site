@@ -6,7 +6,9 @@
 <script>(function(){try{var ua=navigator.userAgent||"";if(!/Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|; wv\)/i.test(ua))return;var R=/_AutofillCallbackHandler|Java object is gone|Error invoking postMessage|webkit\.messageHandlers|fb_xd_fragment|InstantArticles/i;window.addEventListener("error",function(ev){if(!ev)return;var m=String(ev.message||""),f=String(ev.filename||""),l=Number(ev.lineno||0);if(f&&(f.indexOf("thebestplanner.app")!==-1||/^\//.test(f)))return;if(R.test(m)||(/^Script error\.?$/i.test(m)&&!f&&l===0)){ev.stopImmediatePropagation();ev.preventDefault()}},true);}catch(_){}})();</script>
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FFFFFF">
-<title>TheBestPlanner 2027 · Pago seguro</title>
+<meta name="description" content="Completa tu compra de TheBestPlanner 2027 con tarjeta, Link, Apple Pay o efectivo en OXXO. Pago único y descarga inmediata.">
+<title>TheBestPlanner 2027</title>
+<link rel="icon" type="image/png" href="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png">
 <link rel="preconnect" href="https://js.stripe.com" crossorigin>
 <script>
 if(/(^|\.)thebestplanner\.app$/.test(location.hostname)){
@@ -14,65 +16,104 @@ if(/(^|\.)thebestplanner\.app$/.test(location.hostname)){
 }
 </script>
 <style>
-:root{--navy:#0D2540;--blue:#426EAE;--orange:#FF7A00;--orange-h:#E66E00;--canvas:#F4F8FC;--ink:#333333;--muted:#707070;--line:#E6E6E6}
+/* Hallmark · v2.0.0 | genre: editorial | theme: improbears-v51 | signature: embedded-stripe-checkout */
+/* critique: removed decorative orange dot, middle-dots, arrows, and hardcoded hex colors outside :root while keeping embedded Stripe Payment Element */
+:root{
+  --bg:#FFFFFF;
+  --surface:#F4F8FC;
+  --ink:#0D2540;
+  --body:#333333;
+  --muted:#707070;
+  --blue:#426EAE;
+  --accent:#FF7A00;
+  --accent-hover:#FF922B;
+  --line:#E6E6E6;
+  --border-input:#B8CCE4;
+  --border-soft:#DCE7F5;
+  --slate:#475569;
+  --plan-on-bg:#FFF9F4;
+  --ok-bg:#F0FDF4;
+  --ok-border:#86EFAC;
+  --ok-ink:#166534;
+  --warn-bg:#FFF7ED;
+  --warn-border:#FDBA74;
+  --warn-ink:#9A3412;
+  --font-display:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --container:520px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#FFFFFF;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html,body{background:var(--bg);color:var(--body);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
-.mark{font-weight:900;font-size:.88rem;letter-spacing:.03em;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.mark i{width:9px;height:9px;border-radius:99px;background:var(--orange);display:inline-block}
-.lang-btn{border:1px solid var(--line);background:#FFFFFF;color:var(--navy);font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
-.back{color:var(--blue);text-decoration:none;font-size:.82rem;font-weight:700;display:inline-block;margin-bottom:8px}
-h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.18}
-.lead{font-size:.9rem;color:#475569;margin-top:5px}
-.sum{margin-top:14px;border:1px solid #DCE7F5;border-radius:16px;padding:14px;background:var(--canvas);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sum-title{font-weight:900;font-size:.96rem;color:var(--navy)}
-.sum-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.mark{font-family:var(--font-display);font-weight:700;font-size:0.9375rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.mark img{width:26px;height:26px;border-radius:6px;display:block}
+.lang-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color 0.16s ease}
+.lang-btn:hover{border-color:var(--ink)}
+.wrap{max-width:var(--container);margin:0 auto;padding:24px 20px 48px}
+.back{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:0.875rem;font-weight:700;display:inline-block;margin-bottom:10px}
+h1{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.18;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.lead{font-size:0.95rem;color:var(--slate);margin-top:6px}
+.sum{margin-top:16px;border:1px solid var(--border-soft);border-radius:12px;padding:16px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sum-title{font-family:var(--font-display);font-weight:700;font-size:0.98rem;color:var(--ink)}
+.sum-sub{font-size:0.8125rem;color:var(--muted);margin-top:2px}
 .sum-price{text-align:right;flex-shrink:0}
-.sum-price strong{font-size:1.25rem;font-weight:900;color:var(--navy);display:block;line-height:1.08}
-.sum-price span{font-size:.7rem;color:var(--muted);font-weight:600}
-.plans{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pl{flex:1;min-width:110px;border:1.5px solid var(--line);background:#FFFFFF;border-radius:12px;padding:9px 10px;text-align:left;cursor:pointer;font-family:inherit}
-.pl.on{border-color:var(--orange);background:#FFF9F4}
-.pl b{display:block;font-size:.78rem;color:var(--navy)}
-.pl span{font-size:.75rem;color:var(--muted);font-weight:700}
-.box{margin-top:14px;border:1.5px solid #DCE7F5;border-radius:18px;padding:16px;background:#FFFFFF;box-shadow:0 16px 36px -24px rgba(13,37,64,.2)}
-.lbl{display:block;font-size:.76rem;font-weight:800;color:var(--navy);margin-bottom:5px}
-.inp{width:100%;height:48px;border:1.5px solid #B8CCE4;border-radius:12px;padding:0 13px;font-family:inherit;font-size:16px;font-weight:600;color:var(--navy);margin-bottom:12px;outline:none}
-.inp:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,0,.16)}
-.curr-sw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--canvas);margin-bottom:10px}
-.curr-sw button{border:0;background:transparent;font-family:inherit;font-size:.7rem;font-weight:800;color:var(--muted);padding:3px 10px;border-radius:999px;cursor:pointer}
-.curr-sw button.on{background:var(--navy);color:#FFFFFF}
-.pe-loading{padding:22px 0;text-align:center;font-size:.82rem;color:var(--muted);font-weight:600}
-.cta{width:100%;height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--orange);color:#FFFFFF;font-family:inherit;font-weight:800;font-size:.98rem;cursor:pointer;box-shadow:0 12px 26px -12px rgba(255,122,0,.62)}
-.cta:hover{background:var(--orange-h)}
-.cta:disabled{opacity:.6;cursor:wait}
-.chrome-pill{display:none;width:100%;margin-bottom:10px;padding:9px 12px;border-radius:11px;border:1px solid #B8CCE4;background:var(--canvas);color:var(--navy);font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;text-align:center}
-.err{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:.78rem;font-weight:700}
-.ok{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#F0FDF4;border:1px solid #86EFAC;color:#166534;font-size:.84rem;font-weight:700;text-align:center}
-.oxxo-res{display:none;margin-top:12px;padding:14px;border-radius:14px;border:1.5px solid #0D2540;background:var(--canvas)}
-.oxxo-num{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem;font-weight:900;color:var(--navy);letter-spacing:.08em;margin:8px 0;text-align:center}
-.alt{margin-top:12px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.76rem}
-.alt button,.alt a{background:none;border:0;color:var(--muted);font-family:inherit;font-size:.76rem;font-weight:700;cursor:pointer;text-decoration:underline}
-.etsy-trust{margin-top:14px;text-align:center;font-size:.76rem;color:var(--muted)}
-.etsy-trust a{color:var(--navy);font-weight:700;text-decoration:underline}
+.sum-price strong{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--ink);display:block;line-height:1.1}
+.sum-price span{font-size:0.75rem;color:var(--muted)}
+.plans{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pl{flex:1;min-width:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-family:var(--font-body);transition:border-color 0.16s ease,background-color 0.16s ease}
+.pl.on{border:2px solid var(--accent);background:var(--plan-on-bg)}
+.pl b{display:block;font-size:0.875rem;color:var(--ink)}
+.pl span{font-size:0.8125rem;color:var(--muted);font-weight:700}
+.box{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.lbl{display:block;font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.inp{width:100%;height:48px;border:1.5px solid var(--border-input);border-radius:10px;padding:0 13px;font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px;outline:none;transition:border-color 0.15s ease}
+.inp:focus{border-color:var(--accent)}
+.curr-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface);margin-bottom:12px}
+.curr-sw button{border:0;background:transparent;font-family:var(--font-body);font-size:0.75rem;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:6px;cursor:pointer}
+.curr-sw button.on{background:var(--ink);color:var(--bg)}
+.pe-loading{padding:22px 0;text-align:center;font-size:0.875rem;color:var(--muted)}
+.cta{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-weight:700;font-size:1rem;cursor:pointer;transition:background-color 0.15s ease}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{filter:brightness(0.95)}
+.cta:disabled{background:var(--line);color:var(--slate);cursor:not-allowed}
+.chrome-pill{display:none;width:100%;margin-bottom:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--border-input);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-align:center}
+.err{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink);font-size:0.8125rem;font-weight:700}
+.ok{display:none;margin-top:10px;padding:12px;border-radius:8px;background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-ink);font-size:0.875rem;font-weight:700;text-align:center}
+.oxxo-res{display:none;margin-top:14px;padding:16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--surface)}
+.oxxo-title{font-size:0.875rem;font-weight:700;color:var(--ink);text-align:center}
+.oxxo-num{font-family:var(--font-mono);font-size:1.15rem;font-weight:700;color:var(--ink);margin:10px 0;text-align:center}
+.oxxo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.oxxo-link{padding:9px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:0.8125rem;font-weight:700;text-decoration:none}
+.oxxo-copy{padding:9px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer}
+.alt{margin-top:14px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:0.8125rem}
+.alt button,.alt a{background:none;border:0;color:var(--muted);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-decoration:underline}
+.etsy-trust{margin-top:16px;text-align:center;font-size:0.8125rem;color:var(--muted)}
+.etsy-trust a{color:var(--ink);font-weight:700;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="/"><i></i><span>THEBESTPLANNER 2027</span></a>
+  <a class="mark" href="/" id="homeLink">
+    <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="26" height="26">
+    <span>TheBestPlanner 2027</span>
+  </a>
   <button type="button" class="lang-btn" id="btnLang">EN</button>
 </header>
 
 <main class="wrap">
-  <a class="back" href="/" id="backLink">← Volver al planner</a>
+  <a class="back" href="/" id="backLink">Volver al planner</a>
   <h1 id="tH1">Descarga tu Planner 2027</h1>
   <p class="lead" id="tLead">Pago único, sin mensualidades. Acceso inmediato y copia a tu correo.</p>
 
   <div class="sum">
     <div>
-      <div class="sum-title" id="sumTitle">Suite Completa 2027 + 2028</div>
+      <div class="sum-title" id="sumTitle">Suite completa 2027 y 2028</div>
       <div class="sum-sub" id="sumSub">iPad, E-Ink, Notion, Excel y OneNote</div>
     </div>
     <div class="sum-price">
@@ -83,7 +124,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
 
   <div class="plans" id="plansRow">
     <button type="button" class="pl" data-plan="single"><b id="pLbl1">Individual</b><span id="pPr1">$199 MXN</span></button>
-    <button type="button" class="pl on" data-plan="suite"><b id="pLbl2">Suite Completa</b><span id="pPr2">$299 MXN</span></button>
+    <button type="button" class="pl on" data-plan="suite"><b id="pLbl2">Suite completa</b><span id="pPr2">$299 MXN</span></button>
   </div>
 
   <div class="box">
@@ -95,9 +136,9 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
     </div>
 
     <label class="lbl" for="buyEmail" id="tEmailLbl">Correo para recibir tu acceso</label>
-    <input class="inp" id="buyEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nombre@correo.com" />
+    <input class="inp" id="buyEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nombre@correo.com">
 
-    <button type="button" class="chrome-pill" id="btnChrome">Abrir en Chrome para pagar más rápido con Google Pay →</button>
+    <button type="button" class="chrome-pill" id="btnChrome">Abrir en Chrome para pagar con Google Pay</button>
 
     <div class="pe-loading" id="peLoad">Cargando pago seguro…</div>
     <div id="payment-element"></div>
@@ -107,11 +148,11 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
     <div class="ok" id="payOk" role="status"></div>
 
     <div class="oxxo-res" id="oxxoRes">
-      <div style="font-size:.78rem;font-weight:800;color:var(--navy);text-align:center">Ficha OXXO lista (vigencia 48 h)</div>
+      <div class="oxxo-title">Ficha OXXO lista (vigencia 48 horas)</div>
       <div class="oxxo-num" id="oxxoNum"></div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
-        <a id="oxxoLink" href="#" target="_blank" rel="noopener" style="padding:8px 14px;border-radius:10px;background:var(--navy);color:#FFFFFF;font-size:.78rem;font-weight:700;text-decoration:none">Ver código de barras</a>
-        <button type="button" id="oxxoCopy" style="padding:8px 14px;border-radius:10px;border:1px solid var(--navy);background:#FFFFFF;color:var(--navy);font-size:.78rem;font-weight:700;cursor:pointer">Copiar número</button>
+      <div class="oxxo-actions">
+        <a id="oxxoLink" class="oxxo-link" href="#" target="_blank" rel="noopener">Ver código de barras</a>
+        <button type="button" id="oxxoCopy" class="oxxo-copy">Copiar número</button>
       </div>
     </div>
 
@@ -121,7 +162,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
     </div>
   </div>
 
-  <p class="etsy-trust" id="tEtsy">Pago procesado por Stripe · <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a></p>
+  <p class="etsy-trust" id="tEtsy">Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a></p>
 </main>
 
 <script src="https://js.stripe.com/v3/" defer></script>
@@ -138,6 +179,8 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
   var curr = (qp.get("currency") || "").toLowerCase();
   if (curr !== "mxn" && curr !== "usd") curr = lang === "es" ? "mxn" : "usd";
   var planId = qp.get("plan") === "single" ? "single" : "suite";
+  var css = getComputedStyle(document.documentElement);
+  function cv(name) { return (css.getPropertyValue(name) || "").trim(); }
 
   var P = {
     mxn: { single: "$199 MXN", suite: "$299 MXN", num: { single: 199, suite: 299 } },
@@ -145,30 +188,30 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
   };
   var T = {
     es: {
-      toggle: "EN", back: "← Volver al planner", h1: "Descarga tu Planner 2027",
+      toggle: "EN", back: "Volver al planner", home: "/", h1: "Descarga tu Planner 2027",
       lead: "Pago único, sin mensualidades. Acceso inmediato y copia a tu correo.",
       once: "Pago único", emailLbl: "Correo para recibir tu acceso", emailPh: "nombre@correo.com",
       load: "Cargando pago seguro…", pay: "Pagar", proc: "Confirmando pago…",
       oxxo: "Generar ficha OXXO", cust: "Personalizar colores antes",
-      singleT: "Edición Individual 2027", singleS: "1 plataforma completa a tu elección",
-      suiteT: "Suite Completa 2027 + 2028", suiteS: "iPad, E-Ink, Notion, Excel y OneNote",
-      p1: "Individual", p2: "Suite Completa",
+      singleT: "Edición individual 2027", singleS: "Una plataforma completa a tu elección",
+      suiteT: "Suite completa 2027 y 2028", suiteS: "iPad, E-Ink, Notion, Excel y OneNote",
+      p1: "Individual", p2: "Suite completa",
       ok: "Pago confirmado. Abriendo tus descargas…",
       errE: "Escribe un correo válido para entregarte tu acceso.",
-      etsy: 'Pago procesado por Stripe · <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a>'
+      etsy: 'Pago procesado por Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">También disponible en Etsy</a>'
     },
     en: {
-      toggle: "ES", back: "← Back to planner", h1: "Download your 2027 Planner",
-      lead: "One-time payment, zero subscriptions. Instant access + email copy.",
+      toggle: "ES", back: "Back to planner", home: "/en/", h1: "Download your 2027 Planner",
+      lead: "One-time payment, zero subscriptions. Instant access plus email copy.",
       once: "One-time payment", emailLbl: "Email to receive your access", emailPh: "you@email.com",
       load: "Loading secure checkout…", pay: "Pay", proc: "Confirming payment…",
       oxxo: "Generate OXXO voucher", cust: "Customize colors first",
-      singleT: "Single Edition 2027", singleS: "1 complete platform of your choice",
-      suiteT: "Complete Suite 2027 + 2028", suiteS: "iPad, E-Ink, Notion, Excel & OneNote",
-      p1: "Single", p2: "Complete Suite",
+      singleT: "Single edition 2027", singleS: "One complete platform of your choice",
+      suiteT: "Complete 2027 and 2028 suite", suiteS: "iPad, E-Ink, Notion, Excel, and OneNote",
+      p1: "Single", p2: "Complete suite",
       ok: "Payment confirmed. Opening your downloads…",
       errE: "Please enter a valid email to receive your access.",
-      etsy: 'Processed securely by Stripe · <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">Also available on Etsy</a>'
+      etsy: 'Processed securely by Stripe. <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">Also available on Etsy</a>'
     }
   };
 
@@ -177,6 +220,8 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
     document.documentElement.lang = lang;
     document.getElementById("btnLang").textContent = t.toggle;
     document.getElementById("backLink").textContent = t.back;
+    document.getElementById("backLink").href = t.home;
+    document.getElementById("homeLink").href = t.home;
     document.getElementById("tH1").textContent = t.h1;
     document.getElementById("tLead").textContent = t.lead;
     document.getElementById("tOnce").textContent = t.once;
@@ -186,6 +231,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
     document.getElementById("btnOxxo").textContent = t.oxxo;
     document.getElementById("btnOxxo").style.display = curr === "mxn" ? "inline-block" : "none";
     document.getElementById("altCustomize").textContent = t.cust;
+    document.getElementById("altCustomize").href = lang === "en" ? "/estudio.html?lang=en" : "/estudio.html";
     document.getElementById("tEtsy").innerHTML = t.etsy;
     document.getElementById("sumTitle").textContent = planId === "single" ? t.singleT : t.suiteT;
     document.getElementById("sumSub").textContent = planId === "single" ? t.singleS : t.suiteS;
@@ -225,7 +271,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;line
         stripeInst = stripeInst || window.Stripe(PK, { locale: lang === "es" ? "es" : "en" });
         els = stripeInst.elements({
           clientSecret: d.client_secret,
-          appearance: { theme: "stripe", variables: { colorPrimary: "#0D2540", borderRadius: "12px" } }
+          appearance: { theme: "stripe", variables: { colorPrimary: cv("--ink"), borderRadius: "10px" } }
         });
         var pe = els.create("payment", { layout: "tabs", wallets: { applePay: "auto", googlePay: "auto" } });
         pe.on("ready", function() {

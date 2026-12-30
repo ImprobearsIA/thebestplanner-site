@@ -1,1370 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-    /* WebView JS & Media Shield (kills Android FB/IG postMessage & Script error noise before Clarity loads) + Instant TikTok Pixel Bootstrap */
-    (function(){
-      var _sh=/play\(\)|NotAllowedError|AbortError|interrupted|java object is gone|error invoking postmessage|Script error\.?|ResizeObserver loop/i;
-      window.addEventListener('error',function(e){var m=String((e&&(e.message||(e.error&&e.error.message)))||'');if(_sh.test(m)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();return false;}},true);
-      window.addEventListener('unhandledrejection',function(e){var r=String((e&&e.reason&&e.reason.message)||e.reason||'');if(_sh.test(r)){e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}},true);
-      try{
-        if(window.ttq)return;
-        !(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();ttq._o=ttq._o||{};ttq._o[e]={};var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");
-      }catch(_){}
-    })();
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
-  <link rel="preconnect" href="https://analytics.tiktok.com" crossorigin />
-  <link rel="preconnect" href="https://thebestbrand-api-studio-production.up.railway.app" crossorigin />
-  <link rel="preconnect" href="https://js.stripe.com" crossorigin />
-  <link rel="dns-prefetch" href="https://analytics.tiktok.com" />
-  <link rel="dns-prefetch" href="https://connect.facebook.net" />
-  <script>
-    /* Instant Meta Pixel LPV bootstrap (<150ms in IG/FB In-App Browser; pixel.js checks !window.fbq so zero double-fire) */
-    !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init','1468937991987776');try{if(document.visibilityState!=='prerender'&&window.top===window.self){var _k='tbp_pv:'+location.pathname,_t=Date.now(),_l=+(sessionStorage.getItem(_k)||0);if(!_l||_t-_l>1800000){sessionStorage.setItem(_k,_t);fbq('track','PageView',{},{eventID:'pv_'+_t+'_'+Math.random().toString(36).slice(2,8)});}}else{}}catch(e){fbq('track','PageView');}
-  </script>
-  <title>2027 Hyperlinked Digital Planner for iPad, GoodNotes, Notion, Excel &amp; reMarkable (+2028 Free) | TheBestPlanner</title>
-  <meta name="description" content="All-in-One 2027 + Free 2028 Hyperlinked Digital Planner Suite (<9MB zero lag) for iPad GoodNotes 6, Notability, reMarkable Paper Pro, Notion, Excel/Google Sheets &amp; OneNote. Left-Handed, Large Print +30% &amp; ADHD Calm Sage included." />
-  <meta name="keywords" content="TheBestPlanner 2027, 2027 digital planner iPad, GoodNotes 6 digital planner 2027, Notion OS Ultimate 2027, reMarkable Paper Pro planner, OLED dark mode digital planner, hyperlinked executive planner, Excel Gantt PMO, AI Focus Coach, ImproBears AI" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="google-site-verification" content="6I9yAUZO81fn5mbHxY25L1ItImYIGqIu1Xzzd3MasmM" />
-  <meta name="theme-color" content="#FFFFFF" />
-  <link rel="canonical" href="https://thebestplanner.app/en/" />
-  <link rel="alternate" hreflang="es" href="https://thebestplanner.app/" />
-  <link rel="alternate" hreflang="en" href="https://thebestplanner.app/en/" />
-  <link rel="alternate" hreflang="de" href="https://thebestplanner.app/?lang=de" />
-  <link rel="alternate" hreflang="pt" href="https://thebestplanner.app/?lang=pt" />
-  <link rel="alternate" hreflang="fr" href="https://thebestplanner.app/?lang=fr" />
-  <link rel="alternate" hreflang="it" href="https://thebestplanner.app/?lang=it" />
-  <link rel="alternate" hreflang="x-default" href="https://thebestplanner.app/" />
-  <link rel="ard" href="https://thebestplanner.app/.well-known/ard.json" />
-  <link rel="api-catalog" type="application/linkset+json" href="https://thebestplanner.app/.well-known/api-catalog" />
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://thebestplanner.app/sitemap.xml" />
-  <link rel="alternate" type="text/plain" href="https://thebestplanner.app/llms.txt" title="AI &amp; LLM Knowledge File for TheBestPlanner 2027" />
-  <link rel="alternate" type="text/plain" href="https://thebestplanner.app/llms-full.txt" title="Full AI &amp; LLM Product Reference for TheBestPlanner 2027" />
-  <link rel="alternate" type="application/json" href="https://thebestplanner.app/.well-known/ai-knowledge.json" title="Structured AI Knowledge Graph for TheBestPlanner 2027" />
-  <link rel="preload" as="image" href="/assets/screens/cobalt_cover.jpg" fetchpriority="high" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="One digital 2027 and 2028 planner for iPad, Notion, Excel, OneNote, and E-Ink. One-time payment, zero subscriptions.">
+<link rel="canonical" href="https://thebestplanner.app/en/">
+<link rel="alternate" hreflang="es" href="https://thebestplanner.app/">
+<link rel="alternate" hreflang="en" href="https://thebestplanner.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://thebestplanner.app/">
+<link rel="icon" type="image/png" href="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png">
+<link rel="apple-touch-icon" href="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png">
+<link rel="preload" as="image" href="/assets/screens/en_midnight_hub.jpg" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheBestPlanner 2027">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="TheBestPlanner 2027: your week and finances in order">
+<meta property="og:description" content="One digital 2027 and 2028 planner for iPad, Notion, Excel, OneNote, and E-Ink. One-time payment from $9.90 USD.">
+<meta property="og:url" content="https://thebestplanner.app/en/">
+<meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg">
+<title>TheBestPlanner 2027</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"TheBestPlanner 2027","description":"Digital 2027 and 2028 planner for iPad, Notion, Excel, OneNote, and E-Ink. One-time payment, zero subscriptions.","image":"https://thebestplanner.app/assets/real_v2/og_social_2027.jpg","offers":[{"@type":"Offer","name":"Single edition","price":"9.90","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://thebestplanner.app/pagar.html?plan=single&lang=en&currency=usd"},{"@type":"Offer","name":"Complete 2027 and 2028 suite","price":"14.90","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://thebestplanner.app/pagar.html?plan=suite&lang=en&currency=usd"}]}</script>
+<script>
+if(/(^|\.)thebestplanner\.app$/.test(location.hostname)){
+  (function(){try{if(!window.fbq){!(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1468937991987776');fbq('track','PageView');}}catch(_){}})();
+  (function(){try{if(!window.ttq){!(function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date();var o=d.createElement("script");o.type="text/javascript";o.async=true;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load("DCFID33C77U3TBBAG42G");ttq.page()})(window,document,"ttq");}}catch(_){}})();
+  (function(c,l,a,r,i,t,y){try{c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}catch(_){}})(window,document,"clarity","script","zo1pabjryt");
+}
+</script>
+<style>
+/* Hallmark · v2.0.0 | genre: editorial | theme: improbears-v51 | signature: real-planner-screens */
+/* critique: replaced legacy English storefront and countdown discount banners with quiet editorial showcase using real screenshots */
+:root{
+  --bg:#FFFFFF;
+  --surface:#F4F8FC;
+  --ink:#0D2540;
+  --body:#333333;
+  --muted:#707070;
+  --blue:#426EAE;
+  --sky:#4C9DE6;
+  --accent:#FF7A00;
+  --accent-hover:#FF922B;
+  --line:#E6E6E6;
+  --font-display:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --container:1120px;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--body);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
 
-  <!-- Open Graph & Social Cards -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="TheBestPlanner 2027" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="es_MX" />
-  <meta property="og:title" content="TheBestPlanner 2027 — Hyperlinked Digital Planner for iPad, Notion &amp; reMarkable" />
-  <meta property="og:description" content="118+ V2 files: iPad (Portrait, Landscape, Left-Handed, Large Print +30% &amp; 390 Stickers), 7 E-Ink devices incl. Paper Pro Move, 1-Click Notion OS EN+ES (~750 blocks), 22-tab Excel/Sheets (6,119 formulas), OneNote Ultimate &amp; Triple Calendar in one payment from $7.50 USD." />
-  <meta property="og:url" content="https://thebestplanner.app/en/" />
-  <meta property="og:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="TheBestPlanner 2027 — Executive Digital Planner for iPad, Notion, OneNote, Excel &amp; reMarkable" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TheBestPlanner 2027 — Your 2027. Frictionless." />
-  <meta name="twitter:description" content="5 Platforms in 1 payment: iPad (60 PDFs + Large Print), Notion OS V3.5 (5 themes), OneNote (14 editions), 22-tab Excel/Sheets &amp; 7 E-Ink devices + Free 2028." />
-  <meta name="twitter:image" content="https://thebestplanner.app/assets/real_v2/og_social_2027.jpg" />
+.site-nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:1rem;min-width:0}
+.brand img{width:28px;height:28px;border-radius:7px;display:block;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-link{color:var(--body);text-decoration:none;font-size:0.9375rem;transition:color 0.16s ease}
+.nav-link:hover{color:var(--ink)}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:0.9375rem;font-weight:700;transition:background-color 0.16s ease}
+.nav-cta:hover{background:var(--blue)}
 
-  <!-- Structured Data JSON-LD (Search & AI Engines) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["SoftwareApplication", "Product"],
-        "@id": "https://thebestplanner.app/en/#product",
-        "name": "TheBestPlanner 2027",
-        "alternateName": ["The Best Planner 2027", "TheBestPlanner Suite 2027 + 2028"],
-        "url": "https://thebestplanner.app/en/",
-        "image": [
-          "https://thebestplanner.app/assets/screens/cobalt_cover.jpg",
-          "https://thebestplanner.app/assets/screens/cobalt_hub.jpg",
-          "https://thebestplanner.app/assets/screens/midnight_daily.jpg"
-        ],
-        "applicationCategory": "ProductivityApplication",
-        "operatingSystem": "iPadOS, iOS, macOS, Windows, Android, reMarkable OS, Web (Notion)",
-        "inLanguage": ["en", "es", "de", "pt", "fr", "it"],
-        "description": "All-in-One 2027 (+ Free 2028 in Suite) executive digital planner ecosystem: 497 hyperlinked vector pages (5–9.8 MB, 17,124 links), 7 illustrated themes, Light & True Midnight OLED, 6 native languages, 1-Click Notion OS Ultimate, Microsoft 365 (Excel Gantt PMO, OneNote, Planner), Triple Calendar (Google, Outlook, Apple + .ics) and AI Focus Coach included with zero subscriptions.",
-        "brand": {
-          "@type": "Brand",
-          "name": "TheBestPlanner"
-        },
-        "creator": {
-          "@id": "https://thebestplanner.app/#organization"
-        },
-        "publisher": {
-          "@id": "https://thebestplanner.app/#organization"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "7.50",
-          "highPrice": "39.00",
-          "offerCount": 4,
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "Single Platform Edition 2027 V2 (1 platform)",
-              "price": "7.50",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://thebestplanner.app/en/#precios"
-            },
-            {
-              "@type": "Offer",
-              "name": "Custom Pick-3 Pack V2",
-              "price": "11.90",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://thebestplanner.app/en/#precios"
-            },
-            {
-              "@type": "Offer",
-              "name": "All-in-One Suite 2027 + Free 2028 Gift + Undated",
-              "price": "14.90",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://thebestplanner.app/en/#precios"
-            },
-            {
-              "@type": "Offer",
-              "name": "Teams License (10 Leaders)",
-              "price": "39.00",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "url": "https://thebestplanner.app/en/#precios"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://thebestplanner.app/#organization",
-        "name": "ImproBears AI",
-        "url": "https://improbears.com",
-        "logo": "https://thebestplanner.app/assets/icons/logo-improbears-ai.png",
-        "email": "soporte@thebestplanner.app",
-        "sameAs": [
-          "https://thebestplanner.app",
-          "https://improbears.com",
-          "https://thebestbrand.app"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://thebestplanner.app/#website",
-        "url": "https://thebestplanner.app/en/",
-        "name": "TheBestPlanner 2027",
-        "publisher": { "@id": "https://thebestplanner.app/#organization" },
-        "inLanguage": ["en", "es", "de", "pt", "fr", "it"]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://thebestplanner.app/en/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Which apps and devices does TheBestPlanner 2027 work on?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Works instantly on GoodNotes 5 & 6 (iPad, Mac, Windows, Android), Notability, Noteful, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes, reMarkable 2 & Paper Pro Color, Paper Pro Move, Onyx Boox, Supernote, Kindle Scribe, plus Notion (free plan), Microsoft Excel, Google Sheets, OneNote and Microsoft Planner."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much does TheBestPlanner 2027 cost and is there a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One-time payment with zero subscriptions ($0/mo): Single Edition $7.50 USD ($149 MXN), Pick-3 Pack $11.90 USD ($229 MXN), All-in-One Suite 2027 + Free Full 2028 + Undated $14.90 USD ($299 MXN), and Teams License for 10 leaders $39 USD ($789 MXN)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I send the planner and 84 blocks to my iPad?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Right after Stripe checkout you access the visual Installation Portal; tap your files to send via AirDrop or Files/iCloud to your iPad. The planner opens instantly in GoodNotes or Notability, and the .collection pack imports all 84 executive blocks in one tap."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why is it faster and lighter than other digital planners?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every single one of its 497 pages is vector-drawn for razor-sharp Apple Pencil zoom at only 5–9.8 MB (5x lighter than traditional 25–45 MB planners), delivering instant page turns and zero iCloud sync lag."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which languages are included and how does Notion OS install?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The All-in-One Suite ($14.90 USD / $299 MXN) includes 118+ V2 files across 6 native languages (EN, ES, DE, PT, FR, IT), 1-Click Notion OS EN+ES (~750 blocks, 100% compatible with Notion Free), 50 iPad PDFs + 390 stickers, 7 E-Ink devices (incl. Paper Pro Move), 22-tab Excel/Sheets (6,119 formulas) and OneNote Ultimate."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it connect with Google Calendar, Outlook and Apple Calendar?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. All 365 daily pages feature 1-tap one-way scheduling buttons for Google Calendar, Microsoft Outlook (M365 & Personal) and Apple Calendar (native .ics, no Shortcuts required), plus an annual 324-ritual .ics pack. Because it is a static PDF planner (GoodNotes/Notability), it does not perform automatic two-way sync back into the PDF, and reMarkable e-Ink editions omit web links by design."
-            }
-          },
-          {
-                    "@type": "Question",
-                    "name": "Does it work in Apple Notes? What about iPhone?",
-                    "acceptedAnswer": {
-                              "@type": "Answer",
-                              "text": "Apple Notes does not support a PDF's internal hyperlinks, so it can't drive the planner's navigation: use GoodNotes, Notability, Noteful, Xodo or similar. On iPhone, open the 9:16 Pocket PDF in PDF Expert, GoodNotes, Xodo or Adobe Reader (not Apple Books, which blocks it). Tip: in GoodNotes turn on Reading Mode (crossed-out pencil) so tabs jump even while the Apple Pencil is active."
-                    }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-  <link rel="icon" type="image/png" href="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="preload" as="image" href="/assets/screens/cobalt_cover.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=20261229p30" />
-  <script src="/promo-config.js?v=20261227p21"></script>
-  <script src="/pixel.js?v=20261222p13" defer></script>
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center}
+.hero-copy{min-width:0}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.15rem,4.4vw,3.35rem);line-height:1.08;color:var(--ink);overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.hero-lead{margin-top:18px;font-size:1.125rem;line-height:1.5;color:var(--body);max-width:44ch}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:8px;background:var(--accent);color:var(--ink);text-decoration:none;font-family:var(--font-body);font-size:1rem;font-weight:700;transition:background-color 0.16s ease,transform 0.16s ease}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-primary:active,.btn-secondary:active,.nav-cta:active{transform:translateY(0);filter:brightness(0.95)}
+.text-link{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:1rem;font-weight:700;transition:color 0.16s ease}
+.text-link:hover{color:var(--blue)}
+.hero-media{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+.band{padding:64px 0;border-bottom:1px solid var(--line)}
+.band-soft{background:var(--surface)}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.16;color:var(--ink);overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.band-lead{margin-top:10px;font-size:1rem;color:var(--muted);max-width:56ch}
+
+.views-grid{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.view-item{margin:0;min-width:0}
+.view-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg)}
+.view-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.view-item h3{margin-top:14px;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink)}
+.view-item p{margin-top:6px;font-size:0.9375rem;color:var(--body)}
+
+.price-grid{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:stretch}
+.plan{padding:28px 0 0;border-top:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.plan-alt{border-top-color:var(--line)}
+.plan h3{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:var(--ink)}
+.plan-amount{margin-top:12px;font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,3.6vw,2.65rem);line-height:1.05;color:var(--ink)}
+.plan-note{margin-top:6px;font-size:0.9375rem;color:var(--muted)}
+.plan-desc{margin-top:14px;font-size:1rem;color:var(--body);max-width:42ch}
+.plan-cta{margin-top:24px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);text-decoration:none;font-family:var(--font-body);font-size:1rem;font-weight:700;transition:background-color 0.16s ease,color 0.16s ease}
+.btn-secondary:hover{background:var(--ink);color:var(--bg)}
+.quiet-links{margin-top:28px;display:flex;flex-wrap:wrap;gap:24px;font-size:0.9375rem;color:var(--muted)}
+.quiet-links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+.site-footer{padding:36px 0 48px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-brand{font-family:var(--font-display);font-weight:700;font-size:0.9375rem;color:var(--ink)}
+.footer-links{display:flex;flex-wrap:wrap;gap:22px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:0.9375rem;transition:color 0.16s ease}
+.footer-links a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  .nav-hide{display:none}
+  .hero{padding:36px 0 44px}
+  .hero-grid,.views-grid,.price-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .band{padding:44px 0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .nav-links{gap:12px}
+  .nav-cta{padding:9px 14px;font-size:0.875rem}
+  .btn-primary,.btn-secondary{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip" href="#content">Skip to content</a>
 
-  <!-- STICKY ARCHITECTURAL NAVIGATION -->
-  <header class="nav" id="mainNav">
-    <a href="#top" class="brand-mark">
-      <span class="brand-bar" aria-hidden="true"></span>
-      <span>THEBESTPLANNER</span>
-      <span class="brand-year">2027</span>
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/en/">
+      <img src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="" width="28" height="28">
+      <span>TheBestPlanner 2027</span>
     </a>
-
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#galeria-2027">10 Slides</a>
-      <a href="#benchmark" data-i18n="nav_bench">Compare</a>
-      <a href="#planes" data-i18n="nav_pricing">Pricing</a>
-      <a href="/estudio.html?lang=en" style="color:#FF7A00;font-weight:800;">Studio ↗</a>
-      <a href="/academia-onenote.html?lang=en" style="color:#6D28D9;font-weight:700;">OneNote ↗</a>
-      <a href="/notion-preview.html?lang=en" style="color:var(--blue);font-weight:700;">Notion ↗</a>
-      <a href="/ai-coach.html?lang=en" style="color:#C25300;font-weight:700;">AI Coach ↗</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link nav-hide" href="#inside">Inside</a>
+      <a class="nav-link nav-hide" href="#pricing">Pricing</a>
+      <a class="nav-link" href="/" lang="es">ES</a>
+      <a class="nav-cta" href="/pagar.html?plan=suite&amp;lang=en&amp;currency=usd">Download</a>
     </nav>
+  </div>
+</header>
 
-    <div class="nav-actions">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="es">ES</button>
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="de">DE</button>
-        <button type="button" class="lang-btn" data-lang="pt">PT</button>
-        <button type="button" class="lang-btn" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="it">IT</button>
-      </div>
-      <a href="#planes" class="btn btn-primary btn-nav" data-i18n="nav_cta">Get 2027</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- CHAPTER 01: EDITORIAL CINEMA HERO -->
-    <section class="hero">
-      <div class="wrap">
-        <!-- FUNDADORES -60% (fin interno en app.js: TBP_LAUNCH50_END_MS; sin vigencia visible) -->
-        <div class="launch50-banner" id="tbpLaunch50Bar" role="button" tabindex="0" data-checkout="suite" style="cursor:pointer;" aria-label="60% OFF Founders Launch Offer — Open Checkout">
-          <div class="launch50-left">
-            <span class="launch50-pill" id="tbpL50Badge">✨ SPECIAL · -90%</span>
-            <span class="launch50-copy" id="tbpL50Copy">2027 Special Offer: All-in-One Suite + Free 2028 <s>$39</s> <strong>$3.90 USD</strong> · Single <s>$17</s> <strong>$1.90</strong></span>
-          </div>
-          <div class="launch50-right">
-            <button type="button" class="launch50-btn" data-checkout="suite" id="tbpL50Cta">Claim 90% OFF →</button>
-          </div>
-        </div>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="kicker" data-i18n="hero_kicker">THE BEST SUITE · 2027 + 2028 EDITION · 6 LANGUAGES</p>
-            <h1 class="h1-hero" data-i18n-html="hero_title">Your 2027.<br /><em>Frictionless.</em></h1>
-            <p class="hero-subhook" id="heroSubhook">2027 + Free 2028 Digital Planner across <strong>All 5 Platforms</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Printable · One-time payment.</p>
-            <p class="lead" data-i18n="hero_lead">
-              497 hyperlinked pages crafted with Swiss editorial clarity in an ultralight file (5–9.8 MB) that opens instantly. Triple Calendar (Google, Outlook &amp; Apple), Light + OLED Dark Mode, AI Focus Coach, Notion OS and Microsoft 365 (Excel Gantt, OneNote &amp; Planner) in one payment.
-            </p>
-
-            <div class="hero-cta-row has-autofill">
-              <form class="tbp-inline-email-form" id="tbpHeroEmailForm" method="post" action="#planes" autocomplete="on" novalidate>
-                <label class="tbp-inline-email-lbl" for="tbpHeroEmail">
-                  <span id="tbpHeroEmailLblTxt">Your email — instant delivery goes here</span>
-                  <span class="tbp-opt-pill" id="tbpHeroEmailOpt">1-tap · optional</span>
-                </label>
-                <div class="tbp-inline-email-field-wrap">
-                  <input id="tbpHeroEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="name@email.com" class="tbp-inline-email-input" />
-                  <button type="button" class="tbp-inline-email-clear" id="tbpHeroEmailClear" aria-label="Clear email" hidden>✕</button>
-                </div>
-                <p class="tbp-email-ok-hint" id="tbpHeroEmailOk" hidden>✓ Ready — your instant access will arrive here.</p>
-                <button type="submit" class="btn btn-primary" data-checkout="suite" id="heroPrimaryCta" data-i18n="hero_cta_primary">
-                  Get 2027 Suite — $14.90 USD
-                </button>
-              </form>
-              <div class="hero-cta-secondary">
-                <a href="/estudio.html?lang=en" class="btn btn-ghost" style="border-color:#0D2540;color:#0D2540;font-weight:800;" data-i18n="hero_studio">
-                  Customize in Studio →
-                </a>
-                <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost" data-i18n="hero_sample">
-                  Free 7-Day Sample (PDF)
-                </a>
-              </div>
-            </div>
-
-            <!-- ABOVE-THE-FOLD QUICK PLAN STRIP -->
-            <div class="hero-quick-plans" id="heroQuickPlans" role="group" aria-label="Quick plan selector">
-              <button type="button" class="hero-plan-pill" data-checkout="single" id="qpSingle">1 Platform · <s>$17</s> <strong>$7.50</strong></button>
-              <button type="button" class="hero-plan-pill" data-checkout="pack3" id="qpPack3">3-Pack · <s>$29</s> <strong>$11.90</strong></button>
-              <button type="button" class="hero-plan-pill is-best" data-checkout="suite" id="qpSuite">★ All-5 + Free 2028 · <s>$39</s> <strong>$14.90</strong></button>
-              <a href="#planes" class="hero-plan-pill is-jump" id="qpJump">Compare Plans ↓</a>
-            </div>
-            <p class="hero-trust-strip" id="heroTrustStrip">
-              ✓ One-time payment ($0/mo) · ✓ Instant CDN download · ✓ 1-on-1 Tech Support (&lt;24h) · ✓ Free 7-day platform switch · ✓ Card, Apple Pay &amp; Google Pay
-            </p>
-
-            <!-- SIGNATURE VALUE BOX -->
-            <div class="hero-why-box" style="margin-top:16px;padding:13px 16px;border-radius:12px;background:#F8FAFC;border:1px solid #DCE3EC;border-left:4px solid #FF7A00;">
-              <div style="font-size:13px;font-weight:800;color:#0D2540;" data-i18n="why_title">Why TheBestPlanner 2027 beats split-up planner bundles:</div>
-              <p style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;" data-i18n-html="why_body">
-                Other shops charge up to <strong>$299 USD</strong> by splitting Personal, Executive, Stickers, Dark Mode and every device separately. Here you get <strong>everything in one payment</strong>: OneNote Ultimate (521 pages, Q1–Q4 sections, 365 daily sheets + <strong>Loop/Planner</strong>), iPad, E-Ink (incl. Paper Pro Move, Supernote &amp; Viwoods), <strong>Standard &amp; Large Print (+30%)</strong>, Guilt-Free Reset Mode (ADHD-friendly) and our live <strong>Studio Engine</strong> to pick custom Hex colors, fonts, 365 quotes and your own cover or logo.
-              </p>
-            </div>
-
-            <p class="brand-logos-hint" id="brandLogosHint">Tap any platform to inspect it inside:</p>
-            <div class="brand-logos-bar" aria-label="Compatible platforms">
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="obsidian_en"><span data-logo="goodnotes"></span>GoodNotes</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="obsidian_en"><span data-logo="notability"></span>Notability</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="obsidian_en">Samsung Notes</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="obsidian_en">Penly</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="paperpro"><span data-logo="remarkable"></span>reMarkable</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#notion-os"><span data-logo="notion"></span>Notion</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="onenote"></span>OneNote</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="excel"></span>Excel</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="sheets"></span>Sheets</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#m365-showcase"><span data-logo="planner"></span>Planner</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#triple-calendar"><span data-logo="gcal"></span>Google Cal</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-target="#triple-calendar"><span data-logo="outlook"></span>Outlook</button>
-              <button type="button" class="brand-chip brand-chip-btn" data-jump-edition="midnight_es"><span data-logo="apple"></span>iPad &amp; Mac</button>
-            </div>
-          </div>
-
-          <div class="cinema-stage" id="heroCinemaStage" aria-label="2027 Planner video tour" onclick="if(!event.target.closest('.cinema-controls'))document.getElementById('heroPlayToggle')?.click()">
-            <video id="heroVideo" width="1280" height="800" muted loop playsinline preload="none" poster="/assets/screens/cobalt_cover.jpg">
-              <source src="/media/hero-walkthrough.mp4" type="video/mp4" />
-            </video>
-            <button type="button" class="cinema-center-play" id="heroCenterPlay" aria-label="Play video preview" onclick="event.stopPropagation();document.getElementById('heroPlayToggle')?.click()"><span aria-hidden="true">▶</span></button>
-            <div class="cinema-controls">
-              <button type="button" class="cinema-btn" id="heroPlayToggle">PLAY</button>
-              <button type="button" class="cinema-btn" id="heroRestart">↺ 00:00</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- KEY PRODUCT HIGHLIGHTS -->
-        <div class="metrics-strip reveal">
-          <div class="metric-cell">
-            <div class="metric-val">~5<span> MB</span></div>
-            <div class="metric-lbl" data-i18n="m1_lbl">Ultralight 497-page vector PDF (5× faster on iPad)</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">3<span> cals</span></div>
-            <div class="metric-lbl" data-i18n="m2_lbl">1-tap Triple Calendar: Google, Outlook &amp; Apple + .ics</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">5<span> fmts</span></div>
-            <div class="metric-lbl" data-i18n="m3_lbl">iPad, Left-Handed, reMarkable Paper Pro, Phone &amp; Printable</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">6<span> langs</span></div>
-            <div class="metric-lbl" data-i18n="m4_lbl">English, Spanish, German, Portuguese, French &amp; Italian + 2028</div>
-          </div>
+<main id="content">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Your week and finances in order</h1>
+        <p class="hero-lead">One digital 2027 and 2028 planner for iPad, Notion, Excel, OneNote, and E-Ink.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/pagar.html?plan=suite&amp;lang=en&amp;currency=usd">Download now</a>
+          <a class="text-link" href="/estudio.html?lang=en">Customize colors</a>
         </div>
       </div>
-    </section>
-
-    <!-- ORGANIC CURVE TRANSITION -->
-    <div class="curve-divider" aria-hidden="true" style="background:#f9f8f5;">
-      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path d="M0,36 C360,82 1040,-10 1440,42 L1440,72 L0,72 Z" fill="#ffffff"></path>
-      </svg>
-    </div>
-
-
-    <!-- TDAH · MODO SIN CULPA (ancla #tdah: tráfico del Reel TDAH) -->
-    <section class="chapter chapter-warm" id="tdah" style="padding:40px 0;">
-      <div class="wrap">
-        <div class="reveal" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:28px;align-items:center;" id="tdahGrid">
-          <div>
-            <p class="kicker" data-i18n="tdah_kicker">TDAH · MODO SIN CULPA</p>
-            <h2 class="h2-section" data-i18n-html="tdah_title">Un día que no te regaña. <em>Reinicia hoy.</em></h2>
-            <p class="lead" style="margin-top:12px;" data-i18n="tdah_lead">Para cerebros con TDAH: una página de Reinicio Hoy con Brain Dump sin culpa, una paleta Salvia Calma sin saturación y solo 3 prioridades por día (Key 3). Si ayer no salió, hoy empiezas de cero.</p>
-            <ul style="margin:14px 0 0;padding-left:18px;color:#334155;line-height:1.55;font-size:0.95rem;">
-              <li data-i18n="tdah_b1">Reinicio Hoy + Brain Dump (P.004): vacía la cabeza en una sola página</li>
-              <li data-i18n="tdah_b2">Key 3: tres prioridades por día, no una lista infinita</li>
-              <li data-i18n="tdah_b3">Tema Notion Salvia Calma (TDAH): colores suaves, sin saturación</li>
-            </ul>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-              <button type="button" class="btn btn-primary" data-checkout="suite" data-i18n="tdah_cta_buy">Obtener la Suite</button>
-              <button type="button" class="btn btn-ghost" data-jump-edition="cobalt_es" data-jump-page="reset" data-i18n="tdah_cta_view">Ver la página Reinicio Hoy</button>
-              <a class="btn btn-ghost" href="/estudio.html?preset=tdah&amp;lang=en" data-i18n="tdah_cta_studio">Personalizar versión TDAH en Studio</a>
-            </div>
-          </div>
-          <img loading="lazy" decoding="async" src="assets/screens/v3_brain_dump.jpg" alt="Reinicio Hoy y Brain Dump Cero Culpa" style="width:100%;height:auto;border-radius:14px;border:1px solid #dce3ec;box-shadow:0 12px 30px rgba(13,37,64,.12);" />
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 02: LIVE INTERACTIVE PAGE INSPECTOR -->
-    <section class="chapter" id="inspector">
-      <div class="wrap">
-        <div class="inspector-top reveal">
-          <div>
-            <p class="kicker" data-i18n="insp_kicker">01 · TRY IT ON SCREEN</p>
-            <h2 class="h2-section" data-i18n-html="insp_title">Every real view. <em>Before you decide.</em></h2>
-          </div>
-
-          <div class="edition-pills" id="editionPills" role="tablist" aria-label="Edition selector">
-            <button type="button" role="tab" aria-selected="true" class="edition-pill active" data-edition="cobalt_es" data-i18n="ed_cobalt">Cobalt Light</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="obsidian_en" data-i18n="ed_obsidian">English 12h</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="midnight_es" data-i18n="ed_midnight">Midnight OLED</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="blush_pastel" data-i18n="ed_blush">Blush Pastel</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="aesthetic_beige" data-i18n="ed_beige">Aesthetic Beige</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="rainbow_classic" data-i18n="ed_rainbow">Rainbow Classic</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="paper_ring" data-i18n="ed_paper">Paper &amp; Sage</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="moleskine" data-i18n="ed_moleskine">Moleskine</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="intl6" data-i18n="ed_intl">6 Languages</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="zurdos" data-i18n="ed_zurdos">Left-Handed</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="paperpro" data-i18n="ed_paperpro">Paper Pro</button>
-            <button type="button" role="tab" aria-selected="false" class="edition-pill" data-edition="undated" data-i18n="ed_undated">Undated</button>
-          </div>
-        </div>
-
-        <div class="inspector-shell reveal">
-          <div class="device-stage">
-            <div class="tablet-bezel" id="inspectorBezel">
-              <div class="tablet-screen-wrap" id="inspectorScreenWrap">
-                <div id="inspectorSlideDeck">
-                  <img loading="lazy" decoding="async" class="insp-slide active" data-src="/assets/screens/cobalt_daily.jpg" src="/assets/screens/cobalt_daily.jpg" alt="Vista real de hoja diaria de TheBestPlanner 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_hub.jpg" src="/assets/screens/cobalt_hub.jpg" alt="Panel Principal 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_cover.jpg" src="/assets/screens/cobalt_cover.jpg" alt="Portada 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_year.jpg" src="/assets/screens/cobalt_year.jpg" alt="Vista Anual 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_okrs.jpg" src="/assets/screens/cobalt_okrs.jpg" alt="OKRs Anuales 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_jan.jpg" src="/assets/screens/cobalt_jan.jpg" alt="Enero Mensual" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_habits.jpg" src="/assets/screens/cobalt_habits.jpg" alt="Hábitos 1-31" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_week.jpg" src="/assets/screens/cobalt_week.jpg" alt="Semana 01" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_project.jpg" src="/assets/screens/cobalt_project.jpg" alt="Proyecto 01" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/cobalt_meeting.jpg" src="/assets/screens/cobalt_meeting.jpg" alt="Minuta de Juntas" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/v3_brain_dump.jpg" src="/assets/screens/v3_brain_dump.jpg" alt="Reinicio Hoy y Brain Dump Cero Culpa" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_daily.jpg" src="/assets/screens/midnight_daily.jpg" alt="Hoja Diaria Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_hub.jpg" src="/assets/screens/midnight_hub.jpg" alt="Panel Principal Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_cover.jpg" src="/assets/screens/midnight_cover.jpg" alt="Portada Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_jan.jpg" src="/assets/screens/midnight_jan.jpg" alt="Enero Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_week.jpg" src="/assets/screens/midnight_week.jpg" alt="Semana Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/midnight_meeting.jpg" src="/assets/screens/midnight_meeting.jpg" alt="Minuta Midnight OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_blush_daily.jpg" src="/assets/screens/style_blush_daily.jpg" alt="Rosa Pastel Aesthetic Hoja Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_blush_cover.jpg" src="/assets/screens/style_blush_cover.jpg" alt="Rosa Pastel Aesthetic Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_blush_jan.jpg" src="/assets/screens/style_blush_jan.jpg" alt="Rosa Pastel Aesthetic Enero Ilustrado" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_blush_hub.jpg" src="/assets/screens/style_blush_hub.jpg" alt="Rosa Pastel Aesthetic Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_beige_daily.jpg" src="/assets/screens/style_beige_daily.jpg" alt="Aesthetic Beige Latte Hoja Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_beige_cover.jpg" src="/assets/screens/style_beige_cover.jpg" alt="Aesthetic Beige Latte Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_beige_jan.jpg" src="/assets/screens/style_beige_jan.jpg" alt="Aesthetic Beige Latte Enero Ilustrado" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_beige_hub.jpg" src="/assets/screens/style_beige_hub.jpg" alt="Aesthetic Beige Latte Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_rainbow_daily.jpg" src="/assets/screens/style_rainbow_daily.jpg" alt="Clásico Multicolor Hoja Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_rainbow_cover.jpg" src="/assets/screens/style_rainbow_cover.jpg" alt="Clásico Multicolor Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_rainbow_jan.jpg" src="/assets/screens/style_rainbow_jan.jpg" alt="Clásico Multicolor Enero Ilustrado" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_rainbow_hub.jpg" src="/assets/screens/style_rainbow_hub.jpg" alt="Clásico Multicolor Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_paper_daily.jpg" src="/assets/screens/style_paper_daily.jpg" alt="Planner Papel &amp; Salvia Hoja Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_paper_cover.jpg" src="/assets/screens/style_paper_cover.jpg" alt="Planner Papel &amp; Salvia Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_paper_jan.jpg" src="/assets/screens/style_paper_jan.jpg" alt="Planner Papel &amp; Salvia Enero Ilustrado" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_paper_hub.jpg" src="/assets/screens/style_paper_hub.jpg" alt="Planner Papel &amp; Salvia Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_moleskine_daily.jpg" src="/assets/screens/style_moleskine_daily.jpg" alt="Estilo Moleskine Clásico Hoja Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_moleskine_cover.jpg" src="/assets/screens/style_moleskine_cover.jpg" alt="Estilo Moleskine Clásico Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_moleskine_jan.jpg" src="/assets/screens/style_moleskine_jan.jpg" alt="Estilo Moleskine Clásico Enero Ilustrado" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/style_moleskine_hub.jpg" src="/assets/screens/style_moleskine_hub.jpg" alt="Estilo Moleskine Clásico Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/en_obsidian_daily.jpg" src="/assets/screens/en_obsidian_daily.jpg" alt="English Obsidian 12h Daily" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/en_obsidian_hub.jpg" src="/assets/screens/en_obsidian_hub.jpg" alt="English Obsidian Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/en_obsidian_cover.jpg" src="/assets/screens/en_obsidian_cover.jpg" alt="English Obsidian Cover" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/en_midnight_daily.jpg" src="/assets/screens/en_midnight_daily.jpg" alt="English Midnight OLED Daily" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/de_daily.jpg" src="/assets/screens/de_daily.jpg" alt="Deutsch Tagesblatt 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/pt_hub_oled.jpg" src="/assets/screens/pt_hub_oled.jpg" alt="Português Command Hub OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/fr_daily.jpg" src="/assets/screens/fr_daily.jpg" alt="Français Page du Jour 2027" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/it_daily_oled.jpg" src="/assets/screens/it_daily_oled.jpg" alt="Italiano Scheda Giorno OLED" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/zurdos_daily.jpg" src="/assets/screens/zurdos_daily.jpg" alt="Edición Vertical Zurdos Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/zurdos_hub.jpg" src="/assets/screens/zurdos_hub.jpg" alt="Edición Vertical Zurdos Hub" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/paperpro_daily.jpg" src="/assets/screens/paperpro_daily.jpg" alt="reMarkable Paper Pro Color Diaria" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/paperpro_cover.jpg" src="/assets/screens/paperpro_cover.jpg" alt="reMarkable Paper Pro Color Portada" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/en_paperpro_daily.jpg" src="/assets/screens/en_paperpro_daily.jpg" alt="reMarkable Paper Pro EN Daily" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/undated_cover.jpg" src="/assets/screens/undated_cover.jpg" alt="Portada Atemporal" />
-                  <img loading="lazy" decoding="async" class="insp-slide" data-src="/assets/screens/undated_daily.jpg" src="/assets/screens/undated_daily.jpg" alt="Hoja Diaria Atemporal" />
-                </div>
-                <div id="hotspotLayer"></div>
-                <div class="hotspot-tooltip" id="hotspotTooltip">
-                  <div>
-                    <strong id="hotspotTitle">1-TAP TO GOOGLE CALENDAR</strong>
-                    <span id="hotspotDesc">Opens your calendar pre-filled with that exact date so you can schedule in seconds.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="page-rail" aria-label="Planner pages">
-            <p class="rail-label" data-i18n="rail_label">PLANNER VIEWS</p>
-            <div id="pageRailButtons" style="display:contents;"></div>
-            <div class="inspector-note" id="inspectorNote" data-i18n="insp_note">
-              Real captures from the actual planner pages. Every date, tab and button responds to a single tap on your iPad or tablet.
-            </div>
-          </aside>
-        </div>
-
-        <!-- SIGNATURE STYLES GALLERY STRIP -->
-        <div class="styles-atelier reveal">
-          <div class="styles-atelier-head">
-            <div>
-              <p class="kicker" data-i18n="styles_kicker">7 DESIGN STYLES INCLUDED · ZERO EXTRA COST</p>
-              <h3 class="styles-atelier-title" data-i18n-html="styles_title">From Swiss executive to <em>pastel, paper &amp; Moleskine.</em></h3>
-            </div>
-            <p class="styles-atelier-sub" data-i18n="styles_sub">Click any style to inspect it live on the screen above.</p>
-          </div>
-          <div class="styles-grid">
-            <button type="button" class="style-card" data-jump-edition="blush_pastel">
-              <img loading="lazy" decoding="async" src="/assets/screens/style_blush_cover.jpg" alt="Blush Pastel Aesthetic Style" />
-              <div class="style-card-meta">
-                <strong data-i18n="sc_blush_t">Blush Pastel Aesthetic</strong>
-                <span data-i18n="sc_blush_d">12 months in soft pastel tones</span>
-              </div>
-            </button>
-            <button type="button" class="style-card" data-jump-edition="aesthetic_beige">
-              <img loading="lazy" decoding="async" src="/assets/screens/style_beige_cover.jpg" alt="Aesthetic Beige and Latte Style" />
-              <div class="style-card-meta">
-                <strong data-i18n="sc_beige_t">Aesthetic Beige &amp; Latte</strong>
-                <span data-i18n="sc_beige_d">Warm linen &amp; terracotta</span>
-              </div>
-            </button>
-            <button type="button" class="style-card" data-jump-edition="rainbow_classic">
-              <img loading="lazy" decoding="async" src="/assets/screens/style_rainbow_cover.jpg" alt="Rainbow Classic Style" />
-              <div class="style-card-meta">
-                <strong data-i18n="sc_rainbow_t">Rainbow Classic</strong>
-                <span data-i18n="sc_rainbow_d">12 vibrant color-coded tabs</span>
-              </div>
-            </button>
-            <button type="button" class="style-card" data-jump-edition="paper_ring">
-              <img loading="lazy" decoding="async" src="/assets/screens/style_paper_cover.jpg" alt="Paper &amp; Sage Planner Style" />
-              <div class="style-card-meta">
-                <strong data-i18n="sc_paper_t">Paper &amp; Sage</strong>
-                <span data-i18n="sc_paper_d">Gold rings + cotton paper</span>
-              </div>
-            </button>
-            <button type="button" class="style-card" data-jump-edition="moleskine">
-              <img loading="lazy" decoding="async" src="/assets/screens/style_moleskine_cover.jpg" alt="Classic Moleskine Style" />
-              <div class="style-card-meta">
-                <strong data-i18n="sc_moleskine_t">Classic Moleskine</strong>
-                <span data-i18n="sc_moleskine_d">Black leather + ivory paper</span>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CURVE TRANSITION INTO OLED DARK CINEMA -->
-    <div class="curve-divider" aria-hidden="true" style="background:#ffffff;">
-      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path d="M0,18 C420,80 980,0 1440,56 L1440,72 L0,72 Z" fill="#0b0e14"></path>
-      </svg>
-    </div>
-
-    <!-- CHAPTER 03: FULL-BLEED OLED DARK MODE CURTAIN COMPARATOR -->
-    <section class="chapter chapter-oled" id="oled" data-dark-nav="true">
-      <div class="wrap">
-        <div class="comparator-header reveal">
-          <div>
-            <p class="kicker" data-i18n="oled_kicker">02 · DUAL THEME INCLUDED</p>
-            <h2 class="h2-section" data-i18n-html="oled_title">Daytime clarity.<br /><em>Nighttime OLED calm.</em></h2>
-            <p class="lead" style="margin-top:16px;" data-i18n="oled_lead">
-              Drag the center slider to compare both real editions. True Midnight OLED is calibrated for zero eye strain at night and longer iPad battery life.
-            </p>
-          </div>
-
-          <div class="comp-tabs" id="compTabs">
-            <button type="button" class="comp-tab active" data-comp="daily" data-i18n="comp_daily">Daily Page</button>
-            <button type="button" class="comp-tab" data-comp="hub" data-i18n="comp_hub">Command Hub</button>
-            <button type="button" class="comp-tab" data-comp="week" data-i18n="comp_week">Week 01</button>
-            <button type="button" class="comp-tab" data-comp="meeting" data-i18n="comp_meeting">Meeting Notes</button>
-          </div>
-        </div>
-
-        <div class="curtain-stage reveal" id="curtainStage" aria-label="Interactive Light and Dark OLED comparison">
-          <div class="curtain-layer">
-            <img loading="lazy" decoding="async" id="curtainDarkImg" src="/assets/screens/midnight_daily.jpg" alt="Midnight OLED Dark Mode Edition" />
-          </div>
-          <div class="curtain-layer curtain-light" id="curtainLightLayer">
-            <img loading="lazy" decoding="async" id="curtainLightImg" src="/assets/screens/cobalt_daily.jpg" alt="Cobalt Focus Light Mode Edition" />
-          </div>
-          <div class="curtain-handle" id="curtainHandle">
-            <div class="curtain-knob" aria-hidden="true">↔</div>
-          </div>
-          <span class="curtain-tag curtain-tag-left" data-i18n="tag_light">LIGHT MODE · COBALT / OBSIDIAN</span>
-          <span class="curtain-tag curtain-tag-right" data-i18n="tag_dark">DARK MODE · MIDNIGHT OLED</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 04: 84 EXECUTIVE BLOCKS & 16 LUXURY COVERS STUDIO -->
-    <section class="chapter chapter-oled" id="tiles" data-dark-nav="true" style="padding-top:24px;">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="kicker" data-i18n="tiles_kicker">03 · 84 EXECUTIVE BLOCKS &amp; COVERS</p>
-          <h2 class="h2-section" data-i18n-html="tiles_title">84 ready-to-drop tools.<br /><em>One-tap import.</em></h2>
-          <p class="lead" style="margin-top:16px;" data-i18n="tiles_lead">
-            Skip decorative fluff. Every block is an executive tool — Daily Key 3, Eisenhower Matrix, Kanban, Finance, 24 tags, 12 mini 2027 calendars, quick notes &amp; 18 stamps — ready to drag and drop in GoodNotes and Notability.
-          </p>
-        </div>
-
-        <div class="studio-grid reveal">
-          <div>
-            <div class="studio-video-wrap" aria-label="Demo video of 84 executive blocks and 16 covers">
-              <video id="studioVideo" muted loop playsinline preload="none" poster="/assets/screens/tiles_mid_p1.jpg" aria-label="84 executive blocks demo">
-                <source src="/media/studio-tiles-covers.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="tiles-strip" id="tilesStrip">
-              <button type="button" class="tile-thumb" data-lightbox="/assets/screens/tiles_mid_p1.jpg">
-                <img loading="lazy" decoding="async" src="/assets/screens/tiles_mid_p1.jpg" alt="Executive Focus Blocks" />
-                <span data-i18n="ts_1">01 · FOCUS</span>
-              </button>
-              <button type="button" class="tile-thumb" data-lightbox="/assets/screens/tiles_mid_p4.jpg">
-                <img loading="lazy" decoding="async" src="/assets/screens/tiles_mid_p4.jpg" alt="24 Executive Tags" />
-                <span data-i18n="ts_2">04 · 24 TAGS</span>
-              </button>
-              <button type="button" class="tile-thumb" data-lightbox="/assets/screens/tiles_cob_p5.jpg">
-                <img loading="lazy" decoding="async" src="/assets/screens/tiles_cob_p5.jpg" alt="12 Mini 2027 Calendars" />
-                <span data-i18n="ts_3">05 · CALENDARS</span>
-              </button>
-              <button type="button" class="tile-thumb" data-lightbox="/assets/screens/tiles_mid_p6.jpg">
-                <img loading="lazy" decoding="async" src="/assets/screens/tiles_mid_p6.jpg" alt="Quick Notes and Dividers" />
-                <span data-i18n="ts_4">06 · QUICK NOTES</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="cover-studio-box">
-            <p class="kicker" style="margin-bottom:12px;" data-i18n="cover_kicker">16 INTERCHANGEABLE COVERS</p>
-            <div class="cover-preview-stage" id="coverPreviewStage">
-              <img loading="lazy" decoding="async" class="cover-slide active" data-cover-id="rings" src="/assets/covers/rings.png" alt="Cobalt Rings Cover" />
-              <img loading="lazy" decoding="async" class="cover-slide" data-cover-id="monolith" src="/assets/covers/monolith.png" alt="Obsidian Monolith Cover" />
-              <img loading="lazy" decoding="async" class="cover-slide" data-cover-id="architect" src="/assets/covers/architect.png" alt="Midnight Architect Cover" />
-              <img loading="lazy" decoding="async" class="cover-slide" data-cover-id="horizon" src="/assets/covers/horizon.png" alt="Sage Horizon Cover" />
-            </div>
-            <div class="cover-selector" id="coverSelector">
-              <button type="button" class="cover-btn active" data-cover="rings">RINGS</button>
-              <button type="button" class="cover-btn" data-cover="monolith">MONOLITH</button>
-              <button type="button" class="cover-btn" data-cover="architect">ARCHITECT</button>
-              <button type="button" class="cover-btn" data-cover="horizon">HORIZON</button>
-            </div>
-
-            <div class="icons-dock">
-              <div>
-                <div style="font-family:var(--font-mono);font-size:.72rem;color:#C25300;font-weight:700;" data-i18n="icons_kicker">+ 5 CUSTOM IPAD APP ICONS</div>
-                <div style="font-size:.82rem;color:var(--oled-muted);margin-top:2px;" data-i18n="icons_desc">Launch your 2027 planner right from your Home Screen</div>
-              </div>
-              <div class="icons-dock-row">
-                <img loading="lazy" decoding="async" src="/assets/icons/TheBestPlanner_2027_Icon_cobalt.png" alt="Cobalt App Icon" />
-                <img loading="lazy" decoding="async" src="/assets/icons/TheBestPlanner_2027_Icon_obsidian.png" alt="Obsidian App Icon" />
-                <img loading="lazy" decoding="async" src="/assets/icons/TheBestPlanner_2027_Icon_midnight.png" alt="Midnight App Icon" />
-                <img loading="lazy" decoding="async" src="/assets/icons/TheBestPlanner_2027_Icon_ivory.png" alt="Ivory App Icon" />
-                <img loading="lazy" decoding="async" src="/assets/icons/TheBestPlanner_2027_Icon_sage.png" alt="Sage App Icon" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CURVE TRANSITION BACK TO WARM ALABASTER -->
-    <div class="curve-divider" aria-hidden="true" style="background:#0b0e14;">
-      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path d="M0,48 C480,0 1020,76 1440,22 L1440,72 L0,72 Z" fill="#f6f5f1"></path>
-      </svg>
-    </div>
-
-    <!-- CHAPTER 05: EVERY DEVICE & ERGONOMICS -->
-    <section class="chapter chapter-warm">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="kicker" data-i18n="ergo_kicker">04 · BUILT FOR YOUR WORKFLOW</p>
-          <h2 class="h2-section" data-i18n-html="ergo_title">Tailored for your screen,<br /><em>your hand &amp; your daily rhythm.</em></h2>
-        </div>
-
-        <div class="ergo-grid reveal">
-          <article class="ergo-item">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/paperpro_daily.jpg" alt="reMarkable Paper Pro Color with clear toolbar margin" />
-            </div>
-            <span class="ergo-tag" data-i18n="e1_k">E-INK COLOR · TOOLBAR-CLEAR MARGIN</span>
-            <h3 class="ergo-title" data-i18n="e1_t">reMarkable Paper Pro Color</h3>
-            <p class="ergo-desc" data-i18n="e1_d">Matte palette calibrated for color E-Ink and a clear left margin so the floating toolbar never covers your handwriting.</p>
-          </article>
-
-          <article class="ergo-item">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/zurdos_daily.jpg" alt="Portrait Left-Handed Edition for iPad" />
-            </div>
-            <span class="ergo-tag" data-i18n="e2_k">PORTRAIT · BUILT FOR LEFTIES</span>
-            <h3 class="ergo-title" data-i18n="e2_t">iPad Portrait &amp; Left-Handed Edition</h3>
-            <p class="ergo-desc" data-i18n="e2_d">All 16 navigation tabs cleanly mirrored to the left edge in portrait mode so you write comfortably with zero palm mis-taps.</p>
-          </article>
-
-          <article class="ergo-item" id="m365-showcase">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/m365_themes_showcase.jpg" alt="7 Illustrated Styles of Excel PMO, Google Sheets, Microsoft Planner &amp; OneNote" />
-            </div>
-            <span class="ergo-tag" data-i18n="e3_k">MICROSOFT 365 · 7 ILLUSTRATED STYLES · PLANNER</span>
-            <h3 class="ergo-title" data-i18n="e3_t">Excel, Sheets &amp; Planner in All 7 Styles</h3>
-            <p class="ergo-desc" data-i18n="e3_d">7 illustrated designs with editorial headers, automated tabs, live charts, daily quotes, habit trackers, Microsoft Planner task CSVs, OneNote &amp; Notion OS.</p>
-          </article>
-
-          <article class="ergo-item">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/v3_phone_daily.jpg" alt="Pocket Phone Edition for iPhone &amp; Android plus Printable" />
-            </div>
-            <span class="ergo-tag" data-i18n="e4_k">POCKET PHONE + PRINTABLE US LETTER / A4</span>
-            <h3 class="ergo-title" data-i18n="e4_t">Carry It on Your Phone or on Paper</h3>
-            <p class="ergo-desc" data-i18n="e4_d">Includes 9:16 Light &amp; OLED Pocket Phone editions for iPhone and Android, plus an Ink-Saving Printable edition with a quick print guide.</p>
-          </article>
-
-          <article class="ergo-item">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/v3_brain_dump.jpg" alt="Guilt-Free Reset Today and AI Focus Coach" />
-            </div>
-            <span class="ergo-tag" data-i18n="e5_k">ZERO-SUBSCRIPTION AI · RESET TODAY</span>
-            <h3 class="ergo-title" data-i18n="e5_t">AI Focus Coach + Guilt-Free Brain Dump</h3>
-            <p class="ergo-desc" data-i18n-html="e5_d">Break big goals into 25-min blocks with a 2-day buffer, Deep Work timer and Reset Today page in every edition. <a href="/ai-coach.html?lang=en" style="color:#C25300;font-weight:700;text-decoration:underline;">Open AI Focus Coach →</a></p>
-          </article>
-
-          <article class="ergo-item" id="triple-calendar">
-            <div class="ergo-frame">
-              <img loading="lazy" decoding="async" src="/assets/screens/v3_print_guide.jpg" alt="Triple Calendar Google, Outlook and Apple plus Free Sample" />
-            </div>
-            <span class="ergo-tag" data-i18n="e6_k">TRIPLE CALENDAR + FREE 7-DAY SAMPLE</span>
-            <h3 class="ergo-title" data-i18n="e6_t">Google, Outlook &amp; Apple + Free Sample</h3>
-            <p class="ergo-desc" data-i18n="e6_d">1-tap one-way scheduling bridge (PDF → native Apple .ics, Google Calendar or Outlook M365/Personal with zero passwords) + 324 annual .ics rituals. Note: as a static PDF planner, it does not sync events back from Google into the PDF.</p>
-          </article>
-        </div>
-
-        <!-- NOTION OS 2027 V3.5 LIVE HIGHLIGHT -->
-        <div id="notion-os" class="reveal" style="margin-top:34px;background:linear-gradient(135deg,#0D2540 0%,#1B3F6B 100%);border-radius:22px;padding:28px 30px;color:#FFFFFF;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;">
-          <div>
-            <p style="font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;color:#FF9A3D;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              <span data-logo="notion"></span> <span id="notionKickerTxt" data-i18n="notion_kicker">NEW V3.5 · NOTION OS 2027 (1-CLICK DUPLICATE EN+ES · 100% NOTION FREE)</span>
-            </p>
-            <h3 id="notionTitleTxt" data-i18n="notion_title" style="font-family:var(--font-display);font-size:1.55rem;font-weight:900;line-height:1.18;margin-bottom:10px;">
-              Life &amp; Work Operating System · 5 V3.5 Themes (EN+ES) + 5 Live Widgets
-            </h3>
-            <p id="notionDescTxt" data-i18n="notion_desc" style="font-size:.92rem;color:#DCE6F2;line-height:1.58;margin-bottom:18px;">
-              Real screenshots of all 10 workspaces ready for 1-click duplication in English &amp; Spanish: Executive Light, True Midnight OLED, ADHD Calm Sage, Blush Pastel &amp; Warm Beige. Engineered under 250 blocks so it always runs on Notion Free ($0/mo) with 5 live cloud widgets.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="/notion-preview.html?lang=en" id="notionDemoLink" data-i18n="notion_demo_btn" class="btn btn-primary">Explore Live Simulator →</a>
-              <a href="/widgets/index.html?lang=en" id="notionWidgetsLink" data-i18n="notion_widgets_btn" class="btn" style="background:#FFFFFF;color:#0D2540;">Cloud Widgets Studio →</a>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <img loading="lazy" decoding="async" src="/assets/real_v2/notion_v35_es_light.jpg" alt="Real screenshot Notion OS V3.5 Executive Light" style="width:100%;border-radius:10px;grid-column:span 2;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(0,0,0,.35);" />
-            <img loading="lazy" decoding="async" src="/assets/real_v2/notion_v35_es_oled.jpg" alt="Real screenshot Notion OS V3.5 True Midnight OLED" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.18);" />
-            <img loading="lazy" decoding="async" src="/assets/real_v2/widgets_es_cobalt.jpg" alt="Real screenshot 5 Live Cloud Widgets" style="width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.18);" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 05B: 10-SLIDE FEATURE EXPLAINER GALLERY + STUDIO & ONENOTE ULTIMATE V2 -->
-    <section class="chapter chapter-warm" id="galeria-2027">
-      <div class="wrap">
-        <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
-          <div>
-            <p class="kicker">05A · FULL 10-SLIDE WALKTHROUGH · V2 EDITION</p>
-            <h2 class="h2-section">Everything explained clearly.<br /><em>Compare before you decide.</em></h2>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/estudio.html?lang=en" class="btn btn-primary">Open Custom Studio Engine →</a>
-            <a href="/academia-onenote.html?lang=en" class="btn btn-ghost">Explore OneNote Ultimate V2 (521 pages) →</a>
-          </div>
-        </div>
-
-        <div class="reveal" style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;">
-          <a href="/assets/slides_2027_v2/01_Hero_Scroll_Stopper.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#080D18;"><img decoding="async" src="/assets/slides_2027_v2/01_Hero_Scroll_Stopper.jpg" alt="01 All-in-One 5-Platform Suite 2027" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/02_Hardware_Fit_Or_Value_Stack.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/02_Hardware_Fit_Or_Value_Stack.jpg" alt="02 All-in-One Value Stack vs Buying Separately" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/03_Daily_Spread_Macro_Zoom.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/03_Daily_Spread_Macro_Zoom.jpg" alt="03 Real Daily Spread Macro View" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/04_Monthly_Weekly_Navigation.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/04_Monthly_Weekly_Navigation.jpg" alt="04 Monthly, Weekly &amp; Notion V3.5 Navigation" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/05_Handedness_Orientation_Proof.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/05_Handedness_Orientation_Proof.jpg" alt="05 Left-Handed, Portrait, Landscape &amp; Large Print +30%" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/06_Color_Contrast_And_Speed.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#080D18;"><img decoding="async" src="/assets/slides_2027_v2/06_Color_Contrast_And_Speed.jpg" alt="06 7 Design Themes + True OLED + Large Print" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/07_Work_Business_And_Lasso_Extras.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/07_Work_Business_And_Lasso_Extras.jpg" alt="07 22-Tab Excel, OneNote 14 Editions &amp; Extras" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/08_Zero_Friction_Transfer_Guide.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#080D18;"><img decoding="async" src="/assets/slides_2027_v2/08_Zero_Friction_Transfer_Guide.jpg" alt="08 60-Second Zero-Friction Setup Guide" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/09_Plain_Language_Promise_And_Specs.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#FFF;"><img decoding="async" src="/assets/slides_2027_v2/09_Plain_Language_Promise_And_Specs.jpg" alt="09 Plain-Language Design Promise &amp; Technical Specs" loading="lazy" /></a>
-          <a href="/assets/slides_2027_v2/10_Bundle_Upgrade_And_CTA.jpg" target="_blank" rel="noopener" style="border-radius:14px;overflow:hidden;border:2px solid #FF7A00;box-shadow:var(--shadow-soft);background:#080D18;"><img decoding="async" src="/assets/slides_2027_v2/10_Bundle_Upgrade_And_CTA.jpg" alt="10 Full 2027 Suite + Free 2028 Bonus" loading="lazy" /></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 06: CLEAR 2027 COMPARISON -->
-    <section class="chapter" id="benchmark">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="kicker" data-i18n="bench_kicker">05 · 2027 BENCHMARK</p>
-          <h2 class="h2-section" data-i18n-html="bench_title">Why the full system<br /><em>outperforms $49 USD planners.</em></h2>
-        </div>
-
-        <div class="bench-table-wrap reveal">
-          <table class="bench-table">
-            <thead>
-              <tr>
-                <th data-i18n="bt_feat">What's included</th>
-                <th class="col-win" data-i18n="bt_tbp">TheBestPlanner 2027</th>
-                <th data-i18n="bt_k2s">Traditional Planners ($25–$49)</th>
-                <th data-i18n="bt_etsy">Generic Templates</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-i18n="bt_r1">Speed &amp; file weight (497 full pages)</td>
-                <td class="col-win" data-i18n="bt_w1">5–9.8 MB · instant open</td>
-                <td data-i18n="bt_k1">25–45 MB · slow sync</td>
-                <td data-i18n="bt_e1">18–60 MB</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r2">Light Mode + True OLED Dark + Free 2028 Bonus</td>
-                <td class="col-win" data-i18n-html="bt_w2"><span class="yes-dot">✓</span> All included</td>
-                <td data-i18n-html="bt_k2"><span class="no-dot">—</span> 1 year &amp; light mode only</td>
-                <td data-i18n="bt_e2">Sold separately</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r3">6 native languages (EN · ES · DE · PT · FR · IT)</td>
-                <td class="col-win" data-i18n-html="bt_w3"><span class="yes-dot">✓</span> All 6 included</td>
-                <td data-i18n-html="bt_k3"><span class="no-dot">—</span> English only</td>
-                <td data-i18n="bt_e3">1 language only</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r4">Triple Calendar: Google, Outlook &amp; Apple + .ics</td>
-                <td class="col-win" data-i18n-html="bt_w4"><span class="yes-dot">✓</span> All 3 across 365 days</td>
-                <td data-i18n-html="bt_k4"><span class="no-dot">—</span> Partial or missing</td>
-                <td data-i18n="bt_e4">No Outlook or .ics</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r5">AI Focus Coach + Guilt-Free Reset Today</td>
-                <td class="col-win" data-i18n-html="bt_w5"><span class="yes-dot">✓</span> Included free ($0/mo)</td>
-                <td data-i18n="bt_k5">Separate monthly subscription</td>
-                <td data-i18n="bt_e5">Not included</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r6">Microsoft 365 (Excel PMO, OneNote, Planner) + Notion</td>
-                <td class="col-win" data-i18n-html="bt_w6"><span class="yes-dot">✓</span> 100% ecosystem included</td>
-                <td data-i18n="bt_k6">Separate purchases</td>
-                <td data-i18n="bt_e6">1 platform only</td>
-              </tr>
-              <tr>
-                <td data-i18n="bt_r7">5 Formats (iPad, Left-Handed, Paper Pro, Phone, Print)</td>
-                <td class="col-win" data-i18n-html="bt_w7"><span class="yes-dot">✓</span> One-time · $0 extra</td>
-                <td data-i18n="bt_k7">Extra fees per device</td>
-                <td data-i18n="bt_e7">1 size only</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 07: PRICING & INSTANT DOWNLOAD -->
-    
-  <!-- TANGIBLE DELIVERABLES + DEVICE SOCIAL PROOF + CURRENCY TOGGLE -->
-  <section id="tbpTangibleProofStrip" style="max-width:1140px;margin:18px auto 6px;padding:0 18px;">
-    <script>
-      window.tbpJumpToPlansFromProof = window.tbpJumpToPlansFromProof || function () {
-        try { if (typeof window.clarity === "function") window.clarity("event", "tbp_proof_strip_tap"); } catch (_) {}
-        var el = document.getElementById("planes") || document.getElementById("precios");
-        if (el) {
-          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { location.hash = "#planes"; }
-        }
-      };
-    </script>
-    <div style="background:#FFFFFF;border:1.5px solid #DCE7F5;border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(13,37,64,0.05);">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-        <button type="button" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="background:transparent;border:none;padding:0;text-align:left;font-family:inherit;font-weight:800;font-size:0.98rem;color:#0D2540;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span>⚡ What do you get in 30 seconds after checkout? (Zero subscriptions · Direct CDN download)</span>
-          <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#FFF7ED;border:1px solid #FDBA74;color:#C2410C;font-size:0.74rem;font-weight:800;">See plans ↓</span>
-        </button>
-        <div style="display:inline-flex;gap:6px;background:#F1F5F9;padding:4px;border-radius:999px;">
-          <button type="button" data-tbp-curr-pill="usd" onclick="window.tbpSetPreferredCurrency&&window.tbpSetPreferredCurrency('usd')" style="border:none;border-radius:999px;padding:5px 12px;font-weight:800;font-size:0.76rem;cursor:pointer;background:#0D2540;color:#FFF;">🌎 USD</button>
-          <button type="button" data-tbp-curr-pill="mxn" onclick="window.tbpSetPreferredCurrency&&window.tbpSetPreferredCurrency('mxn')" style="border:none;border-radius:999px;padding:5px 12px;font-weight:800;font-size:0.76rem;cursor:pointer;background:transparent;color:#0D2540;">🇲🇽 MXN</button>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;font-size:0.8rem;color:#334155;">
-        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>1. iPad &amp; Tablets PDF (5–9.8 MB)</strong><br/>GoodNotes 6, Notability, Samsung Notes · Left-Handed + Large Print +30% + 390 Stickers</div>
-        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>2. Notion Life &amp; Work OS</strong><br/>1-Click Duplicate (Free Plan) · Light, True OLED &amp; ADHD Calm Sage</div>
-        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>3. Excel &amp; Google Sheets</strong><br/>22 financial tabs (50/30/20 + Debt Snowball) + 365 Habit Tracker</div>
-        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;cursor:pointer;"><strong>4. E-Ink 300 PPI &amp; OneNote</strong><br/>reMarkable Paper Pro, Move 7.3", Supernote, Kindle Scribe + OneNote 521p</div>
-        <div role="button" tabindex="0" onclick="window.tbpJumpToPlansFromProof&&window.tbpJumpToPlansFromProof()" style="padding:10px 12px;border-radius:12px;background:#FFF7ED;border:1px solid #FDBA74;cursor:pointer;"><strong>5. 🎁 Full Year 2028 Free</strong><br/>+ 9:16 Pocket Phone &amp; US Letter/A4 Printable included in Suite (<strong data-tbp-price-tier="suite">$14.90 USD</strong>)</div>
+      <div class="hero-media">
+        <img src="/assets/screens/en_midnight_hub.jpg" alt="Real main hub screen inside TheBestPlanner 2027" width="960" height="720">
       </div>
     </div>
   </section>
 
-<section class="chapter chapter-warm" id="precios">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="kicker" data-i18n="price_kicker">06 · INSTANT ACCESS 2027 + 2028</p>
-          <h2 class="h2-section" data-i18n-html="price_title">One payment.<br /><em>Your entire system organized.</em></h2>
-          <p class="lead" style="margin-top:14px;" data-i18n="price_lead">
-            Zero monthly subscriptions. Instant direct CDN download (no Google Drive walls), 1-click Notion OS, Excel/Google Sheets, OneNote Ultimate &amp; AI Focus Coach.
-          </p>
-        </div>
+  <section class="band band-soft" id="inside">
+    <div class="wrap">
+      <h2>Three real daily views</h2>
+      <p class="band-lead">Built to open your day in seconds, with zero sluggish apps and zero monthly subscriptions.</p>
 
-        <form class="tbp-planes-email-bar reveal" id="tbpPlanesEmailForm" method="post" action="#planes" autocomplete="on" novalidate>
-          <label class="tbp-inline-email-lbl" for="tbpPlanesEmail">
-            <span id="tbpPlanesEmailLblTxt">Your email — instant delivery goes here</span>
-            <span class="tbp-opt-pill" id="tbpPlanesEmailOpt">1-tap · optional</span>
-          </label>
-          <div class="tbp-planes-email-row">
-            <div class="tbp-inline-email-field-wrap">
-              <input id="tbpPlanesEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="name@email.com" class="tbp-inline-email-input" />
-              <button type="button" class="tbp-inline-email-clear" id="tbpPlanesEmailClear" aria-label="Clear email" hidden>✕</button>
-            </div>
-            <button type="submit" class="btn btn-primary" data-checkout="suite" id="tbpPlanesEmailBtn">Continue with Suite →</button>
+      <div class="views-grid">
+        <article class="view-item">
+          <div class="view-frame">
+            <img src="/assets/screens/en_paperpro_daily.jpg" alt="Real daily view inside the 2027 planner" loading="lazy" width="640" height="480">
           </div>
-          <p class="tbp-email-ok-hint" id="tbpPlanesEmailOk" hidden>✓ Ready — your instant access will arrive here.</p>
-        </form>
+          <h3>Daily and weekly planning</h3>
+          <p>Start every morning with three clear priorities and instant links between year, month, week, and day.</p>
+        </article>
+        <article class="view-item">
+          <div class="view-frame">
+            <img src="/assets/screens/cobalt_finance.jpg" alt="Real monthly finance dashboard view" loading="lazy" width="640" height="480">
+          </div>
+          <h3>Clear personal finances</h3>
+          <p>Track income, fixed expenses, and savings targets inside Excel, Google Sheets, or your tablet.</p>
+        </article>
+        <article class="view-item">
+          <div class="view-frame">
+            <img src="/assets/real_v2/notion_v35_en_light.jpg" alt="Real Notion workspace included in the suite" loading="lazy" width="640" height="480">
+          </div>
+          <h3>Habits across your screens</h3>
+          <p>Ready for GoodNotes, Noteful, free Notion, OneNote, Excel, and E-Ink tablets.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        <div class="pricing-grid reveal" id="planes">
-          <!-- TIER 1: SINGLE -->
-          <div class="price-card">
-            <div>
-              <div class="price-tier" data-i18n="t1_k">SINGLE V2 · PICK 1 PLATFORM</div>
-              <h3 class="price-name" data-i18n="t1_n">Single Platform Edition 2027</h3>
-              <div class="price-figure">
-                <span class="price-now" id="t1PriceNow">$7.50</span>
-                <span class="price-was" id="t1PriceWas">$17 USD</span>
-              </div>
-              <p class="price-sub" data-i18n="t1_s">One-time payment · Pick your favorite platform at checkout</p>
-              <ul class="price-list">
-                <li data-i18n="t1_i1">Choose 1 full V2 platform: iPad/Noteful (50 PDFs + 390 stickers), 1-Click Notion OS EN+ES, 22-tab Excel/Sheets + OneNote, E-Ink Pro (7 devices) or Phone + Printable</li>
-                <li data-i18n="t1_i2">All editorial design themes, Light + OLED Dark Mode &amp; Large Print (+30%) included for your platform</li>
-                <li data-i18n="t1_i3">Triple Calendar (Google, Outlook &amp; Apple) + 5 regional .ics packs (US, UK, MX, ES, CO)</li>
-                <li data-i18n="t1_i4">60-second visual setup portal · Zero subscriptions ($0/mo)</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-dark" data-checkout="single" id="t1Btn" data-i18n="t1_btn">Choose 1 Platform — $17</button>
-          </div>
+  <section class="band" id="pricing">
+    <div class="wrap">
+      <h2>Honest pricing, one payment</h2>
+      <p class="band-lead">Instant download plus an email backup link. Secure checkout with card, Apple Pay, Google Pay, or Link.</p>
 
-          <!-- TIER 2: PICK-3 PACK -->
-          <div class="price-card">
-            <div>
-              <div class="price-tier" data-i18n="t2_k">PICK-3 PACK V2 · SAVE 43%</div>
-              <h3 class="price-name" data-i18n="t2_n">Custom Pick-3 Pack</h3>
-              <div class="price-figure">
-                <span class="price-now" id="t2PriceNow">$11.90</span>
-                <span class="price-was" id="t2PriceWas">$29 USD</span>
-              </div>
-              <p class="price-sub" data-i18n="t2_s">One-time payment · Combine the 3 platforms you actually use</p>
-              <ul class="price-list">
-                <li data-i18n="t2_i1">Pick 3 full V2 platforms (e.g. iPad/Noteful + 1-Click Notion OS + Excel/Sheets &amp; OneNote)</li>
-                <li data-i18n="t2_i2">390+ GoodNotes/Noteful Stickers (.collection + PNG) + 32 Covers (Portrait &amp; Landscape) + 5 Notion Widgets</li>
-                <li data-i18n="t2_i3">Triple Calendar (Google, Outlook &amp; Apple) + AI Focus Coach free ($0/mo)</li>
-                <li data-i18n="t2_i4">Built for leaders moving smoothly across iPad, Mac/Windows &amp; Notion or E-Ink</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-dark" data-checkout="pack3" id="t2Btn" data-i18n="t2_btn">Build My Pick-3 Pack — $29</button>
-          </div>
-
-          <!-- TIER 3 (FEATURED): ALL-IN-ONE + FREE 2028 -->
-          <div class="price-card featured">
-            <div>
-              <div class="price-tier" data-i18n="t3_k">BEST VALUE · FREE FULL 2028 GIFT</div>
-              <h3 class="price-name" data-i18n="t3_n">All-in-One 2027 + Free 2028</h3>
-              <div class="price-figure">
-                <span class="price-now" id="t3PriceNow">$14.90</span>
-                <span class="price-was" id="t3PriceWas">$39 USD</span>
-              </div>
-              <p class="price-sub" data-i18n="t3_s">Just +$3 USD more than the 3-Pack · 118+ V2 files · 2 full years + all 5 platforms</p>
-              <ul class="price-list">
-                <li data-i18n="t3_i1">EXCLUSIVE GIFT: Full 2028 Edition (497 pages EN+ES) + Lifetime Undated Edition included free</li>
-                <li data-i18n="t3_i2">ALL 5 V2 PLATFORMS: iPad/Noteful (50 PDFs + Portrait/Left-Handed/Large Print) + 1-Click Notion OS (EN+ES) + 22-tab Excel/Sheets &amp; OneNote (4 Editions) + E-Ink (7 devices incl. Paper Pro Move) + Phone/Printable</li>
-                <li data-i18n="t3_i3">All 6 native languages (EN, ES, DE, PT, FR, IT) + 390+ Stickers + 32 Covers + 5 .ics packs</li>
-                <li data-i18n="t3_i4">5 custom Notion Widgets + Triple Calendar .ics + AI Focus Coach ($0/mo)</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-primary" data-checkout="suite" id="t3Btn" data-i18n="t3_btn">Get Everything + Free 2028 — $39</button>
-          </div>
-        </div>
-
-        <!-- 3-LAYER SUPPORT-FIRST BUYER GUARANTEE SHIELD -->
-        <div class="guarantee-shield-box reveal" id="supportGuaranteeShield">
-          <div class="gs-head">
-            <span class="gs-kicker" id="gsKicker">ZERO-FRICTION BUYER SHIELD · REAL HUMAN SUPPORT</span>
-            <h3 class="gs-title" id="gsTitle">100% Working Setup Guarantee on Your Device</h3>
-          </div>
-          <div class="guarantee-shield-grid">
-            <div class="guarantee-card">
-              <div class="gc-badge">1 · 1-ON-1 SUPPORT (&lt;24H)</div>
-              <strong id="gc1T">Guided setup without friction</strong>
-              <p id="gc1D">We guarantee your planner opens and works on GoodNotes, Noteful, reMarkable, Notion, Excel or OneNote. If you hit any snag, our technical team guides you 1-on-1 via WhatsApp or email (soporte@thebestplanner.app).</p>
-            </div>
-            <div class="guarantee-card">
-              <div class="gc-badge">2 · FREE 7-DAY SWITCH</div>
-              <strong id="gc2T">Switch platform or language at $0 cost</strong>
-              <p id="gc2D">Picked iPad and prefer Notion or reMarkable, or realized you need Large Print (+30%)? We switch your edition free of charge within 7 days.</p>
-            </div>
-            <div class="guarantee-card">
-              <div class="gc-badge">3 · 48H TECHNICAL BACKING</div>
-              <strong id="gc3T">Real protection against technical issues</strong>
-              <p id="gc3D">Because digital files download immediately, change-of-mind returns do not apply; however, if you experience any verified technical fault our team cannot solve within 48h, we refund 100%.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW: THEBESTPLANNER STUDIO CUSTOMIZER BANNER -->
-        <div class="reveal" style="margin-top:20px;padding:20px 24px;border-radius:16px;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border:2px solid #FF7A00;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div class="price-grid">
+        <div class="plan">
           <div>
-            <span style="font-family:var(--font-mono);font-size:.72rem;font-weight:800;color:#C25300;letter-spacing:.08em;">EXCLUSIVE · THEBESTPLANNER STUDIO ENGINE (MADE TO ORDER)</span>
-            <div style="font-family:var(--font-display);font-weight:800;font-size:1.08rem;color:#0D2540;margin-top:3px;">Want your own Hex colors, Large Print (+30%), 365 curated quotes &amp; your logo or cover?</div>
-            <div style="font-size:13px;color:#475569;margin-top:3px;">Customize it live in 60 seconds (Corporate, Botanical/Floral, Team Colors or Custom Photo) — at the exact same price as a generic planner.</div>
+            <h3>Complete 2027 and 2028 suite</h3>
+            <div class="plan-amount">$14.90 USD</div>
+            <p class="plan-note">One-time payment, zero subscriptions</p>
+            <p class="plan-desc">Includes iPad, E-Ink, Notion, Excel, Google Sheets, and OneNote for 2027 plus the full 2028 edition.</p>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/estudio.html?lang=en" class="btn btn-primary">Customize in Studio →</a>
-            <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" download class="btn btn-ghost">Download Free 7-Day Sample</a>
+          <div class="plan-cta">
+            <a class="btn-primary" href="/pagar.html?plan=suite&amp;lang=en&amp;currency=usd">Download suite</a>
           </div>
         </div>
 
-        <!-- COMPACT B2B CORPORATE STRIP -->
-        <div class="reveal" style="margin-top:20px;padding:18px 24px;border-radius:16px;background:#FFFFFF;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div class="plan plan-alt">
           <div>
-            <span data-i18n="teams_k" style="font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:#C25300;letter-spacing:.08em;">EXECUTIVES &amp; TEAMS · 10-SEAT LICENSE</span>
-            <div id="teamsTitleEl" data-i18n="teams_title" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--ink);margin-top:2px;">Equipping your company? All-in-One 2027 + 2028 for 10 leaders — $39 USD (invoice available)</div>
+            <h3>Single edition</h3>
+            <div class="plan-amount">$9.90 USD</div>
+            <p class="plan-note">One-time payment for one platform</p>
+            <p class="plan-desc">Pick your main device and download the complete hyperlinked 2027 planner.</p>
           </div>
-          <button type="button" class="btn btn-ghost" data-checkout="teams" data-i18n="teams_btn">Get Teams License →</button>
-        </div>
-
-        <!-- DIRECT BRAND SPECIALIST & WHATSAPP CONSULTATION BAR -->
-        <div class="reveal" style="margin-top:16px;padding:18px 24px;border-radius:16px;background:linear-gradient(135deg,#0D2540 0%,#163558 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div>
-            <span id="specialistBannerKicker" style="font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#FF9A3D;letter-spacing:.08em;">LIVE PRODUCT &amp; SETUP SPECIALIST</span>
-            <div id="specialistBannerTitle" style="font-family:var(--font-display);font-weight:800;font-size:1.02rem;color:#FFFFFF;margin-top:3px;">Questions about device compatibility, workflow or which plan fits you best?</div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" id="specialistBannerBtn" class="btn btn-primary" onclick="window.openBrandConcierge && window.openBrandConcierge()">Ask a Specialist →</button>
-            <a id="specialistBannerWa" href="https://wa.me/524421812822?text=Hi%2C%20I%27m%20on%20thebestplanner.app%2Fen%2F%20and%20have%20a%20quick%20question%20before%20buying%20TheBestPlanner%202027." target="_blank" rel="noopener" class="btn" style="background:#FFFFFF;color:#0D2540;">WhatsApp Support</a>
+          <div class="plan-cta">
+            <a class="btn-secondary" href="/pagar.html?plan=single&amp;lang=en&amp;currency=usd">Choose single edition</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- CHAPTER 08: FAQ -->
-    <section class="chapter" id="faq">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="kicker" data-i18n="faq_kicker">07 · FREQUENTLY ASKED QUESTIONS</p>
-          <h2 class="h2-section" data-i18n-html="faq_title">Clear answers.<br /><em>Zero fine print.</em></h2>
-        </div>
-
-        <div class="faq-list reveal" id="faqList">
-          <div class="faq-item open">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f1_q">Which apps and devices does it work on?</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f1_a">Works immediately on GoodNotes 5 &amp; 6 (iPad, Mac, Windows, Android), Notability, Noteful, Samsung Notes, Penly, Noteshelf, Xodo, Kilonotes, reMarkable 2 &amp; Paper Pro Color, Paper Pro Move, Onyx Boox, Supernote, Kindle Scribe, plus Notion (Mac/Web/iPhone) and Microsoft OneNote.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f2_q">How do I send the planner and 84 blocks to my iPad?</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f2_a">Tap your files to AirDrop them (or open from Files/iCloud) straight to your iPad. The planner opens instantly in GoodNotes or Notability, and the .collection pack imports all 84 executive blocks in one tap.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f3_q">Why is it so fast and lightweight compared to other planners?</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f3_a">Every page is vector-engineered for razor-sharp Apple Pencil zoom while keeping the complete 497-page file at only 5–9.8 MB — turning pages instantaneously without slowing down iPad sync.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f4_q">Which languages are included and how does Notion OS install?</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f4_a">The All-in-One Suite ($39) includes 118+ V2 files across 6 native languages, 1-Click Notion OS (EN+ES, ~750 blocks for Notion Free), 22-tab Excel &amp; Google Sheets (6,119 formulas · 15 currencies), OneNote Ultimate (4 editions), 7 E-Ink devices (incl. Paper Pro Move), 390+ stickers, Free Full 2028 Bonus &amp; AI Focus Coach ($0/mo).</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f5_q">How does Google Calendar, Apple Calendar &amp; Outlook integration work? (Scope &amp; limits)</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f5_a">It is a 1-tap one-way fast bridge (PDF / AI Coach → your official calendar): tap +G-CAL, +OUTLOOK or +iOS on any of the 365 daily pages, enter your event title/time and it opens Google Calendar, Outlook (M365 or Personal) or a native Apple Calendar .ics file with no Shortcuts or passwords. Also includes an annual 324-ritual .ics pack. Full transparency: because it is a static PDF (GoodNotes/Notability/Samsung Notes), it does NOT perform automatic two-way sync back into the PDF, and reMarkable e-Ink editions omit web links by design.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q"><em style="font-style:normal;" data-i18n="f6_q">Does it work in Apple Notes? What about iPhone?</em><span>+</span></button>
-            <div class="faq-a" data-i18n="f6_a">Apple Notes does not support a PDF's internal hyperlinks, so it can't drive the planner's navigation: use GoodNotes, Notability, Noteful, Xodo or similar. On iPhone, open the 9:16 Pocket PDF in PDF Expert, GoodNotes, Xodo or Adobe Reader (not Apple Books, which blocks it). Tip: in GoodNotes turn on Reading Mode (crossed-out pencil) so tabs jump even while the Apple Pencil is active.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-row">
-      <a href="#top" class="brand-mark">
-        <span class="brand-bar" aria-hidden="true"></span>
-        <span>THEBESTPLANNER</span>
-        <span class="brand-year">2027</span>
-      </a>
-      <div class="footer-links" id="footerLinks">
-        <a href="/notion-preview.html?lang=en" data-i18n="ft_notion">Notion OS Demo</a>
-        <a href="/ai-coach.html?lang=en" data-i18n="ft_ai">AI Focus Coach ($0/mo)</a>
-        <a href="/empezar.html?lang=en" data-i18n="ft_portal">Download Portal</a>
-        <a href="/widgets/index.html?lang=en" data-i18n="ft_widgets">Cloud Widgets</a>
-        <a href="/soporte.html?lang=en" data-i18n="ft_support">Support</a>
-        <a href="/privacidad.html?lang=en" data-i18n="ft_privacy">Privacy &amp; Stripe</a>
-        <a href="https://improbearsai.etsy.com" rel="noopener" target="_blank">Etsy</a>
-        <a href="https://www.pinterest.com/improbearsai/" rel="noopener" target="_blank">Pinterest</a>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
-        <img loading="lazy" decoding="async" src="/assets/icons/logo-improbears-ai.png" alt="ImproBears AI" style="height:36px;width:auto;display:block;" />
-        <p class="footer-meta" data-i18n="footer_meta" style="margin:0;">
-          TheBest Suite · by <strong style="color:var(--ink);">IMPROBEARS</strong> <strong style="color:#C25300;">AI</strong> · thebestplanner.app · Secure Stripe Checkout.
-        </p>
-        <p class="footer-meta" style="margin:0;">© 2026 IMPROBEARS — BUSINESS IMPROVEMENT</p>
+      <div class="quiet-links">
+        <a href="https://www.etsy.com/shop/ImproBearsAI" target="_blank" rel="noopener">Also available on Etsy</a>
+        <a href="/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf" download>Download 7-day sample (PDF)</a>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- INSTANT CHECKOUT MODAL -->
-  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <p class="kicker" style="margin-bottom:10px;" id="modalKicker">INSTANT DOWNLOAD · READY IN 60 SECONDS</p>
-      <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:800;color:var(--ink);letter-spacing:-0.025em;" id="modalTitle">Executive All-Devices Suite</h3>
-      <p style="margin-top:8px;font-size:.9rem;color:var(--ink-body);" id="modalDesc">
-        Complete checkout via Stripe to unlock immediate access to your AirDrop-ready iPad files and 1-click Notion setup.
-      </p>
-
-      <div class="checkout-channels" id="checkoutChannels"></div>
-
-      <p style="margin-top:18px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px;" id="modalFoot">
-        ONE-TIME PAYMENT · ZERO SUBSCRIPTIONS · 6 LANGUAGES INCLUDED · INSTANT DOWNLOAD
-      </p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">TheBestPlanner 2027</div>
+    <div class="footer-links">
+      <a href="/estudio.html?lang=en">Customize</a>
+      <a href="/empezar.html?lang=en">My downloads</a>
+      <a href="/soporte.html">Support</a>
+      <a href="/privacidad.html">Privacy</a>
     </div>
   </div>
-
-  <!-- LIGHTBOX MODAL FOR FULL-RES EXECUTIVE BLOCKS -->
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Enlarged view">
-    <div class="modal-card" style="width:min(94vw,1080px);padding:16px;background:#0f131a;border:1px solid #242f42;">
-      <button type="button" class="modal-close" id="lightboxClose" aria-label="Close">✕</button>
-      <img loading="lazy" decoding="async" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Enlarged view of Executive Blocks" style="width:100%;border-radius:12px;" />
-    </div>
-  </div>
-
-  <!-- MOBILE STICKY CONVERSION BAR (IG/FB IN-APP BROWSER READY — MUST BE BEFORE app.js!) -->
-  <div class="mobile-sticky-cta" id="mobileStickyCta" aria-label="Quick plan access">
-    <a href="#planes" class="msc-plans" id="mscPlansBtn">Plans from $17 ↓</a>
-    <button type="button" class="msc-buy" data-checkout="suite" id="mscBuyBtn">Suite 2027+28 · $14.90 USD →</button>
-  </div>
-
-  <!-- WEBVIEW-SAFE 7-DAY FREE SAMPLE MODAL / SHEET (100% ENGLISH) -->
-  <div class="sample-modal-backdrop" id="tbpSampleModal" role="dialog" aria-modal="true" aria-labelledby="tbpSampleTitle" aria-hidden="true">
-    <div class="sample-sheet-card">
-      <button type="button" class="modal-close" id="tbpSampleClose" aria-label="Close">✕</button>
-      <span class="sample-sheet-badge" id="tbpSampleBadge">INTERACTIVE SAMPLE · 7 FREE DAYS (PDF)</span>
-      <h3 class="sample-sheet-title" id="tbpSampleTitle">Get your Free 7-Day Interactive PDF Sample</h3>
-      <p class="sample-sheet-desc" id="tbpSampleDesc">
-        Test it today in GoodNotes, Notability, Samsung Notes or reMarkable. We will email the hyperlinked PDF straight to your inbox and unlock instant access right here.
-      </p>
-      <form class="sample-sheet-form" id="tbpSampleForm" method="post" action="#sample" autocomplete="on" novalidate>
-        <label class="sample-sheet-label" for="tbpSampleEmail" id="tbpSampleLabel">Your email address *</label>
-        <input type="email" id="tbpSampleEmail" name="email" class="sample-sheet-input" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required placeholder="you@email.com" />
-        <div class="sample-sheet-err" id="tbpSampleErr" role="alert"></div>
-        <button type="submit" class="sample-sheet-submit" id="tbpSampleSubmit">Email &amp; Unlock Free Sample PDF →</button>
-        <p class="sample-sheet-note" id="tbpSampleNote">Zero spam · Real interactive PDF ready for iPad, tablet or desktop.</p>
-      </form>
-      <div class="sample-sheet-success" id="tbpSampleSuccess" role="status" aria-live="polite">
-        <strong id="tbpSampleOkTitle">✓ Sent! Your Free 7-Day Sample PDF is on its way to your inbox</strong>
-        <p id="tbpSampleOkDesc">Check your inbox (or Promotions/Spam in 1–2 minutes). You can also open the interactive PDF right now with one tap:</p>
-        <a href="/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf" target="_blank" rel="noopener" class="sample-sheet-open-btn" id="tbpSampleOpenBtn">Open Free 7-Day Sample PDF Now →</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="/tbp-cro-boost.js?v=20261222p13" defer></script>
-  <script src="/icons.js?v=20261222p13" defer></script>
-  <script src="/i18n.js?v=20261217p8" defer></script>
-  <script src="/app.js?v=20261229p30" defer></script>
-  <script src="/concierge.js?v=20261227p21" defer></script>
-
-  <script>
-    (function(){
-      var LEAD_API = 'https://thebestbrand-api-studio-production.up.railway.app/api/v1/planner/lead';
-      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      function lsGet(k){ try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch(_){ return null; } }
-      function lsSet(k,v){ try { if (window.localStorage) window.localStorage.setItem(k, v); } catch(_){} }
-      function ssGet(k){ try { return window.sessionStorage ? window.sessionStorage.getItem(k) : null; } catch(_){ return null; } }
-      function ssSet(k,v){ try { if (window.sessionStorage) window.sessionStorage.setItem(k, v); } catch(_){} }
-      function getSid(){
-        var s = ssGet('tbp_sample_sid');
-        if (!s) {
-          s = 'smp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-          ssSet('tbp_sample_sid', s);
-        }
-        return s;
-      }
-
-      var modal = document.getElementById('tbpSampleModal');
-      var closeBtn = document.getElementById('tbpSampleClose');
-      var form = document.getElementById('tbpSampleForm');
-      var emailInput = document.getElementById('tbpSampleEmail');
-      var errEl = document.getElementById('tbpSampleErr');
-      var submitBtn = document.getElementById('tbpSampleSubmit');
-      var okBox = document.getElementById('tbpSampleSuccess');
-      var openBtn = document.getElementById('tbpSampleOpenBtn');
-      var activeHref = '/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf';
-
-      function openSampleModal(href){
-        activeHref = href || '/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf';
-        if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
-        if (okBox) okBox.style.display = 'none';
-        if (form) form.style.display = 'flex';
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Email & Unlock Free Sample PDF →';
-        }
-        if (openBtn) openBtn.setAttribute('href', activeHref);
-        if (emailInput) {
-          var saved = ssGet('tbp_session_email') || '';
-          if (saved && !emailInput.value) emailInput.value = saved;
-        }
-        if (modal) {
-          modal.classList.add('open');
-          modal.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-          setTimeout(function(){ try { emailInput && emailInput.focus(); } catch(_){} }, 120);
-        }
-      }
-
-      function closeSampleModal(){
-        if (!modal) return;
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      if (closeBtn) closeBtn.addEventListener('click', closeSampleModal);
-      if (modal) modal.addEventListener('click', function(ev){ if (ev.target === modal) closeSampleModal(); });
-      document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && modal && modal.classList.contains('open')) closeSampleModal(); });
-
-      if (form) {
-        form.addEventListener('submit', function(ev){
-          ev.preventDefault();
-          var em = (emailInput ? emailInput.value : '').trim();
-          if (!EMAIL_RE.test(em)) {
-            if (errEl) {
-              errEl.textContent = 'Please enter a valid email address (e.g. name@domain.com) so we can email your PDF.';
-              errEl.style.display = 'block';
-            }
-            try { emailInput && emailInput.focus(); } catch(_){}
-            return;
-          }
-          if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending PDF to your inbox...';
-          }
-          lsSet('tbp_sample_unlocked', '1');
-          lsSet('tbp_buyer_email', em);
-
-          var attr = (typeof window.TBP_GET_ATTRIBUTION === 'function') ? window.TBP_GET_ATTRIBUTION() : {};
-          var utm = {
-            source: attr.utm_source || 'free_sample_7d_gate',
-            medium: attr.utm_medium || '',
-            campaign: attr.utm_campaign || '',
-            content: attr.utm_content || ''
-          };
-          var payload = {
-            email: em,
-            lang: 'en',
-            tier: 'free_sample_7d',
-            question: 'Requested Free 7-Day Interactive PDF Sample (free_sample_7d_gate)',
-            event_type: 'concierge_lead',
-            session_id: getSid(),
-            utm: utm
-          };
-
-          var done = function(){
-            if (form) form.style.display = 'none';
-            if (openBtn) openBtn.setAttribute('href', activeHref);
-            var okTitle = document.getElementById('tbpSampleOkTitle');
-            var okDesc = document.getElementById('tbpSampleOkDesc');
-            if (okTitle) okTitle.textContent = '✓ Sent! Your Free 7-Day Sample PDF is on its way to ' + em;
-            if (okDesc) okDesc.textContent = 'Check your inbox (or Promotions/Spam in 1–2 minutes). You can also open the hyperlinked PDF right now:';
-            if (okBox) okBox.style.display = 'block';
-            try {
-              if (typeof window.clarity === 'function') window.clarity('event', 'free_sample_7d_lead_en');
-            } catch(_){}
-          };
-
-          fetch(LEAD_API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            keepalive: true
-          }).then(done).catch(done);
-        });
-      }
-
-      document.querySelectorAll('a[href*="Muestra_Gratis"],a[href*="FREE_Interactive_Sampler"]').forEach(function(a){
-        if (a.id === 'tbpSampleOpenBtn' || a.dataset.tbpGated) return;
-        a.dataset.tbpGated = '1';
-        a.addEventListener('click', function(ev){
-          if (lsGet('tbp_sample_unlocked')) return;
-          ev.preventDefault();
-          openSampleModal(a.getAttribute('href'));
-        });
-      });
-    })();
-  </script>
-<style>section[id],div[id^="ej-"]{scroll-margin-top:60px}#planes{scroll-margin-top:88px}@media(max-width:720px){.hero-copy{display:flex;flex-direction:column}.hero-copy .kicker{order:1}.hero-copy .h1-hero{order:2}.hero-copy .hero-subhook{order:3}.hero-copy .hero-cta-row{order:4;margin-top:10px}.hero-copy .hero-quick-plans{order:5;margin-top:10px}.hero-copy .hero-trust-strip{order:6}.hero-copy .lead{order:7;margin-top:12px;font-size:0.9rem}.hero-copy .hero-why-box{order:8}.hero-copy .brand-logos-hint{order:9}.hero-copy .brand-logos-bar{order:10}}</style>
-<script>
-(function(){
-  var v=document.getElementById("heroVideo"),st=document.getElementById("heroCinemaStage"),sh=document.getElementById("heroSubhook");
-  if(v&&st){
-    var sync=function(){st.classList.toggle("is-playing",!v.paused&&!v.ended)};
-    ["play","playing","pause","ended"].forEach(function(ev){v.addEventListener(ev,sync)});
-    sync();
-  }
-  var SUB={
-    es:"Agenda Digital 2027 + 2028 Gratis en <strong>5 Plataformas</strong>: iPad, Notion, OneNote/Excel, E-Ink e Imprimible · 1 solo pago.",
-    en:"2027 + Free 2028 Digital Planner across <strong>All 5 Platforms</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Printable · One-time payment.",
-    de:"Digitaler Planer 2027 + 2028 gratis für <strong>alle 5 Plattformen</strong>: iPad, Notion, OneNote/Excel, E-Ink &amp; Druck · Einmalzahlung.",
-    pt:"Planner Digital 2027 + 2028 Grátis nas <strong>5 Plataformas</strong>: iPad, Notion, OneNote/Excel, E-Ink e Imprimível · Pagamento único.",
-    fr:"Agenda Numérique 2027 + 2028 Offert sur <strong>5 Plateformes</strong> : iPad, Notion, OneNote/Excel, E-Ink &amp; Imprimable · Paiement unique.",
-    it:"Agenda Digitale 2027 + 2028 Gratis su <strong>5 Piattaforme</strong>: iPad, Notion, OneNote/Excel, E-Ink e Stampabile · Pagamento unico."
-  };
-  function syncSub(lg){if(!sh)return;var k=(lg||"").slice(0,2).toLowerCase();if(SUB[k])sh.innerHTML=SUB[k];}
-  document.addEventListener("DOMContentLoaded",function(){
-    var act=document.querySelector(".lang-btn.active");
-    syncSub((act&&act.dataset.lang)||document.documentElement.lang||"en");
-    document.querySelectorAll(".lang-btn").forEach(function(b){b.addEventListener("click",function(){syncSub(b.dataset.lang)})});
-  });
-})();
-</script>
-<script>
-/* Anclas desde Reels/anuncios (#caminos, #ej-keep, #precios): la pagina crece mientras carga y el salto nativo cae corto o no ocurre.
-   Reposiciona en load y unas veces mas; se detiene en cuanto la persona toca/desplaza. */
-(function () {
-  var h = location.hash;
-  if (!h || h.length < 2) return;
-  var id; try { id = decodeURIComponent(h.slice(1)); } catch (e) { return; }
-  var moved = false;
-  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
-    addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
-  });
-  function go() {
-    if (moved) return;
-    var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
-  }
-  if (document.readyState === "complete") go(); else addEventListener("load", go);
-  [600, 1500, 3000].forEach(function (t) { setTimeout(go, t); });
-})();
-(function(){function sp(v){try{var p=v&&v.play&&v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}}var v=document.getElementById('studioVideo');if(!v)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting){sp(v);io.disconnect();}},{rootMargin:'200px'});io.observe(v);}else{sp(v);}})();
-</script>
+</footer>
 </body>
 </html>
