@@ -70,40 +70,21 @@ function tbpHasExplicitCurrency() {
 
 function getTbpPriceCatalog(curr, l50) {
   const isMxn = curr === "mxn";
-  const x90 = isXmas90Active();
   if (isMxn) {
-    if (x90) {
-      return {
-        code: "MXN",
-        single: { num: 39, now: "$39", full: "$39 MXN", was: "$339 MXN", wasShort: "$339" },
-        pack3:  { num: 59, now: "$59", full: "$59 MXN", was: "$579 MXN", wasShort: "$579" },
-        suite:  { num: 79, now: "$79", full: "$79 MXN", was: "$779 MXN", wasShort: "$779" },
-        teams:  { num: 199, now: "$199", full: "$199 MXN", was: "$1,979 MXN", wasShort: "$1,979" },
-      };
-    }
     return {
       code: "MXN",
-      single: { num: l50 ? 149 : 339, now: l50 ? "$149" : "$339", full: l50 ? "$149 MXN" : "$339 MXN", was: l50 ? "$339 MXN" : "", wasShort: "$339" },
-      pack3:  { num: l50 ? 229 : 579, now: l50 ? "$229" : "$579", full: l50 ? "$229 MXN" : "$579 MXN", was: l50 ? "$579 MXN" : "", wasShort: "$579" },
-      suite:  { num: l50 ? 299 : 779, now: l50 ? "$299" : "$779", full: l50 ? "$299 MXN" : "$779 MXN", was: l50 ? "$779 MXN" : "", wasShort: "$779" },
-      teams:  { num: l50 ? 789 : 1979, now: l50 ? "$789" : "$1,979", full: l50 ? "$789 MXN" : "$1,979 MXN", was: l50 ? "$1,979 MXN" : "", wasShort: "$1,979" },
-    };
-  }
-  if (x90) {
-    return {
-      code: "USD",
-      single: { num: 1.9, now: "$1.90", full: "$1.90 USD", was: "$17 USD", wasShort: "$17" },
-      pack3:  { num: 2.9, now: "$2.90", full: "$2.90 USD", was: "$29 USD", wasShort: "$29" },
-      suite:  { num: 3.9, now: "$3.90", full: "$3.90 USD", was: "$39 USD", wasShort: "$39" },
-      teams:  { num: 9.9, now: "$9.90", full: "$9.90 USD", was: "$99 USD", wasShort: "$99" },
+      single: { num: 199, now: "$199", full: "$199 MXN", was: "", wasShort: "" },
+      pack3:  { num: 249, now: "$249", full: "$249 MXN", was: "", wasShort: "" },
+      suite:  { num: 299, now: "$299", full: "$299 MXN", was: "", wasShort: "" },
+      teams:  { num: 789, now: "$789", full: "$789 MXN", was: "", wasShort: "" },
     };
   }
   return {
     code: "USD",
-    single: { num: l50 ? 7.5 : 17, now: l50 ? "$7.50" : "$17", full: l50 ? "$7.50 USD" : "$17 USD", was: l50 ? "$17 USD" : "", wasShort: "$17" },
-    pack3:  { num: l50 ? 11.9 : 29, now: l50 ? "$11.90" : "$29", full: l50 ? "$11.90 USD" : "$29 USD", was: l50 ? "$29 USD" : "", wasShort: "$29" },
-    suite:  { num: l50 ? 14.9 : 39, now: l50 ? "$14.90" : "$39", full: l50 ? "$14.90 USD" : "$39 USD", was: l50 ? "$39 USD" : "", wasShort: "$39" },
-    teams:  { num: l50 ? 39 : 99, now: l50 ? "$39" : "$99", full: l50 ? "$39 USD" : "$99 USD", was: l50 ? "$99 USD" : "", wasShort: "$99" },
+    single: { num: 9.9, now: "$9.90", full: "$9.90 USD", was: "", wasShort: "" },
+    pack3:  { num: 12.9, now: "$12.90", full: "$12.90 USD", was: "", wasShort: "" },
+    suite:  { num: 14.9, now: "$14.90", full: "$14.90 USD", was: "", wasShort: "" },
+    teams:  { num: 39, now: "$39", full: "$39 USD", was: "", wasShort: "" },
   };
 }
 
@@ -117,33 +98,33 @@ function formatTbpMoney(amount, curr) {
 
 /* 6-language copy for every price-bearing control (ES/EN/DE/PT/FR/IT). Placeholders are filled in syncDisplayedPrices. */
 const TBP_PRICE_I18N = {
-  es: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 Gratis", plansL: "60% OFF desde {a} ↓", plansN: "Planes desde {a} ↓", buyL: "Suite 60% OFF · {a} →", buyN: "Suite 2027+28 · {a} →",
-    badge: "FUNDADORES · -60%", copy: "Edición Fundadores 2027 (precio de lanzamiento): Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -60% →",
+  es: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 Gratis", plansL: "Planes desde {a} ↓", plansN: "Planes desde {a} ↓", buyL: "Suite 2027+28 · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "EDICIÓN ENERO 2027", copy: "Edición Fundadores 2027 (precio de lanzamiento): Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Ver planes →",
     heroL: "Obtener Suite 2027 — {a}", heroN: "Obtener Suite 2027 — {a}",
     t1L: "Elegir 1 Plataforma — {a}", t2L: "Armar Pack de 3 — {a}", t3L: "Obtener Todo + 2028 Gratis — {a}", t1N: "Elegir 1 Plataforma — {a}", t2N: "Armar mi Pack de 3 — {a}", t3N: "Obtener Todo + Regalo 2028 — {a}",
     teamsL: "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — {was} {now} (factura disponible)", teamsN: "¿Equipas a tu empresa? Todo Incluido 2027 + 2028 para 10 líderes — {now} (factura disponible)" },
-  en: { p1: "1 Platform", p3: "3-Pack", suiteL: "★ All-5 + Free 2028", suiteN: "★ All-5 Suite + Free 2028", plansL: "60% OFF from {a} ↓", plansN: "Plans from {a} ↓", buyL: "All-5 Suite 60% OFF · {a} →", buyN: "All-5 Suite · {a} →",
-    badge: "FOUNDERS · -60%", copy: "2027 Founders Edition (launch price): All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 60% OFF →",
+  en: { p1: "1 Platform", p3: "3-Pack", suiteL: "★ All-5 + Free 2028", suiteN: "★ All-5 Suite + Free 2028", plansL: "Plans from {a} ↓", plansN: "Plans from {a} ↓", buyL: "All-5 Suite · {a} →", buyN: "All-5 Suite · {a} →",
+    badge: "JANUARY 2027 EDITION", copy: "2027 Founders Edition (launch price): All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "See plans →",
     heroL: "Get the All-5 Suite — {a}", heroN: "Get the Full 2027 Suite — {a}",
     t1L: "Pick 1 Platform — {a}", t2L: "Build 3-Pack — {a}", t3L: "Get All-5 + Free 2028 — {a}", t1N: "Pick 1 Platform — {a}", t2N: "Build My Pack of 3 — {a}", t3N: "Get All-In + Free 2028 — {a}",
     teamsL: "Equipping your team? All-In-One 2027 + 2028 for 10 leaders — {was} {now} (invoice available)", teamsN: "Equipping your team? All-In 2027 + 2028 for 10 leaders — {now} (invoice available)" },
-  de: { p1: "1 Plattform", p3: "3er-Pack", suiteL: "★ Alle 5 + 2028 gratis", suiteN: "★ Alle 5 + 2028 gratis", plansL: "-60 % ab {a} ↓", plansN: "Pläne ab {a} ↓", buyL: "Komplett-Suite -60 % · {a} →", buyN: "Komplett-Suite · {a} →",
-    badge: "GRÜNDER · -60 %", copy: "Gründer-Edition 2027 (Startpreis): Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-60 % sichern →",
+  de: { p1: "1 Plattform", p3: "3er-Pack", suiteL: "★ Alle 5 + 2028 gratis", suiteN: "★ Alle 5 + 2028 gratis", plansL: "Pläne ab {a} ↓", plansN: "Pläne ab {a} ↓", buyL: "Komplett-Suite · {a} →", buyN: "Komplett-Suite · {a} →",
+    badge: "EDITION JANUAR 2027", copy: "Gründer-Edition 2027 (Startpreis): Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "Pläne ansehen →",
     heroL: "Komplett-Suite 2027 holen — {a}", heroN: "Komplett-Suite 2027 holen — {a}",
     t1L: "1 Plattform wählen — {a}", t2L: "3er-Pack bauen — {a}", t3L: "Alles + 2028 gratis — {a}", t1N: "1 Plattform wählen — {a}", t2N: "3er-Pack bauen — {a}", t3N: "Alles + 2028 gratis — {a}",
     teamsL: "Für Ihr Team? Alles inklusive 2027 + 2028 für 10 Führungskräfte — {was} {now} (Rechnung verfügbar)", teamsN: "Für Ihr Team? Alles inklusive 2027 + 2028 für 10 Führungskräfte — {now} (Rechnung verfügbar)" },
-  pt: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suíte 5 + 2028", suiteN: "★ Suíte 5 + 2028 grátis", plansL: "60% OFF a partir de {a} ↓", plansN: "Planos a partir de {a} ↓", buyL: "Suíte 60% OFF · {a} →", buyN: "Suíte 2027+28 · {a} →",
-    badge: "FUNDADORES · -60%", copy: "Edição Fundadores 2027 (preço de lançamento): Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -60% →",
+  pt: { p1: "1 Plataforma", p3: "Pack 3", suiteL: "★ Suíte 5 + 2028", suiteN: "★ Suíte 5 + 2028 grátis", plansL: "Planos a partir de {a} ↓", plansN: "Planos a partir de {a} ↓", buyL: "Suíte 2027+28 · {a} →", buyN: "Suíte 2027+28 · {a} →",
+    badge: "EDICIÓN ENERO 2027", copy: "Edição Fundadores 2027 (preço de lançamento): Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Ver planos →",
     heroL: "Obter a Suíte 2027 — {a}", heroN: "Obter a Suíte 2027 — {a}",
     t1L: "Escolher 1 Plataforma — {a}", t2L: "Montar Pack de 3 — {a}", t3L: "Obter Tudo + 2028 grátis — {a}", t1N: "Escolher 1 Plataforma — {a}", t2N: "Montar meu Pack de 3 — {a}", t3N: "Obter Tudo + 2028 grátis — {a}",
     teamsL: "Equipando sua empresa? Tudo Incluído 2027 + 2028 para 10 líderes — {was} {now} (nota fiscal disponível)", teamsN: "Equipando sua empresa? Tudo Incluído 2027 + 2028 para 10 líderes — {now} (nota fiscal disponível)" },
-  fr: { p1: "1 Plateforme", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 offert", plansL: "-60 % dès {a} ↓", plansN: "Offres dès {a} ↓", buyL: "Suite -60 % · {a} →", buyN: "Suite 2027+28 · {a} →",
-    badge: "FONDATEURS · -60 %", copy: "Édition Fondateurs 2027 (prix de lancement) : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -60 % →",
+  fr: { p1: "1 Plateforme", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 offert", plansL: "Offres dès {a} ↓", plansN: "Offres dès {a} ↓", buyL: "Suite 2027+28 · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "ÉDITION JANVIER 2027", copy: "Édition Fondateurs 2027 (prix de lancement) : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Voir les offres →",
     heroL: "Obtenir la Suite 2027 — {a}", heroN: "Obtenir la Suite 2027 — {a}",
     t1L: "Choisir 1 Plateforme — {a}", t2L: "Composer mon Pack de 3 — {a}", t3L: "Tout obtenir + 2028 offert — {a}", t1N: "Choisir 1 Plateforme — {a}", t2N: "Composer mon Pack de 3 — {a}", t3N: "Tout obtenir + 2028 offert — {a}",
     teamsL: "Vous équipez votre entreprise ? Tout Inclus 2027 + 2028 pour 10 leaders — {was} {now} (facture disponible)", teamsN: "Vous équipez votre entreprise ? Tout Inclus 2027 + 2028 pour 10 leaders — {now} (facture disponible)" },
-  it: { p1: "1 Piattaforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 gratis", plansL: "-60% da {a} ↓", plansN: "Piani da {a} ↓", buyL: "Suite -60% · {a} →", buyN: "Suite 2027+28 · {a} →",
-    badge: "FONDATORI · -60%", copy: "Edizione Fondatori 2027 (prezzo di lancio): Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -60% →",
+  it: { p1: "1 Piattaforma", p3: "Pack 3", suiteL: "★ Suite 5 + 2028", suiteN: "★ Suite 5 + 2028 gratis", plansL: "Piani da {a} ↓", plansN: "Piani da {a} ↓", buyL: "Suite 2027+28 · {a} →", buyN: "Suite 2027+28 · {a} →",
+    badge: "EDIZIONE GENNAIO 2027", copy: "Edizione Fondatori 2027 (prezzo di lancio): Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Vedi i piani →",
     heroL: "Ottieni la Suite 2027 — {a}", heroN: "Ottieni la Suite 2027 — {a}",
     t1L: "Scegli 1 Piattaforma — {a}", t2L: "Crea il Pack da 3 — {a}", t3L: "Ottieni Tutto + 2028 gratis — {a}", t1N: "Scegli 1 Piattaforma — {a}", t2N: "Crea il mio Pack da 3 — {a}", t3N: "Ottieni Tutto + 2028 gratis — {a}",
     teamsL: "Equipaggi la tua azienda? Tutto Incluso 2027 + 2028 per 10 leader — {was} {now} (fattura disponibile)", teamsN: "Equipaggi la tua azienda? Tutto Incluso 2027 + 2028 per 10 leader — {now} (fattura disponibile)" },
@@ -991,12 +972,12 @@ function openCheckout(tierKey) {
     if (x90) {
       return tx6({ es: `Edición Especial 2027 (-90%: ${pr})`, en: `2027 Special Offer (90% OFF: ${pr})`, de: `Sonderaktion 2027 (-90 %: ${pr})`, pt: `Edição Especial 2027 (-90%: ${pr})`, fr: `Offre Spéciale 2027 (-90 % : ${pr})`, it: `Offerta Speciale 2027 (-90%: ${pr})` });
     }
-    return tx6({ es: `Edición Fundadores 2027 (-60%: ${pr})`, en: `2027 Founders Edition (60% OFF: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (-60%: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (-60%: ${pr})` });
+    return tx6({ es: `Edición Fundadores 2027 (: ${pr})`, en: `2027 Founders Edition (: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (: ${pr})` });
   };
   const l50ModalBanner = l50 ? `
     <div id="l50ModalBanner" role="note" style="margin-bottom:10px;padding:7px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dce6f2;color:#0d2540;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;">
       <span id="l50ModalBannerTxt">${x90 ? "✨" : "🔥"} ${tbpBannerTxt()}</span>
-      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">${x90 ? "-90%" : "-60%"}</span>
+      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">${x90 ? "-90%" : ""}</span>
     </div>
   ` : "";
 

@@ -359,7 +359,7 @@
       <span>STUDIO <span>2027</span><span class="hdr-sub-desktop"> · Personaliza tu Planner Completo</span></span>
     </div>
     <div class="hdr-badges">
-      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="openStudioPayOptions()" style="cursor:pointer;">-90% · $79 MXN</button>
+      <button type="button" class="hdr-pill" id="hdrPricePill" onclick="openStudioPayOptions()" style="cursor:pointer;"> · $299 MXN</button>
       <button type="button" class="hdr-pill cta" onclick="openStudioPayOptions()">Pagar →</button>
     </div>
   </header>
@@ -514,11 +514,11 @@
         <div class="cta-top-row">
           <div class="cta-price">
             <button type="button" id="studioPriceRowBtn" class="cta-price-row" onclick="proceedToCheckout()" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;">
-              <strong id="priceTag">$3.90 USD</strong>
+              <strong id="priceTag">$14.90 USD</strong>
               <s id="priceOrig">$39 USD</s>
-              <span class="off-tag" id="priceOffTag">-90% ESPECIAL</span>
+              <span class="off-tag" id="priceOffTag"> ESPECIAL</span>
             </button>
-            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($79 MXN con Tarjeta u OXXO) · Pago único</small>
+            <small id="priceSub">Suite Todo Incluido 2027 + Regalo 2028 Gratis ($299 MXN con Tarjeta u OXXO) · Pago único</small>
             <div class="curr-toggle" role="group" aria-label="Moneda / Currency">
               <button type="button" id="cuMxn" onclick="setStudioCurr('mxn')">MXN</button>
               <button type="button" id="cuUsd" onclick="setStudioCurr('usd')">USD</button>
@@ -539,7 +539,7 @@
               <button type="submit" class="btn-main" id="studioPayBtn">Pagar ahora →</button>
             </div>
           </form>
-          <button type="button" class="btn-sec" id="studioOxxoBtn" onclick="openOxxoSheet()" style="width:100%;margin-top:8px;min-height:44px;border:1.5px solid #0D2540;color:#0D2540;background:#FFFFFF;font-weight:800;">Pagar en efectivo en OXXO · $79 MXN</button>
+          <button type="button" class="btn-sec" id="studioOxxoBtn" onclick="openOxxoSheet()" style="width:100%;margin-top:8px;min-height:44px;border:1.5px solid #0D2540;color:#0D2540;background:#FFFFFF;font-weight:800;">Pagar en efectivo en OXXO · $299 MXN</button>
           <button type="button" class="btn-sec" id="studioChromeFlagBtn" onclick="openStudioInChrome(this)" hidden style="display:none;width:100%;margin-top:6px;min-height:40px;font-size:.78rem;">Abrir en Chrome</button>
           <div id="tbpCheckoutErrorBanner" role="alert" hidden style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:#FEF2F2;border:1.5px solid #FCA5A5;color:#7F1D1D;font-size:.82rem;line-height:1.4;">
             <strong id="tbpCheckoutErrTitle" style="display:block;margin-bottom:4px;">No pudimos abrir el pago seguro.</strong>
@@ -573,7 +573,7 @@
               <span id="thumbCapDaily">Diario 1h</span>
             </button>
           </div>
-          <button type="button" class="btn-main" id="studioDetailsBuyBtn" onclick="proceedToCheckout()" style="width:100%;margin-top:11px;min-height:44px;">Pagar $79 MXN · Acceso inmediato →</button>
+          <button type="button" class="btn-main" id="studioDetailsBuyBtn" onclick="proceedToCheckout()" style="width:100%;margin-top:11px;min-height:44px;">Pagar $299 MXN · Acceso inmediato →</button>
         </div>
       </details>
     </div>
@@ -1109,7 +1109,7 @@
       const offEl = document.getElementById("priceOffTag");
       if (offEl) {
         offEl.style.display = l50 ? "inline-block" : "none";
-        offEl.textContent = x90 ? (studioLangIdx() === -1 ? "-90% ESPECIAL" : "-90% SPECIAL") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
+        offEl.textContent = x90 ? (studioLangIdx() === -1 ? " ESPECIAL" : " SPECIAL") : (studioLangIdx() === -1 ? "-60% FUNDADORES" : "-60% FOUNDERS");
       }
       const tierNames = {
         suite: ["Suite Todo Incluido 2027 + Regalo 2028 Gratis", "All-in-One Suite 2027 + Free 2028 Gift", "All-in-One-Suite 2027 + 2028 gratis", "Suíte Tudo Incluído 2027 + 2028 grátis", "Suite Tout Inclus 2027 + 2028 offert", "Suite Tutto Incluso 2027 + 2028 gratis"],
@@ -1130,7 +1130,7 @@
       const founders = ["Fundadores", "Founders", "Gründer", "Fundadores", "Fondateurs", "Fondatori"][lix];
       const xmasLbl = ["Especial", "Special", "Special", "Especial", "Spécial", "Speciale"][lix];
       document.getElementById("hdrPricePill").textContent = l50
-        ? (x90 ? `✨ -90% ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
+        ? (x90 ? `✨  ${xmasLbl} · ${pillTier} ${fmtStudioMoney(pr, curr)}` : `🔥 -60% ${founders} · ${pillTier} ${fmtStudioMoney(pr, curr)}`)
         : `${onePay} · ${pillTier} ${fmtStudioMoney(pr, curr)}`;
       document.getElementById("liveSummary").textContent =
         `${dark ? 'OLED' : L('Modo Claro')} · ${lg ? L('Letra Grande (+30%)') : L('Letra Estándar')} · ${startMonday ? L('Semana inicia Lunes') : L('Semana inicia Domingo')}`;
@@ -2578,7 +2578,7 @@
       const smsBtn = document.getElementById("smsPayBtn");
       const hdrPill = document.getElementById("hdrPricePill");
       if (smsPrice && pt) smsPrice.textContent = pt.textContent;
-      if (hdrPill && pt) hdrPill.textContent = (isXmas90() ? "-90% · " : "") + pt.textContent;
+      if (hdrPill && pt) hdrPill.textContent = (isXmas90() ? " · " : "") + pt.textContent;
       if (smsSub) smsSub.textContent = isEn ? "5 Platforms + Free 2028 · One-time" : "5 Plataformas + 2028 Gratis · 1 pago";
       if (smsBtn && pt) smsBtn.textContent = (isEn ? "Pay " : "Pagar ") + pt.textContent + " →";
       const detBtn = document.getElementById("studioDetailsBuyBtn");
@@ -2806,12 +2806,12 @@
   </script>
   <div class="studio-mobile-sticky" id="studioMobileStickyCta" role="region" aria-label="Compra rápida del Planner Studio">
     <div class="sms-price" role="button" tabindex="0" onclick="proceedToCheckout()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();proceedToCheckout();}" style="cursor:pointer;">
-      <strong id="smsPriceNow">$79 MXN</strong>
+      <strong id="smsPriceNow">$299 MXN</strong>
       <small id="smsPriceSub">5 Plataformas + 2028 Gratis · 1 pago</small>
       <button type="button" id="smsAltPayBtn" onclick="event.stopPropagation();openStudioPayOptions()" style="border:none;background:transparent;padding:0;margin:2px 0 0;color:#4C9DE6;font-weight:800;font-size:.7rem;text-decoration:underline;cursor:pointer;text-align:left;display:block;">PayPal / OXXO / WhatsApp →</button>
     </div>
     <button type="button" class="sms-btn sms-oxxo-btn" id="smsOxxoBtn" onclick="openOxxoSheet()" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;box-shadow:none;padding:0 10px;font-size:.76rem;">OXXO · $79</button>
-    <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar $79 MXN →</button>
+    <button type="button" class="sms-btn" id="smsPayBtn" onclick="proceedToCheckout()">Pagar $299 MXN →</button>
   </div>
   <style>
     .tbp-sps-backdrop{position:fixed;inset:0;z-index:9995;background:rgba(13,37,64,.62);display:none;align-items:flex-end;justify-content:center;padding:12px}
@@ -2839,7 +2839,7 @@
     <div class="tbp-sps-card" role="dialog" aria-label="Opciones de pago">
       <div class="tbp-sps-head">
         <div>
-          <strong id="spsTitle">Descarga tu Planner 2027 ($79 MXN)</strong>
+          <strong id="spsTitle">Descarga tu Planner 2027 ($299 MXN)</strong>
           <small id="spsSub">Pago único ($0/mes) · Descarga inmediata</small>
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeStudioPayOptions()" aria-label="Cerrar">✕</button>
@@ -2860,7 +2860,7 @@
         <div id="spsEmailErr" class="tbp-sps-err" role="alert"></div>
         <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="spsCardBtn">Tarjeta / Apple Pay →</button>
       </form>
-      <button type="button" class="tbp-sps-btn" id="spsOxxoBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeStudioPayOptions();openOxxoSheet()">Pagar en efectivo en OXXO · $79 MXN</button>
+      <button type="button" class="tbp-sps-btn" id="spsOxxoBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeStudioPayOptions();openOxxoSheet()">Pagar en efectivo en OXXO · $299 MXN</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="spsPaypalBtn" onclick="var e=document.getElementById('spsEmailInput'); var m=document.getElementById('studioCheckoutEmail'); if(e&&m&&e.value.trim()) m.value=e.value.trim(); var raw=(m&&m.value||'').trim(); if(raw && !STUDIO_EMAIL_RE.test(raw)){ var er=document.getElementById('spsEmailErr'); if(er){er.textContent=(String((collectStudioConfig().language||'es')).toLowerCase()!=='es'?'Check your email format or leave it blank to pay with PayPal.':'Revisa tu correo o déjalo vacío para capturarlo directo en PayPal.');er.style.display='block';} if(e)e.focus(); return; } closeStudioPayOptions(); proceedToPaypal()">Pagar con PayPal (USD) →</button>
       <button type="button" class="tbp-sps-btn" id="spsChromeBtn" style="display:none;background:#0d2540;color:#fff;" onclick="openStudioInChrome(this)">Abrir en Google Chrome (Google Pay / Tarjetas guardadas) →</button>
       <button type="button" class="tbp-sps-btn" id="spsEmailLinkBtn" style="background:#f4f8fc;color:#0d2540;border:1.5px solid #93c5fd;" onclick="sendStudioEmailPayLink()">Enviarme link de pago al correo (1 clic)</button>
@@ -2871,7 +2871,7 @@
     <div class="tbp-sps-card" role="dialog" aria-label="Generar ficha de pago OXXO">
       <div class="tbp-sps-head">
         <div>
-          <strong id="oxxoSheetTitle">Generar ficha OXXO ($79 MXN)</strong>
+          <strong id="oxxoSheetTitle">Generar ficha OXXO ($299 MXN)</strong>
           <small>¿A dónde enviamos tu ficha/código de barras OXXO y tu acceso en cuanto pagues?</small>
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeOxxoSheet()" aria-label="Cerrar">✕</button>
@@ -2908,10 +2908,10 @@
         </div>
         <button type="button" class="tbp-sps-close" onclick="closeCancelRescueSheet()" aria-label="Cerrar">✕</button>
       </div>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="crOxxoBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_oxxo');}catch(_){}openOxxoSheet()">Pagar en efectivo en OXXO · $79 MXN (sin tarjeta) →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-primary" id="crOxxoBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_oxxo');}catch(_){}openOxxoSheet()">Pagar en efectivo en OXXO · $299 MXN (sin tarjeta) →</button>
       <button type="button" class="tbp-sps-btn tbp-sps-btn-wa" id="crWaBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_wa');}catch(_){}openStudioWaDirect()">Recibir enlace de pago por WhatsApp</button>
       <button type="button" class="tbp-sps-btn" id="crChromeBtn" hidden style="display:none;background:#0D2540;color:#FFFFFF;" onclick="try{window.clarity?.('event','studio_cancel_rescue_chrome');}catch(_){}openStudioInChrome(this)">Abrir en Google Chrome (Google Pay) →</button>
-      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="crPaypalBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_paypal');}catch(_){}proceedToPaypal()">Pagar con PayPal ($3.90 USD) →</button>
+      <button type="button" class="tbp-sps-btn tbp-sps-btn-pp" id="crPaypalBtn" onclick="closeCancelRescueSheet();try{window.clarity?.('event','studio_cancel_rescue_paypal');}catch(_){}proceedToPaypal()">Pagar con PayPal ($14.90 USD) →</button>
       <button type="button" class="tbp-sps-btn" id="crCardBtn" style="background:#FFFFFF;color:#0D2540;border:1.5px solid #0D2540;" onclick="closeCancelRescueSheet();proceedToCheckout(false)">Reintentar con tarjeta →</button>
       <button type="button" class="tbp-sps-btn" id="crCloseLaterBtn" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;font-weight:700;" onclick="closeCancelRescueSheet()">Seguir editando mi diseño</button>
     </div>
