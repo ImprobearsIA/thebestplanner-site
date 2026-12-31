@@ -1378,8 +1378,10 @@
   };
   function syncSub(lg){if(!sh)return;var k=(lg||"").slice(0,2).toLowerCase();if(SUB[k])sh.innerHTML=SUB[k];}
   document.addEventListener("DOMContentLoaded",function(){
+    var ql=(new URLSearchParams(location.search||"").get("lang")||"").slice(0,2).toLowerCase();
     var act=document.querySelector(".lang-btn.active");
-    syncSub((act&&act.dataset.lang)||document.documentElement.lang||"es");
+    syncSub(ql||(act&&act.dataset.lang)||document.documentElement.lang||"es");
+    window.addEventListener("load",function(){var a2=document.querySelector(".lang-btn.active");syncSub(ql||(a2&&a2.dataset.lang)||document.documentElement.lang||"es");});
     document.querySelectorAll(".lang-btn").forEach(function(b){b.addEventListener("click",function(){syncSub(b.dataset.lang)})});
   });
 })();

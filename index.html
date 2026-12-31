@@ -438,8 +438,8 @@ body.modal-open{overflow:hidden}
             var hasWallet = Boolean(am.applePay || am.googlePay || am.link);
             document.getElementById("ecWrap").hidden = !hasWallet;
             document.getElementById("ecDiv").hidden = !hasWallet;
-            if (!hasWallet && isAndroid && isSocialWV) document.getElementById("btnOpenChrome").style.display = "block";
-            if (!hasWallet && isIOS && isSocialWV) { var csb = document.getElementById("btnCopySafari"); if (csb) csb.style.display = "block"; }
+            if (!am.googlePay && isAndroid && isSocialWV) document.getElementById("btnOpenChrome").style.display = "block";
+            if (!am.applePay && isIOS && isSocialWV) { var csb = document.getElementById("btnCopySafari"); if (csb) csb.style.display = "block"; }
           });
           ecInst.on("confirm", async function(ev) {
             var em = validEmail(emIn.value) ? emIn.value.trim().toLowerCase() : ((ev && ev.billingDetails && ev.billingDetails.email) || "");
@@ -563,7 +563,7 @@ body.modal-open{overflow:hidden}
       if (!r.ok || !d || !d.ok) throw new Error("oxxo");
       document.getElementById("oxxoNum").textContent = d.number || "";
       document.getElementById("oxxoLink").href = d.hosted_voucher_url || "#";
-      document.getElementById("oxxoRes").style.display = "block";
+      var oxBox = document.getElementById("oxxoRes"); oxBox.style.display = "block"; setTimeout(function(){ oxBox.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
     } catch(_) { showErr("No se pudo generar la ficha OXXO. Intenta de nuevo."); }
     this.disabled = false;
   });
