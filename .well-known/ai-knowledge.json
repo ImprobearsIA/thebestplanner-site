@@ -81,35 +81,31 @@
     "tiers": [
       {
         "name": "Edición Individual 2027",
-        "price": 7.5,
-        "regularPrice": 17,
+        "price": 9.9,
         "summary": "1 complete platform with all 7 styles, Triple Calendar, and .ics packs.",
-        "priceMXN": 149
+        "priceMXN": 199
       },
       {
         "name": "Pack de 3 a tu Medida",
-        "price": 11.9,
-        "regularPrice": 29,
+        "price": 12.9,
         "summary": "Any 3 platforms + 390+ stickers + 32 covers + 5 Notion widgets + AI Focus Coach.",
-        "priceMXN": 229
+        "priceMXN": 249
       },
       {
         "name": "Todo Incluido 2027 + Regalo 2028 Gratis",
         "price": 14.9,
-        "regularPrice": 39,
         "featured": true,
-        "summary": "All 5 platforms + Full 2028 + Undated Lifetime + 6 languages + 390+ stickers/lang + 32 covers + 5 widgets + AI Focus Coach.",
+        "summary": "Studio 2027 live customizer + all 5 traditional platforms + Full 2028 + 6 languages + 390+ stickers + 32 covers + 5 widgets + AI Focus Coach.",
         "priceMXN": 299
       },
       {
         "name": "Licencia Equipos (10 Líderes)",
         "price": 39,
         "summary": "Todo Incluido 2027 + 2028 for 10 team leaders with corporate invoicing available.",
-        "regularPrice": 99,
         "priceMXN": 789
       }
     ],
-    "note": "One-time payment ($0/month). Regular price shown as regularPrice."
+    "note": "Clean permanent one-time payment ($0/month)."
   },
   "urls": {
     "home": "https://thebestplanner.app/",
