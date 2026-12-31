@@ -59,7 +59,7 @@
   }
 
   function isXmas90Active() {
-    const end = typeof window.TBP_XMAS90_END_MS === "number" ? window.TBP_XMAS90_END_MS : 1799301599000;
+    const end = typeof window.TBP_XMAS90_END_MS === "number" ? window.TBP_XMAS90_END_MS : 0;
     return Date.now() < end;
   }
 
@@ -116,7 +116,7 @@
         chips: [
           "Enviarme el enlace de pago por Correo o WhatsApp",
           "¿Funciona en mi iPad, Notion o reMarkable?",
-          x90 ? "¿Qué incluye la Edición Especial ($39–$79 MXN)?" : (promo ? "¿Qué plan me conviene ($149–$299 MXN)?" : "¿Qué plan me conviene ($17, $29 o $39)?"),
+          x90 ? "¿Qué incluye la Edición Especial ($39–$79 MXN)?" : (promo ? "¿Qué plan me conviene ($199–$299 MXN)?" : "¿Qué plan me conviene ($199–$299 MXN / $9.90–$14.90 USD)?"),
           "¿Cómo recibo e instalo al pagar?",
         ],
         postChips: [
@@ -162,7 +162,7 @@
         chips: [
           "Send me the payment link by Email or WhatsApp",
           "Does it work on iPad, Notion or reMarkable?",
-          x90 ? "What's included in the Holiday Special ($1.90–$3.90)?" : (promo ? "Which plan fits me ($7.50–$14.90)?" : "Which plan fits me ($17, $29 or $39)?"),
+          x90 ? "What's included in the Holiday Special ($1.90–$3.90)?" : (promo ? "Which plan fits me ($9.90–$14.90)?" : "Which plan fits me ($17, $29 or $39)?"),
           "How do I download and install after paying?",
         ],
         postChips: [
@@ -208,7 +208,7 @@
         chips: [
           "Zahlungslink per E-Mail oder WhatsApp senden",
           "Funktioniert es auf iPad, Notion oder reMarkable?",
-          x90 ? "Was enthält das Weihnachts-Special ($1.90–$3.90)?" : (promo ? "Welcher Plan passt zu mir ($7.50–$14.90)?" : "Welcher Plan passt zu mir ($17, $29 oder $39)?"),
+          x90 ? "Was enthält das Weihnachts-Special ($1.90–$3.90)?" : (promo ? "Welcher Plan passt zu mir ($9.90–$14.90)?" : "Welcher Plan passt zu mir ($17, $29 oder $39)?"),
           "Wie lade ich nach dem Kauf herunter?",
         ],
         placeholder: "Stelle eine Frage oder fordere den Zahlungslink an...",
@@ -248,7 +248,7 @@
         chips: [
           "Enviar o link de pagamento por E-mail ou WhatsApp",
           "Funciona no iPad, Notion ou reMarkable?",
-          x90 ? "O que inclui o Especial de Natal ($1.90–$3.90)?" : (promo ? "Qual plano vale mais a pena ($7.50–$14.90)?" : "Qual plano vale mais a pena ($17, $29 ou $39)?"),
+          x90 ? "O que inclui o Especial de Natal ($1.90–$3.90)?" : (promo ? "Qual plano vale mais a pena ($9.90–$14.90)?" : "Qual plano vale mais a pena ($17, $29 ou $39)?"),
           "Como recebo e instalo após pagar?",
         ],
         placeholder: "Digite sua dúvida ou peça o link de pagamento...",
@@ -288,7 +288,7 @@
         chips: [
           "Recevoir le lien de paiement par E-mail ou WhatsApp",
           "Est-ce compatible iPad, Notion ou reMarkable ?",
-          x90 ? "Que comprend l'Offre Noël ($1.90–$3.90) ?" : (promo ? "Quelle formule choisir ($7.50–$14.90) ?" : "Quelle formule choisir ($17, $29 ou $39) ?"),
+          x90 ? "Que comprend l'Offre Noël ($1.90–$3.90) ?" : (promo ? "Quelle formule choisir ($9.90–$14.90) ?" : "Quelle formule choisir ($17, $29 ou $39) ?"),
           "Comment télécharger après le paiement ?",
         ],
         placeholder: "Posez votre question ou demandez le lien...",
@@ -328,7 +328,7 @@
         chips: [
           "Inviami il link di pagamento via Email o WhatsApp",
           "Funziona su iPad, Notion o reMarkable?",
-          x90 ? "Cosa include lo Speciale Natale ($1.90–$3.90)?" : (promo ? "Quale piano conviene ($7.50–$14.90)?" : "Quale piano conviene ($17, $29 o $39)?"),
+          x90 ? "Cosa include lo Speciale Natale ($1.90–$3.90)?" : (promo ? "Quale piano conviene ($9.90–$14.90)?" : "Quale piano conviene ($199–$299 MXN / $9.90–$14.90 USD)?"),
           "Come scarico e installo dopo il pagamento?",
         ],
         placeholder: "Scrivi una domanda o richiedi il link...",
@@ -370,7 +370,7 @@
     const m = (msg || "").toLowerCase();
     const l = ["es", "en", "de", "pt", "fr", "it"].includes(lang) ? lang : "en";
     const x90 = isXmas90Active();
-    const pRange = x90 ? "$1.90–$3.90 USD (reg. $17–$39)" : (isPromoActive() ? "$7.50–$14.90 USD (reg. $17–$39)" : "$17–$39 USD");
+    const pRange = x90 ? "$1.90–$3.90 USD (reg. $17–$39)" : (isPromoActive() ? "$9.90–$14.90 USD (reg. $17–$39)" : "$17–$39 USD");
     if (l === "de") return `TheBestPlanner 2027 V2 läuft auf iPad (GoodNotes, Notability, Samsung Notes — 496 Seiten, 17.880+ Links), 7 E-Ink-Geräten (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 Datenbanken + 8 Hubs), Excel/Google Sheets V2 (22 Blätter, 6.119 Formeln) + OneNote & Handy/Druck. Einmalzahlung ${pRange} (0 €/Mo, Stripe & PayPal) mit direktem CDN-Portal (empezar.html).`;
     if (l === "pt") return `O TheBestPlanner 2027 V2 funciona no iPad (GoodNotes, Notability, Samsung Notes — 496 págs, 17.880+ links), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Centros), Excel/Google Sheets V2 (22 abas, 6.119 fórmulas) + OneNote e Celular/Imprimível. Pagamento único ${pRange} (R$0/mês, Stripe & PayPal) com portal CDN direto (empezar.html).`;
     if (l === "fr") return `TheBestPlanner 2027 V2 fonctionne sur iPad (GoodNotes, Notability, Samsung Notes — 496 pages, 17 880+ liens), 7 appareils E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (10 bases + 8 Hubs), Excel/Google Sheets V2 (22 onglets, 6 119 formules) + OneNote et Mobile/Imprimable. Paiement unique ${pRange} (0 €/mois, Stripe & PayPal) avec portail CDN direct (empezar.html).`;
@@ -414,8 +414,8 @@
       }
       if (isPromoActive()) {
         return isEn
-          ? "Founders launch pricing (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $7.50 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29 — includes 390+ V2 stickers & 32 covers), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
-          : "Precios de lanzamiento Fundadores (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal y OXXO en MXN): Individual $7.50 USD / $149 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579 — incluye 390+ stickers V2 y 32 portadas), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
+          ? "Founders launch pricing (one-time payment, $0/month forever, Card, Apple/Google Pay, or PayPal): Single $9.90 USD (reg. $17), Pack of 3 $11.90 USD (reg. $29 — includes 390+ V2 stickers & 32 covers), All-In Suite 2027 + Free 2028 + Undated $14.90 USD (reg. $39), or Corporate Teams (10 users) $39 USD (reg. $99). Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
+          : "Precios de lanzamiento Fundadores (pago único, $0/mes para siempre, con Tarjeta, Apple/Google Pay, PayPal y OXXO en MXN): Individual $9.90 USD / $199 MXN (regular $339), Pack de 3 $11.90 USD / $229 MXN (regular $579 — incluye 390+ stickers V2 y 32 portadas), Suite Completa 2027 + Regalo 2028 $14.90 USD / $299 MXN (regular $779) y Equipos (10 líderes) $39 USD / $789 MXN con CFDI 4.0. Muestra Gratis PDF: https://thebestplanner.app/downloads/TheBestPlanner_2027_Muestra_Gratis_7Dias.pdf";
       }
       return isEn
         ? "One-time payment ($0/month forever, Card, Apple/Google Pay, or PayPal): Single Platform $17 USD, Custom Pack of 3 $29 USD, All-In Suite 2027 + Free 2028 + Undated Lifetime $39 USD (all 5 platforms & 6 languages), or Corporate Teams (10 users) $99 USD with instant tax invoice / CFDI request inside the portal. Free 2027 PDF sample: https://thebestplanner.app/downloads/TheBestPlanner_2027_FREE_Interactive_Sampler_EN.pdf"
@@ -428,7 +428,7 @@
     }
     return isEn
       ? `TheBestPlanner 2027 V2 runs on iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 vector pages, 17,880+ hyperlinks), 7 E-Ink devices (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (free plan), Excel/Google Sheets V2 (22 tabs, 6,119 formulas) + OneNote (521p), and Mobile/Printable for ${pRange} one-time. Tell me your device and goal and I will recommend the ideal plan.`
-      : `TheBestPlanner 2027 V2 funciona en iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 páginas vectoriales, 17,880+ hipervínculos), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (plan gratis), Excel/Sheets V2 (22 hojas, 6,119 fórmulas) + OneNote (521 págs) y Móvil/Imprimible en pago único (${x90 ? "$39–$79 MXN / $1.90–$3.90 USD" : (isPromoActive() ? "$149–$299 MXN / $7.50–$14.90 USD" : "$17–$39 USD")}). Cuéntame qué dispositivo usas y te recomiendo la edición ideal.`;
+      : `TheBestPlanner 2027 V2 funciona en iPad/Tablets (GoodNotes 5/6, Notability, Samsung Notes — 496 páginas vectoriales, 17,880+ hipervínculos), 7 dispositivos E-Ink (reMarkable Paper Pro/Move/2, Supernote, Scribe), Notion OS V3.5 (plan gratis), Excel/Sheets V2 (22 hojas, 6,119 fórmulas) + OneNote (521 págs) y Móvil/Imprimible en pago único (${x90 ? "$39–$79 MXN / $1.90–$3.90 USD" : (isPromoActive() ? "$199–$299 MXN / $9.90–$14.90 USD" : "$17–$39 USD")}). Cuéntame qué dispositivo usas y te recomiendo la edición ideal.`;
   }
 
   function track(evName, params) {
@@ -466,7 +466,7 @@
       .tbp-concierge-fab{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:#0d2540;color:#fff;font-family:inherit;font-size:.82rem;font-weight:700;letter-spacing:-.01em;box-shadow:0 14px 34px rgba(13,37,64,.32);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
       .tbp-concierge-fab:hover{transform:translateY(-2px);background:#14365c;box-shadow:0 18px 40px rgba(13,37,64,.4)}
       .tbp-concierge-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);flex-shrink:0}
-      .tbp-concierge-drawer{position:fixed;right:18px;bottom:70px;width:min(390px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 96px));background:#fff;border:1px solid #cbd5e1;border-radius:20px;box-shadow:0 28px 70px rgba(13,37,64,.28);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+      .tbp-concierge-drawer{position:fixed;right:18px;bottom:70px;width:min(390px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 96px));background:#fff;border:1px solid #cbd5e1;border-radius:20px;box-shadow:0 28px 70px rgba(13,37,64,.28);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
       .tbp-concierge-drawer.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
       .tbp-concierge-head{background:linear-gradient(135deg,#0d2540 0%,#173a63 100%);color:#fff;padding:15px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
       .tbp-concierge-kicker{font-family:var(--font-mono,monospace);font-size:.64rem;font-weight:700;letter-spacing:.08em;color:#ff9a3d}

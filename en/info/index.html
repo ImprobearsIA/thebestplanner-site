@@ -1189,8 +1189,8 @@
   <script src="/tbp-cro-boost.js?v=20261222p13" defer></script>
   <script src="/icons.js?v=20261222p13" defer></script>
   <script src="/i18n.js?v=20261230v4" defer></script>
-  <script src="/app.js?v=20261230v5" defer></script>
-  <script src="/concierge.js?v=20261227p21" defer></script>
+  <script src="/app.js?v=20261231c3" defer></script>
+  <script src="/concierge.js?v=20261231c3" defer></script>
 
   <script>
     (function(){
@@ -1342,7 +1342,7 @@
   function syncSub(lg){if(!sh)return;var k=(lg||"").slice(0,2).toLowerCase();if(SUB[k])sh.innerHTML=SUB[k];}
   document.addEventListener("DOMContentLoaded",function(){
     var act=document.querySelector(".lang-btn.active");
-    syncSub((act&&act.dataset.lang)||document.documentElement.lang||"en");
+    var ql=(new URLSearchParams(location.search||"").get("lang")||"").slice(0,2).toLowerCase();syncSub(ql||(act&&act.dataset.lang)||document.documentElement.lang||"en");window.addEventListener("load",function(){var a2=document.querySelector(".lang-btn.active");syncSub(ql||(a2&&a2.dataset.lang)||document.documentElement.lang||"en");});
     document.querySelectorAll(".lang-btn").forEach(function(b){b.addEventListener("click",function(){syncSub(b.dataset.lang)})});
   });
 })();

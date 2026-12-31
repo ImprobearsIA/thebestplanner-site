@@ -974,8 +974,8 @@
 
     /* ---------- Moneda y precios (MXN/USD) ---------- */
     const STUDIO_PRICES = {
-      mxn: { single: [149, 339], pack3: [229, 579], suite: [299, 779], teams: [789, 1979] },
-      usd: { single: [7.5, 17], pack3: [11.9, 29], suite: [14.9, 39], teams: [39, 99] }
+      mxn: { single: [199, 339], pack3: [249, 579], suite: [299, 779], teams: [789, 1979] },
+      usd: { single: [9.9, 17], pack3: [12.9, 29], suite: [14.9, 39], teams: [39, 99] }
     };
     const STUDIO_PRICES_XMAS90 = {
       mxn: { single: 39, pack3: 59, suite: 79, teams: 199 },
@@ -1105,7 +1105,7 @@
       const origTxt = fmtStudioMoney(studioPrice(tierK, curr, false), curr);
       document.getElementById("priceTag").textContent = fmtStudioMoney(pr, curr);
       document.getElementById("priceOrig").textContent = origTxt;
-      document.getElementById("priceOrig").style.display = l50 ? "inline" : "none";
+      document.getElementById("priceOrig").style.display = "none";
       const offEl = document.getElementById("priceOffTag");
       if (offEl) {
         offEl.style.display = l50 ? "inline-block" : "none";
@@ -2879,7 +2879,7 @@
       <div id="oxxoFormStep" style="display:flex;flex-direction:column;gap:8px;margin:0;">
         <form method="post" action="#oxxo" autocomplete="on" novalidate onsubmit="event.preventDefault();submitOxxoCheckout();return false;" style="display:flex;flex-direction:column;gap:8px;margin:0;">
           <label for="oxxoContactInput" style="font-size:.74rem;font-weight:800;color:#0d2540;">Tu correo o WhatsApp para recibir tu ficha OXXO</label>
-          <input type="email" id="oxxoContactInput" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" />
+          <input type="text" id="oxxoContactInput" onfocus="var self=this;setTimeout(function(){try{self.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}},180)" name="email" class="tbp-sps-email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com o WhatsApp (10 dígitos)" oninput="var er=document.getElementById('oxxoContactErr'); if(er) er.style.display='none';" />
           <div id="oxxoContactErr" class="tbp-sps-err" role="alert"></div>
           <button type="submit" class="tbp-sps-btn tbp-sps-btn-primary" id="oxxoSubmitBtn">Generar ficha OXXO →</button>
         </form>
@@ -2916,7 +2916,7 @@
       <button type="button" class="tbp-sps-btn" id="crCloseLaterBtn" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;font-weight:700;" onclick="closeCancelRescueSheet()">Seguir editando mi diseño</button>
     </div>
   </div>
-  <script src="/concierge.js?v=20261227p22" defer></script>
+  <script src="/concierge.js?v=20261231c3" defer></script>
 <script>
 (function(){
   var b = document.getElementById("hdrBackHome");
