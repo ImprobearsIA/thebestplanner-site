@@ -137,15 +137,7 @@ function syncDisplayedPrices(langOverride) {
   const x90 = isXmas90Active();
   const lang = langOverride || (typeof currentLang === "string" ? currentLang : "es");
   const baseT = TBP_PRICE_I18N[lang] || TBP_PRICE_I18N.en;
-  const x90Map = {
-    es: { plansL: "✨ 90% OFF desde {a} ↓", buyL: "✨ Suite -90% · {a} →", badge: "✨ ESPECIAL · -90%", copy: "Edición Especial 2027: Suite 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aprovechar -90% →" },
-    en: { plansL: "✨ 90% OFF from {a} ↓", buyL: "✨ Suite 90% OFF · {a} →", badge: "✨ SPECIAL · -90%", copy: "2027 Special Offer: All-5 Suite + Free 2028 {was} {now} · Single {sw} {sn}", cta: "Claim 90% OFF →" },
-    de: { plansL: "✨ -90 % ab {a} ↓", buyL: "✨ Suite -90 % · {a} →", badge: "✨ SPECIAL · -90 %", copy: "Sonderaktion 2027: Komplett-Suite + 2028 gratis {was} {now} · Einzeln {sw} {sn}", cta: "-90 % sichern →" },
-    pt: { plansL: "✨ 90% OFF desde {a} ↓", buyL: "✨ Suíte -90% · {a} →", badge: "✨ ESPECIAL · -90%", copy: "Edição Especial 2027: Suíte 5 + 2028 {was} {now} · Individual {sw} {sn}", cta: "Aproveitar -90% →" },
-    fr: { plansL: "✨ -90 % dès {a} ↓", buyL: "✨ Suite -90 % · {a} →", badge: "✨ SPÉCIAL · -90 %", copy: "Offre Spéciale 2027 : Suite 5 + 2028 {was} {now} · Individuel {sw} {sn}", cta: "Profiter de -90 % →" },
-    it: { plansL: "✨ -90% da {a} ↓", buyL: "✨ Suite -90% · {a} →", badge: "✨ SPECIALE · -90%", copy: "Offerta Speciale 2027: Suite 5 + 2028 {was} {now} · Singola {sw} {sn}", cta: "Approfitta del -90% →" },
-  };
-  const T = x90 ? { ...baseT, ...(x90Map[lang] || x90Map.en) } : baseT;
+  const T = baseT;
   const p = getTbpPriceCatalog(c, l50);
   const setH = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -235,10 +227,10 @@ window.tbpSetPreferredCurrency = function (curr, persist = true) {
 
 const CHECKOUT_LINKS = {
   single: {
-    price: "$17 USD",
-    priceMxn: "$339 MXN",
-    priceL50: "$7.50 USD",
-    priceMxnL50: "$149 MXN",
+    price: "$9.90 USD",
+    priceMxn: "$199 MXN",
+    priceL50: "$9.90 USD",
+    priceMxnL50: "$199 MXN",
     maxPick: 1,
     defaultPick: ["ipad"],
     titleEs: "Edición Individual 2027 V2 (Elige 1 Plataforma)",
@@ -247,31 +239,31 @@ const CHECKOUT_LINKS = {
     etsyUrl: "https://improbearsai.etsy.com",
   },
   pack3: {
-    price: "$29 USD",
-    priceMxn: "$579 MXN",
-    priceL50: "$11.90 USD",
-    priceMxnL50: "$229 MXN",
+    price: "$12.90 USD",
+    priceMxn: "$249 MXN",
+    priceL50: "$12.90 USD",
+    priceMxnL50: "$249 MXN",
     maxPick: 3,
     defaultPick: ["ipad", "notion", "m365"],
-    titleEs: "Pack de 3 a tu Medida V2 (Ahorras 43%)",
-    titleEn: "Custom Pack of 3 V2 (Save 43%)",
+    titleEs: "Pack de 3 a tu Medida V2",
+    titleEn: "Custom Pack of 3 V2",
     stripePaymentLink: "https://buy.stripe.com/4gMfZh9E75Tf6Nx66Va7C01",
     etsyUrl: "https://improbearsai.etsy.com",
   },
   suite: {
-    price: "$39 USD",
-    priceMxn: "$779 MXN",
+    price: "$14.90 USD",
+    priceMxn: "$299 MXN",
     priceL50: "$14.90 USD",
     priceMxnL50: "$299 MXN",
     maxPick: 0,
-    titleEs: "Suite Completa Todo Incluido 2027 + Regalo 2028 Gratis",
-    titleEn: "Complete All-in-One Suite 2027 + FREE 2028 Gift",
+    titleEs: "Suite Completa Todo Incluido 2027 + Studio 2027 + Regalo 2028 Gratis",
+    titleEn: "Complete All-in-One Suite 2027 + Studio 2027 + FREE 2028 Gift",
     stripePaymentLink: "https://buy.stripe.com/00w7sL6rVbdz8VF9j7a7C02",
     etsyUrl: "https://improbearsai.etsy.com",
   },
   teams: {
-    price: "$99 USD",
-    priceMxn: "$1,979 MXN",
+    price: "$39 USD",
+    priceMxn: "$789 MXN",
     priceL50: "$39 USD",
     priceMxnL50: "$789 MXN",
     maxPick: 0,
@@ -966,18 +958,14 @@ function openCheckout(tierKey) {
     it: "🛡️ Garanzia di Funzionamento (Supporto Tecnico 1-a-1 <24h) · Cambio piattaforma gratuito (7 giorni) · Garanzia tecnica 48h"
   }[currentLang] || "🛡️ 100% Working & Setup Guarantee (1-on-1 Tech Support <24h) · Free platform swap (7d) · 48h technical protection";
 
-  const x90 = isXmas90Active();
   const tbpBannerTxt = () => {
-    const pr = selectedCurrency === "mxn" ? `${wasMxn} → ${activeMxn}` : `${wasUsd} → ${activeUsd}`;
-    if (x90) {
-      return tx6({ es: `Edición Especial 2027 (-90%: ${pr})`, en: `2027 Special Offer (90% OFF: ${pr})`, de: `Sonderaktion 2027 (-90 %: ${pr})`, pt: `Edição Especial 2027 (-90%: ${pr})`, fr: `Offre Spéciale 2027 (-90 % : ${pr})`, it: `Offerta Speciale 2027 (-90%: ${pr})` });
-    }
-    return tx6({ es: `Edición Fundadores 2027 (: ${pr})`, en: `2027 Founders Edition (: ${pr})`, de: `Gründer-Edition 2027 (-60 %: ${pr})`, pt: `Edição Fundadores 2027 (: ${pr})`, fr: `Édition Fondateurs 2027 (-60 % : ${pr})`, it: `Edizione Fondatori 2027 (: ${pr})` });
+    const pr = selectedCurrency === "mxn" ? activeMxn : activeUsd;
+    return tx6({ es: `Pago único ($0/mes): ${pr}`, en: `One-time payment ($0/mo): ${pr}`, de: `Einmalzahlung (0 €/Mo): ${pr}`, pt: `Pagamento único (R$0/mês): ${pr}`, fr: `Paiement unique (0 €/mois) : ${pr}`, it: `Pagamento unico (0 €/mese): ${pr}` });
   };
   const l50ModalBanner = l50 ? `
     <div id="l50ModalBanner" role="note" style="margin-bottom:10px;padding:7px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dce6f2;color:#0d2540;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;">
-      <span id="l50ModalBannerTxt">${x90 ? "✨" : "🔥"} ${tbpBannerTxt()}</span>
-      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">${x90 ? "-90%" : ""}</span>
+      <span id="l50ModalBannerTxt">${tbpBannerTxt()}</span>
+      <span style="background:#fff3e6;color:#c25600;border:1px solid #ffd5ad;padding:1px 7px;border-radius:999px;font-family:var(--font-mono);font-size:0.7rem;white-space:nowrap;">2027 + 2028</span>
     </div>
   ` : "";
 

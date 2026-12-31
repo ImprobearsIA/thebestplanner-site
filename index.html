@@ -450,10 +450,7 @@ body.modal-open{overflow:hidden}
             var out = await stripeInst.confirmPayment(params);
             if (out.error) { showErr(out.error.message || "Error"); return; }
             if (out.paymentIntent && out.paymentIntent.status === "succeeded") {
-              var ok = document.getElementById("payOk"); ok.textContent = "Pago confirmado. Abriendo tus descargas…"; ok.style.display = "block";
-              var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_intent_id: out.paymentIntent.id }) });
-              var vd = await vr.json();
-              location.href = (vd && vd.portal_url) || "/empezar.html";
+              await finishPaidPi(out.paymentIntent.id, em);
             }
           });
           ecInst.mount("#express-checkout-element");
@@ -486,6 +483,21 @@ body.modal-open{overflow:hidden}
     }
   }
 
+  async function finishPaidPi(piId, em) {
+    var ok = document.getElementById("payOk"); ok.textContent = "Pago confirmado. Abriendo tus descargas…"; ok.style.display = "block";
+    var fbUrl = "/empezar.html?pi=" + encodeURIComponent(piId) + "&lang=es" + (em ? "&email=" + encodeURIComponent(em) : "");
+    for (var att = 0; att < 2; att++) {
+      try {
+        var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ payment_intent_id: piId, email: em || "" })
+        });
+        var vd = await vr.json();
+        if (vd && vd.portal_url) { location.href = vd.portal_url; return; }
+      } catch(_) {}
+    }
+    location.href = fbUrl;
+  }
   function openPW(source) {
     var sv = document.getElementById("salesVideo");
     if (sv) { wasVideoUnmuted = !sv.muted; sv.muted = true; try { sv.pause(); } catch(_) {} }
@@ -531,10 +543,7 @@ body.modal-open{overflow:hidden}
       var out = await stripeInst.confirmPayment({ elements: elementsInst, confirmParams: { receipt_email: em }, redirect: "if_required" });
       if (out.error) { showErr(out.error.message || "Error"); document.getElementById("btnPayNow").disabled = false; updatePrices(); return; }
       if (out.paymentIntent && out.paymentIntent.status === "succeeded") {
-        var ok = document.getElementById("payOk"); ok.textContent = "Pago confirmado. Abriendo tus descargas…"; ok.style.display = "block";
-        var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_intent_id: out.paymentIntent.id }) });
-        var vd = await vr.json();
-        location.href = (vd && vd.portal_url) || "/empezar.html";
+        await finishPaidPi(out.paymentIntent.id, em);
         return;
       }
     } catch(err) { showErr(String(err.message || err)); }

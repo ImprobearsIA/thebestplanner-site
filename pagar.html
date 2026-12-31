@@ -277,10 +277,11 @@ body.modal-open{overflow:hidden}
   var STRIPE_PK = "pk_live_51UgA1CHo1Rg61Tm4J7St6QV1AN5KXOGgvxTk4L6CDRXNQKmtaqKAVNxr2qJqwlUk4eRJ7wxLHCPjYwlvvl2MWDA700Y9kvy0yj";
   var qp = new URLSearchParams(location.search || "");
   var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var isAndroid = /Android/i.test(ua);
   var isSocialWV = /Instagram|FBAN|FBAV|FBIOS|FB_IAB|BytedanceWebview|musical_ly|TikTok|; wv\)/i.test(ua);
-  var rawLang = (qp.get("lang") || document.documentElement.lang || "es").toLowerCase();
-  var lang = rawLang.indexOf("en") === 0 ? "en" : "es";
+  var qLang = (qp.get("lang") || "").trim().toLowerCase();
+  var lang = qLang ? (qLang.indexOf("es") === 0 ? "es" : "en") : ((document.documentElement.lang || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
 
   function detectMx() {
     var qc = (qp.get("currency") || "").toLowerCase();
@@ -329,7 +330,7 @@ body.modal-open{overflow:hidden}
       orDiv: "o paga con PayPal, OXXO o tarjeta",
       emailLbl: "Correo electrónico", emailPill: "1 toque", emailPh: "nombre@correo.com",
       emailOk: "Listo, ahí llegará tu enlace de descarga y 2028.",
-      clrLbl: "Cambiar correo", chrome: "Abrir en Chrome",
+      clrLbl: "Cambiar correo", chrome: "Abrir en Chrome", safari: "Copiar enlace para Safari (Apple Pay)",
       loading: "Cargando pago seguro…", pay: "Pagar", proc: "Confirmando pago…",
       paidOk: "Pago confirmado. Abriendo tus descargas…",
       errEmail: "Escribe un correo válido para entregarte tu acceso.",
@@ -349,7 +350,7 @@ body.modal-open{overflow:hidden}
       orDiv: "or pay with card",
       emailLbl: "Email address", emailPill: "1 tap", emailPh: "you@email.com",
       emailOk: "Ready: your download link and 2028 edition go here.",
-      clrLbl: "Clear email", chrome: "Open in Chrome",
+      clrLbl: "Clear email", chrome: "Open in Chrome", safari: "Copy link to open in Safari (Apple Pay)",
       loading: "Loading secure checkout…", pay: "Pay", proc: "Confirming payment…",
       paidOk: "Payment confirmed. Opening your downloads…",
       errEmail: "Enter a valid email to receive your access.",
@@ -455,6 +456,8 @@ body.modal-open{overflow:hidden}
     emOk.textContent = t.emailOk;
     emClr.setAttribute("aria-label", t.clrLbl);
     document.getElementById("btnOpenChrome").textContent = t.chrome;
+    var csBtn = document.getElementById("btnCopySafari");
+    if (csBtn) csBtn.textContent = t.safari;
     document.getElementById("peLoading").textContent = t.loading;
     document.getElementById("oxxoTitle").textContent = t.oxxoTitle;
     document.getElementById("oxxoCopy").textContent = t.oxxoCopy;
@@ -557,10 +560,7 @@ body.modal-open{overflow:hidden}
             var out = await stripeInst.confirmPayment(params);
             if (out.error) { showErr(out.error.message || "Error"); return; }
             if (out.paymentIntent && out.paymentIntent.status === "succeeded") {
-              var ok = document.getElementById("payOk"); ok.textContent = I18N[lang].paidOk; ok.style.display = "block";
-              var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_intent_id: out.paymentIntent.id }) });
-              var vd = await vr.json();
-              location.href = (vd && vd.portal_url) || "/empezar.html";
+              await finishPaidPi(out.paymentIntent.id, em);
             }
           });
           ecInst.mount("#express-checkout-element");
@@ -593,6 +593,21 @@ body.modal-open{overflow:hidden}
     }
   }
   function currVal() { return state.curr; }
+  async function finishPaidPi(piId, em) {
+    var ok = document.getElementById("payOk"); ok.textContent = I18N[lang].paidOk; ok.style.display = "block";
+    var fbUrl = "/empezar.html?pi=" + encodeURIComponent(piId) + "&lang=" + encodeURIComponent(lang) + (em ? "&email=" + encodeURIComponent(em) : "");
+    for (var att = 0; att < 2; att++) {
+      try {
+        var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ payment_intent_id: piId, email: em || "" })
+        });
+        var vd = await vr.json();
+        if (vd && vd.portal_url) { location.href = vd.portal_url; return; }
+      } catch(_) {}
+    }
+    location.href = fbUrl;
+  }
 
   function openPW(source) {
     var sv = document.getElementById("salesVideo");
@@ -641,10 +656,7 @@ body.modal-open{overflow:hidden}
       var out = await stripeInst.confirmPayment({ elements: elementsInst, confirmParams: { receipt_email: em }, redirect: "if_required" });
       if (out.error) { showErr(out.error.message || "Error"); document.getElementById("btnPayNow").disabled = false; updatePrices(); return; }
       if (out.paymentIntent && out.paymentIntent.status === "succeeded") {
-        var ok = document.getElementById("payOk"); ok.textContent = I18N[lang].paidOk; ok.style.display = "block";
-        var vr = await fetch(API + "/api/v1/tbp/verify-payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_intent_id: out.paymentIntent.id }) });
-        var vd = await vr.json();
-        location.href = (vd && vd.portal_url) || "/empezar.html";
+        await finishPaidPi(out.paymentIntent.id, em);
         return;
       }
     } catch(err) { showErr(String(err.message || err)); }
