@@ -75,7 +75,7 @@ body.modal-open{overflow:hidden}
 .v-main{max-width:480px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));text-align:center}
 .v-hook{font-family:var(--font-display);font-weight:700;font-size:clamp(1.1rem,4.4vw,1.35rem);line-height:1.22;color:var(--ink);margin-bottom:12px;text-wrap:balance}
 .v-frame{position:relative;width:auto;max-width:100%;height:54dvh;aspect-ratio:9/16;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--ink)}
-.v-frame video{width:100%;height:100%;object-fit:contain;display:block}
+.v-frame video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
 .v-sound{position:absolute;bottom:12px;right:12px;min-height:44px;padding:8px 12px;border:0;border-radius:999px;background:var(--pill-bg);color:var(--bg);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .v-sound:active{filter:brightness(1.12)}
 .v-buy{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--accent);color:var(--ink);font-family:var(--font-body);font-size:1rem;font-weight:700;cursor:pointer;transition:background-color 0.16s ease}
@@ -525,6 +525,18 @@ body.modal-open{overflow:hidden}
     v.muted = !v.muted;
     this.textContent = v.muted ? "Unmute" : "Mute";
     if (!v.muted) { try { var pr2 = v.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); } catch(_) {} track("video_unmute_or_50pct"); }
+  });
+  document.getElementById("salesVideo").addEventListener("click", function() {
+    if (this.muted) {
+      this.muted = false;
+      document.getElementById("btnSound").textContent = "Mute";
+      try { var pr3 = this.play(); if (pr3 && pr3.catch) pr3.catch(function(){}); } catch(_) {}
+      track("video_unmute_or_50pct");
+    } else if (this.paused) {
+      try { var pr4 = this.play(); if (pr4 && pr4.catch) pr4.catch(function(){}); } catch(_) {}
+    } else {
+      try { this.pause(); } catch(_) {}
+    }
   });
   document.getElementById("salesVideo").addEventListener("timeupdate", function() {
     if (this.duration > 0 && (this.currentTime / this.duration) >= 0.5) track("video_unmute_or_50pct");
