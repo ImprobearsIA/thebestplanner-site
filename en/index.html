@@ -306,6 +306,14 @@ body.modal-open{overflow:hidden}
 
   function priceText(p, c) { return c === "mxn" ? (p === "single" ? "$199 MXN" : "$299 MXN") : (p === "single" ? "$9.90 USD" : "$14.90 USD"); }
   function priceNum(p, c) { return c === "mxn" ? (p === "single" ? 199 : 299) : (p === "single" ? 9.9 : 14.9); }
+  var icFired = false;
+  function fireIC(method) {
+    if (icFired) return;
+    icFired = true;
+    var val = priceNum(state.planId, state.curr), cur = state.curr.toUpperCase(), eid = "ic_tbp_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    try { if (window.fbq) fbq("track", "InitiateCheckout", { value: val, currency: cur, content_ids: ["tbp_2027_" + state.planId], content_type: "product", payment_method: method }, { eventID: eid }); } catch(_) {}
+    try { if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout", { value: val, currency: cur, content_id: "tbp_2027_" + state.planId, content_type: "product" }, { event_id: eid }); } catch(_) {}
+  }
 
   var savedUtms = "", savedAttr = {};
   try {
@@ -444,7 +452,8 @@ body.modal-open{overflow:hidden}
           ecInst.on("confirm", async function(ev) {
             var em = validEmail(emIn.value) ? emIn.value.trim().toLowerCase() : ((ev && ev.billingDetails && ev.billingDetails.email) || "");
             if (validEmail(em)) captureCartBg(em);
-            try { if (window.fbq) fbq("track", "InitiateCheckout", { value: priceNum(state.planId, state.curr), currency: state.curr.toUpperCase() }); } catch(_) {}
+            track("express_checkout_confirm");
+            fireIC("express");
             var params = { elements: elementsInst, confirmParams: {}, redirect: "if_required" };
             if (em) params.confirmParams.receipt_email = em;
             var out = await stripeInst.confirmPayment(params);
@@ -550,7 +559,7 @@ body.modal-open{overflow:hidden}
     document.getElementById("btnPayNow").disabled = true;
     document.getElementById("tPayNow").textContent = "Confirming payment…";
     track("payment_element_submit");
-    try { if (window.fbq) fbq("track", "InitiateCheckout", { value: priceNum(state.planId, state.curr), currency: state.curr.toUpperCase() }); } catch(_) {}
+    fireIC("card");
     try {
       var out = await stripeInst.confirmPayment({ elements: elementsInst, confirmParams: { receipt_email: em }, redirect: "if_required" });
       if (out.error) { showErr(out.error.message || "Error"); document.getElementById("btnPayNow").disabled = false; updatePrices(); return; }
@@ -574,7 +583,7 @@ body.modal-open{overflow:hidden}
   document.getElementById("btnOxxo").addEventListener("click", async function() {
     var em = (emIn.value || "").trim();
     if (!validEmail(em)) { showErr("Enter a valid email to receive your access."); emIn.focus(); return; }
-    captureCartBg(em); showErr(""); this.disabled = true;
+    captureCartBg(em); track("oxxo_voucher_click"); fireIC("oxxo"); showErr(""); this.disabled = true;
     try {
       var r = await fetch(API + "/api/v1/tbp/create-oxxo-voucher", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -595,6 +604,7 @@ body.modal-open{overflow:hidden}
   document.getElementById("btnPaypal").addEventListener("click", async function() {
     var em = (emIn.value || "").trim();
     if (validEmail(em)) captureCartBg(em);
+    track("paypal_checkout_click"); fireIC("paypal");
     showErr(""); this.disabled = true;
     try {
       var r = await fetch(API + "/api/v1/tbp/paypal/create-order", {
