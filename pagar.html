@@ -113,7 +113,7 @@ body.modal-open{overflow:hidden}
 
 .af-block{margin-top:12px}
 .lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:4px}
-.lbl-pill{font-size:0.72rem;font-weight:700;color:var(--blue)}
+.lbl-pill{font-size:0.72rem;font-weight:700;color:var(--blue)}.lbl-pill[hidden]{display:none}
 .af-wrap{position:relative;display:flex;align-items:center;width:100%}
 .af-input{width:100%;height:48px;padding:0 40px 0 12px;border-radius:12px;border:1.5px solid var(--af-border);background:var(--af-bg);color:var(--ink);font-family:var(--font-body);font-size:16px;font-weight:700;outline:none;transition:border-color 0.16s ease,background-color 0.16s ease,box-shadow 0.16s ease}
 .af-input::placeholder{color:var(--muted);font-weight:400}
@@ -124,7 +124,7 @@ body.modal-open{overflow:hidden}
 .af-ok{margin-top:4px;font-size:0.75rem;font-weight:700;color:var(--af-ok-ink)}
 .af-ok[hidden]{display:none}
 
-.chrome-pill{display:none;width:100%;margin-top:12px;padding:8px 12px;border-radius:8px;border:1px solid var(--border-input);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.8125rem;font-weight:700;cursor:pointer;text-align:center}
+.chrome-pill{display:none;width:100%;margin-top:10px;padding:6px 8px;border:0;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:0.75rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:underline;text-underline-offset:3px}
 .pe-loading{padding:12px 0;text-align:center;font-size:0.85rem;color:var(--muted)}
 #express-checkout-element,#payment-element{width:100%;max-width:100%;min-width:0}
 #payment-element{margin-top:12px}
@@ -148,7 +148,7 @@ body.modal-open{overflow:hidden}
 .pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pm-grid.single{grid-template-columns:minmax(0,1fr)}.pm-grid[hidden]{display:none}.pm-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:0.875rem;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease}.pm-btn:hover{border-color:var(--ink)}.pm-btn:active{background:var(--surface)}.pm-btn[hidden]{display:none}.pm-btn img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}.pm-oxxo img{height:20px}.pm-card-btn{width:100%;margin-top:8px;justify-content:space-between;padding:8px 12px}.pm-card-btn.open{border-color:var(--ink);background:var(--surface)}.pm-card-left{display:inline-flex;align-items:center;gap:8px}.pm-card-logos{display:inline-flex;align-items:center;gap:8px}.pm-card-logos img{height:18px;width:auto;display:block;object-fit:contain}.pm-chev{font-size:0.8rem;color:var(--muted);transition:transform 0.18s ease}.pm-card-btn.open .pm-chev{transform:rotate(180deg);color:var(--ink)}.card-panel{margin-top:8px}.card-panel[hidden]{display:none}
 .v-sub{font-size:0.875rem;color:var(--body);margin:-4px 0 12px;line-height:1.38;text-wrap:balance}
 .v-also{margin-top:8px;font-size:0.8125rem;color:var(--body);line-height:1.38;text-wrap:balance}
-.mark{min-height:44px}.lang-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.v-more{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}.curr-sw button{min-height:44px;min-width:48px;padding:8px 12px}.pp-usd-tag{font-size:0.72rem;font-weight:700;color:var(--muted)}.ios-wv-hint{display:none;width:100%;margin-top:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:0.78rem;font-weight:700;text-align:center;cursor:pointer}.plat-pick{margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}.plat-pick[hidden]{display:none}.plat-lbl{display:block;font-size:0.75rem;font-weight:700;color:var(--ink);margin-bottom:4px}.plat-chips{display:flex;flex-wrap:wrap;gap:4px}.plat-chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px;font-family:var(--font-body);font-size:0.75rem;font-weight:700;cursor:pointer}.plat-chip.on{border-color:var(--accent);background:var(--plan-on-bg);color:var(--ink)}
+.mark{min-height:44px}.lang-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.v-more{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}.curr-sw button{min-height:44px;min-width:48px;padding:8px 12px}.pp-usd-tag{font-size:0.72rem;font-weight:700;color:var(--muted)}.ios-wv-hint{display:none;width:100%;margin-top:10px;padding:6px 8px;border:0;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:0.75rem;font-weight:700;text-align:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.plat-pick{margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}.plat-pick[hidden]{display:none}.plat-lbl{display:block;font-size:0.75rem;font-weight:700;color:var(--ink);margin-bottom:4px}.plat-chips{display:flex;flex-wrap:wrap;gap:4px}.plat-chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px;font-family:var(--font-body);font-size:0.75rem;font-weight:700;cursor:pointer}.plat-chip.on{border-color:var(--accent);background:var(--plan-on-bg);color:var(--ink)}
 @media (max-width:520px){
   .pw-backdrop{padding:0;align-items:flex-end}
   .pw-card{border-radius:16px 16px 0 0;padding:16px 8px 20px;max-width:100%}
@@ -233,14 +233,12 @@ body.modal-open{overflow:hidden}
           <span class="lbl-pill" id="tEmailPill">1 toque</span>
         </label>
         <div class="af-wrap">
-          <input class="af-input" id="buyEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="nombre@correo.com">
+          <input class="af-input" id="buyEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="tu@correo.com (para enviarte tu acceso)">
           <button type="button" class="af-clear" id="buyEmailClear" aria-label="Cambiar correo" hidden>&times;</button>
         </div>
         <p class="af-ok" id="buyEmailOk" hidden>Listo, ahí llegará tu enlace de descarga y 2028.</p>
       </div>
 
-      <button type="button" class="ios-wv-hint" id="btnCopySafari">Copiar enlace para Safari (Apple Pay)</button>
-      <button type="button" class="chrome-pill" id="btnOpenChrome">Abrir en Chrome</button>
       <div class="pm-grid" id="pmGrid">
         <button type="button" class="pm-btn pm-paypal" id="btnPaypal" aria-label="PayPal"><img src="/assets/pay/paypal.svg" alt="PayPal"><span class="pp-usd-tag" id="ppUsdTag" hidden></span></button>
         <button type="button" class="pm-btn pm-oxxo" id="btnOxxo" aria-label="OXXO"><img src="/assets/pay/oxxo.svg" alt="OXXO"></button>
@@ -265,6 +263,8 @@ body.modal-open{overflow:hidden}
           <button type="button" id="oxxoCopy" class="oxxo-copy">Copiar</button>
         </div>
       </div>
+      <button type="button" class="ios-wv-hint" id="btnCopySafari">¿Usas Apple Pay? Copiar enlace para Safari</button>
+      <button type="button" class="chrome-pill" id="btnOpenChrome">¿Usas Google Pay? Copiar enlace para Chrome</button>
     </form>
   </div>
 </div>
@@ -328,9 +328,9 @@ body.modal-open{overflow:hidden}
       ctx: "Personalízalo en Studio 2027 (colores, nombre, logo y letra +30%). Además incluye las 5 versiones tradicionales + 2028 gratis · Pago único",
       p1: "Studio + 5 versiones", p2: "Individual (1)",
       orDiv: "o paga con PayPal, OXXO o tarjeta",
-      emailLbl: "Correo electrónico", emailPill: "1 toque", emailPh: "nombre@correo.com",
+      emailLbl: "Correo electrónico", emailPill: "1 toque", emailPh: "tu@correo.com (para enviarte tu acceso)",
       emailOk: "Listo, ahí llegará tu enlace de descarga y 2028.",
-      clrLbl: "Cambiar correo", chrome: "Abrir en Chrome", safari: "Copiar enlace para Safari (Apple Pay)",
+      clrLbl: "Cambiar correo", chrome: "¿Usas Google Pay? Copiar enlace para Chrome", safari: "¿Usas Apple Pay? Copiar enlace para Safari",
       loading: "Cargando pago seguro…", pay: "Pagar", proc: "Confirmando pago…",
       paidOk: "Pago confirmado. Abriendo tus descargas…",
       errEmail: "Escribe un correo válido para entregarte tu acceso.",
@@ -348,9 +348,9 @@ body.modal-open{overflow:hidden}
       ctx: "Customize in Studio 2027 (colors, name, logo & +30% print). Also includes all 5 traditional editions + free 2028 · One-time",
       p1: "Studio + 5 editions", p2: "Single (1)",
       orDiv: "or pay with card",
-      emailLbl: "Email address", emailPill: "1 tap", emailPh: "you@email.com",
+      emailLbl: "Email address", emailPill: "1 tap", emailPh: "you@email.com (to send your download link)",
       emailOk: "Ready: your download link and 2028 edition go here.",
-      clrLbl: "Clear email", chrome: "Open in Chrome", safari: "Copy link to open in Safari (Apple Pay)",
+      clrLbl: "Clear email", chrome: "Using Google Pay? Copy link for Chrome", safari: "Using Apple Pay? Copy link for Safari",
       loading: "Loading secure checkout…", pay: "Pay", proc: "Confirming payment…",
       paidOk: "Payment confirmed. Opening your downloads…",
       errEmail: "Enter a valid email to receive your access.",
@@ -459,7 +459,9 @@ body.modal-open{overflow:hidden}
     document.getElementById("tP1").textContent = t.p1;
     document.getElementById("tP2").textContent = t.p2;
     document.getElementById("tEmailLbl").textContent = t.emailLbl;
-    document.getElementById("tEmailPill").textContent = t.emailPill;
+    var epEl = document.getElementById("tEmailPill");
+    epEl.textContent = t.emailPill;
+    epEl.hidden = isSocialWV;
     emIn.placeholder = t.emailPh;
     emOk.textContent = t.emailOk;
     emClr.setAttribute("aria-label", t.clrLbl);
@@ -735,8 +737,12 @@ body.modal-open{overflow:hidden}
     this.disabled = false;
   });
   document.getElementById("btnOpenChrome").addEventListener("click", function() {
-    var c = location.href.replace(/^https?:\/\//, "").split("#")[0];
-    location.href = "intent://" + c + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    try { navigator.clipboard.writeText(location.href); } catch(_) {}
+    this.textContent = lang === "es" ? "Enlace copiado. Ábrelo en Chrome (o toca ⋮ → Abrir en navegador)" : "Link copied. Paste it in Chrome (or tap ⋮ → Open in browser)";
+    if (!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
+      var c = location.href.replace(/^https?:\/\//, "").split("#")[0];
+      location.href = "intent://" + c + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+    }
   });
 
   document.getElementById("btnPlanSuite").addEventListener("click", function() { state.planId = "suite"; updatePrices(); mountStripe(); });
