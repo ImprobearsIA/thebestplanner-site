@@ -124,6 +124,9 @@ body.modal-open{overflow:hidden}
 .af-clear[hidden]{display:none}
 .af-ok{margin-top:4px;font-size:0.75rem;font-weight:700;color:var(--af-ok-ink)}
 .af-ok[hidden]{display:none}
+.af-typo{display:block;width:100%;margin-top:6px;padding:8px 10px;min-height:38px;border-radius:10px;border:1px solid var(--warn-border);background:var(--warn-bg);color:var(--warn-ink);font-family:var(--font-body);font-size:0.78rem;font-weight:700;text-align:left;cursor:pointer}
+.af-typo[hidden]{display:none}
+.af-typo u{color:var(--ink)}
 
 .chrome-pill{display:none;width:100%;margin-top:10px;padding:6px 8px;border:0;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:0.75rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:underline;text-underline-offset:3px}
 .pe-loading{padding:12px 0;text-align:center;font-size:0.85rem;color:var(--muted)}
@@ -238,6 +241,7 @@ body.modal-open{overflow:hidden}
           <input class="af-input" id="buyEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="tu@correo.com (para enviarte tu acceso)">
           <button type="button" class="af-clear" id="buyEmailClear" aria-label="Cambiar correo" hidden>&times;</button>
         </div>
+        <button type="button" class="af-typo" id="buyEmailTypo" hidden></button>
         <p class="af-ok" id="buyEmailOk" hidden>Listo, ahí llegará tu enlace de descarga y 2028.</p>
       </div>
 
@@ -352,13 +356,50 @@ body.modal-open{overflow:hidden}
   var emIn = document.getElementById("buyEmail");
   if (isSocialWV) { var lp = document.querySelector(".lbl-pill"); if (lp) lp.hidden = true; }
   var emClr = document.getElementById("buyEmailClear");
+  var emTypo = document.getElementById("buyEmailTypo");
   var emOk = document.getElementById("buyEmailOk");
-  var emDeb = null, payEl = null;
+  var emDeb = null, payEl = null, dismissedTypo = "";
+  var TYPO_DOMAINS = {"gmail.con":"gmail.com","gamil.com":"gmail.com","gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gnail.com":"gmail.com","gmsil.com":"gmail.com","gmail.co":"gmail.com","hotmail.con":"hotmail.com","hotmal.com":"hotmail.com","hotmai.com":"hotmail.com","hotmial.com":"hotmail.com","hormail.com":"hotmail.com","hitmail.com":"hotmail.com","hotmail.co":"hotmail.com","outlook.con":"outlook.com","outlok.com":"outlook.com","outllok.com":"outlook.com","oulook.com":"outlook.com","outlook.co":"outlook.com","yahoo.con":"yahoo.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yhoo.com":"yahoo.com","icloud.con":"icloud.com","iclod.com":"icloud.com","icoud.com":"icloud.com","icloud.co":"icloud.com","live.con":"live.com"};
+  function suggestEmailFix(v) {
+    var s = String(v || "").trim().toLowerCase();
+    if (!validEmail(s)) return "";
+    var at = s.lastIndexOf("@");
+    if (at < 1) return "";
+    var loc = s.slice(0, at), dom = s.slice(at + 1);
+    if (TYPO_DOMAINS[dom]) return loc + "@" + TYPO_DOMAINS[dom];
+    if (/\.con\.mx$/.test(dom)) return loc + "@" + dom.replace(/\.con\.mx$/, ".com.mx");
+    if (/\.(con|cmo|ocm|comm|coom|cpm|vom|xom)$/.test(dom)) return loc + "@" + dom.replace(/\.(con|cmo|ocm|comm|coom|cpm|vom|xom)$/, ".com");
+    return "";
+  }
+  function checkEmailForPay(errMsg) {
+    var em = (emIn.value || "").trim();
+    if (!validEmail(em)) { showErr(errMsg); emIn.focus(); return ""; }
+    var fix = (dismissedTypo !== em.toLowerCase()) ? suggestEmailFix(em) : "";
+    if (fix) {
+      paintEmail();
+      dismissedTypo = em.toLowerCase();
+      showErr("Revisa tu correo: ¿quisiste decir " + fix + "? Toca el aviso arriba para corregirlo, o vuelve a tocar pagar si es correcto.");
+      emTypo.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return "";
+    }
+    return em;
+  }
   function paintEmail() {
     var clean = (emIn.value || "").trim();
     var ok = validEmail(clean);
-    emIn.classList.toggle("is-valid", ok);
+    var fix = (ok && dismissedTypo !== clean.toLowerCase()) ? suggestEmailFix(clean) : "";
     emClr.hidden = !clean;
+    if (fix) {
+      var safeFix = fix.replace(/[<>&"]/g, "");
+      emIn.classList.remove("is-valid");
+      emOk.hidden = true;
+      emTypo.setAttribute("data-fix", fix);
+      emTypo.innerHTML = "¿Quisiste decir <u>" + safeFix + "</u>? Toca para corregir";
+      emTypo.hidden = false;
+      return;
+    }
+    emTypo.hidden = true;
+    emIn.classList.toggle("is-valid", ok);
     emOk.hidden = !ok;
     if (ok && payEl && typeof payEl.update === "function") {
       try { payEl.update({ defaultValues: { billingDetails: { email: clean.toLowerCase() } } }); } catch(_) {}
@@ -369,13 +410,24 @@ body.modal-open{overflow:hidden}
     var clean = (emIn.value || "").trim();
     clearTimeout(emDeb);
     if (validEmail(clean)) {
-      if (immediate) captureCartBg(clean);
-      else emDeb = setTimeout(function(){ captureCartBg(clean); }, 320);
+      if (!suggestEmailFix(clean) || dismissedTypo === clean.toLowerCase()) {
+        if (immediate) captureCartBg(clean);
+        else emDeb = setTimeout(function(){ captureCartBg(clean); }, 320);
+      }
     } else if (!clean) {
+      dismissedTypo = "";
       state.email = "";
       try { sessionStorage.removeItem("tbp_session_email"); } catch(_) {}
     }
   }
+  emTypo.addEventListener("click", function() {
+    var fx = this.getAttribute("data-fix") || "";
+    if (!fx) return;
+    dismissedTypo = "";
+    emIn.value = fx;
+    showErr("");
+    onEmailChange(true);
+  });
   emIn.addEventListener("input", function(){ onEmailChange(false); });
   emIn.addEventListener("change", function(){ onEmailChange(true); });
   emIn.addEventListener("blur", function(){ onEmailChange(true); });
@@ -591,8 +643,8 @@ body.modal-open{overflow:hidden}
 
   document.getElementById("payForm").addEventListener("submit", async function(e) {
     e.preventDefault();
-    var em = (emIn.value || "").trim();
-    if (!validEmail(em)) { showErr("Escribe un correo válido para entregarte tu acceso."); emIn.focus(); return; }
+    var em = checkEmailForPay("Escribe un correo válido para entregarte tu acceso.");
+    if (!em) return;
     captureCartBg(em); showErr("");
     document.getElementById("btnPayNow").disabled = true;
     document.getElementById("tPayNow").textContent = "Confirmando pago…";
@@ -624,8 +676,8 @@ body.modal-open{overflow:hidden}
     setTimeout(function(){ cp.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
   });
   document.getElementById("btnOxxo").addEventListener("click", async function() {
-    var em = (emIn.value || "").trim();
-    if (!validEmail(em)) { showErr("Escribe un correo válido para entregarte tu acceso."); emIn.focus(); return; }
+    var em = checkEmailForPay("Escribe un correo válido para entregarte tu acceso.");
+    if (!em) return;
     captureCartBg(em); track("oxxo_voucher_click"); fireIC("oxxo"); showErr(""); this.disabled = true;
     try {
       var r = await fetch(API + "/api/v1/tbp/create-oxxo-voucher", {
@@ -645,8 +697,8 @@ body.modal-open{overflow:hidden}
     try { navigator.clipboard.writeText(n); this.textContent = "Copiado"; } catch(_) {}
   });
   document.getElementById("btnPaypal").addEventListener("click", async function() {
-    var em = (emIn.value || "").trim();
-    if (!validEmail(em)) { showErr("Escribe un correo válido para entregarte tu acceso."); emIn.focus(); return; }
+    var em = checkEmailForPay("Escribe un correo válido para entregarte tu acceso.");
+    if (!em) return;
     captureCartBg(em);
     track("paypal_checkout_click"); fireIC("paypal");
     showErr(""); this.disabled = true;
